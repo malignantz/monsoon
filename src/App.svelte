@@ -716,7 +716,7 @@
       <span aria-hidden="true">·</span>
       <button type="button" class="num footlink" data-prefetch="method" onclick={() => (methodOpen = true)}>methodology · 2026</button>
     </span>
-    <span class="credit">Made with <span role="img" aria-label="love">❤️</span> by <a href="https://garrettholmes.com/?utm_source=monsoon.fyi&amp;utm_medium=referral&amp;utm_campaign=footer">Garrett</a></span>
+    <span class="credit">Made with <span role="img" aria-label="love">❤️</span> by <a href="https://garrettholmes.com/?utm_source=monsoon.fyi&amp;utm_medium=referral&amp;utm_campaign=footer">Garrett</a> <span aria-hidden="true">·</span> <a href="https://buymeacoffee.com/garrettholmes" target="_blank" rel="noopener">Buy me a coffee</a></span>
   </footer>
   {#if trayVisible}<div class="trayspace" aria-hidden="true"></div>{/if}
 </div>
