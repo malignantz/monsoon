@@ -120,3 +120,12 @@ The verification run changes the order. Only 14% of old quotes can be re-found, 
 Draft for the Methodology dialog:
 
 > Costs are for one person living mid-range in a furnished one-bedroom, cooking some meals and working from a coworking desk. Every figure links to the page it came from and shows its date. We check that each cited quote is on the page and keep an archive copy. For each cost we show a range, not a single price, and a confidence rating worked out by a published rule from how many independent sources agree, how good they are and how recent they are. Where we only have an estimate, we say so. Some prices are indexed from older data using local inflation and exchange rates, and are marked that way. These are guides for planning, not quotes. If a number looks wrong, tell us.
+
+## Rent definition (decided 2026-11-29)
+
+Garrett decided that rent is published as two separate modes and never blended.
+
+- **Mode 1, month-long Airbnb** (`airbnbMonthly`): an entire place, studio or one-bedroom, for a stay of about 30 nights, bills included.
+- **Mode 2, local lease** (`localLease`): a furnished studio or one-bedroom rented for 3 to 6 months from a local agent or a local platform. The minimum term found is recorded with each listing.
+
+Hotels are out of scope. Work proceeds in batches of five cities. Nothing on the site changes until Garrett decides to publish, and `data/travel-data.json` and `src/` stay untouched until then. Airbnb forbids automated access, so no airbnb.com page is fetched by a script; mode 1 numbers come from Inside Airbnb's published dataset, and a person checks a few listings by hand. Per-city state is tracked in `data/rent-coverage.json`. Batch 1 (mode 1 only) is written up in `docs/research/2026-11-29-inside-airbnb-batch-1.md`.
