@@ -66,10 +66,12 @@
     </section>
 
     <footer class="foot">
-      <p class="disclaim">Monsoon counts anonymous page views (Cloudflare Web Analytics) and a few in-app actions, such as adding a city to your year, to learn what helps. No cookies, no IDs, nothing personal, and nothing leaves your browser if Global Privacy Control is on.</p>
-      <p class="disclaim">Monsoon is free and has no ads. If it helped you plan a trip, you can <a href="https://buymeacoffee.com/garrettholmes" target="_blank" rel="noopener">buy me a coffee</a>.</p>
-      <p class="disclaim">Use it as a planning signal, then re-check visas, advisories, and local
-        conditions before you book.</p>
+      <div class="notes">
+        <p class="disclaim">Monsoon counts anonymous page views (Cloudflare Web Analytics) and a few in-app actions, such as adding a city to your year, to learn what helps. No cookies, no IDs, nothing personal, and nothing leaves your browser if Global Privacy Control is on.</p>
+        <p class="disclaim">Monsoon is free and has no ads. If it helped you plan a trip, you can <a href="https://buymeacoffee.com/garrettholmes" target="_blank" rel="noopener">buy me a coffee</a>.</p>
+        <p class="disclaim">Use it as a planning signal, then re-check visas, advisories, and local
+          conditions before you book.</p>
+      </div>
       <button type="button" class="cta" onclick={onclose}>Back to the atlas</button>
     </footer>
   </div>
@@ -243,6 +245,8 @@
     border-top: 1px solid var(--line);
     padding-top: 16px;
   }
+
+  .notes { display: grid; gap: 8px; }
 
   .disclaim {
     margin: 0;
