@@ -1,0 +1,2022 @@
+{
+ "_doc": "Rent coverage by city and mode. Mode airbnbMonthly = entire place, studio or one-bedroom, about a 30-night Airbnb stay, bills included (numbers here come from Inside Airbnb nightly prices until hand-checked). Mode localLease = furnished studio or one-bedroom rented 3-6 months from a local agent or local platform, minimum term recorded. The two are published separately, never blended. States: not-started, sampled, small-sample, no-source. Checked by scripts/check_rent_coverage.py (part of npm run check:evidence). Nothing here feeds the build.",
+ "asOf": "2026-11-29",
+ "batch1": [
+  "lisbon",
+  "medellin",
+  "chiang-mai",
+  "mexico-city",
+  "bangkok"
+ ],
+ "insideAirbnbIndex": {
+  "page": "https://insideairbnb.com/get-the-data/",
+  "checkedOn": "2026-11-29",
+  "datasetsListed": 124,
+  "covers": {
+   "city": "the dataset is for that city",
+   "region": "the only dataset is a wider region or country that contains the city (not a city sample)",
+   "none": "no dataset found"
+  }
+ },
+ "cities": [
+  {
+   "slug": "chiang-mai",
+   "name": "Chiang Mai",
+   "country": "Thailand",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29 (batch 1 city); Airbnb itself forbids automated access; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started",
+    "note": "Trial of 2026-11-26 found no usable portal, so there is nothing to carry over.",
+    "trialFile": "data/rent-samples/chiang-mai.json"
+   }
+  },
+  {
+   "slug": "bangkok",
+   "name": "Bangkok",
+   "country": "Thailand",
+   "airbnbMonthly": {
+    "state": "sampled",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "thailand/central-thailand/bangkok",
+     "scrapeDate": "2026-09-22",
+     "fresh": true
+    },
+    "file": "data/rent-samples/inside-airbnb/bangkok.json"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "hoi-an",
+   "name": "Hoi An",
+   "country": "Vietnam",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "da-nang",
+   "name": "Da Nang",
+   "country": "Vietnam",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "hanoi",
+   "name": "Hanoi",
+   "country": "Vietnam",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "bali-canggu-ubud",
+   "name": "Bali (Canggu/Ubud)",
+   "country": "Indonesia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "george-town-penang",
+   "name": "George Town (Penang)",
+   "country": "Malaysia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "siem-reap",
+   "name": "Siem Reap",
+   "country": "Cambodia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "tbilisi",
+   "name": "Tbilisi",
+   "country": "Georgia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "krakow",
+   "name": "Kraków",
+   "country": "Poland",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "budapest",
+   "name": "Budapest",
+   "country": "Hungary",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "hungary/közép-magyarország/budapest",
+     "scrapeDate": "2026-09-21",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started",
+    "note": "Trial of 2026-11-26 does not meet the mode 2 definition: Flatio 20/52. Flatio is a traveller platform, not a local agent, and its cards show no minimum term; stays run 1-12 months and the price is a 'from' price. Kept as a traveller-market stand-in only.",
+    "trialFile": "data/rent-samples/budapest.json"
+   }
+  },
+  {
+   "slug": "sofia",
+   "name": "Sofia",
+   "country": "Bulgaria",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "belgrade",
+   "name": "Belgrade",
+   "country": "Serbia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "kotor",
+   "name": "Kotor",
+   "country": "Montenegro",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "split",
+   "name": "Split",
+   "country": "Croatia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "sarande",
+   "name": "Sarandë",
+   "country": "Albania",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "granada",
+   "name": "Granada",
+   "country": "Spain",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "seville",
+   "name": "Seville",
+   "country": "Spain",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "spain/andalucía/sevilla",
+     "scrapeDate": "2026-09-25",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "valencia",
+   "name": "Valencia",
+   "country": "Spain",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "spain/vc/valencia",
+     "scrapeDate": "2026-09-20",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "lisbon",
+   "name": "Lisbon",
+   "country": "Portugal",
+   "airbnbMonthly": {
+    "state": "sampled",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "portugal/lisbon/lisbon",
+     "scrapeDate": "2026-09-19",
+     "fresh": true
+    },
+    "file": "data/rent-samples/inside-airbnb/lisbon.json"
+   },
+   "localLease": {
+    "state": "not-started",
+    "note": "Trial of 2026-11-26 does not meet the mode 2 definition: Flatio 20/49 (mid-term furnished, bills included, 1-12 month stays, cheapest 30-day 'from' price) and casa.sapo.pt 15/23 (resident long-term lease). Flatio is a traveller platform, not a local agent, and its cards show no minimum term; stays run 1-12 months and the price is a 'from' price. Kept as a traveller-market stand-in only. casa.sapo is a resident long-term market (usually 12-month leases, bills extra, one card says 'minimo 1 mes'); no minimum term was recorded, so it is not a 3-6 month local lease sample either.",
+    "trialFile": "data/rent-samples/lisbon.json"
+   }
+  },
+  {
+   "slug": "lagos-algarve",
+   "name": "Lagos (Algarve)",
+   "country": "Portugal",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "catania-sicily",
+   "name": "Catania (Sicily)",
+   "country": "Italy",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "region",
+     "dataset": "italy/sicilia/sicily",
+     "scrapeDate": "2026-09-25",
+     "mismatch": "whole island of Sicily, not Catania alone",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "athens",
+   "name": "Athens",
+   "country": "Greece",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "greece/attica/athens",
+     "scrapeDate": "2026-09-22",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "chania-crete",
+   "name": "Chania (Crete)",
+   "country": "Greece",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "region",
+     "dataset": "greece/crete/crete",
+     "scrapeDate": "2026-09-25",
+     "mismatch": "whole island of Crete, not Chania alone",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "mexico-city",
+   "name": "Mexico City",
+   "country": "Mexico",
+   "airbnbMonthly": {
+    "state": "sampled",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "mexico/df/mexico-city",
+     "scrapeDate": "2026-09-23",
+     "fresh": true
+    },
+    "file": "data/rent-samples/inside-airbnb/mexico-city.json"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "oaxaca",
+   "name": "Oaxaca",
+   "country": "Mexico",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "merida",
+   "name": "Mérida",
+   "country": "Mexico",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "antigua",
+   "name": "Antigua",
+   "country": "Guatemala",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "medellin",
+   "name": "Medellín",
+   "country": "Colombia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29 (batch 1 city); Airbnb itself forbids automated access; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started",
+    "note": "Trial of 2026-11-26 does not meet the mode 2 definition: Flatio 5/10. Flatio is a traveller platform, not a local agent, and its cards show no minimum term; stays run 1-12 months and the price is a 'from' price. Kept as a traveller-market stand-in only.",
+    "trialFile": "data/rent-samples/medellin.json"
+   }
+  },
+  {
+   "slug": "lake-atitlan-panajachel",
+   "name": "Lake Atitlán (Panajachel)",
+   "country": "Guatemala",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "buenos-aires",
+   "name": "Buenos Aires",
+   "country": "Argentina",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "argentina/ciudad-autónoma-de-buenos-aires/buenos-aires",
+     "scrapeDate": "2026-09-23",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "florianopolis",
+   "name": "Florianópolis",
+   "country": "Brazil",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "montevideo",
+   "name": "Montevideo",
+   "country": "Uruguay",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "cuenca",
+   "name": "Cuenca",
+   "country": "Ecuador",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "cusco",
+   "name": "Cusco",
+   "country": "Peru",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "santiago",
+   "name": "Santiago",
+   "country": "Chile",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "chile/rm/santiago",
+     "scrapeDate": "2026-09-23",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "tirana",
+   "name": "Tirana",
+   "country": "Albania",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "san-miguel-de-allende",
+   "name": "San Miguel de Allende",
+   "country": "Mexico",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "ljubljana",
+   "name": "Ljubljana",
+   "country": "Slovenia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "porto",
+   "name": "Porto",
+   "country": "Portugal",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "portugal/norte/porto",
+     "scrapeDate": "2026-09-19",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "yerevan",
+   "name": "Yerevan",
+   "country": "Armenia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "puebla",
+   "name": "Puebla",
+   "country": "Mexico",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "ho-chi-minh-city",
+   "name": "Ho Chi Minh City",
+   "country": "Vietnam",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "kuala-lumpur",
+   "name": "Kuala Lumpur",
+   "country": "Malaysia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "da-lat",
+   "name": "Da Lat",
+   "country": "Vietnam",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "marrakech",
+   "name": "Marrakech",
+   "country": "Morocco",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "istanbul",
+   "name": "Istanbul",
+   "country": "Turkey",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "turkey/marmara/istanbul",
+     "scrapeDate": "2026-09-25",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "boquete",
+   "name": "Boquete",
+   "country": "Panama",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "arequipa",
+   "name": "Arequipa",
+   "country": "Peru",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "taipei",
+   "name": "Taipei",
+   "country": "Taiwan",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "taiwan/northern-taiwan/taipei",
+     "scrapeDate": "2026-09-28",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "cape-town",
+   "name": "Cape Town",
+   "country": "South Africa",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "south-africa/wc/cape-town",
+     "scrapeDate": "2026-09-23",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "san-jose",
+   "name": "San José",
+   "country": "Costa Rica",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "paphos",
+   "name": "Paphos",
+   "country": "Cyprus",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "barcelona",
+   "name": "Barcelona",
+   "country": "Spain",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "spain/catalonia/barcelona",
+     "scrapeDate": "2026-09-17",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "madrid",
+   "name": "Madrid",
+   "country": "Spain",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "spain/comunidad-de-madrid/madrid",
+     "scrapeDate": "2026-09-17",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "malaga",
+   "name": "Málaga",
+   "country": "Spain",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "spain/andalucía/malaga",
+     "scrapeDate": "2026-09-28",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "rome",
+   "name": "Rome",
+   "country": "Italy",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "italy/lazio/rome",
+     "scrapeDate": "2026-09-17",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "florence",
+   "name": "Florence",
+   "country": "Italy",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "italy/toscana/florence",
+     "scrapeDate": "2026-09-19",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "bologna",
+   "name": "Bologna",
+   "country": "Italy",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "italy/emilia-romagna/bologna",
+     "scrapeDate": "2026-09-19",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "palermo",
+   "name": "Palermo",
+   "country": "Sicily",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "region",
+     "dataset": "italy/sicilia/sicily",
+     "scrapeDate": "2026-09-25",
+     "mismatch": "whole island of Sicily, not Palermo alone",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "valletta",
+   "name": "Valletta",
+   "country": "Malta",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "region",
+     "dataset": "malta",
+     "scrapeDate": "2026-09-21",
+     "mismatch": "whole country of Malta, not Valletta alone",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "thessaloniki",
+   "name": "Thessaloniki",
+   "country": "Greece",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "greece/central-macedonia/thessaloniki",
+     "scrapeDate": "2026-09-22",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "funchal-madeira",
+   "name": "Funchal (Madeira)",
+   "country": "Portugal",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "las-palmas",
+   "name": "Las Palmas",
+   "country": "Spain",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "nice",
+   "name": "Nice",
+   "country": "France",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "prague",
+   "name": "Prague",
+   "country": "Czech Republic",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "czech-republic/prague/prague",
+     "scrapeDate": "2026-09-20",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "warsaw",
+   "name": "Warsaw",
+   "country": "Poland",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "vilnius",
+   "name": "Vilnius",
+   "country": "Lithuania",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "tallinn",
+   "name": "Tallinn",
+   "country": "Estonia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "riga",
+   "name": "Riga",
+   "country": "Latvia",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "latvia/riga/riga",
+     "scrapeDate": "2026-09-25",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "bucharest",
+   "name": "Bucharest",
+   "country": "Romania",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "cluj-napoca",
+   "name": "Cluj-Napoca",
+   "country": "Romania",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "bratislava",
+   "name": "Bratislava",
+   "country": "Slovakia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "plovdiv",
+   "name": "Plovdiv",
+   "country": "Bulgaria",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "sarajevo",
+   "name": "Sarajevo",
+   "country": "Bosnia & Herzegovina",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "amsterdam",
+   "name": "Amsterdam",
+   "country": "Netherlands",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "the-netherlands/north-holland/amsterdam",
+     "scrapeDate": "2026-09-16",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "berlin",
+   "name": "Berlin",
+   "country": "Germany",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "germany/be/berlin",
+     "scrapeDate": "2026-09-19",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started",
+    "note": "Trial of 2026-11-26 does not meet the mode 2 definition: Flatio 10/38. Flatio is a traveller platform, not a local agent, and its cards show no minimum term; stays run 1-12 months and the price is a 'from' price. Kept as a traveller-market stand-in only.",
+    "trialFile": "data/rent-samples/berlin.json"
+   }
+  },
+  {
+   "slug": "vienna",
+   "name": "Vienna",
+   "country": "Austria",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "austria/vienna/vienna",
+     "scrapeDate": "2026-09-17",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "zurich",
+   "name": "Zurich",
+   "country": "Switzerland",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "switzerland/zürich/zurich",
+     "scrapeDate": "2026-09-25",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "london",
+   "name": "London",
+   "country": "United Kingdom",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "united-kingdom/england/london",
+     "scrapeDate": "2026-09-17",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "paris",
+   "name": "Paris",
+   "country": "France",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "france/ile-de-france/paris",
+     "scrapeDate": "2026-09-16",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "dublin",
+   "name": "Dublin",
+   "country": "Ireland",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "ireland/leinster/dublin",
+     "scrapeDate": "2026-09-17",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "copenhagen",
+   "name": "Copenhagen",
+   "country": "Denmark",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "denmark/hovedstaden/copenhagen",
+     "scrapeDate": "2026-09-25",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "stockholm",
+   "name": "Stockholm",
+   "country": "Sweden",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "sweden/stockholms-län/stockholm",
+     "scrapeDate": "2026-09-25",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "geneva",
+   "name": "Geneva",
+   "country": "Switzerland",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "switzerland/geneva/geneva",
+     "scrapeDate": "2026-09-23",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "munich",
+   "name": "Munich",
+   "country": "Germany",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "germany/bv/munich",
+     "scrapeDate": "2026-09-23",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "helsinki",
+   "name": "Helsinki",
+   "country": "Finland",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "oslo",
+   "name": "Oslo",
+   "country": "Norway",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "norway/oslo/oslo",
+     "scrapeDate": "2026-09-25",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "utrecht",
+   "name": "Utrecht",
+   "country": "Netherlands",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "the-hague",
+   "name": "The Hague",
+   "country": "Netherlands",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "the-netherlands/south-holland/the-hague",
+     "scrapeDate": "2026-09-21",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "vancouver",
+   "name": "Vancouver",
+   "country": "Canada",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "canada/bc/vancouver",
+     "scrapeDate": "2026-09-17",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "melbourne",
+   "name": "Melbourne",
+   "country": "Australia",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "australia/vic/melbourne",
+     "scrapeDate": "2026-09-16",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "auckland",
+   "name": "Auckland",
+   "country": "New Zealand",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "region",
+     "dataset": "new-zealand",
+     "scrapeDate": "2026-11-01",
+     "mismatch": "whole country of New Zealand, not Auckland alone",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "wellington",
+   "name": "Wellington",
+   "country": "New Zealand",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "region",
+     "dataset": "new-zealand",
+     "scrapeDate": "2026-11-01",
+     "mismatch": "whole country of New Zealand, not Wellington alone",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "tokyo",
+   "name": "Tokyo",
+   "country": "Japan",
+   "airbnbMonthly": {
+    "state": "not-started",
+    "insideAirbnb": {
+     "covers": "city",
+     "dataset": "japan/kantō/tokyo",
+     "scrapeDate": "2026-09-25",
+     "fresh": true
+    }
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "osaka",
+   "name": "Osaka",
+   "country": "Japan",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "nha-trang",
+   "name": "Nha Trang",
+   "country": "Vietnam",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "ipoh",
+   "name": "Ipoh",
+   "country": "Malaysia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "kuching",
+   "name": "Kuching",
+   "country": "Malaysia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "dumaguete",
+   "name": "Dumaguete",
+   "country": "Philippines",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "novi-sad",
+   "name": "Novi Sad",
+   "country": "Serbia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "skopje",
+   "name": "Skopje",
+   "country": "North Macedonia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "ohrid",
+   "name": "Ohrid",
+   "country": "North Macedonia",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "brno",
+   "name": "Brno",
+   "country": "Czech Republic",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "wroc-aw",
+   "name": "Wrocław",
+   "country": "Poland",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "gdansk",
+   "name": "Gdańsk",
+   "country": "Poland",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "mendoza",
+   "name": "Mendoza",
+   "country": "Argentina",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "salta",
+   "name": "Salta",
+   "country": "Argentina",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "queretaro",
+   "name": "Querétaro",
+   "country": "Mexico",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "guanajuato",
+   "name": "Guanajuato",
+   "country": "Mexico",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "joao-pessoa",
+   "name": "João Pessoa",
+   "country": "Brazil",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "agadir",
+   "name": "Agadir",
+   "country": "Morocco",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "alicante",
+   "name": "Alicante",
+   "country": "Spain",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "almaty",
+   "name": "Almaty",
+   "country": "Kazakhstan",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "busan",
+   "name": "Busan",
+   "country": "South Korea",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "costa-adeje-tenerife",
+   "name": "Costa Adeje (Tenerife)",
+   "country": "Spain",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "fukuoka",
+   "name": "Fukuoka",
+   "country": "Japan",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "hua-hin",
+   "name": "Hua Hin",
+   "country": "Thailand",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "izmir",
+   "name": "Izmir",
+   "country": "Turkey",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "phuket",
+   "name": "Phuket",
+   "country": "Thailand",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  },
+  {
+   "slug": "antalya",
+   "name": "Antalya",
+   "country": "Turkey",
+   "airbnbMonthly": {
+    "state": "no-source",
+    "insideAirbnb": {
+     "covers": "none",
+     "fresh": false
+    },
+    "reason": "not in Inside Airbnb's index of 2026-11-29; no alternative looked for yet"
+   },
+   "localLease": {
+    "state": "not-started"
+   }
+  }
+ ]
+}

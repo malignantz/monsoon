@@ -1,0 +1,150 @@
+{
+ "slug": "bangkok",
+ "mode": "airbnbMonthly",
+ "source": "Inside Airbnb listings.csv.gz",
+ "dataset": "Bangkok, Central Thailand, Thailand",
+ "sourceUrl": "https://data.insideairbnb.com/thailand/central-thailand/bangkok/2026-09-22/data/listings.csv.gz",
+ "sourcePage": "https://insideairbnb.com/get-the-data/",
+ "licence": "CC BY 4.0, credit Inside Airbnb (https://insideairbnb.com/), city and scrape date",
+ "scrapeDate": "2026-09-22",
+ "downloadedOn": "2026-11-29",
+ "sha256": "87520f84e8ca495f6d48ae144685838c62d17e618e346e9c5e103120232a1f31",
+ "currency": "THB",
+ "fx": {
+  "THB": {
+   "perUSD": 33.956269,
+   "source": "open.er-api.com/v6/latest/USD",
+   "date": "2026-11-29"
+  }
+ },
+ "priceMeaning": "nightly price in local currency as of the scrape, BEFORE Airbnb's monthly discount, cleaning fee and service fee; monthly = nightly x 30 is NOT a true month-long price",
+ "filters": {
+  "room_type": "Entire home/apt",
+  "bedrooms": "0 or 1",
+  "price": "present",
+  "minimum_nights": "<= 31",
+  "availability": "has_availability = t and availability_365 > 0",
+  "signOfLife": "last_review on or after 2025-09-22 (365 days before scrape)",
+  "outliers": "lowest and highest 1% of nightly prices dropped (kept range inclusive)"
+ },
+ "trimBoundsLocal": {
+  "p1": 490.5,
+  "p99": 4785.6
+ },
+ "funnel": {
+  "total": 30922,
+  "entireHomeApt": 20811,
+  "studioOrOneBedroom": 14869,
+  "hasPrice": 13722,
+  "minNightsLe31": 13306,
+  "hasAvailability": 13303,
+  "reviewedLast12Months": 8141,
+  "keptAfterTrim1pct": 7977
+ },
+ "all": {
+  "n": 7977,
+  "nightlyLocal": {
+   "p25": 1050.0,
+   "median": 1479.0,
+   "p75": 2017.62
+  },
+  "nightlyUsd": {
+   "p25": 30.92,
+   "median": 43.56,
+   "p75": 59.42
+  },
+  "monthlyUsdNightlyX30": {
+   "p25": 928,
+   "median": 1307,
+   "p75": 1783
+  }
+ },
+ "minNights28plus": {
+  "n": 1698,
+  "nightlyLocal": {
+   "p25": 825.25,
+   "median": 1101.12,
+   "p75": 1462.88
+  },
+  "nightlyUsd": {
+   "p25": 24.3,
+   "median": 32.43,
+   "p75": 43.08
+  },
+  "monthlyUsdNightlyX30": {
+   "p25": 729,
+   "median": 973,
+   "p75": 1292
+  }
+ },
+ "storedRentUsd": 650,
+ "minNights28plusCount": 1698,
+ "spotCheck": [
+  {
+   "near": "p25",
+   "id": "1072055783735728120",
+   "url": "https://www.airbnb.com/rooms/1072055783735728120",
+   "neighbourhood": "Sathon",
+   "bedrooms": 1,
+   "minimumNights": 2,
+   "nightlyLocal": 1050.0,
+   "nightlyUsd": 30.92,
+   "scrapeDate": "2026-09-24"
+  },
+  {
+   "near": "p25",
+   "id": "1072070523214071361",
+   "url": "https://www.airbnb.com/rooms/1072070523214071361",
+   "neighbourhood": "Sathon",
+   "bedrooms": 1,
+   "minimumNights": 2,
+   "nightlyLocal": 1050.0,
+   "nightlyUsd": 30.92,
+   "scrapeDate": "2026-09-24"
+  },
+  {
+   "near": "median",
+   "id": "1577374457584674550",
+   "url": "https://www.airbnb.com/rooms/1577374457584674550",
+   "neighbourhood": "Vadhana",
+   "bedrooms": 1,
+   "minimumNights": 14,
+   "nightlyLocal": 1479.0,
+   "nightlyUsd": 43.56,
+   "scrapeDate": "2026-09-26"
+  },
+  {
+   "near": "median",
+   "id": "1527304788041362413",
+   "url": "https://www.airbnb.com/rooms/1527304788041362413",
+   "neighbourhood": "Vadhana",
+   "bedrooms": 1,
+   "minimumNights": 14,
+   "nightlyLocal": 1478.96,
+   "nightlyUsd": 43.55,
+   "scrapeDate": "2026-09-26"
+  },
+  {
+   "near": "p75",
+   "id": "979629432749813778",
+   "url": "https://www.airbnb.com/rooms/979629432749813778",
+   "neighbourhood": "Parthum Wan",
+   "bedrooms": 1,
+   "minimumNights": 21,
+   "nightlyLocal": 2017.62,
+   "nightlyUsd": 59.42,
+   "scrapeDate": "2026-09-25"
+  },
+  {
+   "near": "p75",
+   "id": "1651553073716040870",
+   "url": "https://www.airbnb.com/rooms/1651553073716040870",
+   "neighbourhood": "Khlong Toei",
+   "bedrooms": 1,
+   "minimumNights": 21,
+   "nightlyLocal": 2017.92,
+   "nightlyUsd": 59.43,
+   "scrapeDate": "2026-09-25"
+  }
+ ]
+}

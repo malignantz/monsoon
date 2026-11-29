@@ -1,0 +1,134 @@
+{
+ "slug": "mexico-city",
+ "mode": "airbnbMonthly",
+ "source": "Inside Airbnb listings.csv.gz",
+ "dataset": "Mexico City, Mexico",
+ "sourceUrl": "https://data.insideairbnb.com/mexico/df/mexico-city/2026-09-23/data/listings.csv.gz",
+ "sourcePage": "https://insideairbnb.com/get-the-data/",
+ "licence": "CC BY 4.0, credit Inside Airbnb (https://insideairbnb.com/), city and scrape date",
+ "scrapeDate": "2026-09-23",
+ "downloadedOn": "2026-11-29",
+ "sha256": "76cd2d8186d8e2d6b62ebe769d83322ef7a2dcf059b7eede8492ef61849c1cee",
+ "currency": "MXN",
+ "fx": {
+  "MXN": {
+   "perUSD": 19.627867,
+   "source": "open.er-api.com/v6/latest/USD",
+   "date": "2026-11-29"
+  }
+ },
+ "priceMeaning": "nightly price in local currency as of the scrape, BEFORE Airbnb's monthly discount, cleaning fee and service fee; monthly = nightly x 30 is NOT a true month-long price",
+ "filters": {
+  "room_type": "Entire home/apt",
+  "bedrooms": "0 or 1",
+  "price": "present",
+  "minimum_nights": "<= 31",
+  "availability": "has_availability = t and availability_365 > 0",
+  "signOfLife": "last_review on or after 2025-09-23 (365 days before scrape)",
+  "outliers": "lowest and highest 1% of nightly prices dropped (kept range inclusive)"
+ },
+ "trimBoundsLocal": {
+  "p1": 513.83,
+  "p99": 4835.49
+ },
+ "funnel": {
+  "total": 30468,
+  "entireHomeApt": 20348,
+  "studioOrOneBedroom": 9954,
+  "hasPrice": 9338,
+  "minNightsLe31": 9312,
+  "hasAvailability": 9305,
+  "reviewedLast12Months": 7905,
+  "keptAfterTrim1pct": 7745
+ },
+ "all": {
+  "n": 7745,
+  "nightlyLocal": {
+   "p25": 1154.0,
+   "median": 1500.0,
+   "p75": 1940.9
+  },
+  "nightlyUsd": {
+   "p25": 58.79,
+   "median": 76.42,
+   "p75": 98.88
+  },
+  "monthlyUsdNightlyX30": {
+   "p25": 1764,
+   "median": 2293,
+   "p75": 2967
+  }
+ },
+ "minNights28plus": null,
+ "storedRentUsd": 850,
+ "minNights28plusCount": 13,
+ "minNights28plusNote": "only 13 kept listings have minimum_nights >= 28 (need 20), not summarised",
+ "spotCheck": [
+  {
+   "near": "p25",
+   "id": "1356029562415094861",
+   "url": "https://www.airbnb.com/rooms/1356029562415094861",
+   "neighbourhood": "Cuauhtémoc",
+   "bedrooms": 0,
+   "minimumNights": 1,
+   "nightlyLocal": 1154.0,
+   "nightlyUsd": 58.79,
+   "scrapeDate": "2026-09-25"
+  },
+  {
+   "near": "p25",
+   "id": "1488007092906159142",
+   "url": "https://www.airbnb.com/rooms/1488007092906159142",
+   "neighbourhood": "Cuauhtémoc",
+   "bedrooms": 1,
+   "minimumNights": 2,
+   "nightlyLocal": 1154.0,
+   "nightlyUsd": 58.79,
+   "scrapeDate": "2026-09-24"
+  },
+  {
+   "near": "median",
+   "id": "1004585896214687979",
+   "url": "https://www.airbnb.com/rooms/1004585896214687979",
+   "neighbourhood": "Miguel Hidalgo",
+   "bedrooms": 1,
+   "minimumNights": 1,
+   "nightlyLocal": 1500.0,
+   "nightlyUsd": 76.42,
+   "scrapeDate": "2026-09-24"
+  },
+  {
+   "near": "median",
+   "id": "1181538450255965625",
+   "url": "https://www.airbnb.com/rooms/1181538450255965625",
+   "neighbourhood": "Coyoacán",
+   "bedrooms": 1,
+   "minimumNights": 1,
+   "nightlyLocal": 1500.0,
+   "nightlyUsd": 76.42,
+   "scrapeDate": "2026-09-24"
+  },
+  {
+   "near": "p75",
+   "id": "32870577",
+   "url": "https://www.airbnb.com/rooms/32870577",
+   "neighbourhood": "Cuauhtémoc",
+   "bedrooms": 1,
+   "minimumNights": 1,
+   "nightlyLocal": 1940.9,
+   "nightlyUsd": 98.88,
+   "scrapeDate": "2026-09-25"
+  },
+  {
+   "near": "p75",
+   "id": "1693176851619210014",
+   "url": "https://www.airbnb.com/rooms/1693176851619210014",
+   "neighbourhood": "Cuauhtémoc",
+   "bedrooms": 1,
+   "minimumNights": 1,
+   "nightlyLocal": 1940.0,
+   "nightlyUsd": 98.84,
+   "scrapeDate": "2026-09-24"
+  }
+ ]
+}

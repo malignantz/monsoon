@@ -1,0 +1,150 @@
+{
+ "slug": "lisbon",
+ "mode": "airbnbMonthly",
+ "source": "Inside Airbnb listings.csv.gz",
+ "dataset": "Lisbon, Portugal",
+ "sourceUrl": "https://data.insideairbnb.com/portugal/lisbon/lisbon/2026-09-19/data/listings.csv.gz",
+ "sourcePage": "https://insideairbnb.com/get-the-data/",
+ "licence": "CC BY 4.0, credit Inside Airbnb (https://insideairbnb.com/), city and scrape date",
+ "scrapeDate": "2026-09-19",
+ "downloadedOn": "2026-11-29",
+ "sha256": "ed2591fcde456fed97b0ff0d2aacc15d16ace76dbf2f9387e403325232d83634",
+ "currency": "EUR",
+ "fx": {
+  "EUR": {
+   "perUSD": 0.913638,
+   "source": "open.er-api.com/v6/latest/USD",
+   "date": "2026-11-29"
+  }
+ },
+ "priceMeaning": "nightly price in local currency as of the scrape, BEFORE Airbnb's monthly discount, cleaning fee and service fee; monthly = nightly x 30 is NOT a true month-long price",
+ "filters": {
+  "room_type": "Entire home/apt",
+  "bedrooms": "0 or 1",
+  "price": "present",
+  "minimum_nights": "<= 31",
+  "availability": "has_availability = t and availability_365 > 0",
+  "signOfLife": "last_review on or after 2025-09-19 (365 days before scrape)",
+  "outliers": "lowest and highest 1% of nightly prices dropped (kept range inclusive)"
+ },
+ "trimBoundsLocal": {
+  "p1": 57.55,
+  "p99": 359.68
+ },
+ "funnel": {
+  "total": 25020,
+  "entireHomeApt": 18658,
+  "studioOrOneBedroom": 8643,
+  "hasPrice": 7847,
+  "minNightsLe31": 7825,
+  "hasAvailability": 7818,
+  "reviewedLast12Months": 6617,
+  "keptAfterTrim1pct": 6483
+ },
+ "all": {
+  "n": 6483,
+  "nightlyLocal": {
+   "p25": 104.23,
+   "median": 129.0,
+   "p75": 165.5
+  },
+  "nightlyUsd": {
+   "p25": 114.09,
+   "median": 141.19,
+   "p75": 181.14
+  },
+  "monthlyUsdNightlyX30": {
+   "p25": 3423,
+   "median": 4236,
+   "p75": 5434
+  }
+ },
+ "minNights28plus": {
+  "n": 110,
+  "nightlyLocal": {
+   "p25": 71.76,
+   "median": 79.97,
+   "p75": 104.15
+  },
+  "nightlyUsd": {
+   "p25": 78.54,
+   "median": 87.53,
+   "p75": 113.99
+  },
+  "monthlyUsdNightlyX30": {
+   "p25": 2356,
+   "median": 2626,
+   "p75": 3420
+  }
+ },
+ "storedRentUsd": 1500,
+ "minNights28plusCount": 110,
+ "spotCheck": [
+  {
+   "near": "p25",
+   "id": "2640986",
+   "url": "https://www.airbnb.com/rooms/2640986",
+   "neighbourhood": "Santa Maria Maior",
+   "bedrooms": 0,
+   "minimumNights": 3,
+   "nightlyLocal": 104.23,
+   "nightlyUsd": 114.08,
+   "scrapeDate": "2026-09-21"
+  },
+  {
+   "near": "p25",
+   "id": "15319503",
+   "url": "https://www.airbnb.com/rooms/15319503",
+   "neighbourhood": "Misericrdia",
+   "bedrooms": 1,
+   "minimumNights": 1,
+   "nightlyLocal": 104.24,
+   "nightlyUsd": 114.09,
+   "scrapeDate": "2026-09-21"
+  },
+  {
+   "near": "median",
+   "id": "1152856907768715690",
+   "url": "https://www.airbnb.com/rooms/1152856907768715690",
+   "neighbourhood": "So Vicente",
+   "bedrooms": 1,
+   "minimumNights": 2,
+   "nightlyLocal": 129.0,
+   "nightlyUsd": 141.19,
+   "scrapeDate": "2026-09-21"
+  },
+  {
+   "near": "median",
+   "id": "1204050173473175514",
+   "url": "https://www.airbnb.com/rooms/1204050173473175514",
+   "neighbourhood": "S.Maria, S.Miguel, S.Martinho, S.Pedro Penaferrim",
+   "bedrooms": 1,
+   "minimumNights": 1,
+   "nightlyLocal": 129.0,
+   "nightlyUsd": 141.19,
+   "scrapeDate": "2026-09-20"
+  },
+  {
+   "near": "p75",
+   "id": "13910080",
+   "url": "https://www.airbnb.com/rooms/13910080",
+   "neighbourhood": "Parque das Naes",
+   "bedrooms": 1,
+   "minimumNights": 2,
+   "nightlyLocal": 165.5,
+   "nightlyUsd": 181.14,
+   "scrapeDate": "2026-09-20"
+  },
+  {
+   "near": "p75",
+   "id": "1531018030339556837",
+   "url": "https://www.airbnb.com/rooms/1531018030339556837",
+   "neighbourhood": "Santa Maria Maior",
+   "bedrooms": 1,
+   "minimumNights": 1,
+   "nightlyLocal": 165.5,
+   "nightlyUsd": 181.14,
+   "scrapeDate": "2026-09-21"
+  }
+ ]
+}

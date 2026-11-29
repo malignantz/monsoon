@@ -52,6 +52,9 @@
     }
   },
 
+  "_modes": "Added 2026-11-29. Rent has two modes, published separately and never blended. Mode 1 airbnbMonthly: entire place, studio or one-bedroom, about a 30-night stay, bills included. Mode 2 localLease: furnished studio or one-bedroom for 3-6 months from a local agent or local platform, minimum term recorded. The files in this folder are the 2026-11-26 trial and fit neither mode exactly; data/rent-coverage.json says so per city.",
+  "_insideAirbnbFiles": "Mode 1 summaries from Inside Airbnb live in data/rent-samples/inside-airbnb/<slug>.json (made by scripts/inside_airbnb_rent.py; summarize_rent_samples.py does not read that folder). Fields: mode='airbnbMonthly', source, dataset, sourceUrl, licence, scrapeDate, sha256, currency, fx{CUR:{perUSD,source,date}}, priceMeaning, filters, funnel, all{n,nightlyLocal,nightlyUsd,monthlyUsdNightlyX30 each p25/median/p75}, minNights28plus (same shape, only with 20+ listings), storedRentUsd, spotCheck (6 public listing ids for a hand check). Summaries only, no listing rows.",
+
   "portalsTried": [{"portal": "domain", "market": "", "outcome": "used | blocked | terms forbid automated access | robots.txt disallows | too few results", "note": ""}],
   "effort": {"wallClockMinutes": 0, "pageViews": 0, "note": ""}
 }
