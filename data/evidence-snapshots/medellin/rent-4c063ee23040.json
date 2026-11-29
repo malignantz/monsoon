@@ -1,0 +1,56 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://amobladosmed.co/",
+ "finalUrl": "https://amobladosmed.co/",
+ "fetchedAt": "2026-11-29T22:46:07Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "4c063ee23040e4814b7de8bb7546ad136ff7c01637eb0a1b71f37ed7f724c955",
+ "bytes": 259076,
+ "city": "medellin",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Apartaestudio amoblado en Laureles 302, Medellín 1 En alquiler $3,400,000",
+   "matchedIn": "visible-text",
+   "excerpt": "de la ciudad. Inicio Encuentra apartamentos amoblados en Medellín para estadías cortas o largas. Descubre opciones en El Poblado, Laureles, Belén y otras zonas de la ciudad. Inicio Quienes somos Guía Turistica Blog Soy Propietario Contactenos Inicio Quienes somos Guía Turistica Blog Soy Propietario Contactenos Todos En alquiler En venta Habitaciones 1 2 3 4 5 6 7 8 9 10 Buscar Propiedad destacada Apartaestudio amoblado en Laureles 302, Medellín 1 En alquiler $3,400,000 Propiedad destacada Apartaestudio amoblado en Laureles, Medellín – 202 3 En alquiler $3,400,000 Propiedad destacada Apartamento amoblado en renta en El Esmeraldal, Envigado | 2 habitaciones | balcón | parqueadero 4 2 En alquiler $5,900,000 Apartamento amoblado en El Poblado – Edificio Yerbabuena | 67 m² 4 2 En alquiler $5,000,000 Propiedad destacada Apartamento amoblado en Laureles, Medellín – Fl"
+  },
+  {
+   "quote": "Apartaestudio amoblado en Laureles, Medellín – 202 3 En alquiler $3,400,000",
+   "matchedIn": "visible-text",
+   "excerpt": "s. Descubre opciones en El Poblado, Laureles, Belén y otras zonas de la ciudad. Inicio Quienes somos Guía Turistica Blog Soy Propietario Contactenos Inicio Quienes somos Guía Turistica Blog Soy Propietario Contactenos Todos En alquiler En venta Habitaciones 1 2 3 4 5 6 7 8 9 10 Buscar Propiedad destacada Apartaestudio amoblado en Laureles 302, Medellín 1 En alquiler $3,400,000 Propiedad destacada Apartaestudio amoblado en Laureles, Medellín – 202 3 En alquiler $3,400,000 Propiedad destacada Apartamento amoblado en renta en El Esmeraldal, Envigado | 2 habitaciones | balcón | parqueadero 4 2 En alquiler $5,900,000 Apartamento amoblado en El Poblado – Edificio Yerbabuena | 67 m² 4 2 En alquiler $5,000,000 Propiedad destacada Apartamento amoblado en Laureles, Medellín – Florentina | 63 m² 3 1 $4,600,000 6 Amoblado Destacado Apartamento amoblado de 33 m² | Habitación "
+  },
+  {
+   "quote": "Apartamento amoblado de 33 m² | Habitación | balcón | Smart TV | Alojamiento para 2 personas 1 2 $3,500,000",
+   "matchedIn": "visible-text",
+   "excerpt": "es, Medellín – 202 3 En alquiler $3,400,000 Propiedad destacada Apartamento amoblado en renta en El Esmeraldal, Envigado | 2 habitaciones | balcón | parqueadero 4 2 En alquiler $5,900,000 Apartamento amoblado en El Poblado – Edificio Yerbabuena | 67 m² 4 2 En alquiler $5,000,000 Propiedad destacada Apartamento amoblado en Laureles, Medellín – Florentina | 63 m² 3 1 $4,600,000 6 Amoblado Destacado Apartamento amoblado de 33 m² | Habitación | balcón | Smart TV | Alojamiento para 2 personas 1 2 $3,500,000 Disfruta de una estadía cómoda en este apartamento amoblado ubicado en el Edificio Momotus, en… 5 Amoblado Destacado Apartamento amoblado en Sabaneta – Nido PH $5,500,000 Disfruta de una estadía moderna y confortable en este apartamento amoblado en Sabaneta, ubicado en… 2 Amoblado Destacado Aparta loft amoblado en Laureles Medellín | Aire acondicionado 2 $2,490,000 Aparta loft amoblado en Laurele"
+  },
+  {
+   "quote": "Aparta loft amoblado en Laureles Medellín | Aire acondicionado 2 $2,490,000",
+   "matchedIn": "visible-text",
+   "excerpt": "Apartamento amoblado de 33 m² | Habitación | balcón | Smart TV | Alojamiento para 2 personas 1 2 $3,500,000 Disfruta de una estadía cómoda en este apartamento amoblado ubicado en el Edificio Momotus, en… 5 Amoblado Destacado Apartamento amoblado en Sabaneta – Nido PH $5,500,000 Disfruta de una estadía moderna y confortable en este apartamento amoblado en Sabaneta, ubicado en… 2 Amoblado Destacado Aparta loft amoblado en Laureles Medellín | Aire acondicionado 2 $2,490,000 Aparta loft amoblado en Laureles – Medellín Disfruta de una estadía cómoda en este aparta… 6 Amoblado Destacado Aparta loft amoblado en Medellín | Completamente amoblado | Sala | Baño privado | Internet incluido 1 2 $2,850,000 Disfruta de una estadía cómoda en este apartaestudio amoblado en Laureles, Medellín. Un espacio moderno,… 9 Amoblado Destacado Apartamento amoblado en Las Palmas, Medellín "
+  },
+  {
+   "quote": "Aparta loft amoblado en Medellín | Completamente amoblado | Sala | Baño privado | Internet incluido 1 2 $2,850,000",
+   "matchedIn": "visible-text",
+   "excerpt": "io Momotus, en… 5 Amoblado Destacado Apartamento amoblado en Sabaneta – Nido PH $5,500,000 Disfruta de una estadía moderna y confortable en este apartamento amoblado en Sabaneta, ubicado en… 2 Amoblado Destacado Aparta loft amoblado en Laureles Medellín | Aire acondicionado 2 $2,490,000 Aparta loft amoblado en Laureles – Medellín Disfruta de una estadía cómoda en este aparta… 6 Amoblado Destacado Aparta loft amoblado en Medellín | Completamente amoblado | Sala | Baño privado | Internet incluido 1 2 $2,850,000 Disfruta de una estadía cómoda en este apartaestudio amoblado en Laureles, Medellín. Un espacio moderno,… 9 Amoblado Destacado Apartamento amoblado en Las Palmas, Medellín – 3 habitaciones | piso 4 3 5 $6,000,000 Apartamento amoblado en el piso 4, sobre la Avenida Las Palmas, Medellín. La unidad queda… 7 Amoblado Destacado Apartamento amoblado en Laureles, Medellín – Florentina | 63 m² 1 3 $4,600"
+  },
+  {
+   "quote": "Aparta loft amoblado en Medellín | Aire acondicionado | larga estadía | Baño privado | Internet incluido 2 $2,400,000",
+   "matchedIn": "visible-text",
+   "excerpt": " amoblado en Laureles, Medellín – Florentina | 63 m² 1 3 $4,600,000 Apartamento amoblado de 63 m² en el edificio Florentina, Laureles, Medellín. Queda a pocos pasos… 5 Amoblado Destacado Apartamento amoblado en Villa Hermosa, La Mansión | 2 habitaciones | Gimnasio 2 $2,100,000 Disfruta de una estadía cómoda, práctica y económica en este apartamento amoblado en Villa Hermosa,… 4 Amoblado Destacado Aparta loft amoblado en Medellín | Aire acondicionado | larga estadía | Baño privado | Internet incluido 2 $2,400,000 Disfruta de una estadía cómoda en este aparta loft amoblado en Laureles, Medellín. Un espacio… 8 Propiedades ‘ Lo que dicen nuestros clientes , Un lugar bien ubicado, cerca de bares, restaurantes y más, la zona es segura y tranquila. Marlon Sosúa, República Dominicana Todo perfecto. Cerca de restaurantes y bares pero libre de ruido para dormir. Limpio, indicaciones claras y buena ubicación. Josué"
+  },
+  {
+   "quote": "Apartamento amoblado en Laureles, Medellín – Florentina | 63 m² 3 1 $4,600,000",
+   "matchedIn": "visible-text",
+   "excerpt": "Laureles 302, Medellín 1 En alquiler $3,400,000 Propiedad destacada Apartaestudio amoblado en Laureles, Medellín – 202 3 En alquiler $3,400,000 Propiedad destacada Apartamento amoblado en renta en El Esmeraldal, Envigado | 2 habitaciones | balcón | parqueadero 4 2 En alquiler $5,900,000 Apartamento amoblado en El Poblado – Edificio Yerbabuena | 67 m² 4 2 En alquiler $5,000,000 Propiedad destacada Apartamento amoblado en Laureles, Medellín – Florentina | 63 m² 3 1 $4,600,000 6 Amoblado Destacado Apartamento amoblado de 33 m² | Habitación | balcón | Smart TV | Alojamiento para 2 personas 1 2 $3,500,000 Disfruta de una estadía cómoda en este apartamento amoblado ubicado en el Edificio Momotus, en… 5 Amoblado Destacado Apartamento amoblado en Sabaneta – Nido PH $5,500,000 Disfruta de una estadía moderna y confortable en este apartamento amoblado en Sabaneta, ubicado en…"
+  },
+  {
+   "quote": "Apartamento amoblado en El Poblado – Edificio Yerbabuena | 67 m² 4 2 En alquiler $5,000,000",
+   "matchedIn": "visible-text",
+   "excerpt": "dos En alquiler En venta Habitaciones 1 2 3 4 5 6 7 8 9 10 Buscar Propiedad destacada Apartaestudio amoblado en Laureles 302, Medellín 1 En alquiler $3,400,000 Propiedad destacada Apartaestudio amoblado en Laureles, Medellín – 202 3 En alquiler $3,400,000 Propiedad destacada Apartamento amoblado en renta en El Esmeraldal, Envigado | 2 habitaciones | balcón | parqueadero 4 2 En alquiler $5,900,000 Apartamento amoblado en El Poblado – Edificio Yerbabuena | 67 m² 4 2 En alquiler $5,000,000 Propiedad destacada Apartamento amoblado en Laureles, Medellín – Florentina | 63 m² 3 1 $4,600,000 6 Amoblado Destacado Apartamento amoblado de 33 m² | Habitación | balcón | Smart TV | Alojamiento para 2 personas 1 2 $3,500,000 Disfruta de una estadía cómoda en este apartamento amoblado ubicado en el Edificio Momotus, en… 5 Amoblado Destacado Apartamento amoblado en Sabaneta – Nido PH $5,500,000 "
+  }
+ ]
+}

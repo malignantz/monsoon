@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://perfecthomes.co.th/property/sleek-1-br-1-ba-condo-at-the-one-condo/",
+ "finalUrl": "https://perfecthomes.co.th/property/sleek-1-br-1-ba-condo-at-the-one-condo/",
+ "fetchedAt": "2026-11-29T22:49:29Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "e7a2fc3f26e699e47b04939532bb620a4dd1a5d9139d1f69c18f33aaae8e44c3",
+ "bytes": 257937,
+ "city": "chiang-mai",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Rent: 25,000 baht/month ( 3 month rentals only )",
+   "matchedIn": "visible-text",
+   "excerpt": "acebook Twitter Linkedin Email Sleek 1-BR, 1-BA Condo at The One Condo The One Chiang Mai Condo, San Sai Noi, San Sai District, Chiang Mai 50210 25,000฿ Chiang Mai Property Description Smart one-bedroom, one-bathroom condo at The One Condo, located in San Sai Noi, tucked behind Central Festival, this modern development effortlessly blends luxury and convenience, enhancing your stay in Chiang Mai. Rent: 25,000 baht/month ( 3 month rentals only ). Key details: 42 sq.m of living space One bedroom One bathroom with spacious walk-in shower Fully furnished living area Kitchenette equipped with washing machine, fridge freezer, microwave, two-ring electric stove, extractor and top and bottom units Balcony with bistro set to sit and while the hours away Fully furnished Air-con to both rooms Condominium facilities: Playground Clubhouse Swimming"
+  }
+ ]
+}

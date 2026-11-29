@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://perfecthomes.co.th/property/ready-to-move-into-studio-apartment-supalai-monte-1/",
+ "finalUrl": "https://perfecthomes.co.th/property/ready-to-move-into-studio-apartment-supalai-monte-1/",
+ "fetchedAt": "2026-11-29T22:48:23Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "b749660b9f5779f937baef3186c96ee7cba3aab0f2695ab6dc0c2fefea3ab1f8",
+ "bytes": 261986,
+ "city": "chiang-mai",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Rental options: 10,000 Baht/month – 12 month contract 12,000 Baht/month – 6 month contract",
+   "matchedIn": "visible-text",
+   "excerpt": "0,000฿ Chiang Mai Property Description Ready to move into studio apartment at Supalai Monte @ Viang (Supalai Monte 1) located on Superhighway and just 600 m from Central Festival Shopping Mall. Rent: 10,000 THB per month. Key details: 32.50 sq.m of habitable studio apartment living space Combined living, dining, kitchen and sleeping Modern bathroom with walk-in shower Balcony with washing machine Rental options: 10,000 Baht/month – 12 month contract 12,000 Baht/month – 6 month contract Condominium facilities: Swimming pool Gym Sauna Lobby with reception desk Parking Security 24/7 To view or request more information, please contact: PERFECT HOMES CHIANG MAI Have a closer look: 🌐 Take the 360° tour ☆ Add to shortlist Property Details Property ID: SUP153 Price: 10,000฿ Property Size: 32.5 Sqm Bedrooms: Studio Bathroom: 1 Condominium: Supalai Monte 1 Condominium Property 360° Virtu"
+  }
+ ]
+}

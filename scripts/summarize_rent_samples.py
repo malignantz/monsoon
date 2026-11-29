@@ -59,6 +59,11 @@ def summarize_market(m, fx, stored_rent):
         kept = [l for l in kept if l not in out]
     xs = [l["usd"] for l in kept]
     med = pct(xs, .5)
+    # mode 2 (local lease) listings carry term fields; count them among the kept listings
+    term = {}
+    if any("minTermKnown" in l for l in m["listings"]):
+        term = {"termStatedN": sum(1 for l in kept if l.get("minTermKnown")),
+                "offers3to6N": sum(1 for l in kept if l.get("offers3to6Months") is True)}
     s = {"listingsSeen": len(m["listings"]), "n": len(xs),
          "medianUsd": r2(med), "p25Usd": r2(pct(xs, .25)), "p75Usd": r2(pct(xs, .75)),
          "minUsd": r2(min(xs)) if xs else None, "maxUsd": r2(max(xs)) if xs else None,
@@ -66,6 +71,7 @@ def summarize_market(m, fx, stored_rent):
          "diffVsStoredPct": (round(100 * (med - stored_rent) / stored_rent, 1)
                              if med is not None and stored_rent else None),
          "exclusions": excl}
+    s.update(term)
     return s
 
 
@@ -97,9 +103,9 @@ def check_snapshots(d, slug):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     check = "--check" in sys.argv
-    files = [p for p in sorted(glob.glob(os.path.join(DIR, "*.json")))
+    files = [p for p in sorted(glob.glob(os.path.join(DIR, "*.json")) + glob.glob(os.path.join(DIR, "local-lease", "*.json")))
              if not os.path.basename(p).startswith("_")
-             and (not args or os.path.basename(p)[:-5] in args)]
+             and (not args or os.path.basename(p)[:-5] in args)]  # local-lease/<slug>.json shares the slug
     bad = []
     for p in files:
         slug = os.path.basename(p)[:-5]

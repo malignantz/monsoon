@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://perfecthomes.co.th/property/modern-condo-chang-phueak-4/",
+ "finalUrl": "https://perfecthomes.co.th/property/modern-condo-chang-phueak-4/",
+ "fetchedAt": "2026-11-29T22:48:52Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "bc130c81e6ef07f5bc9c09cec874bce924ca98c93c8c29473fcc9b89a7691e82",
+ "bytes": 256209,
+ "city": "chiang-mai",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "12-month rental: 22,000 THB/month 6-month rental: 24,000 THB/month 3-month rental: 25,000 THB/month",
+   "matchedIn": "visible-text",
+   "excerpt": " at The 8 Condominium in Chang Phueak, offering a comfortable one-bedroom condo on the third floor for a 12-month rental at 22,000 THB/month. Key details: Fully furnished for immediate move-in Equipped kitchenette with electric stove and extractor fan Microwave and fridge included Internet connectivity available Air-conditioning to keep you comfortable Ideal for short-term rentals Rental options: 12-month rental: 22,000 THB/month 6-month rental: 24,000 THB/month 3-month rental: 25,000 THB/month Residents benefit from a communal pool, covered parking, and 24-hour security with CCTV and key card access. Located in the vibrant area of Chang Phueak, you’ll find nearby amenities such as the University, international schools, supermarkets, local markets, and a variety of restaurants and cafes. Enjoy easy access to the popular Maya Shopping Mall and unwind in nearby public parks. This condo of"
+  }
+ ]
+}

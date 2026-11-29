@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://parkorigin.com/long-term-rentals",
+ "finalUrl": "https://parkorigin.com/long-term-rentals",
+ "fetchedAt": "2026-11-29T22:42:07Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "e17ad32509793b0e5360a07cb7863386c04e96e656c5facd7c66c7bb10b93771",
+ "bytes": 110783,
+ "city": "bangkok",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Thepharak 1 Bedroom 27 m² · 1 bed · furnished ฿13,000 a month",
+   "matchedIn": "visible-text",
+   "excerpt": "hs 3–5 months 6–12 months Long-term rentals in Bangkok & Thailand Long-term rentals carry the lowest monthly rate on every residence — for relocations, postings and anyone settling in for the year. Every unit is fully furnished, so you can move in with a suitcase. Every price below is the 6–12 month rate. Bangkok · 5 Phuket · 2 Bangkok & Samut Prakan 5 available now · from ฿13,000 → Available now Thepharak 1 Bedroom 27 m² · 1 bed · furnished ฿13,000 a month Available now Bangna 1 Bedroom · West Side 35 m² · 1 bed · furnished ฿16,000 a month Available now Phrom Phong Tower 5 · Studio 29 m² · Studio · furnished ฿22,000 a month Available now Bangna 2 Bedroom Deluxe 66 m² · 2 bed · furnished ฿45,000 a month Available now 3 months minimum Thonglor 2 Bedroom West View 61 m² · 2 bed · furnished ฿69,000 a month Phuket — Kathu & Patong 2 available now · from"
+  },
+  {
+   "quote": "Bangna 1 Bedroom · West Side 35 m² · 1 bed · furnished ฿16,000 a month",
+   "matchedIn": "visible-text",
+   "excerpt": "rentals carry the lowest monthly rate on every residence — for relocations, postings and anyone settling in for the year. Every unit is fully furnished, so you can move in with a suitcase. Every price below is the 6–12 month rate. Bangkok · 5 Phuket · 2 Bangkok & Samut Prakan 5 available now · from ฿13,000 → Available now Thepharak 1 Bedroom 27 m² · 1 bed · furnished ฿13,000 a month Available now Bangna 1 Bedroom · West Side 35 m² · 1 bed · furnished ฿16,000 a month Available now Phrom Phong Tower 5 · Studio 29 m² · Studio · furnished ฿22,000 a month Available now Bangna 2 Bedroom Deluxe 66 m² · 2 bed · furnished ฿45,000 a month Available now 3 months minimum Thonglor 2 Bedroom West View 61 m² · 2 bed · furnished ฿69,000 a month Phuket — Kathu & Patong 2 available now · from ฿26,000 → Available now Kathu Patong 1 Bedroom 28 m² · 1 bed · furnished ฿26,000 a m"
+  }
+ ]
+}

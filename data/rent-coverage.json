@@ -32,9 +32,13 @@
     "reason": "not in Inside Airbnb's index of 2026-11-29 (batch 1 city); Airbnb itself forbids automated access; no alternative looked for yet"
    },
    "localLease": {
-    "state": "not-started",
-    "note": "Trial of 2026-11-26 found no usable portal, so there is nothing to carry over.",
-    "trialFile": "data/rent-samples/chiang-mai.json"
+    "state": "small-sample",
+    "trialFile": "data/rent-samples/chiang-mai.json",
+    "trialNote": "Trial of 2026-11-26 found no usable portal, so there is nothing to carry over.",
+    "reason": "4 central-ish condos from Perfect Homes, a local agency, with stated 3 and 6 month prices (3 after the outlier rule); 12-month rents are the default and short terms cost 8 to 27% more; the big portals forbid or block automated access",
+    "file": "data/rent-samples/local-lease/chiang-mai.json",
+    "n": 3,
+    "typicalMinTerm": "12 months is the base rate; 6 months offered on 4 of 4 and 3 months on 3 of 4 listings read"
    }
   },
   {
@@ -52,7 +56,11 @@
     "file": "data/rent-samples/inside-airbnb/bangkok.json"
    },
    "localLease": {
-    "state": "not-started"
+    "state": "small-sample",
+    "reason": "7 listings (Phrom Phong) from one operator, parkorigin.com, which prices a 3-5 month rate for every room type; 7 Thonglor room types are 'Not available' and left out; big portals forbid or block automated access",
+    "file": "data/rent-samples/local-lease/bangkok.json",
+    "n": 7,
+    "typicalMinTerm": "1 month minimum, with separate 1-2, 3-5 and 6-12 month rates"
    }
   },
   {
@@ -347,9 +355,13 @@
     "file": "data/rent-samples/inside-airbnb/lisbon.json"
    },
    "localLease": {
-    "state": "not-started",
-    "note": "Trial of 2026-11-26 does not meet the mode 2 definition: Flatio 20/49 (mid-term furnished, bills included, 1-12 month stays, cheapest 30-day 'from' price) and casa.sapo.pt 15/23 (resident long-term lease). Flatio is a traveller platform, not a local agent, and its cards show no minimum term; stays run 1-12 months and the price is a 'from' price. Kept as a traveller-market stand-in only. casa.sapo is a resident long-term market (usually 12-month leases, bills extra, one card says 'minimo 1 mes'); no minimum term was recorded, so it is not a 3-6 month local lease sample either.",
-    "trialFile": "data/rent-samples/lisbon.json"
+    "state": "no-source",
+    "trialFile": "data/rent-samples/lisbon.json",
+    "trialNote": "Trial of 2026-11-26 does not meet the mode 2 definition: Flatio 20/49 (mid-term furnished, bills included, 1-12 month stays, cheapest 30-day 'from' price) and casa.sapo.pt 15/23 (resident long-term lease). Flatio is a traveller platform, not a local agent, and its cards show no minimum term; stays run 1-12 months and the price is a 'from' price. Kept as a traveller-market stand-in only. casa.sapo is a resident long-term market (usually 12-month leases, bills extra, one card says 'minimo 1 mes'); no minimum term was recorded, so it is not a 3-6 month local lease sample either.",
+    "reason": "casa.sapo.pt is allowed but only 2 of 22 furnished T0/T1 ads in the four parishes state a term short enough (1 month; 3 or 12 months); 4 state 12 months or longer and 16 state none; Flatio-style platforms are outside the definition, remax.pt and engelvoelkers.com forbid automated access, supercasa.pt blocks",
+    "file": "data/rent-samples/local-lease/lisbon.json",
+    "n": 2,
+    "typicalMinTerm": "most ads state no term; where stated, 12 months or more (4 of 6); 3 to 6 months or flexible on 2 of 22"
    }
   },
   {
@@ -436,7 +448,11 @@
     "file": "data/rent-samples/inside-airbnb/mexico-city.json"
    },
    "localLease": {
-    "state": "not-started"
+    "state": "small-sample",
+    "reason": "13 studios and one-bedrooms from one local managed-rentals company, livingcdmx.com; no per-listing term, site says short and medium stays welcome with a discount from 6 months; pincali.com and nomadpads.mx forbid automated access; Duma lists no studios",
+    "file": "data/rent-samples/local-lease/mexico-city.json",
+    "n": 13,
+    "typicalMinTerm": "no minimum stated; short stays welcome, discount from 6 months; the wider market advertises 12 months by default (not measured)"
    }
   },
   {
@@ -500,9 +516,13 @@
     "reason": "not in Inside Airbnb's index of 2026-11-29 (batch 1 city); Airbnb itself forbids automated access; no alternative looked for yet"
    },
    "localLease": {
-    "state": "not-started",
-    "note": "Trial of 2026-11-26 does not meet the mode 2 definition: Flatio 5/10. Flatio is a traveller platform, not a local agent, and its cards show no minimum term; stays run 1-12 months and the price is a 'from' price. Kept as a traveller-market stand-in only.",
-    "trialFile": "data/rent-samples/medellin.json"
+    "state": "small-sample",
+    "trialFile": "data/rent-samples/medellin.json",
+    "trialNote": "Trial of 2026-11-26 does not meet the mode 2 definition: Flatio 5/10. Flatio is a traveller platform, not a local agent, and its cards show no minimum term; stays run 1-12 months and the price is a 'from' price. Kept as a traveller-market stand-in only.",
+    "reason": "6 listings from one local agency, amobladosmed.co; no listing states a minimum term (tourist-style furnished stays, multi-month stays accepted), so 3 to 6 months is not verified; the large portals forbid automated access",
+    "file": "data/rent-samples/local-lease/medellin.json",
+    "n": 6,
+    "typicalMinTerm": "not stated on any listing"
    }
   },
   {

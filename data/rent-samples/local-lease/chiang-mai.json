@@ -1,0 +1,451 @@
+{
+ "city": "Chiang Mai",
+ "slug": "chiang-mai",
+ "mode": "localLease",
+ "collectedOn": "2026-11-29",
+ "storedRentUsd": 400,
+ "searchDefinition": {
+  "id": "local-lease-furnished-v1",
+  "unit": "whole furnished unit, studio or 1 bedroom (no shared rooms, no hotel rooms, no nightly-rate serviced apartments)",
+  "term": "a minimum term the listing shows can be 3 to 6 months (a 12-month-only or 3-year contract is dropped; a term not stated is dropped from the sample and counted)",
+  "market": "local agent or local platform (not Airbnb, not Flatio-style traveller platforms, not hotels)",
+  "areas": "declared before collecting: Nimmanhaemin / Suan Dok, Chang Phueak, Wat Ket and Nong Pa Khrang (Central Festival side) (plus what the portal shows)",
+  "sizeM2": "no band applied except studio or one bedroom; size recorded where the page gives it",
+  "order": "listings taken in the order the page shows them; none skipped except by the stated exclusion reasons"
+ },
+ "fx": {
+  "THB": {
+   "perUSD": 33.956269,
+   "source": "open.er-api.com/v6/latest/USD (same feed and date as data/rent-samples/inside-airbnb/*.json)",
+   "date": "2026-11-29"
+  }
+ },
+ "markets": {
+  "localLease": {
+   "portals": [
+    {
+     "portal": "perfecthomes.co.th",
+     "searchUrl": "https://perfecthomes.co.th/feature/short-term-rental/ (the site's '3 Month Rentals' feature, 30 properties) plus 5 listing pages",
+     "sort": "portal default",
+     "filters": "the site's own '3 Month Rentals' feature; page 1 (18 cards) read; 5 listing pages opened to read the per-term prices",
+     "note": "Local Chiang Mai agency (Perfect Homes Property Services). Card price is the 12-month rate; each listing page gives a 12, 6 and often 3 month price. Crawl-delay 10 seconds respected."
+    }
+   ],
+   "funnel": "30 properties carry the 3 Month Rentals tag; page 1 of 2 read (18 cards); 14 are studios or one-bedrooms; per-term prices read on 5 listing pages; 4 kept, 1 dropped as outside the city; 9 recorded with only the 12-month card price and dropped (page-load limit)",
+   "listings": [
+    {
+     "id": "ph-sup153",
+     "url": "https://perfecthomes.co.th/property/ready-to-move-into-studio-apartment-supalai-monte-1/",
+     "priceLocal": 12000,
+     "priceBasis": "per month for a 6-month contract (shortest term shown within 3-6 months)",
+     "rateLadder": {
+      "12mo": 10000,
+      "6mo": 12000
+     },
+     "includes": "not stated (rent only; Thai condo electricity and water are normally metered and extra)",
+     "sizeM2": 32.5,
+     "bedrooms": 0,
+     "neighbourhood": "Wat Ket (Supalai Monte 1, by Central Festival)",
+     "inDeclaredNeighbourhoods": false,
+     "minStay": "6-month and 12-month contracts offered (no 3-month rate)",
+     "minTermKnown": true,
+     "minTermMonths": 6,
+     "offers3to6Months": true,
+     "quote": "Rental options: 10,000 Baht/month – 12 month contract 12,000 Baht/month – 6 month contract",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-b749660b9f57.json",
+     "usd": 353.4
+    },
+    {
+     "id": "ph-8condo09",
+     "url": "https://perfecthomes.co.th/property/modern-condo-chang-phueak-4/",
+     "priceLocal": 25000,
+     "priceBasis": "per month for a 3-month contract (shortest term shown within 3-6 months)",
+     "rateLadder": {
+      "12mo": 22000,
+      "6mo": 24000,
+      "3mo": 25000
+     },
+     "includes": "not stated (rent only; Thai condo electricity and water are normally metered and extra)",
+     "sizeM2": 37,
+     "bedrooms": 1,
+     "neighbourhood": "Chang Phueak (The 8 Condo)",
+     "inDeclaredNeighbourhoods": true,
+     "minStay": "3-month, 6-month and 12-month contracts offered",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "12-month rental: 22,000 THB/month 6-month rental: 24,000 THB/month 3-month rental: 25,000 THB/month",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-bc130c81e6ef.json",
+     "usd": 736.24
+    },
+    {
+     "id": "ph-one261",
+     "url": "https://perfecthomes.co.th/property/modern-condo-suthep/",
+     "priceLocal": 14000,
+     "priceBasis": "per month for a 3-month contract (shortest term shown within 3-6 months)",
+     "rateLadder": {
+      "12mo": 12000,
+      "6mo": 13000,
+      "3mo": 14000
+     },
+     "includes": "not stated (rent only; Thai condo electricity and water are normally metered and extra)",
+     "sizeM2": 35,
+     "bedrooms": 1,
+     "neighbourhood": "Suan Dok / Suthep (One Plus Suan Dok, near Nimman)",
+     "inDeclaredNeighbourhoods": false,
+     "minStay": "3-month, 6-month and 12-month contracts offered",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "12-month rental: 12,000 THB/month 6-month rental: 13,000 THB/month 3-month rental: 14,000 THB/month",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-66bc6ba026f6.json",
+     "usd": 412.3
+    },
+    {
+     "id": "ph-sup177",
+     "url": "https://perfecthomes.co.th/property/1-bedroom-condo-for-rent-at-supalai-monte-2-chiang-mai/",
+     "priceLocal": 14000,
+     "priceBasis": "per month for a 3-month contract (shortest term shown within 3-6 months)",
+     "rateLadder": {
+      "12mo": 11000,
+      "6mo": 12000,
+      "3mo": 14000
+     },
+     "includes": "not stated (rent only; Thai condo electricity and water are normally metered and extra)",
+     "sizeM2": 46,
+     "bedrooms": 1,
+     "neighbourhood": "Nong Pa Khrang (Supalai Monte 2, by Central Festival)",
+     "inDeclaredNeighbourhoods": false,
+     "minStay": "3-month, 6-month and 12-month contracts offered",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "11,000 THB/Month – 12 month contract 12,000 THB/Month – 6 month contract 14,000 THB/Month – 3 month contract",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-7dfada49169d.json",
+     "usd": 412.3
+    },
+    {
+     "id": "ph-tho011",
+     "url": "https://perfecthomes.co.th/property/sleek-1-br-1-ba-condo-at-the-one-condo/",
+     "priceLocal": 25000,
+     "priceBasis": "per month for a 3-month contract (shortest term shown within 3-6 months)",
+     "rateLadder": {
+      "3mo": 25000
+     },
+     "includes": "not stated (rent only; Thai condo electricity and water are normally metered and extra)",
+     "sizeM2": 42,
+     "bedrooms": 1,
+     "neighbourhood": "San Sai Noi (The One Condo, behind Central Festival)",
+     "inDeclaredNeighbourhoods": false,
+     "minStay": "3-month contracts only",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "Rent: 25,000 baht/month ( 3 month rentals only )",
+     "exclude": "outside the city proper (San Sai Noi, beyond the Central Festival side)",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-e7a2fc3f26e6.json",
+     "usd": 736.24
+    },
+    {
+     "id": "ph-ap001",
+     "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+     "priceLocal": 7000,
+     "priceBasis": "per month as shown on the card, which is the 12-month contract rate",
+     "includes": "not stated",
+     "sizeM2": 38.0,
+     "bedrooms": 0,
+     "neighbourhood": "not stated on card",
+     "minStay": "3-month rentals per the site's '3 Month Rentals' feature; per-listing 3 and 6 month prices not loaded",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "For Rent Studio Room at Nong Pa Khrang 7,000฿ Condos For Rent ID: AP001 Beds: Studio 38 Sqm",
+     "exclude": "3-month price not loaded (page-load limit per site); card price is the 12-month rate",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-ffa4e35a3e4f.json",
+     "usd": 206.15
+    },
+    {
+     "id": "ph-8condo05",
+     "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+     "priceLocal": 22000,
+     "priceBasis": "per month as shown on the card, which is the 12-month contract rate",
+     "includes": "not stated",
+     "sizeM2": 37.0,
+     "bedrooms": 0,
+     "neighbourhood": "not stated on card",
+     "minStay": "3-month rentals per the site's '3 Month Rentals' feature; per-listing 3 and 6 month prices not loaded",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "For Rent Modern Condo Living at The 8 Condominium, Chang Phueak 22,000฿ Condos For Rent ID: 8CONDO05 Beds: Studio 37 Sq M",
+     "exclude": "3-month price not loaded (page-load limit per site); card price is the 12-month rate",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-ffa4e35a3e4f.json",
+     "usd": 647.89
+    },
+    {
+     "id": "ph-rs220",
+     "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+     "priceLocal": 14000,
+     "priceBasis": "per month as shown on the card, which is the 12-month contract rate",
+     "includes": "not stated",
+     "sizeM2": 46.0,
+     "bedrooms": 1,
+     "neighbourhood": "not stated on card",
+     "minStay": "3-month rentals per the site's '3 Month Rentals' feature; per-listing 3 and 6 month prices not loaded",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "For Rent Modern Condo with River Views in Nong Hoi 14,000฿ Condos For Rent ID: RS220 Bed: 1 46 Sq M",
+     "exclude": "3-month price not loaded (page-load limit per site); card price is the 12-month rate",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-ffa4e35a3e4f.json",
+     "usd": 412.3
+    },
+    {
+     "id": "ph-trio-051",
+     "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+     "priceLocal": 15000,
+     "priceBasis": "per month as shown on the card, which is the 12-month contract rate",
+     "includes": "not stated",
+     "sizeM2": 49.0,
+     "bedrooms": 0,
+     "neighbourhood": "not stated on card",
+     "minStay": "3-month rentals per the site's '3 Month Rentals' feature; per-listing 3 and 6 month prices not loaded",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "For Rent Modern Condo Living at The Trio Condominium 15,000฿ Condos For Rent ID: TRIO-051 Beds: Studio 49 Sq M",
+     "exclude": "3-month price not loaded (page-load limit per site); card price is the 12-month rate",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-ffa4e35a3e4f.json",
+     "usd": 441.74
+    },
+    {
+     "id": "ph-ap006",
+     "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+     "priceLocal": 8000,
+     "priceBasis": "per month as shown on the card, which is the 12-month contract rate",
+     "includes": "not stated",
+     "sizeM2": 38.0,
+     "bedrooms": 0,
+     "neighbourhood": "not stated on card",
+     "minStay": "3-month rentals per the site's '3 Month Rentals' feature; per-listing 3 and 6 month prices not loaded",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "For Rent One Bedroom Condo To Rent Near New American Consulate 8,000฿ Condos For Rent ID: AP006 Beds: Studio 38 Sq M",
+     "exclude": "3-month price not loaded (page-load limit per site); card price is the 12-month rate",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-ffa4e35a3e4f.json",
+     "usd": 235.6
+    },
+    {
+     "id": "ph-city735",
+     "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+     "priceLocal": 16000,
+     "priceBasis": "per month as shown on the card, which is the 12-month contract rate",
+     "includes": "not stated",
+     "sizeM2": 40.0,
+     "bedrooms": 1,
+     "neighbourhood": "not stated on card",
+     "minStay": "3-month rentals per the site's '3 Month Rentals' feature; per-listing 3 and 6 month prices not loaded",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "For Rent 1 Bedroom Apartment Near Looper Swimming Pool 16,000฿ Condos For Rent ID: CITY735 Bed: 1 40 Sqm",
+     "exclude": "3-month price not loaded (page-load limit per site); card price is the 12-month rate",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-ffa4e35a3e4f.json",
+     "usd": 471.19
+    },
+    {
+     "id": "ph-unq2018",
+     "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+     "priceLocal": 15000,
+     "priceBasis": "per month as shown on the card, which is the 12-month contract rate",
+     "includes": "not stated",
+     "sizeM2": 50.88,
+     "bedrooms": 1,
+     "neighbourhood": "not stated on card",
+     "minStay": "3-month rentals per the site's '3 Month Rentals' feature; per-listing 3 and 6 month prices not loaded",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "For Rent 4th Floor Condo to Rent : The Unique Condo @ Ruamchok 15,000฿ Condos For Rent ID: UNQ2018 Bed: 1 50.88 Sqm",
+     "exclude": "3-month price not loaded (page-load limit per site); card price is the 12-month rate",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-ffa4e35a3e4f.json",
+     "usd": 441.74
+    },
+    {
+     "id": "ph-north027",
+     "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+     "priceLocal": 13000,
+     "priceBasis": "per month as shown on the card, which is the 12-month contract rate",
+     "includes": "not stated",
+     "sizeM2": 35.0,
+     "bedrooms": 1,
+     "neighbourhood": "not stated on card",
+     "minStay": "3-month rentals per the site's '3 Month Rentals' feature; per-listing 3 and 6 month prices not loaded",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "For Rent 1 Bedroom condo to rent at North 5 Condominium 13,000฿ Condos For Rent ID: NORTH027 Bed: 1 35 Sq M",
+     "exclude": "3-month price not loaded (page-load limit per site); card price is the 12-month rate",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-ffa4e35a3e4f.json",
+     "usd": 382.85
+    },
+    {
+     "id": "ph-dc249",
+     "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+     "priceLocal": 9000,
+     "priceBasis": "per month as shown on the card, which is the 12-month contract rate",
+     "includes": "not stated",
+     "sizeM2": 30.0,
+     "bedrooms": 1,
+     "neighbourhood": "not stated on card",
+     "minStay": "3-month rentals per the site's '3 Month Rentals' feature; per-listing 3 and 6 month prices not loaded",
+     "minTermKnown": true,
+     "minTermMonths": 3,
+     "offers3to6Months": true,
+     "quote": "For Rent Condo to rent Dcondo Sign Chiang Mai 9,000฿ Condos For Rent ID: DC249 Bed: 1 30 Sqm",
+     "exclude": "3-month price not loaded (page-load limit per site); card price is the 12-month rate",
+     "portal": "perfecthomes.co.th",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "chiang-mai/rent-ffa4e35a3e4f.json",
+     "usd": 265.05
+    }
+   ],
+   "summary": {
+    "listingsSeen": 14,
+    "n": 3,
+    "medianUsd": 412.3,
+    "p25Usd": 382.85,
+    "p75Usd": 412.3,
+    "minUsd": 353.4,
+    "maxUsd": 412.3,
+    "storedRentUsd": 400,
+    "diffVsStoredPct": 3.1,
+    "exclusions": [
+     {
+      "id": "ph-tho011",
+      "reason": "outside the city proper (San Sai Noi, beyond the Central Festival side)"
+     },
+     {
+      "id": "ph-ap001",
+      "reason": "3-month price not loaded (page-load limit per site); card price is the 12-month rate"
+     },
+     {
+      "id": "ph-8condo05",
+      "reason": "3-month price not loaded (page-load limit per site); card price is the 12-month rate"
+     },
+     {
+      "id": "ph-rs220",
+      "reason": "3-month price not loaded (page-load limit per site); card price is the 12-month rate"
+     },
+     {
+      "id": "ph-trio-051",
+      "reason": "3-month price not loaded (page-load limit per site); card price is the 12-month rate"
+     },
+     {
+      "id": "ph-ap006",
+      "reason": "3-month price not loaded (page-load limit per site); card price is the 12-month rate"
+     },
+     {
+      "id": "ph-city735",
+      "reason": "3-month price not loaded (page-load limit per site); card price is the 12-month rate"
+     },
+     {
+      "id": "ph-unq2018",
+      "reason": "3-month price not loaded (page-load limit per site); card price is the 12-month rate"
+     },
+     {
+      "id": "ph-north027",
+      "reason": "3-month price not loaded (page-load limit per site); card price is the 12-month rate"
+     },
+     {
+      "id": "ph-dc249",
+      "reason": "3-month price not loaded (page-load limit per site); card price is the 12-month rate"
+     },
+     {
+      "id": "ph-8condo09",
+      "reason": "outlier: usd 736.24 outside 1.5xIQR fences [254, 637]"
+     }
+    ],
+    "termStatedN": 3,
+    "offers3to6N": 3
+   }
+  }
+ },
+ "portalsTried": [
+  {
+   "portal": "perfecthomes.co.th",
+   "outcome": "used",
+   "note": "robots.txt (https://perfecthomes.co.th/robots.txt, 2026-11-29): 'User-agent: * Crawl-delay: 10 ... Disallow: /?s= Disallow: /search/ Disallow: /author/ Disallow: /tag/'; the pages used (/feature/, /property/) are not disallowed. Terms of service (https://perfecthomes.co.th/terms-of-service/): 'Unauthorized reproduction is prohibited.' applies to branding, images, videos and marketing materials; there is no clause on automated access."
+  },
+  {
+   "portal": "thailand-property.com",
+   "outcome": "terms forbid automated access",
+   "note": "Terms: 'Not to reproduce, compile, copy, extract, distribute, transmit, sale or resale ... any content included in our websites.'"
+  },
+  {
+   "portal": "renthub.in.th / hipflat.co.th / ddproperty.com / fazwaz.com",
+   "outcome": "forbidden or blocked (2026-11-26 trial)",
+   "note": "Not retried."
+  },
+  {
+   "portal": "propertyscout.co.th / propertyhub.in.th",
+   "outcome": "not checked",
+   "note": "Aggregators that mostly show no contract length; not looked at in the time box."
+  }
+ ]
+}

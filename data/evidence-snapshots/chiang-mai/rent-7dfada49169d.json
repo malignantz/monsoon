@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://perfecthomes.co.th/property/1-bedroom-condo-for-rent-at-supalai-monte-2-chiang-mai/",
+ "finalUrl": "https://perfecthomes.co.th/property/1-bedroom-condo-for-rent-at-supalai-monte-2-chiang-mai/",
+ "fetchedAt": "2026-11-29T22:49:17Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "7dfada49169d310acb67384b0be9a8bff6edfc8de072d3cac68cc4692d97c570",
+ "bytes": 260651,
+ "city": "chiang-mai",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "11,000 THB/Month – 12 month contract 12,000 THB/Month – 6 month contract 14,000 THB/Month – 3 month contract",
+   "matchedIn": "visible-text",
+   "excerpt": "19) opposite Central Festival Shopping Mall. Rent: 11,000 THB/Month. Key details: 46 sq.m of living space 9th floor Livingwith glass sliding doors to kitchen/diner Kitchen comes equipped with fridge and microwave Small balcony off the kitchen with washing machine Excellent size bedroom with built-in wardrobe and access to the Jack & Jill style bathroom Both cityscape and mountains Rental options: 11,000 THB/Month – 12 month contract 12,000 THB/Month – 6 month contract 14,000 THB/Month – 3 month contract Condominium facilities: Swimming pool Gym Key card access Juristic Office Parking CCTV Security To view or request more information,contact: PERFECT HOMES CHIANG MAI ☆ Add to shortlist Property Details Property ID: SUP177 Price: 11,000฿ Property Size: 46 Sqm Bedroom: 1 Bathroom: 1 Condominium: Supalai Monte 2 Condominium Contact Information View Listings Perfect Homes Chiang Mai 053 245 055 +66 6"
+  }
+ ]
+}

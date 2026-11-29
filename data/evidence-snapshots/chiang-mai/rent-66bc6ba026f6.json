@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://perfecthomes.co.th/property/modern-condo-suthep/",
+ "finalUrl": "https://perfecthomes.co.th/property/modern-condo-suthep/",
+ "fetchedAt": "2026-11-29T22:49:04Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "66bc6ba026f61e411e3b471954cb312180f595012678f52082348a74e039cbbe",
+ "bytes": 256798,
+ "city": "chiang-mai",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "12-month rental: 12,000 THB/month 6-month rental: 13,000 THB/month 3-month rental: 14,000 THB/month",
+   "matchedIn": "visible-text",
+   "excerpt": "iscover contemporary urban living in this stylish condo situated in the heart of Suthep. Perfect for individuals or couples, enjoy this one-bedroom, one-bathroom property is priced at 12,000 THB/month. Key details: Fully furnished interiors Equipped kitchen with electric stove and microwave Washing machine and fridge included Internet available Air-conditioning and key card access Rental options: 12-month rental: 12,000 THB/month 6-month rental: 13,000 THB/month 3-month rental: 14,000 THB/month Residents benefit from a communal pool, gym, 24-hour security, and co-working space within the building. Situated close to a bustling restaurant strip and cafe area, and with Chiang Mai University and supermarkets just a stone’s throw away, this condo offers a great blend of convenience and modern comforts. Ideal for professionals or students seeking a vibrant lifestyle in a prime location. To vi"
+  }
+ ]
+}

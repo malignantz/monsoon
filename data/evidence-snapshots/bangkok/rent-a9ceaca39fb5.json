@@ -1,0 +1,51 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://parkorigin.com/thonglor",
+ "finalUrl": "https://parkorigin.com/thonglor",
+ "fetchedAt": "2026-11-29T22:42:21Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "a9ceaca39fb55828020fabc46b6c8898e5aa86299667267936c0eea208587698",
+ "bytes": 176311,
+ "city": "bangkok",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Tower C · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000",
+   "matchedIn": "visible-text",
+   "excerpt": "rnished, Wi-Fi Stay 1 to 12 months Thonglor short-term & monthly rentals Showing “from” prices. Add your stay to see what you would pay. All 1 bedroom 2 bedrooms Sort Recommended Price, low to high Price, high to low Room type 2 Bedroom West View 61 m² · 2 bed · furnished 3–5 mo ฿73,000 6–11 mo ฿69,000 12 mo ฿65,000 Available now 3 months minimum Available now 3 months minimum ฿65,000 See details Tower C · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower A · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower A · 1 Bedroom 33 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41"
+  },
+  {
+   "quote": "Tower A · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000",
+   "matchedIn": "visible-text",
+   "excerpt": " 1 bedroom 2 bedrooms Sort Recommended Price, low to high Price, high to low Room type 2 Bedroom West View 61 m² · 2 bed · furnished 3–5 mo ฿73,000 6–11 mo ฿69,000 12 mo ฿65,000 Available now 3 months minimum Available now 3 months minimum ฿65,000 See details Tower C · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower A · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower A · 1 Bedroom 33 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 36 m² · 1 bed · furnished 1–2 mo ฿46,000 3–5 mo ฿42"
+  },
+  {
+   "quote": "Tower A · 1 Bedroom 33 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000",
+   "matchedIn": "visible-text",
+   "excerpt": "฿73,000 6–11 mo ฿69,000 12 mo ฿65,000 Available now 3 months minimum Available now 3 months minimum ฿65,000 See details Tower C · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower A · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower A · 1 Bedroom 33 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 36 m² · 1 bed · furnished 1–2 mo ฿46,000 3–5 mo ฿42,000 6–12 mo ฿38,000 Not available Not available ฿38,000 See details Tower A · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43"
+  },
+  {
+   "quote": "Tower B · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000",
+   "matchedIn": "visible-text",
+   "excerpt": "32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower A · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower A · 1 Bedroom 33 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 36 m² · 1 bed · furnished 1–2 mo ฿46,000 3–5 mo ฿42,000 6–12 mo ฿38,000 Not available Not available ฿38,000 See details Tower A · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000 Not available Not available ฿39,000 See details Tower B · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43"
+  },
+  {
+   "quote": "Tower B · 1 Bedroom 36 m² · 1 bed · furnished 1–2 mo ฿46,000 3–5 mo ฿42,000 6–12 mo ฿38,000",
+   "matchedIn": "visible-text",
+   "excerpt": "32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower A · 1 Bedroom 33 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 36 m² · 1 bed · furnished 1–2 mo ฿46,000 3–5 mo ฿42,000 6–12 mo ฿38,000 Not available Not available ฿38,000 See details Tower A · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000 Not available Not available ฿39,000 See details Tower B · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000 Not available Not available ฿39,000 See details Tower A · 2 Bedroom 45 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49"
+  },
+  {
+   "quote": "Tower A · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000",
+   "matchedIn": "visible-text",
+   "excerpt": "33 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 36 m² · 1 bed · furnished 1–2 mo ฿46,000 3–5 mo ฿42,000 6–12 mo ฿38,000 Not available Not available ฿38,000 See details Tower A · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000 Not available Not available ฿39,000 See details Tower B · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000 Not available Not available ฿39,000 See details Tower A · 2 Bedroom 45 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49,000 6–12 mo ฿45,000 Not available Not available ฿45,000 See details Tower A · 2 Bedroom 45 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49"
+  },
+  {
+   "quote": "Tower B · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000",
+   "matchedIn": "visible-text",
+   "excerpt": "32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000 Not available Not available ฿37,000 See details Tower B · 1 Bedroom 36 m² · 1 bed · furnished 1–2 mo ฿46,000 3–5 mo ฿42,000 6–12 mo ฿38,000 Not available Not available ฿38,000 See details Tower A · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000 Not available Not available ฿39,000 See details Tower B · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000 Not available Not available ฿39,000 See details Tower A · 2 Bedroom 45 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49,000 6–12 mo ฿45,000 Not available Not available ฿45,000 See details Tower A · 2 Bedroom 45 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49,000 6–12 mo ฿45,000 Not available Not available ฿45,000 See details Tower A · 2 Bedroom High Floor 45 m² · 2 bed · furnished 3–5 mo ฿55,000"
+  }
+ ]
+}

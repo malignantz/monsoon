@@ -1,0 +1,61 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://perfecthomes.co.th/feature/short-term-rental/",
+ "finalUrl": "https://perfecthomes.co.th/feature/short-term-rental/",
+ "fetchedAt": "2026-11-29T22:48:01Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "ffa4e35a3e4ff8c4f6c24bbc84d5ed3ff40eb8f5b196a109b8cadef8b6274d0c",
+ "bytes": 289220,
+ "city": "chiang-mai",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "For Rent Studio Room at Nong Pa Khrang 7,000฿ Condos For Rent ID: AP001 Beds: Studio 38 Sqm",
+   "matchedIn": "visible-text",
+   "excerpt": " work, travel, or any other reason. Planning your stay in advance? Be sure to read our guide on booking ahead please read here . 30 Properties Sort by: Ratings - High to Low Ratings - Low to High Price - Low to High Price - High to Low Date - Old to New Date - New to Old For Rent Ready to move into studio apartment : Supalai Monte 1 10,000฿ Condos For Rent ID: SUP153 Beds: Studio 32.5 Sqm Bath: 1 For Rent Studio Room at Nong Pa Khrang 7,000฿ Condos For Rent ID: AP001 Beds: Studio 38 Sqm Bath: 1 For Rent Modern Condo Living in Chang Phueak 22,000฿ Condos For Rent ID: 8CONDO09 Bed: 1 37 Sq M Bath: 1 For Rent Modern Living at One Plus Condo – Suan Dok 12,000฿ Condos For Rent ID: ONE261 Bed: 1 35 Sq M Bath: 1 For Rent Modern Condo Living at The 8 Condominium, Chang Phueak 22,000฿ Condos For Rent ID: 8CONDO05 Beds: Studio 37 Sq M Bath: 1 For Rent Modern Condo with River Views in Nong"
+  },
+  {
+   "quote": "For Rent Modern Condo Living at The 8 Condominium, Chang Phueak 22,000฿ Condos For Rent ID: 8CONDO05 Beds: Studio 37 Sq M",
+   "matchedIn": "visible-text",
+   "excerpt": "t : Supalai Monte 1 10,000฿ Condos For Rent ID: SUP153 Beds: Studio 32.5 Sqm Bath: 1 For Rent Studio Room at Nong Pa Khrang 7,000฿ Condos For Rent ID: AP001 Beds: Studio 38 Sqm Bath: 1 For Rent Modern Condo Living in Chang Phueak 22,000฿ Condos For Rent ID: 8CONDO09 Bed: 1 37 Sq M Bath: 1 For Rent Modern Living at One Plus Condo – Suan Dok 12,000฿ Condos For Rent ID: ONE261 Bed: 1 35 Sq M Bath: 1 For Rent Modern Condo Living at The 8 Condominium, Chang Phueak 22,000฿ Condos For Rent ID: 8CONDO05 Beds: Studio 37 Sq M Bath: 1 For Rent Modern Condo with River Views in Nong Hoi 14,000฿ Condos For Rent ID: RS220 Bed: 1 46 Sq M Bath: 1 For Rent Modern Condo Living at The Trio Condominium 15,000฿ Condos For Rent ID: TRIO-051 Beds: Studio 49 Sq M Bath: 1 For Rent 2 Bedroom Condo : Himma Garden Condominium 20,000฿ Condos For Rent ID: HM050 Beds: 2 54.37 Sqm Bath: 1 For Rent Stunning 3-Bedroom Corner Unit with Panoram"
+  },
+  {
+   "quote": "For Rent Modern Condo with River Views in Nong Hoi 14,000฿ Condos For Rent ID: RS220 Bed: 1 46 Sq M",
+   "matchedIn": "visible-text",
+   "excerpt": " Condos For Rent ID: AP001 Beds: Studio 38 Sqm Bath: 1 For Rent Modern Condo Living in Chang Phueak 22,000฿ Condos For Rent ID: 8CONDO09 Bed: 1 37 Sq M Bath: 1 For Rent Modern Living at One Plus Condo – Suan Dok 12,000฿ Condos For Rent ID: ONE261 Bed: 1 35 Sq M Bath: 1 For Rent Modern Condo Living at The 8 Condominium, Chang Phueak 22,000฿ Condos For Rent ID: 8CONDO05 Beds: Studio 37 Sq M Bath: 1 For Rent Modern Condo with River Views in Nong Hoi 14,000฿ Condos For Rent ID: RS220 Bed: 1 46 Sq M Bath: 1 For Rent Modern Condo Living at The Trio Condominium 15,000฿ Condos For Rent ID: TRIO-051 Beds: Studio 49 Sq M Bath: 1 For Rent 2 Bedroom Condo : Himma Garden Condominium 20,000฿ Condos For Rent ID: HM050 Beds: 2 54.37 Sqm Bath: 1 For Rent Stunning 3-Bedroom Corner Unit with Panoramic Views 75,000฿ Condos For Rent ID: TRIO-046 Beds: 3 141 Sqm Baths: 2 For Rent One Bedroom Condo To Rent Ne"
+  },
+  {
+   "quote": "For Rent Modern Condo Living at The Trio Condominium 15,000฿ Condos For Rent ID: TRIO-051 Beds: Studio 49 Sq M",
+   "matchedIn": "visible-text",
+   "excerpt": "Condos For Rent ID: 8CONDO09 Bed: 1 37 Sq M Bath: 1 For Rent Modern Living at One Plus Condo – Suan Dok 12,000฿ Condos For Rent ID: ONE261 Bed: 1 35 Sq M Bath: 1 For Rent Modern Condo Living at The 8 Condominium, Chang Phueak 22,000฿ Condos For Rent ID: 8CONDO05 Beds: Studio 37 Sq M Bath: 1 For Rent Modern Condo with River Views in Nong Hoi 14,000฿ Condos For Rent ID: RS220 Bed: 1 46 Sq M Bath: 1 For Rent Modern Condo Living at The Trio Condominium 15,000฿ Condos For Rent ID: TRIO-051 Beds: Studio 49 Sq M Bath: 1 For Rent 2 Bedroom Condo : Himma Garden Condominium 20,000฿ Condos For Rent ID: HM050 Beds: 2 54.37 Sqm Bath: 1 For Rent Stunning 3-Bedroom Corner Unit with Panoramic Views 75,000฿ Condos For Rent ID: TRIO-046 Beds: 3 141 Sqm Baths: 2 For Rent One Bedroom Condo To Rent Near New American Consulate 8,000฿ Condos For Rent ID: AP006 Beds: Studio 38 Sq M Bath: 1 For Rent 1 Bedroom Apartment Ne"
+  },
+  {
+   "quote": "For Rent One Bedroom Condo To Rent Near New American Consulate 8,000฿ Condos For Rent ID: AP006 Beds: Studio 38 Sq M",
+   "matchedIn": "visible-text",
+   "excerpt": "dos For Rent ID: RS220 Bed: 1 46 Sq M Bath: 1 For Rent Modern Condo Living at The Trio Condominium 15,000฿ Condos For Rent ID: TRIO-051 Beds: Studio 49 Sq M Bath: 1 For Rent 2 Bedroom Condo : Himma Garden Condominium 20,000฿ Condos For Rent ID: HM050 Beds: 2 54.37 Sqm Bath: 1 For Rent Stunning 3-Bedroom Corner Unit with Panoramic Views 75,000฿ Condos For Rent ID: TRIO-046 Beds: 3 141 Sqm Baths: 2 For Rent One Bedroom Condo To Rent Near New American Consulate 8,000฿ Condos For Rent ID: AP006 Beds: Studio 38 Sq M Bath: 1 For Rent 1 Bedroom Apartment Near Looper Swimming Pool 16,000฿ Condos For Rent ID: CITY735 Bed: 1 40 Sqm Bath: 1 For Rent 1-Bedroom Condo for Rent at Supalai Monte 2, Chiang Mai 11,000฿ Condos For Rent ID: SUP177 Bed: 1 46 Sqm Bath: 1 For Rent 8th Floor 2 Bedroom Condo Rawee Waree Nimman Area 35,000฿ Condos For Rent ID: RW022 Beds: 2 81.17 Sqm Baths: 2 For Rent Ready to Move Into : 2 BR C"
+  },
+  {
+   "quote": "For Rent 1 Bedroom Apartment Near Looper Swimming Pool 16,000฿ Condos For Rent ID: CITY735 Bed: 1 40 Sqm",
+   "matchedIn": "visible-text",
+   "excerpt": ": TRIO-051 Beds: Studio 49 Sq M Bath: 1 For Rent 2 Bedroom Condo : Himma Garden Condominium 20,000฿ Condos For Rent ID: HM050 Beds: 2 54.37 Sqm Bath: 1 For Rent Stunning 3-Bedroom Corner Unit with Panoramic Views 75,000฿ Condos For Rent ID: TRIO-046 Beds: 3 141 Sqm Baths: 2 For Rent One Bedroom Condo To Rent Near New American Consulate 8,000฿ Condos For Rent ID: AP006 Beds: Studio 38 Sq M Bath: 1 For Rent 1 Bedroom Apartment Near Looper Swimming Pool 16,000฿ Condos For Rent ID: CITY735 Bed: 1 40 Sqm Bath: 1 For Rent 1-Bedroom Condo for Rent at Supalai Monte 2, Chiang Mai 11,000฿ Condos For Rent ID: SUP177 Bed: 1 46 Sqm Bath: 1 For Rent 8th Floor 2 Bedroom Condo Rawee Waree Nimman Area 35,000฿ Condos For Rent ID: RW022 Beds: 2 81.17 Sqm Baths: 2 For Rent Ready to Move Into : 2 BR Condo at S Condominium 30,000฿ Condos For Rent ID: SCON010 Beds: 2 65 Sqm Bath: 1 For Rent Sleek 1-BR, 1-BA Condo "
+  },
+  {
+   "quote": "For Rent 4th Floor Condo to Rent : The Unique Condo @ Ruamchok 15,000฿ Condos For Rent ID: UNQ2018 Bed: 1 50.88 Sqm",
+   "matchedIn": "visible-text",
+   "excerpt": "11,000฿ Condos For Rent ID: SUP177 Bed: 1 46 Sqm Bath: 1 For Rent 8th Floor 2 Bedroom Condo Rawee Waree Nimman Area 35,000฿ Condos For Rent ID: RW022 Beds: 2 81.17 Sqm Baths: 2 For Rent Ready to Move Into : 2 BR Condo at S Condominium 30,000฿ Condos For Rent ID: SCON010 Beds: 2 65 Sqm Bath: 1 For Rent Sleek 1-BR, 1-BA Condo at The One Condo 25,000฿ Condos For Rent ID: THO011 Bed: 1 42 Sqm Bath: 1 For Rent 4th Floor Condo to Rent : The Unique Condo @ Ruamchok 15,000฿ Condos For Rent ID: UNQ2018 Bed: 1 50.88 Sqm Bath: 1 For Rent 1 Bedroom condo to rent at North 5 Condominium 13,000฿ Condos For Rent ID: NORTH027 Bed: 1 35 Sq M Bath: 1 For Rent Condo to rent Dcondo Sign Chiang Mai 9,000฿ Condos For Rent ID: DC249 Bed: 1 30 Sqm Bath: 1 1 2 Get the latest Chiang Mai Property News & Deals Keep up to date with price reductions, new listings and all the latest news Email Subscribe By submitting this form, you c"
+  },
+  {
+   "quote": "For Rent 1 Bedroom condo to rent at North 5 Condominium 13,000฿ Condos For Rent ID: NORTH027 Bed: 1 35 Sq M",
+   "matchedIn": "visible-text",
+   "excerpt": "Condos For Rent ID: RW022 Beds: 2 81.17 Sqm Baths: 2 For Rent Ready to Move Into : 2 BR Condo at S Condominium 30,000฿ Condos For Rent ID: SCON010 Beds: 2 65 Sqm Bath: 1 For Rent Sleek 1-BR, 1-BA Condo at The One Condo 25,000฿ Condos For Rent ID: THO011 Bed: 1 42 Sqm Bath: 1 For Rent 4th Floor Condo to Rent : The Unique Condo @ Ruamchok 15,000฿ Condos For Rent ID: UNQ2018 Bed: 1 50.88 Sqm Bath: 1 For Rent 1 Bedroom condo to rent at North 5 Condominium 13,000฿ Condos For Rent ID: NORTH027 Bed: 1 35 Sq M Bath: 1 For Rent Condo to rent Dcondo Sign Chiang Mai 9,000฿ Condos For Rent ID: DC249 Bed: 1 30 Sqm Bath: 1 1 2 Get the latest Chiang Mai Property News & Deals Keep up to date with price reductions, new listings and all the latest news Email Subscribe By submitting this form, you confirm that you have read and agree to our privacy policy . Make Sure You are Following us! Perfect Homes is a vibra"
+  },
+  {
+   "quote": "For Rent Condo to rent Dcondo Sign Chiang Mai 9,000฿ Condos For Rent ID: DC249 Bed: 1 30 Sqm",
+   "matchedIn": "visible-text",
+   "excerpt": "0฿ Condos For Rent ID: SCON010 Beds: 2 65 Sqm Bath: 1 For Rent Sleek 1-BR, 1-BA Condo at The One Condo 25,000฿ Condos For Rent ID: THO011 Bed: 1 42 Sqm Bath: 1 For Rent 4th Floor Condo to Rent : The Unique Condo @ Ruamchok 15,000฿ Condos For Rent ID: UNQ2018 Bed: 1 50.88 Sqm Bath: 1 For Rent 1 Bedroom condo to rent at North 5 Condominium 13,000฿ Condos For Rent ID: NORTH027 Bed: 1 35 Sq M Bath: 1 For Rent Condo to rent Dcondo Sign Chiang Mai 9,000฿ Condos For Rent ID: DC249 Bed: 1 30 Sqm Bath: 1 1 2 Get the latest Chiang Mai Property News & Deals Keep up to date with price reductions, new listings and all the latest news Email Subscribe By submitting this form, you confirm that you have read and agree to our privacy policy . Make Sure You are Following us! Perfect Homes is a vibrant, progressive Real Estate agency based in Chiang Mai, offering quality properties for rent and for "
+  }
+ ]
+}

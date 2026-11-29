@@ -1,0 +1,81 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://livingcdmx.com/en/properties/",
+ "finalUrl": "https://livingcdmx.com/en/properties/",
+ "fetchedAt": "2026-11-29T22:44:26Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html",
+ "sha256": "e1b20ff3264a8a490c77d175595e2171c913f31b954bb49113a77db7c36fecb5",
+ "bytes": 58265,
+ "city": "mexico-city",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Roma Departamento Sinaloa $56,400 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $2,300 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "a Furnished · utilities included · from $6,200 MXN/night Roma Departamento Bajío $82,000 MXN/mo 3 bd · 2 ba Furnished · utilities included · from $3,300 MXN/night Centro Departamento Puerta Alameda $72,100 MXN/mo 3 bd · 2 ba Furnished · utilities included · from $2,900 MXN/night Condesa Departamento José Vasconcelos $63,700 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $2,100 MXN/night Roma Departamento Sinaloa $56,400 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $2,300 MXN/night Roma Departamento Frontera $45,700 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $1,800 MXN/night Centro Departamento SkyTown Insurgentes 1 $45,100 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,800 MXN/night Condesa Departamento Agricultura $42,500 MXN/mo 2 bd · 1 ba Furnished · utilities included · from $1,700 MXN/night Roma Departamento Morelia Terraza $42,000 MXN/mo "
+  },
+  {
+   "quote": "Centro Departamento SkyTown Insurgentes 1 $45,100 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,800 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": " · 2 ba Furnished · utilities included · from $2,900 MXN/night Condesa Departamento José Vasconcelos $63,700 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $2,100 MXN/night Roma Departamento Sinaloa $56,400 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $2,300 MXN/night Roma Departamento Frontera $45,700 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $1,800 MXN/night Centro Departamento SkyTown Insurgentes 1 $45,100 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,800 MXN/night Condesa Departamento Agricultura $42,500 MXN/mo 2 bd · 1 ba Furnished · utilities included · from $1,700 MXN/night Roma Departamento Morelia Terraza $42,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,600 MXN/night Condesa Casa Pachuca $123,800 MXN/mo 5 bd · 3 ba Furnished · utilities included · from $7,300 MXN/night Condesa Departamento Vicente Suárez $85,400 MXN/mo 5 bd · 4 ba"
+  },
+  {
+   "quote": "Roma Departamento Morelia Terraza $42,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,600 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "shed · utilities included · from $2,300 MXN/night Roma Departamento Frontera $45,700 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $1,800 MXN/night Centro Departamento SkyTown Insurgentes 1 $45,100 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,800 MXN/night Condesa Departamento Agricultura $42,500 MXN/mo 2 bd · 1 ba Furnished · utilities included · from $1,700 MXN/night Roma Departamento Morelia Terraza $42,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,600 MXN/night Condesa Casa Pachuca $123,800 MXN/mo 5 bd · 3 ba Furnished · utilities included · from $7,300 MXN/night Condesa Departamento Vicente Suárez $85,400 MXN/mo 5 bd · 4 ba Furnished · utilities included · from $3,500 MXN/night Polanco Departamento Anzures $70,500 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $2,800 MXN/night Polanco Be Grand Alto Polanco $70,000 MXN/mo 3 bd · 2 ba Furnished"
+  },
+  {
+   "quote": "Centro Departamento SkyTown Insurgentes 2 $51,200 MXN/mo Studio · 1 ba Furnished · utilities included · from $2,100 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "2.5 ba Furnished · utilities included · from $2,200 MXN/night Roma Departamento San Luis Potosí $54,100 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $2,200 MXN/night Roma Departamento Coahuila 1 $53,300 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $2,200 MXN/night Roma Departamento Coahuila 2 $52,900 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $2,100 MXN/night Centro Departamento SkyTown Insurgentes 2 $51,200 MXN/mo Studio · 1 ba Furnished · utilities included · from $2,100 MXN/night Condesa Departamento Vicente Suárez Galería $46,300 MXN/mo 3 bd · 2 ba Furnished · utilities included · from $2,000 MXN/night Centro Departamento General Prim 1 $45,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night Polanco Departamento Livix $45,000 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night Condesa Departamento Campeche $43,600 MXN/mo 3 "
+  },
+  {
+   "quote": "Centro Departamento General Prim 1 $45,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "ies included · from $2,200 MXN/night Roma Departamento Coahuila 2 $52,900 MXN/mo 2 bd · 2 ba Furnished · utilities included · from $2,100 MXN/night Centro Departamento SkyTown Insurgentes 2 $51,200 MXN/mo Studio · 1 ba Furnished · utilities included · from $2,100 MXN/night Condesa Departamento Vicente Suárez Galería $46,300 MXN/mo 3 bd · 2 ba Furnished · utilities included · from $2,000 MXN/night Centro Departamento General Prim 1 $45,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night Polanco Departamento Livix $45,000 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night Condesa Departamento Campeche $43,600 MXN/mo 3 bd · 1 ba Furnished · utilities included · from $1,900 MXN/night Condesa Departamento Veracruz $42,300 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,600 MXN/night Coapa Casa Coapa $38,000 MXN/mo 3 bd · 3 ba Furnished · utilities "
+  },
+  {
+   "quote": "Polanco Departamento Livix $45,000 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "cluded · from $2,100 MXN/night Centro Departamento SkyTown Insurgentes 2 $51,200 MXN/mo Studio · 1 ba Furnished · utilities included · from $2,100 MXN/night Condesa Departamento Vicente Suárez Galería $46,300 MXN/mo 3 bd · 2 ba Furnished · utilities included · from $2,000 MXN/night Centro Departamento General Prim 1 $45,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night Polanco Departamento Livix $45,000 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night Condesa Departamento Campeche $43,600 MXN/mo 3 bd · 1 ba Furnished · utilities included · from $1,900 MXN/night Condesa Departamento Veracruz $42,300 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,600 MXN/night Coapa Casa Coapa $38,000 MXN/mo 3 bd · 3 ba Furnished · utilities included · from $1,400 MXN/night Condesa Departamento Prosperidad $36,600 MXN/mo 1 bd · 2 ba Furnished · util"
+  },
+  {
+   "quote": "Condesa Departamento Veracruz $42,300 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,600 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "· 2 ba Furnished · utilities included · from $2,000 MXN/night Centro Departamento General Prim 1 $45,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night Polanco Departamento Livix $45,000 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night Condesa Departamento Campeche $43,600 MXN/mo 3 bd · 1 ba Furnished · utilities included · from $1,900 MXN/night Condesa Departamento Veracruz $42,300 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,600 MXN/night Coapa Casa Coapa $38,000 MXN/mo 3 bd · 3 ba Furnished · utilities included · from $1,400 MXN/night Condesa Departamento Prosperidad $36,600 MXN/mo 1 bd · 2 ba Furnished · utilities included · from $1,500 MXN/night San Rafael Park San Rafael $35,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 3 $33,500 MXN/mo 1 bd · 1 ba Furnished · "
+  },
+  {
+   "quote": "Condesa Departamento Prosperidad $36,600 MXN/mo 1 bd · 2 ba Furnished · utilities included · from $1,500 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "00 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,800 MXN/night Condesa Departamento Campeche $43,600 MXN/mo 3 bd · 1 ba Furnished · utilities included · from $1,900 MXN/night Condesa Departamento Veracruz $42,300 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,600 MXN/night Coapa Casa Coapa $38,000 MXN/mo 3 bd · 3 ba Furnished · utilities included · from $1,400 MXN/night Condesa Departamento Prosperidad $36,600 MXN/mo 1 bd · 2 ba Furnished · utilities included · from $1,500 MXN/night San Rafael Park San Rafael $35,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 3 $33,500 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 2 $32,800 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,300 MXN/night San Rafael Departamento Altamirano $32,300 MXN/mo Stud"
+  },
+  {
+   "quote": "San Rafael Park San Rafael $35,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,400 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "MXN/mo 3 bd · 1 ba Furnished · utilities included · from $1,900 MXN/night Condesa Departamento Veracruz $42,300 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,600 MXN/night Coapa Casa Coapa $38,000 MXN/mo 3 bd · 3 ba Furnished · utilities included · from $1,400 MXN/night Condesa Departamento Prosperidad $36,600 MXN/mo 1 bd · 2 ba Furnished · utilities included · from $1,500 MXN/night San Rafael Park San Rafael $35,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 3 $33,500 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 2 $32,800 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,300 MXN/night San Rafael Departamento Altamirano $32,300 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,300 MXN/night Roma Departamento Morelia $28,100 MXN/mo 1 bd "
+  },
+  {
+   "quote": "Centro Departamento General Prim 3 $33,500 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,400 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": " MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,600 MXN/night Coapa Casa Coapa $38,000 MXN/mo 3 bd · 3 ba Furnished · utilities included · from $1,400 MXN/night Condesa Departamento Prosperidad $36,600 MXN/mo 1 bd · 2 ba Furnished · utilities included · from $1,500 MXN/night San Rafael Park San Rafael $35,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 3 $33,500 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 2 $32,800 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,300 MXN/night San Rafael Departamento Altamirano $32,300 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,300 MXN/night Roma Departamento Morelia $28,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,000 MXN/night Nothing matches those filters… yet. Our catalog moves f"
+  },
+  {
+   "quote": "Centro Departamento General Prim 2 $32,800 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,300 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "a Furnished · utilities included · from $1,400 MXN/night Condesa Departamento Prosperidad $36,600 MXN/mo 1 bd · 2 ba Furnished · utilities included · from $1,500 MXN/night San Rafael Park San Rafael $35,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 3 $33,500 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 2 $32,800 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,300 MXN/night San Rafael Departamento Altamirano $32,300 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,300 MXN/night Roma Departamento Morelia $28,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,000 MXN/night Nothing matches those filters… yet. Our catalog moves fast. Tell us what you're looking for and we'll let you know as soon as something fits. Tell us on WhatsApp Reset filt"
+  },
+  {
+   "quote": "San Rafael Departamento Altamirano $32,300 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,300 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "Furnished · utilities included · from $1,500 MXN/night San Rafael Park San Rafael $35,000 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 3 $33,500 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 2 $32,800 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,300 MXN/night San Rafael Departamento Altamirano $32,300 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,300 MXN/night Roma Departamento Morelia $28,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,000 MXN/night Nothing matches those filters… yet. Our catalog moves fast. Tell us what you're looking for and we'll let you know as soon as something fits. Tell us on WhatsApp Reset filters Living CDMX Furnished rentals, managed with care. Condesa · Roma · Centro Living CDMX is a service by Properties Ne"
+  },
+  {
+   "quote": "Roma Departamento Morelia $28,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,000 MXN/night",
+   "matchedIn": "visible-text",
+   "excerpt": "d · utilities included · from $1,400 MXN/night Centro Departamento General Prim 3 $33,500 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,400 MXN/night Centro Departamento General Prim 2 $32,800 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,300 MXN/night San Rafael Departamento Altamirano $32,300 MXN/mo Studio · 1 ba Furnished · utilities included · from $1,300 MXN/night Roma Departamento Morelia $28,100 MXN/mo 1 bd · 1 ba Furnished · utilities included · from $1,000 MXN/night Nothing matches those filters… yet. Our catalog moves fast. Tell us what you're looking for and we'll let you know as soon as something fits. Tell us on WhatsApp Reset filters Living CDMX Furnished rentals, managed with care. Condesa · Roma · Centro Living CDMX is a service by Properties Neighborhood guides WhatsApp Privacy notice"
+  }
+ ]
+}

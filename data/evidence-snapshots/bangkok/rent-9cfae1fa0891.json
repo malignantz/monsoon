@@ -1,0 +1,51 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://parkorigin.com/phrom-phong",
+ "finalUrl": "https://parkorigin.com/phrom-phong",
+ "fetchedAt": "2026-11-29T22:42:36Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "9cfae1fa089153f97b121e5b8135597a399e367dd9037a8c374562dcdfb63afe",
+ "bytes": 173054,
+ "city": "bangkok",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Tower 5 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000",
+   "matchedIn": "visible-text",
+   "excerpt": "owers around a 10-rai green courtyard off Sukhumvit 24, 600 m from BTS Phrom Phong. Station BTS Phrom Phong · 600 m Room types 13 , studio to 2 bedroom Included Furnished, Wi-Fi Stay 1 to 12 months Phrom Phong short-term & monthly rentals Showing “from” prices. Add your stay to see what you would pay. All Studio 1 bedroom 2 bedrooms Sort Recommended Price, low to high Price, high to low Room type Tower 5 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000 Available now Available now ฿22,000 See details Tower 4 · 2 Bedroom 56 m² · 2 bed · furnished 1–2 mo ฿58,000 3–5 mo ฿54,000 6–12 mo ฿50,000 Available from 5 Feb 2027 Available from 5 Feb 2027 ฿50,000 See details Tower 6 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000 Ask for your dates Ask for your dates ฿22,000 See details Tower 5 · Studio Plus 33 m² · Studio · "
+  },
+  {
+   "quote": "Tower 6 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000",
+   "matchedIn": "visible-text",
+   "excerpt": " All Studio 1 bedroom 2 bedrooms Sort Recommended Price, low to high Price, high to low Room type Tower 5 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000 Available now Available now ฿22,000 See details Tower 4 · 2 Bedroom 56 m² · 2 bed · furnished 1–2 mo ฿58,000 3–5 mo ฿54,000 6–12 mo ฿50,000 Available from 5 Feb 2027 Available from 5 Feb 2027 ฿50,000 See details Tower 6 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000 Ask for your dates Ask for your dates ฿22,000 See details Tower 5 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 6 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 5 · 1 Bedroom 40 m² · 1 bed ·"
+  },
+  {
+   "quote": "Tower 5 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000",
+   "matchedIn": "visible-text",
+   "excerpt": " ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000 Available now Available now ฿22,000 See details Tower 4 · 2 Bedroom 56 m² · 2 bed · furnished 1–2 mo ฿58,000 3–5 mo ฿54,000 6–12 mo ฿50,000 Available from 5 Feb 2027 Available from 5 Feb 2027 ฿50,000 See details Tower 6 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000 Ask for your dates Ask for your dates ฿22,000 See details Tower 5 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 6 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 5 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000 Ask for your dates Ask for your dates ฿40,000 See details Tower 6 · 1 Bedroom 40 m² · 1 bed · fu"
+  },
+  {
+   "quote": "Tower 6 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000",
+   "matchedIn": "visible-text",
+   "excerpt": "mo ฿54,000 6–12 mo ฿50,000 Available from 5 Feb 2027 Available from 5 Feb 2027 ฿50,000 See details Tower 6 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000 Ask for your dates Ask for your dates ฿22,000 See details Tower 5 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 6 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 5 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000 Ask for your dates Ask for your dates ฿40,000 See details Tower 6 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000 Ask for your dates Ask for your dates ฿40,000 See details Tower 5 · 2 Bedroom 56 m² · 2 bed · furni"
+  },
+  {
+   "quote": "Tower 5 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000",
+   "matchedIn": "visible-text",
+   "excerpt": ",000 3–5 mo ฿26,000 6–12 mo ฿22,000 Ask for your dates Ask for your dates ฿22,000 See details Tower 5 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 6 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 5 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000 Ask for your dates Ask for your dates ฿40,000 See details Tower 6 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000 Ask for your dates Ask for your dates ฿40,000 See details Tower 5 · 2 Bedroom 56 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49,000 6–12 mo ฿45,000 Ask for your dates Ask for your dates ฿45,000 See details Tower 6 · 2 Bedroom with Bathtub 56 m² · "
+  },
+  {
+   "quote": "Tower 6 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000",
+   "matchedIn": "visible-text",
+   "excerpt": "฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 6 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000 Ask for your dates Ask for your dates ฿24,000 See details Tower 5 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000 Ask for your dates Ask for your dates ฿40,000 See details Tower 6 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000 Ask for your dates Ask for your dates ฿40,000 See details Tower 5 · 2 Bedroom 56 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49,000 6–12 mo ฿45,000 Ask for your dates Ask for your dates ฿45,000 See details Tower 6 · 2 Bedroom with Bathtub 56 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49,000 6–12 mo ฿45,000 Ask for your dates Ask for your dates ฿45,000 See details Tower 4 · 1 Bedroom Combined"
+  },
+  {
+   "quote": "Tower 4 · 1 Bedroom Combined 52 m² · 1 bed · furnished 1–2 mo ฿56,000 3–5 mo ฿52,000 6–12 mo ฿48,000",
+   "matchedIn": "visible-text",
+   "excerpt": "5 mo ฿44,000 6–12 mo ฿40,000 Ask for your dates Ask for your dates ฿40,000 See details Tower 5 · 2 Bedroom 56 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49,000 6–12 mo ฿45,000 Ask for your dates Ask for your dates ฿45,000 See details Tower 6 · 2 Bedroom with Bathtub 56 m² · 2 bed · furnished 1–2 mo ฿53,000 3–5 mo ฿49,000 6–12 mo ฿45,000 Ask for your dates Ask for your dates ฿45,000 See details Tower 4 · 1 Bedroom Combined 52 m² · 1 bed · furnished 1–2 mo ฿56,000 3–5 mo ฿52,000 6–12 mo ฿48,000 Ask for your dates Ask for your dates ฿48,000 See details Tower 4 · 2 Bedroom Plus 58 m² · 2 bed · furnished 1–2 mo ฿58,000 3–5 mo ฿54,000 6–12 mo ฿50,000 Ask for your dates Ask for your dates ฿50,000 See details Tower 4 · 2 Bedroom Plus 60 m² · 2 bed · furnished 1–2 mo ฿60,000 3–5 mo ฿56,000 6–12 mo ฿52,000 Ask for your dates Ask for your dates ฿52,000 See details Tower 5 · 2 Bedroom with Bathtu"
+  }
+ ]
+}

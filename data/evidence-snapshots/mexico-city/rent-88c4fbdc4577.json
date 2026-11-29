@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://livingcdmx.com/en/",
+ "finalUrl": "https://livingcdmx.com/en/",
+ "fetchedAt": "2026-11-29T22:44:17Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html",
+ "sha256": "88c4fbdc4577563feb3c5ba8afbf0fff6f5bb51acac96ec7ef468d35be01a5be",
+ "bytes": 34160,
+ "city": "mexico-city",
+ "component": "rent",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Beyond traditional leases, all of our properties welcome short and medium stays",
+   "matchedIn": "visible-text",
+   "excerpt": "months Long stays Water, power, gas, wifi & cleaning Utilities included Arrive with just your suitcase Furnished A city made for walking Condesa Short and long stays Roma Rentals managed with care Centro Special discount from 6 months Long stays Water, power, gas, wifi & cleaning Utilities included Arrive with just your suitcase Furnished Ways to stay For a few days, weeks, a month — or for years Beyond traditional leases, all of our properties welcome short and medium stays: relocations in transition, work seasons, family visiting for a few months. Here to stay? Contracts of six months or more come with a special discount. Short stays and discounts are quoted directly, based on dates and property. Get a quote on WhatsApp Get to know the neighborhoods Guides to living here → Condesa Tree-lined medians, art déco facades, and Parque México as your shared backyard. Roma"
+  },
+  {
+   "quote": "Contracts of six months or more come with a special discount.",
+   "matchedIn": "visible-text",
+   "excerpt": " Rentals managed with care Centro Special discount from 6 months Long stays Water, power, gas, wifi & cleaning Utilities included Arrive with just your suitcase Furnished Ways to stay For a few days, weeks, a month — or for years Beyond traditional leases, all of our properties welcome short and medium stays: relocations in transition, work seasons, family visiting for a few months. Here to stay? Contracts of six months or more come with a special discount. Short stays and discounts are quoted directly, based on dates and property. Get a quote on WhatsApp Get to know the neighborhoods Guides to living here → Condesa Tree-lined medians, art déco facades, and Parque México as your shared backyard. Roma Porfirian-era facades, galleries, and the best streets in the city for wandering. Centro Palaces, century-old cantinas, and the city’s history on ever"
+  }
+ ]
+}

@@ -1,0 +1,546 @@
+{
+ "city": "Bangkok",
+ "slug": "bangkok",
+ "mode": "localLease",
+ "collectedOn": "2026-11-29",
+ "storedRentUsd": 650,
+ "searchDefinition": {
+  "id": "local-lease-furnished-v1",
+  "unit": "whole furnished unit, studio or 1 bedroom (no shared rooms, no hotel rooms, no nightly-rate serviced apartments)",
+  "term": "a minimum term the listing shows can be 3 to 6 months (a 12-month-only or 3-year contract is dropped; a term not stated is dropped from the sample and counted)",
+  "market": "local agent or local platform (not Airbnb, not Flatio-style traveller platforms, not hotels)",
+  "areas": "declared before collecting: Phrom Phong, Thonglor (plus what the portal shows)",
+  "sizeM2": "no band applied except studio or one bedroom; size recorded where the page gives it",
+  "order": "listings taken in the order the page shows them; none skipped except by the stated exclusion reasons"
+ },
+ "fx": {
+  "THB": {
+   "perUSD": 33.956269,
+   "source": "open.er-api.com/v6/latest/USD (same feed and date as data/rent-samples/inside-airbnb/*.json)",
+   "date": "2026-11-29"
+  }
+ },
+ "markets": {
+  "localLease": {
+   "portals": [
+    {
+     "portal": "parkorigin.com",
+     "searchUrl": "https://parkorigin.com/phrom-phong and https://parkorigin.com/thonglor (building pages) and https://parkorigin.com/long-term-rentals",
+     "sort": "portal default ('Recommended')",
+     "filters": "none; read every studio and 1-bedroom card (2-bedroom cards skipped)",
+     "note": "Operator-direct furnished condos (an Origin x Nomura development in Thonglor, Park 24 in Phrom Phong). Each room type shows three monthly rates: 1-2 months, 3-5 months and 6-12 months. The 3-5 month rate is the one recorded. Cards are room types, not individual units, and several room types repeat the same layout in different towers."
+    }
+   ],
+   "funnel": "26 building-page cards read (13 Phrom Phong, 13 Thonglor); 12 two-bedroom cards skipped by definition; 14 studio/1-bedroom cards; 7 Thonglor cards say 'Not available' and are dropped; 2 outside-centre cards from the long-term page recorded and dropped",
+   "listings": [
+    {
+     "id": "po-pp-t5-studio-29",
+     "url": "https://parkorigin.com/phrom-phong",
+     "priceLocal": 26000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 30000,
+      "3-5mo": 26000,
+      "6-12mo": 22000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 29.0,
+     "bedrooms": 0,
+     "neighbourhood": "Phrom Phong (Sukhumvit 24)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Available now",
+     "quote": "Tower 5 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-9cfae1fa0891.json",
+     "usd": 765.69
+    },
+    {
+     "id": "po-pp-t6-studio-29",
+     "url": "https://parkorigin.com/phrom-phong",
+     "priceLocal": 26000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 30000,
+      "3-5mo": 26000,
+      "6-12mo": 22000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 29.0,
+     "bedrooms": 0,
+     "neighbourhood": "Phrom Phong (Sukhumvit 24)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Ask for your dates",
+     "quote": "Tower 6 · Studio 29 m² · Studio · furnished 1–2 mo ฿30,000 3–5 mo ฿26,000 6–12 mo ฿22,000",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-9cfae1fa0891.json",
+     "usd": 765.69
+    },
+    {
+     "id": "po-pp-t5-studioplus-33",
+     "url": "https://parkorigin.com/phrom-phong",
+     "priceLocal": 28000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 32000,
+      "3-5mo": 28000,
+      "6-12mo": 24000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 33.0,
+     "bedrooms": 0,
+     "neighbourhood": "Phrom Phong (Sukhumvit 24)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Ask for your dates",
+     "quote": "Tower 5 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-9cfae1fa0891.json",
+     "usd": 824.59
+    },
+    {
+     "id": "po-pp-t6-studioplus-33",
+     "url": "https://parkorigin.com/phrom-phong",
+     "priceLocal": 28000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 32000,
+      "3-5mo": 28000,
+      "6-12mo": 24000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 33.0,
+     "bedrooms": 0,
+     "neighbourhood": "Phrom Phong (Sukhumvit 24)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Ask for your dates",
+     "quote": "Tower 6 · Studio Plus 33 m² · Studio · furnished 1–2 mo ฿32,000 3–5 mo ฿28,000 6–12 mo ฿24,000",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-9cfae1fa0891.json",
+     "usd": 824.59
+    },
+    {
+     "id": "po-pp-t5-1bedroom-40",
+     "url": "https://parkorigin.com/phrom-phong",
+     "priceLocal": 44000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 48000,
+      "3-5mo": 44000,
+      "6-12mo": 40000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 40.0,
+     "bedrooms": 1,
+     "neighbourhood": "Phrom Phong (Sukhumvit 24)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Ask for your dates",
+     "quote": "Tower 5 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-9cfae1fa0891.json",
+     "usd": 1295.78
+    },
+    {
+     "id": "po-pp-t6-1bedroom-40",
+     "url": "https://parkorigin.com/phrom-phong",
+     "priceLocal": 44000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 48000,
+      "3-5mo": 44000,
+      "6-12mo": 40000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 40.0,
+     "bedrooms": 1,
+     "neighbourhood": "Phrom Phong (Sukhumvit 24)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Ask for your dates",
+     "quote": "Tower 6 · 1 Bedroom 40 m² · 1 bed · furnished 1–2 mo ฿48,000 3–5 mo ฿44,000 6–12 mo ฿40,000",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-9cfae1fa0891.json",
+     "usd": 1295.78
+    },
+    {
+     "id": "po-pp-t4-1bedroomcombined-52",
+     "url": "https://parkorigin.com/phrom-phong",
+     "priceLocal": 52000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 56000,
+      "3-5mo": 52000,
+      "6-12mo": 48000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 52.0,
+     "bedrooms": 1,
+     "neighbourhood": "Phrom Phong (Sukhumvit 24)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Ask for your dates",
+     "quote": "Tower 4 · 1 Bedroom Combined 52 m² · 1 bed · furnished 1–2 mo ฿56,000 3–5 mo ฿52,000 6–12 mo ฿48,000",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-9cfae1fa0891.json",
+     "usd": 1531.38
+    },
+    {
+     "id": "po-tl-tc-1bedroom-32",
+     "url": "https://parkorigin.com/thonglor",
+     "priceLocal": 41000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 45000,
+      "3-5mo": 41000,
+      "6-12mo": 37000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 32.0,
+     "bedrooms": 1,
+     "neighbourhood": "Thonglor (Sukhumvit 55)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Not available",
+     "quote": "Tower C · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000",
+     "exclude": "card shows 'Not available' (room type not rentable at the time seen)",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-a9ceaca39fb5.json",
+     "usd": 1207.44
+    },
+    {
+     "id": "po-tl-ta-1bedroom-32",
+     "url": "https://parkorigin.com/thonglor",
+     "priceLocal": 41000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 45000,
+      "3-5mo": 41000,
+      "6-12mo": 37000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 32.0,
+     "bedrooms": 1,
+     "neighbourhood": "Thonglor (Sukhumvit 55)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Not available",
+     "quote": "Tower A · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000",
+     "exclude": "card shows 'Not available' (room type not rentable at the time seen)",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-a9ceaca39fb5.json",
+     "usd": 1207.44
+    },
+    {
+     "id": "po-tl-ta-1bedroom-33",
+     "url": "https://parkorigin.com/thonglor",
+     "priceLocal": 41000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 45000,
+      "3-5mo": 41000,
+      "6-12mo": 37000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 33.0,
+     "bedrooms": 1,
+     "neighbourhood": "Thonglor (Sukhumvit 55)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Not available",
+     "quote": "Tower A · 1 Bedroom 33 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000",
+     "exclude": "card shows 'Not available' (room type not rentable at the time seen)",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-a9ceaca39fb5.json",
+     "usd": 1207.44
+    },
+    {
+     "id": "po-tl-tb-1bedroom-32",
+     "url": "https://parkorigin.com/thonglor",
+     "priceLocal": 41000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 45000,
+      "3-5mo": 41000,
+      "6-12mo": 37000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 32.0,
+     "bedrooms": 1,
+     "neighbourhood": "Thonglor (Sukhumvit 55)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Not available",
+     "quote": "Tower B · 1 Bedroom 32 m² · 1 bed · furnished 1–2 mo ฿45,000 3–5 mo ฿41,000 6–12 mo ฿37,000",
+     "exclude": "card shows 'Not available' (room type not rentable at the time seen)",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-a9ceaca39fb5.json",
+     "usd": 1207.44
+    },
+    {
+     "id": "po-tl-tb-1bedroom-36",
+     "url": "https://parkorigin.com/thonglor",
+     "priceLocal": 42000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 46000,
+      "3-5mo": 42000,
+      "6-12mo": 38000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 36.0,
+     "bedrooms": 1,
+     "neighbourhood": "Thonglor (Sukhumvit 55)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Not available",
+     "quote": "Tower B · 1 Bedroom 36 m² · 1 bed · furnished 1–2 mo ฿46,000 3–5 mo ฿42,000 6–12 mo ฿38,000",
+     "exclude": "card shows 'Not available' (room type not rentable at the time seen)",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-a9ceaca39fb5.json",
+     "usd": 1236.89
+    },
+    {
+     "id": "po-tl-ta-1bedroom-34",
+     "url": "https://parkorigin.com/thonglor",
+     "priceLocal": 43000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 47000,
+      "3-5mo": 43000,
+      "6-12mo": 39000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 34.0,
+     "bedrooms": 1,
+     "neighbourhood": "Thonglor (Sukhumvit 55)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Not available",
+     "quote": "Tower A · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000",
+     "exclude": "card shows 'Not available' (room type not rentable at the time seen)",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-a9ceaca39fb5.json",
+     "usd": 1266.33
+    },
+    {
+     "id": "po-tl-tb-1bedroom-34",
+     "url": "https://parkorigin.com/thonglor",
+     "priceLocal": 43000,
+     "priceBasis": "per month at the 3-5 month rate shown on the card (1-2 months and 6-12 months rates are higher and lower; 6-12 mo rate in rateLadder)",
+     "rateLadder": {
+      "1-2mo": 47000,
+      "3-5mo": 43000,
+      "6-12mo": 39000
+     },
+     "includes": "furnished, Wi-Fi and building facilities included; electricity and water metered and extra (site says typically 800-1,600 THB a month); deposit 2 months' rent for stays over 2 months",
+     "sizeM2": 34.0,
+     "bedrooms": 1,
+     "neighbourhood": "Thonglor (Sukhumvit 55)",
+     "minStay": "3-5 month tier is the page's mid-term rate; site rents from 1 month",
+     "minTermKnown": true,
+     "minTermMonths": 1,
+     "offers3to6Months": true,
+     "availabilityNote": "Not available",
+     "quote": "Tower B · 1 Bedroom 34 m² · 1 bed · furnished 1–2 mo ฿47,000 3–5 mo ฿43,000 6–12 mo ฿39,000",
+     "exclude": "card shows 'Not available' (room type not rentable at the time seen)",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-a9ceaca39fb5.json",
+     "usd": 1266.33
+    },
+    {
+     "id": "po-thepharak",
+     "url": "https://parkorigin.com/long-term-rentals",
+     "priceLocal": 13000,
+     "priceBasis": "per month at the 6-12 month rate (the only rate this page shows)",
+     "includes": "furnished, Wi-Fi included; electricity and water extra",
+     "sizeM2": 27.0,
+     "bedrooms": 1,
+     "neighbourhood": "Thepharak (Samut Prakan)",
+     "minStay": "page is the 6-12 month list",
+     "minTermKnown": true,
+     "minTermMonths": 6,
+     "offers3to6Months": null,
+     "quote": "Thepharak 1 Bedroom 27 m² · 1 bed · furnished ฿13,000 a month",
+     "exclude": "outside the central city (Samut Prakan / Bangna) and shows no 3-5 month rate",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-e17ad3250979.json",
+     "usd": 382.85
+    },
+    {
+     "id": "po-bangna",
+     "url": "https://parkorigin.com/long-term-rentals",
+     "priceLocal": 16000,
+     "priceBasis": "per month at the 6-12 month rate (the only rate this page shows)",
+     "includes": "furnished, Wi-Fi included; electricity and water extra",
+     "sizeM2": 35.0,
+     "bedrooms": 1,
+     "neighbourhood": "Bangna",
+     "minStay": "page is the 6-12 month list",
+     "minTermKnown": true,
+     "minTermMonths": 6,
+     "offers3to6Months": null,
+     "quote": "Bangna 1 Bedroom · West Side 35 m² · 1 bed · furnished ฿16,000 a month",
+     "exclude": "outside the central city (Samut Prakan / Bangna) and shows no 3-5 month rate",
+     "portal": "parkorigin.com",
+     "currency": "THB",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "bangkok/rent-e17ad3250979.json",
+     "usd": 471.19
+    }
+   ],
+   "summary": {
+    "listingsSeen": 16,
+    "n": 7,
+    "medianUsd": 824.59,
+    "p25Usd": 795.14,
+    "p75Usd": 1295.78,
+    "minUsd": 765.69,
+    "maxUsd": 1531.38,
+    "storedRentUsd": 650,
+    "diffVsStoredPct": 26.9,
+    "exclusions": [
+     {
+      "id": "po-tl-tc-1bedroom-32",
+      "reason": "card shows 'Not available' (room type not rentable at the time seen)"
+     },
+     {
+      "id": "po-tl-ta-1bedroom-32",
+      "reason": "card shows 'Not available' (room type not rentable at the time seen)"
+     },
+     {
+      "id": "po-tl-ta-1bedroom-33",
+      "reason": "card shows 'Not available' (room type not rentable at the time seen)"
+     },
+     {
+      "id": "po-tl-tb-1bedroom-32",
+      "reason": "card shows 'Not available' (room type not rentable at the time seen)"
+     },
+     {
+      "id": "po-tl-tb-1bedroom-36",
+      "reason": "card shows 'Not available' (room type not rentable at the time seen)"
+     },
+     {
+      "id": "po-tl-ta-1bedroom-34",
+      "reason": "card shows 'Not available' (room type not rentable at the time seen)"
+     },
+     {
+      "id": "po-tl-tb-1bedroom-34",
+      "reason": "card shows 'Not available' (room type not rentable at the time seen)"
+     },
+     {
+      "id": "po-thepharak",
+      "reason": "outside the central city (Samut Prakan / Bangna) and shows no 3-5 month rate"
+     },
+     {
+      "id": "po-bangna",
+      "reason": "outside the central city (Samut Prakan / Bangna) and shows no 3-5 month rate"
+     }
+    ],
+    "termStatedN": 7,
+    "offers3to6N": 7
+   }
+  }
+ },
+ "portalsTried": [
+  {
+   "portal": "parkorigin.com",
+   "outcome": "used",
+   "note": "robots.txt (2026-11-29): 'User-Agent: * Allow: / Disallow: /reserve/ Disallow: /thank-you Disallow: /api/ Disallow: /check-availability Disallow: /shortlist'. No terms-of-use page exists (links are /legal/privacy and /legal/cookies; neither mentions automated access)."
+  },
+  {
+   "portal": "nosbaan.com",
+   "outcome": "not used",
+   "note": "robots.txt disallows only format parameters for generic agents and names AI crawlers; no terms page found. Not used because it is a 30-night all-inclusive booking operator (Airbnb Superhost, price per 30 nights), which is mode 1 territory, and its search is a date form."
+  },
+  {
+   "portal": "thailand-property.com",
+   "outcome": "terms forbid automated access",
+   "note": "Terms (https://www.thailand-property.com/terms): 'Not to reproduce, compile, copy, extract, distribute, transmit, sale or resale, amongst other commercial transactions, any content included in our websites.'"
+  },
+  {
+   "portal": "fazwaz.com / renthub.in.th / hipflat.co.th / ddproperty.com",
+   "outcome": "forbidden or blocked (2026-11-26 trial)",
+   "note": "Not retried; see docs/research/2026-11-26-rent-sampling-trial.md"
+  },
+  {
+   "portal": "propertyscout.co.th",
+   "outcome": "not checked",
+   "note": "Aggregator; most listings state no contract length. Not looked at in the time box."
+  }
+ ]
+}

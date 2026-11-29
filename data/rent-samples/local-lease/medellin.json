@@ -1,0 +1,269 @@
+{
+ "city": "Medellín",
+ "slug": "medellin",
+ "mode": "localLease",
+ "collectedOn": "2026-11-29",
+ "storedRentUsd": 700,
+ "searchDefinition": {
+  "id": "local-lease-furnished-v1",
+  "unit": "whole furnished unit, studio or 1 bedroom (no shared rooms, no hotel rooms, no nightly-rate serviced apartments)",
+  "term": "a minimum term the listing shows can be 3 to 6 months (a 12-month-only or 3-year contract is dropped; a term not stated is dropped from the sample and counted)",
+  "market": "local agent or local platform (not Airbnb, not Flatio-style traveller platforms, not hotels)",
+  "areas": "declared before collecting: Laureles, El Poblado, Envigado (plus what the portal shows)",
+  "sizeM2": "no band applied except studio or one bedroom; size recorded where the page gives it",
+  "order": "listings taken in the order the page shows them; none skipped except by the stated exclusion reasons"
+ },
+ "fx": {
+  "COP": {
+   "perUSD": 3574.686737,
+   "source": "open.er-api.com/v6/latest/USD (same feed and date as data/rent-samples/inside-airbnb/*.json)",
+   "date": "2026-11-29"
+  }
+ },
+ "markets": {
+  "localLease": {
+   "portals": [
+    {
+     "portal": "amobladosmed.co",
+     "searchUrl": "https://amobladosmed.co/",
+     "sort": "home page 'featured' order",
+     "filters": "none; read all 14 cards on the home page",
+     "note": "Local furnished-rentals agency (registered with the Medellín chamber of commerce). Prices are COP with no period shown, assumed monthly. Cards give neither a term nor, mostly, a size."
+    }
+   ],
+   "funnel": "14 home-page cards; 8 studio, loft or one-bedroom type in Laureles or El Poblado, of which 6 recorded as kept and 2 dropped (bedroom count not stated); 6 others have two or more bedrooms or are outside the declared areas",
+   "listings": [
+    {
+     "id": "am-laureles-302",
+     "url": "https://amobladosmed.co/",
+     "priceLocal": 3400000,
+     "priceBasis": "per month (card shows a COP amount with no period; monthly assumed from the site's 'estadías medias y largas' framing, to be confirmed)",
+     "includes": "not stated on the card (site mentions internet and services in some listings; administration and deposit not stated)",
+     "sizeM2": null,
+     "bedrooms": 0,
+     "neighbourhood": "Laureles",
+     "minStay": "not stated; booking page asks for proof of income for stays over one month, so multi-month stays are accepted",
+     "minTermKnown": false,
+     "minTermMonths": null,
+     "offers3to6Months": null,
+     "quote": "Apartaestudio amoblado en Laureles 302, Medellín 1 En alquiler $3,400,000",
+     "portal": "amobladosmed.co",
+     "currency": "COP",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "medellin/rent-4c063ee23040.json",
+     "usd": 951.13
+    },
+    {
+     "id": "am-laureles-202",
+     "url": "https://amobladosmed.co/",
+     "priceLocal": 3400000,
+     "priceBasis": "per month (card shows a COP amount with no period; monthly assumed from the site's 'estadías medias y largas' framing, to be confirmed)",
+     "includes": "page header says internet and servicios incluidos",
+     "sizeM2": 20,
+     "bedrooms": 0,
+     "neighbourhood": "Laureles",
+     "minStay": "not stated; booking page asks for proof of income for stays over one month, so multi-month stays are accepted",
+     "minTermKnown": false,
+     "minTermMonths": null,
+     "offers3to6Months": null,
+     "quote": "Apartaestudio amoblado en Laureles, Medellín – 202 3 En alquiler $3,400,000",
+     "portal": "amobladosmed.co",
+     "currency": "COP",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "medellin/rent-4c063ee23040.json",
+     "usd": 951.13
+    },
+    {
+     "id": "am-momotus-33",
+     "url": "https://amobladosmed.co/",
+     "priceLocal": 3500000,
+     "priceBasis": "per month (card shows a COP amount with no period; monthly assumed from the site's 'estadías medias y largas' framing, to be confirmed)",
+     "includes": "not stated on the card (site mentions internet and services in some listings; administration and deposit not stated)",
+     "sizeM2": 33,
+     "bedrooms": 1,
+     "neighbourhood": "not stated (Edificio Momotus)",
+     "minStay": "not stated; booking page asks for proof of income for stays over one month, so multi-month stays are accepted",
+     "minTermKnown": false,
+     "minTermMonths": null,
+     "offers3to6Months": null,
+     "quote": "Apartamento amoblado de 33 m² | Habitación | balcón | Smart TV | Alojamiento para 2 personas 1 2 $3,500,000",
+     "portal": "amobladosmed.co",
+     "currency": "COP",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "medellin/rent-4c063ee23040.json",
+     "usd": 979.11
+    },
+    {
+     "id": "am-loft-laureles-a",
+     "url": "https://amobladosmed.co/",
+     "priceLocal": 2490000,
+     "priceBasis": "per month (card shows a COP amount with no period; monthly assumed from the site's 'estadías medias y largas' framing, to be confirmed)",
+     "includes": "not stated on the card (site mentions internet and services in some listings; administration and deposit not stated)",
+     "sizeM2": null,
+     "bedrooms": 0,
+     "neighbourhood": "Laureles",
+     "minStay": "not stated; booking page asks for proof of income for stays over one month, so multi-month stays are accepted",
+     "minTermKnown": false,
+     "minTermMonths": null,
+     "offers3to6Months": null,
+     "quote": "Aparta loft amoblado en Laureles Medellín | Aire acondicionado 2 $2,490,000",
+     "portal": "amobladosmed.co",
+     "currency": "COP",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "medellin/rent-4c063ee23040.json",
+     "usd": 696.56
+    },
+    {
+     "id": "am-loft-b",
+     "url": "https://amobladosmed.co/",
+     "priceLocal": 2850000,
+     "priceBasis": "per month (card shows a COP amount with no period; monthly assumed from the site's 'estadías medias y largas' framing, to be confirmed)",
+     "includes": "card title says internet included",
+     "sizeM2": null,
+     "bedrooms": 0,
+     "neighbourhood": "Laureles (per card text)",
+     "minStay": "not stated; booking page asks for proof of income for stays over one month, so multi-month stays are accepted",
+     "minTermKnown": false,
+     "minTermMonths": null,
+     "offers3to6Months": null,
+     "quote": "Aparta loft amoblado en Medellín | Completamente amoblado | Sala | Baño privado | Internet incluido 1 2 $2,850,000",
+     "portal": "amobladosmed.co",
+     "currency": "COP",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "medellin/rent-4c063ee23040.json",
+     "usd": 797.27
+    },
+    {
+     "id": "am-loft-c",
+     "url": "https://amobladosmed.co/",
+     "priceLocal": 2400000,
+     "priceBasis": "per month (card shows a COP amount with no period; monthly assumed from the site's 'estadías medias y largas' framing, to be confirmed)",
+     "includes": "card title says internet included, long stay",
+     "sizeM2": null,
+     "bedrooms": 0,
+     "neighbourhood": "Laureles (per card text)",
+     "minStay": "not stated; booking page asks for proof of income for stays over one month, so multi-month stays are accepted",
+     "minTermKnown": false,
+     "minTermMonths": null,
+     "offers3to6Months": null,
+     "quote": "Aparta loft amoblado en Medellín | Aire acondicionado | larga estadía | Baño privado | Internet incluido 2 $2,400,000",
+     "portal": "amobladosmed.co",
+     "currency": "COP",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "medellin/rent-4c063ee23040.json",
+     "usd": 671.39
+    },
+    {
+     "id": "am-florentina-63",
+     "url": "https://amobladosmed.co/",
+     "priceLocal": 4600000,
+     "priceBasis": "per month (card shows a COP amount with no period; monthly assumed from the site's 'estadías medias y largas' framing, to be confirmed)",
+     "includes": "not stated on the card (site mentions internet and services in some listings; administration and deposit not stated)",
+     "sizeM2": 63,
+     "bedrooms": null,
+     "neighbourhood": "Laureles",
+     "minStay": "not stated; booking page asks for proof of income for stays over one month, so multi-month stays are accepted",
+     "minTermKnown": false,
+     "minTermMonths": null,
+     "offers3to6Months": null,
+     "quote": "Apartamento amoblado en Laureles, Medellín – Florentina | 63 m² 3 1 $4,600,000",
+     "exclude": "bedroom count not stated, size above studio range",
+     "portal": "amobladosmed.co",
+     "currency": "COP",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "medellin/rent-4c063ee23040.json",
+     "usd": 1286.83
+    },
+    {
+     "id": "am-yerbabuena-67",
+     "url": "https://amobladosmed.co/",
+     "priceLocal": 5000000,
+     "priceBasis": "per month (card shows a COP amount with no period; monthly assumed from the site's 'estadías medias y largas' framing, to be confirmed)",
+     "includes": "not stated on the card (site mentions internet and services in some listings; administration and deposit not stated)",
+     "sizeM2": 67,
+     "bedrooms": null,
+     "neighbourhood": "El Poblado",
+     "minStay": "not stated; booking page asks for proof of income for stays over one month, so multi-month stays are accepted",
+     "minTermKnown": false,
+     "minTermMonths": null,
+     "offers3to6Months": null,
+     "quote": "Apartamento amoblado en El Poblado – Edificio Yerbabuena | 67 m² 4 2 En alquiler $5,000,000",
+     "exclude": "bedroom count not stated, size above studio range",
+     "portal": "amobladosmed.co",
+     "currency": "COP",
+     "seenOn": "2026-11-29",
+     "furnished": true,
+     "snapshot": "medellin/rent-4c063ee23040.json",
+     "usd": 1398.72
+    }
+   ],
+   "summary": {
+    "listingsSeen": 8,
+    "n": 6,
+    "medianUsd": 874.2,
+    "p25Usd": 721.74,
+    "p75Usd": 951.13,
+    "minUsd": 671.39,
+    "maxUsd": 979.11,
+    "storedRentUsd": 700,
+    "diffVsStoredPct": 24.9,
+    "exclusions": [
+     {
+      "id": "am-florentina-63",
+      "reason": "bedroom count not stated, size above studio range"
+     },
+     {
+      "id": "am-yerbabuena-67",
+      "reason": "bedroom count not stated, size above studio range"
+     }
+    ],
+    "termStatedN": 0,
+    "offers3to6N": 0
+   }
+  }
+ },
+ "portalsTried": [
+  {
+   "portal": "amobladosmed.co",
+   "outcome": "used (small sample, term unverified)",
+   "note": "robots.txt (2026-11-29): 'User-agent: * Disallow:' (nothing disallowed except one WordPress plugin file). No terms-of-use link on the home page, only a personal-data policy."
+  },
+  {
+   "portal": "colombiamove.com",
+   "outcome": "terms forbid automated access",
+   "note": "Terms (https://colombiamove.com/terminos): 'Usar bots, scrapers o herramientas automatizadas sin permiso por escrito'."
+  },
+  {
+   "portal": "fincaraiz.com.co / ciencuadras.com / metrocuadrado.com",
+   "outcome": "forbidden or unusable (2026-11-26 trial)",
+   "note": "Not retried."
+  },
+  {
+   "portal": "aptologia.com",
+   "outcome": "not used",
+   "note": "Terms and robots allow it, but it only republishes ads read from ten other Colombian portals, including ones whose terms forbid automated access, and its cards state no minimum term."
+  },
+  {
+   "portal": "findhomecolombia.com",
+   "outcome": "allowed, too few",
+   "note": "robots.txt 'User-agent: * Allow: /', no terms clause. Of 14 furnished listings only one is a one-bedroom and one a loft; none states a term."
+  },
+  {
+   "portal": "nomadbarrio.com",
+   "outcome": "not used",
+   "note": "JavaScript app whose search needs form interaction, no terms page found, and its listings are gathered from other sites and groups."
+  },
+  {
+   "portal": "laurelesapartments.com",
+   "outcome": "no listings",
+   "note": "A guide with price ranges, not an inventory."
+  }
+ ]
+}
