@@ -352,8 +352,8 @@
   },
   {
    "portal": "dumamex.com (Duma Immobilien)",
-   "outcome": "allowed but no usable listings",
-   "note": "Specialist in 3 and 6 month furnished stays, but its inventory page shows two furnished rentals, both with two or more bedrooms (26,000 and 60,000 MXN), no studios or one-bedrooms. Terms page has no text beyond a heading. Squarespace robots.txt names AI crawlers; ours is not one of them."
+   "outcome": "should not have been fetched; no listings used",
+   "note": "Specialist in 3 and 6 month furnished stays, but its inventory page shows two furnished rentals, both with two or more bedrooms (26,000 and 60,000 MXN), no studios or one-bedrooms. Terms page has no text beyond a heading. Its robots.txt bans AI crawlers by name, so it should not have been fetched; do not fetch again."
   },
   {
    "portal": "pincali.com",

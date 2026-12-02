@@ -1,5 +1,6 @@
 # Local lease (mode 2), batch 1: Lisbon, Medellín, Chiang Mai, Mexico City, Bangkok
 
+**Status, 2026-12-02: stopped.** Automated collection of local-lease prices is not being continued; no city here produced a usable sample, and none of these figures feed the site. One source below, dumamex.com, should not have been fetched: its robots.txt bans AI crawlers by name, and a generic user agent does not change who is asking. It contributed no listings. Do not fetch it again.
 Run 2026-11-29. Nothing on the site changed; `data/travel-data.json` and `src/` are untouched. Mode 2 is a furnished studio or one-bedroom, whole unit, rentable for 3 to 6 months, advertised by a local agent or on a local platform, in a central or commonly lived-in area (definition decided 2026-11-29 in `docs/research/2026-11-26-data-methodology-plan.md`). Data is in `data/rent-samples/local-lease/<slug>.json`; every listing has a snapshot record in `data/evidence-snapshots/<slug>/` holding its quote, and the raw pages are archived by hash in `~/monsoon-evidence-archive`. Summaries come from `scripts/summarize_rent_samples.py`, which now also reads the `local-lease` folder. Coverage states are in `data/rent-coverage.json`.
 
 ## Short answer

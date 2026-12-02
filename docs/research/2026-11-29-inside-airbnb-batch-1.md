@@ -100,7 +100,7 @@ The full per-city state, with the 77 uncovered cities marked `no-source` and the
 | Mexico City | 7,745 / 30,468 | 1,500 MXN | 1,154 to 1,941 | $76.42 | $1,764 / $2,293 / $2,967 | $850 | 13 listings, too few (under 20) |
 | Bangkok | 7,977 / 30,922 | 1,479 THB | 1,050 to 2,018 | $43.56 | $928 / $1,307 / $1,783 | $650 | 1698, $32.43, $973 |
 
-**Read this first.** The "x 30" figure is the nightly price times 30. It is before Airbnb's monthly discount, cleaning fee and service fee, so it is not a true month-long price. Whether the dataset's price already reflects any monthly discount is not stated in the dictionary. The hand check in `docs/research/2026-11-29-airbnb-spot-check.md` is meant to calibrate this: it asks Garrett for the real 30-night total for six listings per city.
+**Read this first.** The "x 30" figure is the nightly price times 30. It is before Airbnb's monthly discount, cleaning fee and service fee, so it is not a true month-long price. Whether the dataset's price already reflects any monthly discount is not stated in the dictionary. The planned hand check was dropped on 2026-12-02: a 30-night Airbnb search returns the discounted monthly price directly (Lisbon studio and one-bedroom median about $1,700 for February 2027, against $4,236 here), so month-long prices will come from 30-night searches, not from this nightly figure.
 
 ## Against stored rent and the Flatio trial
 
