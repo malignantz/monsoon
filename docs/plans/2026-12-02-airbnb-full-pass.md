@@ -80,8 +80,10 @@ The price taken is the line "Price after discount", before taxes. Taxes are left
 
 Not yet tested: a run of more than a few searches from the box, the 12-listing minimum in small cities, and whether cleaning fees sit inside the monthly price.
 
-## Decisions for Garrett
+## Decisions (Garrett, 2026-12-02)
 
-1. Four stay months per pass (968 searches), or one month (242) for the first pass?
-2. When this figure goes live, does it replace today's rent number, or sit beside it with the old one labelled "local estimate"?
-3. A city without enough listings: show "not enough data", or hide the city from rent sorting?
+1. The first pass uses one stay month: 1 February to 3 March 2027 (242 searches). Four months comes later.
+2. When the figure goes live it replaces today's rent number.
+3. Open: what to show for a city without enough listings. Garrett may want other data there; to be discussed. Until decided, nothing publishes.
+
+The first pass is `2026-12-feb` in `data/airbnb-search.json`, run with `node scripts/rent/airbnb_pass.mjs 2026-12-feb <page>`.
