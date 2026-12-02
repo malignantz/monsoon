@@ -1,0 +1,87 @@
+# Month-long Airbnb price: one pass over every city
+
+Written 2026-12-02 for Garrett to approve. Nothing here has been built or run beyond the small tests listed under "What was tested". No site number has changed.
+
+## Goal
+
+One rent figure per city that means the same thing in all 121 cities: what a month in an entire studio or one-bedroom costs on Airbnb. Every city is measured the same way, in the same week, for the same stay dates. A city is never filled in from another source.
+
+## The rule that protects comparability
+
+- One method for the whole column. If a city cannot be measured, it shows "not enough data", not a number from somewhere else.
+- All cities are collected in one pass (a few nights), and the site switches all of them at once.
+- The same stay dates are used for every city in a pass.
+- The pass is repeated as a whole. Airbnb prices are seasonal, so refreshing a few cities a day would compare one city's July with another's January.
+
+## What is searched
+
+For each city and each stay month:
+
+- entire place, one adult, 30 nights starting on the 1st
+- Airbnb's entire-place filter and "at least one bedroom" filter switched on
+- prices shown in US dollars
+- the first two result pages (about 36 listings)
+
+Stay months per pass: February, May, August and November of the coming year. Four months gives a yearly figure and a real seasonal curve, which replaces the hand-set one.
+
+Size of one pass: 121 cities x 4 months x 2 pages = 968 searches.
+
+## What is kept from each result
+
+A listing counts when all of these hold:
+
+1. It lies within 15 km of the city's stored centre point. Each result carries coordinates, so this is checked on every listing.
+2. Its description line says "1 bedroom", or gives beds with no bedroom count (that is how Airbnb shows a studio).
+3. It has a monthly price breakdown.
+
+Dropped: two or more bedrooms, and "N apartments available" blocks, whose size is unknown.
+
+The price taken is the line "Price after discount", before taxes. Taxes are left out because Airbnb shows them in some views and not others; on the one listing compared both ways, the two views matched to the cent once the tax line was removed.
+
+## The city figure
+
+- Per month: the median of the kept listings. At least 12 kept listings are required; if fewer, two more pages are fetched once. Still fewer: that month is "not enough data".
+- Yearly figure: the mean of the four monthly medians. A city needs all four months to get one.
+- Also stored: the count, the 25th and 75th percentile, the search link and the collection date, so the site can show "based on N listings, checked on date".
+
+## Guard against wrong places
+
+"Málaga, Spain" returned listings from all over Spain with no error; "Malaga, Andalusia, Spain" returned Málaga. So:
+
+- each city gets a fixed search name stored in the repo, reviewed once
+- if fewer than half of a page's listings fall within 15 km, the search is marked wrong, the name is corrected by hand and the city is rerun
+- a first dry run fetches one page per city for one month (121 searches) only to settle the names
+
+## How it runs
+
+- A plain script on the box drives the open-source Airbnb search server (MIT licence) with a seven-line change that adds the entire-place and bedroom filters. The change is in `scripts/rent/openbnb-filters.patch`. No Claude session is involved.
+- The robots.txt check has to be switched off for search pages; Garrett approved that for this hobby use on 2026-11-30.
+- Pace: one search every 20 seconds, one stay month per night. A pass takes four nights of about 80 minutes each.
+- On any refusal or challenge page the script stops for the night and sends one notice. It does not retry.
+- Fallback: the hosted OpenBnB service returns the same listings and prices at 2 cents a search (a full pass is about $19). It is reachable only through a Claude session so far.
+
+## Where the data lives
+
+- Raw search results: outside the repo, in `~/monsoon-evidence-archive/airbnb-monthly/<pass date>/`. They are not published.
+- In the repo: one small summary per city and pass (count, median, percentiles, search name, link, date), appended and never overwritten, so every published number can be traced to a dated observation.
+- The published figure is computed from the newest complete pass.
+
+## Cadence
+
+- Airbnb pass: twice a year, in January and July, each covering the four stay months above.
+- Everything else (air quality, safety, other cost lines) can roll: a few cities each day, so each is rechecked once a year. Those do not swing by season, so rolling does not hurt comparison. That schedule is a separate note.
+- A change of more than 15% from the previous pass is listed for Garrett in the pass summary before it publishes.
+
+## What was tested
+
+- Self-hosted, 2026-11-30: Lisbon, two pages and one listing page. Worked.
+- Hosted, 2026-12-02: Lisbon, Sarandë and Málaga for 1 February to 3 March 2027. Medians about $1,745, $648 and $1,851 a month (Málaga from one page after the name fix).
+- Self-hosted with the filter change, 2026-12-02: Lisbon and Málaga, one page each. The filters reached Airbnb and no rooms or hostel beds came back. The bedroom filter is a minimum, so two and three bedroom places still appear and are removed by rule 2.
+
+Not yet tested: a run of more than a few searches from the box, the 12-listing minimum in small cities, and whether cleaning fees sit inside the monthly price.
+
+## Decisions for Garrett
+
+1. Four stay months per pass (968 searches), or one month (242) for the first pass?
+2. When this figure goes live, does it replace today's rent number, or sit beside it with the old one labelled "local estimate"?
+3. A city without enough listings: show "not enough data", or hide the city from rent sorting?

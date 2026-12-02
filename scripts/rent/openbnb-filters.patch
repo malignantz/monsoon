@@ -1,0 +1,32 @@
+diff --git a/index.ts b/index.ts
+index 9827ebb..4a4f7b9 100644
+--- a/index.ts
++++ b/index.ts
+@@ -83,6 +83,8 @@ const AIRBNB_SEARCH_TOOL: Tool = {
+         type: "string",
+         description: "Base64-encoded string used for Pagination"
+       },
++      roomTypes: { type: "array", items: { type: "string" }, description: "Airbnb room_types[] values, e.g. 'Entire home/apt'" },
++      minBedrooms: { type: "number", description: "Minimum bedrooms" },
+       propertyType: {
+         type: "string",
+         enum: ["entire_home", "private_room", "shared_room", "hotel_room"],
+@@ -413,6 +415,8 @@ async function handleAirbnbSearch(params: any) {
+     maxPrice,
+     cursor,
+     propertyType,
++    roomTypes,
++    minBedrooms,
+     ignoreRobotsText = false,
+   } = params;
+ 
+@@ -463,6 +467,9 @@ async function handleAirbnbSearch(params: any) {
+   if (minPrice != null) searchUrl.searchParams.append("price_min", minPrice.toString());
+   if (maxPrice != null) searchUrl.searchParams.append("price_max", maxPrice.toString());
+   
++  if (Array.isArray(roomTypes)) for (const rt of roomTypes) searchUrl.searchParams.append("room_types[]", rt);
++  if (minBedrooms != null) searchUrl.searchParams.append("min_bedrooms", minBedrooms.toString());
++  searchUrl.searchParams.set("currency", "USD");
+   // Add property type filter
+   if (propertyType && PROPERTY_TYPE_IDS[propertyType]) {
+     searchUrl.searchParams.append("l2_property_type_ids[]", PROPERTY_TYPE_IDS[propertyType]);
