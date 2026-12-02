@@ -37,7 +37,7 @@ for (const [slug, city] of Object.entries(cfg.cities)) {
   if (only && !only.includes(slug)) continue;
   const file = path.join(out, `${slug}-p${page}.json`);
   if (fs.existsSync(file)) continue;
-  const args = { location: city.search, checkin: pass.checkin, checkout: pass.checkout, adults: 1, roomTypes: ['Entire home/apt'], minBedrooms: 1 };
+  const args = { ...(city.bounds ? { bounds: city.bounds } : {}), location: city.search, checkin: pass.checkin, checkout: pass.checkout, adults: 1, roomTypes: ['Entire home/apt'], minBedrooms: 1 };
   if (page > 1) {
     const prev = path.join(out, `${slug}-p1.json`);
     if (!fs.existsSync(prev)) continue;
