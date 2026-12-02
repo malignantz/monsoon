@@ -55,7 +55,7 @@ The price taken is the line "Price after discount", before taxes. Taxes are left
 ## How it runs
 
 - A plain script on the box drives the open-source Airbnb search server (MIT licence) with a seven-line change that adds the entire-place and bedroom filters. The change is in `scripts/rent/openbnb-filters.patch`. No Claude session is involved.
-- The robots.txt check has to be switched off for search pages; Garrett approved that for this hobby use on 2026-11-30.
+- The robots.txt check has to be switched off for search pages; Garrett approved that for this hobby use.
 - Pace: one search every 20 seconds, one stay month per night. A pass takes four nights of about 80 minutes each.
 - On any refusal or challenge page the script stops for the night and sends one notice. It does not retry.
 - Fallback: the hosted OpenBnB service returns the same listings and prices at 2 cents a search (a full pass is about $19). It is reachable only through a Claude session so far.
@@ -74,7 +74,7 @@ The price taken is the line "Price after discount", before taxes. Taxes are left
 
 ## What was tested
 
-- Self-hosted, 2026-11-30: Lisbon, two pages and one listing page. Worked.
+- Self-hosted, first trial: Lisbon, two pages and one listing page. Worked.
 - Hosted, 2026-12-02: Lisbon, Sarandë and Málaga for 1 February to 3 March 2027. Medians about $1,745, $648 and $1,851 a month (Málaga from one page after the name fix).
 - Self-hosted with the filter change, 2026-12-02: Lisbon and Málaga, one page each. The filters reached Airbnb and no rooms or hostel beds came back. The bedroom filter is a minimum, so two and three bedroom places still appear and are removed by rule 2.
 
