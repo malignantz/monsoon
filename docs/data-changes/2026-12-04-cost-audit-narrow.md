@@ -23,13 +23,10 @@ Fifteen sonnet researchers worked in waves of four; every diff was reviewed befo
 (These are the counts after the follow-up below; the first-pass counts were 14/20/50/23/6, 23/25/38/21/6 and
 7/1/94/5/6 with a "not searched" column.) Counts come from comparing each city file with the pilot head. "Improved" means the line now cites an operator
 page that is linked and snapshotted. "Left as was" is the researcher's finding that no first-party page turned
-up; the lines are unchanged, and confidence was not lowered. These are not all equally well searched: the
-shared web-search allowance ran out partway through the last wave. Because of that, the six cities of the final
-batch (Da Lat, Hoi An, Málaga, Paphos, Sarandë, Valletta) were not searched at all (all three lines), and
-coworking in the other cities of that wave (Belgrade, Cuenca, Helsinki, London, Oslo, Santiago, Utrecht, Berlin,
-Cusco, Ho Chi Minh City, Madrid, Palermo, Sarajevo, Valencia) was checked only from guessed operator URLs.
-Treat "left as was" for those as unaudited, not confirmed. Coworking in general is the weakest line: most
-operators show "contact us", "from" prices or a price on a booking widget; only one coworking figure changed.
+up; the lines are unchanged, and confidence was not lowered. The search allowance ran out during the first pass, so six cities and
+some last-wave coworking lines were not searched then; the follow-up at the end searched them. Coworking is the
+weakest line: most operators show "contact us", "from" prices or a booking widget; only two figures changed.
+The blocked lists below are from the first pass (Kuala Lumpur transit is counted as blocked; three counts differ by one or two after the follow-up).
 
 Blocked, not worked around:
 - Transit (23): Almaty, Amsterdam, Belgrade, Geneva, George Town, Helsinki, Ho Chi Minh City, Kuala Lumpur,
