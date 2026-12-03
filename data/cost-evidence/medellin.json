@@ -1,27 +1,162 @@
 {
-  "city": "Medellín",
-  "anchor": "solo-nomad-midrange",
-  "currency": "USD",
-  "asOf": "2026-06",
-  "provenance": "researched",
-  "components": {
-    "rent":      {"usd": 1375, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 21 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 21, "p25Usd": 1150, "p40Usd": 1375, "medianUsd": 1521, "p75Usd": 1944, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 700, "party": "shared", "source": "midlifenomads.com / colombiamove.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in El Poblado or Laureles; range $500–$1,200"}},
-    "utilities": {"usd": 130, "party": "shared",              "source": "rentremote.com", "asOf": "2026-06", "confidence": "high", "note": "electric + water + internet; $90–$180 range, spring weather keeps A/C moderate"},
-    "groceries": {"usd": 220, "party": "perPerson",           "source": "midlifenomads.com", "asOf": "2026-06", "confidence": "high", "note": "home cooking; groceries $200–$280/month for one"},
-    "diningOut": {"usd": 160, "party": "perPerson",           "source": "two.travel", "asOf": "2026-06", "confidence": "med", "note": "mix of local spots and nomad cafes; set lunches $3–6"},
-    "transit":   {"usd": 35,  "party": "perPerson",           "source": "midlifenomads.com", "asOf": "2026-06", "confidence": "high", "note": "Metro + cable car system ~$35/month"},
-    "coworking": {"usd": 130, "party": "perPersonDiscounted", "source": "rentremote.com", "asOf": "2026-06", "confidence": "high", "note": "hot-desk monthly $90–$180; Poblado has dense coworking scene"},
-    "simData":   {"usd": 12,  "party": "perPerson",           "source": "colombiamove.com", "asOf": "2026-06", "confidence": "high", "note": "Claro/Movistar 30-day plan"},
-    "misc":      {"usd": 120, "party": "perPersonDiscounted", "source": "midlifenomads.com", "asOf": "2026-06", "confidence": "med", "note": "gym (~$25), toiletries, entertainment, nightlife buffer"}
+ "city": "Medellín",
+ "anchor": "solo-nomad-midrange",
+ "currency": "USD",
+ "asOf": "2026-06",
+ "provenance": "researched",
+ "components": {
+  "rent": {
+   "usd": 1375,
+   "party": "shared",
+   "source": "airbnb.com",
+   "asOf": "2026-12",
+   "confidence": "med",
+   "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 21 listings, price before taxes",
+   "pass": {
+    "id": "2026-12-flex",
+    "fetched": "2026-12-03",
+    "stayMonths": [
+     2,
+     3
+    ],
+    "kept": 21,
+    "p25Usd": 1150,
+    "p40Usd": 1375,
+    "medianUsd": 1521,
+    "p75Usd": 1944,
+    "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"
+   },
+   "previous": {
+    "usd": 700,
+    "party": "shared",
+    "source": "midlifenomads.com / colombiamove.com",
+    "asOf": "2026-06",
+    "confidence": "high",
+    "note": "furnished 1BR in El Poblado or Laureles; range $500–$1,200"
+   }
   },
-  "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.02]
+  "utilities": {
+   "usd": 130,
+   "party": "shared",
+   "source": "rentremote.com",
+   "asOf": "2026-06",
+   "confidence": "high",
+   "note": "electric + water + internet; $90–$180 range, spring weather keeps A/C moderate"
   },
-  "evidence": [
-    {"claim": "mid-range nomad budget $1,200–$1,800/month", "quote": "A mid-range lifestyle costs $1,200–$1,800 with popular safe areas, mix of cooking and eating out", "source": "midlifenomads.com", "url": "https://www.midlifenomads.com/p/cost-of-living-in-medellin-colombia", "date": "2026-06", "confidence": "high"},
-    {"claim": "1BR in El Poblado or Laureles $500–$1,200; suburban areas $300–$700", "quote": "For a typical one-bedroom, expect about $500–1,200/month in central neighborhoods like El Poblado or Laureles, while moving 15–30 minutes out (Envigado, Sabaneta, parts of Belén) can drop prices to $300–700/month", "source": "midlifenomads.com", "url": "https://www.midlifenomads.com/p/cost-of-living-in-medellin-colombia", "date": "2026-06", "confidence": "high"},
-    {"claim": "utilities + internet $90–$180/month without A/C", "quote": "Utilities plus internet typically sit at $90–$180/month without A/C, with A/C adding $40–$120/month", "source": "rentremote.com", "url": "https://rentremote.com/travel-guide/medellin/activities/cost-of-living-medellin-what-youll-actually-spend-in-2026", "date": "2026-06", "confidence": "high"},
-    {"claim": "metro + cable car ~$35/month; coworking $90–$180", "quote": "Medellin's metro plus cable car system costs $35/month; Coworking is a predictable $90–$180/month for standard memberships", "source": "midlifenomads.com", "url": "https://www.midlifenomads.com/p/cost-of-living-in-medellin-colombia", "date": "2026-06", "confidence": "high"}
+  "groceries": {
+   "usd": 220,
+   "party": "perPerson",
+   "source": "midlifenomads.com",
+   "asOf": "2026-06",
+   "confidence": "high",
+   "note": "home cooking; groceries $200–$280/month for one"
+  },
+  "diningOut": {
+   "usd": 160,
+   "party": "perPerson",
+   "source": "two.travel",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "mix of local spots and nomad cafes; set lunches $3–6"
+  },
+  "transit": {
+   "usd": 35,
+   "party": "perPerson",
+   "source": "publimetro.co",
+   "asOf": "2026-12",
+   "confidence": "med",
+   "note": "Metro single trip COP 3,820 (2026 fare, frequent Civica profile) / 3440.0834 = $1.11 x ~32 trips/month = ~$35; trip count is our assumption (official fare page is an image, not citable)",
+   "previous": {
+    "usd": 35,
+    "source": "midlifenomads.com",
+    "asOf": "2026-06",
+    "confidence": "high",
+    "note": "Metro + cable car system ~$35/month"
+   }
+  },
+  "coworking": {
+   "usd": 130,
+   "party": "perPersonDiscounted",
+   "source": "rentremote.com",
+   "asOf": "2026-06",
+   "confidence": "high",
+   "note": "hot-desk monthly $90–$180; Poblado has dense coworking scene"
+  },
+  "simData": {
+   "usd": 12,
+   "party": "perPerson",
+   "source": "colombiamove.com",
+   "asOf": "2026-06",
+   "confidence": "high",
+   "note": "Claro/Movistar 30-day plan"
+  },
+  "misc": {
+   "usd": 120,
+   "party": "perPersonDiscounted",
+   "source": "midlifenomads.com",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "gym (~$25), toiletries, entertainment, nightlife buffer"
+  }
+ },
+ "accomSeasonality": {
+  "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
+  "values": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.02
   ]
+ },
+ "evidence": [
+  {
+   "claim": "transit: Metro de Medellin 2026 single-trip fare COP 3,820 (frequent Civica profile), set by Area Metropolitana",
+   "quote": "pasaje del metro subió a 3.820 pesos",
+   "source": "Publimetro",
+   "url": "https://www.publimetro.co/noticias/2026/01/09/asi-quedaron-las-tarifas-de-transporte-publico-en-medellin-pasaje-del-metro-subio-a-3820-pesos/",
+   "date": "2026-12-03",
+   "confidence": "med",
+   "snapshot": "medellin/transit-079a2138eb9b.json"
+  },
+  {
+   "claim": "mid-range nomad budget $1,200–$1,800/month",
+   "quote": "A mid-range lifestyle costs $1,200–$1,800 with popular safe areas, mix of cooking and eating out",
+   "source": "midlifenomads.com",
+   "url": "https://www.midlifenomads.com/p/cost-of-living-in-medellin-colombia",
+   "date": "2026-06",
+   "confidence": "high"
+  },
+  {
+   "claim": "1BR in El Poblado or Laureles $500–$1,200; suburban areas $300–$700",
+   "quote": "For a typical one-bedroom, expect about $500–1,200/month in central neighborhoods like El Poblado or Laureles, while moving 15–30 minutes out (Envigado, Sabaneta, parts of Belén) can drop prices to $300–700/month",
+   "source": "midlifenomads.com",
+   "url": "https://www.midlifenomads.com/p/cost-of-living-in-medellin-colombia",
+   "date": "2026-06",
+   "confidence": "high"
+  },
+  {
+   "claim": "utilities + internet $90–$180/month without A/C",
+   "quote": "Utilities plus internet typically sit at $90–$180/month without A/C, with A/C adding $40–$120/month",
+   "source": "rentremote.com",
+   "url": "https://rentremote.com/travel-guide/medellin/activities/cost-of-living-medellin-what-youll-actually-spend-in-2026",
+   "date": "2026-06",
+   "confidence": "high"
+  },
+  {
+   "claim": "metro + cable car ~$35/month; coworking $90–$180",
+   "quote": "Medellin's metro plus cable car system costs $35/month; Coworking is a predictable $90–$180/month for standard memberships",
+   "source": "midlifenomads.com",
+   "url": "https://www.midlifenomads.com/p/cost-of-living-in-medellin-colombia",
+   "date": "2026-06",
+   "confidence": "high"
+  }
+ ]
 }

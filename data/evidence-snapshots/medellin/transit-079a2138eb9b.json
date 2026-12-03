@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.publimetro.co/noticias/2026/01/09/asi-quedaron-las-tarifas-de-transporte-publico-en-medellin-pasaje-del-metro-subio-a-3820-pesos/",
+ "finalUrl": "https://www.publimetro.co/noticias/2026/01/09/asi-quedaron-las-tarifas-de-transporte-publico-en-medellin-pasaje-del-metro-subio-a-3820-pesos/",
+ "fetchedAt": "2026-12-03T18:49:06Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "079a2138eb9b8fb1dabb1af11da1cc0ba084791d2bff26dc04bf3cee4025f0a2",
+ "bytes": 422183,
+ "city": "medellin",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "pasaje del metro subió a 3.820 pesos",
+   "matchedIn": "visible-text",
+   "excerpt": " ciento – Publimetro Colombia El Área Metropolitana anunció el ajuste técnico final para las tarifas de transporte público en el Valle de Aburrá, definiendo un aumento cercano al 12 %. El Área Metropolitana anunció el ajuste técnico final para las tarifas de transporte público en el Valle de Aburrá, definiendo un aumento cercano al 12 %. Así quedaron las tarifas de transporte público en Medellín: pasaje del metro subió a 3.820 pesos 3 Diciembre 2026 Menú Activar notificaciones header-nav-chain-block.search-text 3 Diciembre 2026 + Facebook Instagram X / Twitter YouTube TikTok Noticias Barranquilla Bogotá Cali Medellin Entretenimiento Cultura Deportes Estilo de Vida Tecnología Nuestros Sitios Brasil Opens in new window Chile Opens in new window Ecuador Opens in new window Estados Unidos Opens in new window El Salvador Opens in"
+  }
+ ]
+}

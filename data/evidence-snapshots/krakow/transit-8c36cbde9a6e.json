@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://ztp.krakow.pl/transport-publiczny/komunikacja-miejska/przewodnik-po-biletach-kmk",
+ "finalUrl": "https://ztp.krakow.pl/kmk/przewodnik-po-biletach-kmk",
+ "fetchedAt": "2026-12-03T18:49:19Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "8c36cbde9a6e7d47f98756a9544c7bcc78ec13f139ec111b68f3ca9f0fddd027",
+ "bytes": 246868,
+ "city": "krakow",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Bilet metropolitalny – sieciowy I 193,00 96,50",
+   "matchedIn": "visible-text",
+   "excerpt": "cinku Wieliczka Bogucice – Wieliczka Rynek Kopalnia (lub odwrotnie) oraz na obszarze obejmującym wszystkie stacje/przystanki kolejowe z nazwą Kraków (z wyłączeniem Kraków Lotnisko (Kraków Airport)). Ważny jest przez 70 minut od walidacji w środkach komunikacji miejskiej lub w pociągach. Kup bilet KMK Cennik i rodzaje Biletów Metropolitalnych Rodzaj biletu Strefa Cena biletu [zł] Normalny Ulgowy 1 Bilet metropolitalny – sieciowy I 193,00 96,50 II 132,00 66,00 III 132,00 66,00 I+II 204,00 102,00 II+III 204,00 102,00 I+II+III 241,00 120,50 1 Z przejazdów ulgowych mogą korzystać tylko osoby do tego uprawnione Na odcinku międzyprzystankowym zlokalizowanym na obszarze dwóch stref biletowych, pasażer może podróżować tylko na podstawie biletów przeznaczonych do korzystania z usług przewozowych w obu tych strefach równocześnie. Informacje o Bi"
+  }
+ ]
+}

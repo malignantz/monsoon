@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://workin.space/pl/polska/krakow/regus-krakow-graffit-house",
+ "finalUrl": "https://workin.space/pl/polska/krakow/regus-krakow-graffit-house",
+ "fetchedAt": "2026-12-03T18:50:58Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "ec57e45a5ef0a8d622fe77deef0291b2dad69627f623f5ebaebc38316c79c421",
+ "bytes": 485570,
+ "city": "krakow",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Biurko w open space /os. 17 zł /godz. /os. 131 zł /dzień /os. 579 zł /miesiąc",
+   "matchedIn": "visible-text",
+   "excerpt": "raków. Biura prywatne, sale konferencyjne i open space. Biuro prywatne od 1638 zł netto za miesiąc i 368 zł netto za dzień. Rozwiązania Firmy Operatorzy 🇵🇱 PL ▼ Znajdziemy Państwu biuro bezpłatnie workin.space › … › Polska › Coworking Kraków › Regus KRAKOW, Graffit House Zobacz 9 zdjęcia Regus KRAKOW, Graffit House Przestrzeń coworkingowa Biuro prywatne 61 zł /godz. 368 zł /dzień 1638 zł /miesiąc Biurko w open space /os. 17 zł /godz. /os. 131 zł /dzień /os. 579 zł /miesiąc /os. Sala konferencyjna 164 zł /godz. 993 zł /dzień Biuro wirtualne Poczta i telefon opcjonalnie 319 zł /miesiąc Najniższe ceny według typu i czasu trwania, bez podatku. Pracuj w tętniącej życiem dzielnicy Grzegórzki Wschód i skorzystaj z zalet tej prestiżowej lokalizacji w Krakowie. Przestrzeń do pracy w doskonale skomunikowanym centrum Graffit House zapewnia niezliczone możliwości nawiązywania "
+  }
+ ]
+}

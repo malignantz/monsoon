@@ -1,27 +1,162 @@
 {
-  "city": "Lisbon",
-  "anchor": "solo-nomad-midrange",
-  "currency": "USD",
-  "asOf": "2026-06",
-  "provenance": "researched",
-  "components": {
-    "rent":      {"usd": 2427, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 33 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 33, "p25Usd": 2227, "p40Usd": 2427, "medianUsd": 2620, "p75Usd": 3462, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1500, "party": "shared", "source": "searchspot.ai / globalcitizensolutions.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Príncipe Real or Mouraria; €1,100–1,400/mo"}},
-    "utilities": {"usd": 155,  "party": "shared",              "source": "wise.com",                                   "asOf": "2026-05", "confidence": "high", "note": "electric + water + internet (~€135/mo)"},
-    "groceries": {"usd": 270,  "party": "perPerson",           "source": "searchspot.ai",                              "asOf": "2026-06", "confidence": "med",  "note": "home cooking; Pingo Doce / Continente"},
-    "diningOut": {"usd": 280,  "party": "perPerson",           "source": "searchspot.ai",                              "asOf": "2026-06", "confidence": "med",  "note": "restaurants and cafes; value eroding"},
-    "transit":   {"usd": 42,   "party": "perPerson",           "source": "wise.com",                                   "asOf": "2026-05", "confidence": "high", "note": "monthly Navegante pass ~€35"},
-    "coworking": {"usd": 215,  "party": "perPersonDiscounted", "source": "searchspot.ai",                              "asOf": "2026-06", "confidence": "med",  "note": "hot-desk monthly €150–250"},
-    "simData":   {"usd": 18,   "party": "perPerson",           "source": "estimated",                                  "asOf": "2026-06", "confidence": "high", "note": "Portuguese SIM ~€15–20/mo"},
-    "misc":      {"usd": 185,  "party": "perPersonDiscounted", "source": "estimated",                                  "asOf": "2026-06", "confidence": "med",  "note": "gym, toiletries, entertainment, buffer"}
+ "city": "Lisbon",
+ "anchor": "solo-nomad-midrange",
+ "currency": "USD",
+ "asOf": "2026-06",
+ "provenance": "researched",
+ "components": {
+  "rent": {
+   "usd": 2427,
+   "party": "shared",
+   "source": "airbnb.com",
+   "asOf": "2026-12",
+   "confidence": "med",
+   "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 33 listings, price before taxes",
+   "pass": {
+    "id": "2026-12-flex",
+    "fetched": "2026-12-03",
+    "stayMonths": [
+     2,
+     3
+    ],
+    "kept": 33,
+    "p25Usd": 2227,
+    "p40Usd": 2427,
+    "medianUsd": 2620,
+    "p75Usd": 3462,
+    "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"
+   },
+   "previous": {
+    "usd": 1500,
+    "party": "shared",
+    "source": "searchspot.ai / globalcitizensolutions.com",
+    "asOf": "2026-06",
+    "confidence": "high",
+    "note": "furnished 1BR in Príncipe Real or Mouraria; €1,100–1,400/mo"
+   }
   },
-  "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [0.92, 0.92, 0.95, 1.0, 1.05, 1.12, 1.2, 1.2, 1.1, 1.02, 0.95, 0.9]
+  "utilities": {
+   "usd": 155,
+   "party": "shared",
+   "source": "wise.com",
+   "asOf": "2026-05",
+   "confidence": "high",
+   "note": "electric + water + internet (~€135/mo)"
   },
-  "evidence": [
-    {"claim": "Lisbon comfortable nomad budget €2,200–3,200/mo", "quote": "For a comfortable lifestyle, budget realistically for €2,200–3,200/month—private room or studio apartment (€900–1,400), food (€400–600), coworking (€150–250), transport (€40)", "source": "searchspot.ai", "url": "https://blog.searchspot.ai/cost-of-living-in-lisbon-for-digital-nomads-is-it-still-worth-it-in-2026/", "date": "2026-06", "confidence": "high"},
-    {"claim": "Lisbon rent ~$1,450 for typical nomad accommodation", "quote": "Monthly rent costs around $1,450 (for typical nomad accommodation)", "source": "searchspot.ai", "url": "https://www.searchspot.ai/blog/lisbon-cost-of-living-for-digital-nomads-in-2026-the-numbers-that-matter-before-you-move", "date": "2026-06", "confidence": "high"},
-    {"claim": "Lisbon no longer cheap; housing costs risen sharply", "quote": "Lisbon is no longer a place you should call cheap, and the value no longer comes from bargain rent. Housing costs have increased significantly due to high demand from digital nomads and tourists", "source": "midlifenomads.com", "url": "https://www.midlifenomads.com/p/cost-of-living-in-lisbon-portugal", "date": "2026-05", "confidence": "high"},
-    {"claim": "Public transport monthly pass ~€35", "quote": "A monthly pass for public transport is typically priced at £35", "source": "wise.com", "url": "https://wise.com/gb/cost-of-living/portugal/lisbon", "date": "2026-05", "confidence": "high"}
+  "groceries": {
+   "usd": 270,
+   "party": "perPerson",
+   "source": "searchspot.ai",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "home cooking; Pingo Doce / Continente"
+  },
+  "diningOut": {
+   "usd": 280,
+   "party": "perPerson",
+   "source": "searchspot.ai",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "restaurants and cafes; value eroding"
+  },
+  "transit": {
+   "usd": 42,
+   "party": "perPerson",
+   "source": "metrolisboa.pt",
+   "asOf": "2026-12",
+   "confidence": "high",
+   "note": "Navegante metropolitano monthly EUR 40 (covers Lisbon, Sintra, Cascais; municipal-only is EUR 30); EUR 40 / 0.9219 = USD 43, within 5% of stored 42 so number kept",
+   "previous": {
+    "usd": 42,
+    "source": "wise.com",
+    "asOf": "2026-05",
+    "confidence": "high",
+    "note": "monthly Navegante pass ~€35"
+   }
+  },
+  "coworking": {
+   "usd": 215,
+   "party": "perPersonDiscounted",
+   "source": "searchspot.ai",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "hot-desk monthly €150–250"
+  },
+  "simData": {
+   "usd": 18,
+   "party": "perPerson",
+   "source": "estimated",
+   "asOf": "2026-06",
+   "confidence": "high",
+   "note": "Portuguese SIM ~€15–20/mo"
+  },
+  "misc": {
+   "usd": 185,
+   "party": "perPersonDiscounted",
+   "source": "estimated",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "gym, toiletries, entertainment, buffer"
+  }
+ },
+ "accomSeasonality": {
+  "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
+  "values": [
+   0.92,
+   0.92,
+   0.95,
+   1.0,
+   1.05,
+   1.12,
+   1.2,
+   1.2,
+   1.1,
+   1.02,
+   0.95,
+   0.9
   ]
+ },
+ "evidence": [
+  {
+   "claim": "transit: Navegante metropolitano monthly pass EUR 40 (municipal EUR 30), Metro Lisboa 2026 tariffs",
+   "quote": "navegante® metropolitano navegante® municipal monthly monthly 40.00 30.00",
+   "source": "Metro de Lisboa tariff table 2026",
+   "url": "https://www.metrolisboa.pt/en/wp-content/uploads/sites/3/2025/12/Tarifas_site_2026_UK-1.pdf",
+   "date": "2026-12-03",
+   "confidence": "high",
+   "snapshot": "lisbon/transit-0090c3aa35c4.json"
+  },
+  {
+   "claim": "Lisbon comfortable nomad budget €2,200–3,200/mo",
+   "quote": "For a comfortable lifestyle, budget realistically for €2,200–3,200/month—private room or studio apartment (€900–1,400), food (€400–600), coworking (€150–250), transport (€40)",
+   "source": "searchspot.ai",
+   "url": "https://blog.searchspot.ai/cost-of-living-in-lisbon-for-digital-nomads-is-it-still-worth-it-in-2026/",
+   "date": "2026-06",
+   "confidence": "high"
+  },
+  {
+   "claim": "Lisbon rent ~$1,450 for typical nomad accommodation",
+   "quote": "Monthly rent costs around $1,450 (for typical nomad accommodation)",
+   "source": "searchspot.ai",
+   "url": "https://www.searchspot.ai/blog/lisbon-cost-of-living-for-digital-nomads-in-2026-the-numbers-that-matter-before-you-move",
+   "date": "2026-06",
+   "confidence": "high"
+  },
+  {
+   "claim": "Lisbon no longer cheap; housing costs risen sharply",
+   "quote": "Lisbon is no longer a place you should call cheap, and the value no longer comes from bargain rent. Housing costs have increased significantly due to high demand from digital nomads and tourists",
+   "source": "midlifenomads.com",
+   "url": "https://www.midlifenomads.com/p/cost-of-living-in-lisbon-portugal",
+   "date": "2026-05",
+   "confidence": "high"
+  },
+  {
+   "claim": "Public transport monthly pass ~€35",
+   "quote": "A monthly pass for public transport is typically priced at £35",
+   "source": "wise.com",
+   "url": "https://wise.com/gb/cost-of-living/portugal/lisbon",
+   "date": "2026-05",
+   "confidence": "high"
+  }
+ ]
 }

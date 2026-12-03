@@ -1,27 +1,178 @@
 {
-  "city": "Tbilisi",
-  "anchor": "solo-nomad-midrange",
-  "currency": "USD",
-  "asOf": "2026-06",
-  "provenance": "researched",
-  "components": {
-    "rent":      {"usd": 1167, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 25 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 25, "p25Usd": 968, "p40Usd": 1167, "medianUsd": 1281, "p75Usd": 1548, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 520, "party": "shared", "source": "nomad-labs.com", "asOf": "2026-02", "confidence": "high", "note": "furnished 1BR in Vera or Vake nomad area"}},
-    "utilities": {"usd": 90,  "party": "shared",              "source": "nomads.com", "asOf": "2026-05", "confidence": "high", "note": "electric + water + internet (~21 USD for fiber)"},
-    "groceries": {"usd": 180, "party": "perPerson",           "source": "enoughmoney.ai", "asOf": "2026-06", "confidence": "med", "note": "home cooking; local markets affordable"},
-    "diningOut": {"usd": 150, "party": "perPerson",           "source": "tbilisi-expat.com", "asOf": "2026-02", "confidence": "med", "note": "mix of local restaurants and cafes"},
-    "transit":   {"usd": 25,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-05", "confidence": "high", "note": "metro + minibus; very cheap"},
-    "coworking": {"usd": 130, "party": "perPersonDiscounted", "source": "redfedoradiary.com / tbilisi-expat.com", "asOf": "2026-06", "confidence": "high", "note": "hot-desk monthly at Terminal or Impact Hub"},
-    "simData":   {"usd": 10,  "party": "perPerson",           "source": "nomad-labs.com", "asOf": "2026-02", "confidence": "high", "note": "Magti or Geocell SIM with generous data"},
-    "misc":      {"usd": 100, "party": "perPersonDiscounted", "source": "tbilisi-expat.com", "asOf": "2026-02", "confidence": "med", "note": "gym, toiletries, entertainment, buffer"}
+ "city": "Tbilisi",
+ "anchor": "solo-nomad-midrange",
+ "currency": "USD",
+ "asOf": "2026-06",
+ "provenance": "researched",
+ "components": {
+  "rent": {
+   "usd": 1167,
+   "party": "shared",
+   "source": "airbnb.com",
+   "asOf": "2026-12",
+   "confidence": "med",
+   "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 25 listings, price before taxes",
+   "pass": {
+    "id": "2026-12-flex",
+    "fetched": "2026-12-03",
+    "stayMonths": [
+     2,
+     3
+    ],
+    "kept": 25,
+    "p25Usd": 968,
+    "p40Usd": 1167,
+    "medianUsd": 1281,
+    "p75Usd": 1548,
+    "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"
+   },
+   "previous": {
+    "usd": 520,
+    "party": "shared",
+    "source": "nomad-labs.com",
+    "asOf": "2026-02",
+    "confidence": "high",
+    "note": "furnished 1BR in Vera or Vake nomad area"
+   }
   },
-  "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Peak tourist months get higher multipliers.",
-    "values": [0.85, 0.85, 0.90, 1.00, 1.10, 1.15, 1.20, 1.20, 1.15, 1.10, 0.90, 0.85]
+  "utilities": {
+   "usd": 90,
+   "party": "shared",
+   "source": "nomads.com",
+   "asOf": "2026-05",
+   "confidence": "high",
+   "note": "electric + water + internet (~21 USD for fiber)"
   },
-  "evidence": [
-    {"claim": "furnished 1BR in Vera/Vake $400–600/mo; overall nomad budget $800–$1,200/mo", "quote": "a furnished one-bedroom apartment in a central neighborhood like Vera or Vake for $400-600, groceries and eating out for $200-350, coworking for $80-150", "source": "nomad-labs.com", "url": "https://nomad-labs.com/2026/02/24/tbilisi-digital-nomads-cost-of-living-coworking/", "date": "2026-02", "confidence": "high"},
-    {"claim": "coworking monthly: Terminal unlimited flex $145 USD, unlimited fixed $185 USD", "quote": "unlimited flex for 145 USD (410 GEL), and unlimited fixed for 185 USD (525 GEL)", "source": "tbilisi-expat.com", "url": "https://tbilisi-expat.com/blog/best-coworking-spaces-tbilisi", "date": "2026-06", "confidence": "high"},
-    {"claim": "utilities ~$85/mo, internet $21/mo", "quote": "Utilities (electricity, water, heating/cooling) average $85/month, and internet runs $21/month for a home connection", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/tbilisi", "date": "2026-05", "confidence": "high"},
-    {"claim": "rents climbing 20-30% since 2023 in popular nomad neighborhoods", "quote": "Tbilisi is getting more expensive, with rents in popular neighborhoods climbing 20-30% since 2023", "source": "nomad-labs.com", "url": "https://nomad-labs.com/2026/02/24/tbilisi-digital-nomads-cost-of-living-coworking/", "date": "2026-02", "confidence": "med"}
+  "groceries": {
+   "usd": 180,
+   "party": "perPerson",
+   "source": "enoughmoney.ai",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "home cooking; local markets affordable"
+  },
+  "diningOut": {
+   "usd": 150,
+   "party": "perPerson",
+   "source": "tbilisi-expat.com",
+   "asOf": "2026-02",
+   "confidence": "med",
+   "note": "mix of local restaurants and cafes"
+  },
+  "transit": {
+   "usd": 25,
+   "party": "perPerson",
+   "source": "ttc.com.ge",
+   "asOf": "2026-12",
+   "confidence": "med",
+   "note": "TTC 1-month unlimited pass 40 GEL / 2.589254 = USD 15, plus ~USD 10/mo assumed for occasional ride-hailing/taxi (our assumption). Page dated 2019 but is the live TTC tariff page; one Jan 2026 decree reportedly lowers some bus fares, unconfirmed.",
+   "previous": {
+    "usd": 25,
+    "source": "nomads.com",
+    "asOf": "2026-05",
+    "confidence": "high",
+    "note": "metro + minibus; very cheap"
+   }
+  },
+  "coworking": {
+   "usd": 130,
+   "party": "perPersonDiscounted",
+   "source": "redfedoradiary.com / tbilisi-expat.com",
+   "asOf": "2026-06",
+   "confidence": "high",
+   "note": "hot-desk monthly at Terminal or Impact Hub"
+  },
+  "simData": {
+   "usd": 10,
+   "party": "perPerson",
+   "source": "cellfie.ge",
+   "asOf": "2026-12",
+   "confidence": "high",
+   "note": "Cellfie (Magti-network) 30-day bundles: All Unlimited Premium 39 GEL / 2.589254 = USD 15; data-only 300 GB / 90 days 50 GEL = ~USD 6/mo. Stored 10 sits between them, so the figure is kept and only the source is improved.",
+   "previous": {
+    "usd": 10,
+    "source": "nomad-labs.com",
+    "asOf": "2026-02",
+    "confidence": "high",
+    "note": "Magti or Geocell SIM with generous data"
+   }
+  },
+  "misc": {
+   "usd": 100,
+   "party": "perPersonDiscounted",
+   "source": "tbilisi-expat.com",
+   "asOf": "2026-02",
+   "confidence": "med",
+   "note": "gym, toiletries, entertainment, buffer"
+  }
+ },
+ "accomSeasonality": {
+  "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Peak tourist months get higher multipliers.",
+  "values": [
+   0.85,
+   0.85,
+   0.9,
+   1.0,
+   1.1,
+   1.15,
+   1.2,
+   1.2,
+   1.15,
+   1.1,
+   0.9,
+   0.85
   ]
+ },
+ "evidence": [
+  {
+   "claim": "transit: official TTC tariff, 1-month unlimited metro/bus/minibus pass 40 GEL",
+   "quote": "40 GEL – 1-month unlimited travel - package purchase is possible only with a subscription card",
+   "source": "Tbilisi Transport Company",
+   "url": "https://ttc.com.ge/en/tariff/10",
+   "date": "2026-12-03",
+   "confidence": "med",
+   "snapshot": "tbilisi/transit-5fb00294a851.json"
+  },
+  {
+   "claim": "simData: All Unlimited Premium tariff 39 GEL / 30 days incl. internet, minutes, SMS",
+   "quote": "Premium 30 days --> 39 ₾ / 30 Days ထ Internet ထ Min. with all networks ထ SMS",
+   "source": "Cellfie (Georgian mobile operator)",
+   "url": "https://cellfie.ge/en/kvelaferi-ulimito",
+   "date": "2026-12-03",
+   "confidence": "high",
+   "snapshot": "tbilisi/simData-1c5d29dd42bd.json"
+  },
+  {
+   "claim": "furnished 1BR in Vera/Vake $400–600/mo; overall nomad budget $800–$1,200/mo",
+   "quote": "a furnished one-bedroom apartment in a central neighborhood like Vera or Vake for $400-600, groceries and eating out for $200-350, coworking for $80-150",
+   "source": "nomad-labs.com",
+   "url": "https://nomad-labs.com/2026/02/24/tbilisi-digital-nomads-cost-of-living-coworking/",
+   "date": "2026-02",
+   "confidence": "high"
+  },
+  {
+   "claim": "coworking monthly: Terminal unlimited flex $145 USD, unlimited fixed $185 USD",
+   "quote": "unlimited flex for 145 USD (410 GEL), and unlimited fixed for 185 USD (525 GEL)",
+   "source": "tbilisi-expat.com",
+   "url": "https://tbilisi-expat.com/blog/best-coworking-spaces-tbilisi",
+   "date": "2026-06",
+   "confidence": "high"
+  },
+  {
+   "claim": "utilities ~$85/mo, internet $21/mo",
+   "quote": "Utilities (electricity, water, heating/cooling) average $85/month, and internet runs $21/month for a home connection",
+   "source": "nomads.com",
+   "url": "https://nomads.com/cost-of-living/in/tbilisi",
+   "date": "2026-05",
+   "confidence": "high"
+  },
+  {
+   "claim": "rents climbing 20-30% since 2023 in popular nomad neighborhoods",
+   "quote": "Tbilisi is getting more expensive, with rents in popular neighborhoods climbing 20-30% since 2023",
+   "source": "nomad-labs.com",
+   "url": "https://nomad-labs.com/2026/02/24/tbilisi-digital-nomads-cost-of-living-coworking/",
+   "date": "2026-02",
+   "confidence": "med"
+  }
+ ]
 }

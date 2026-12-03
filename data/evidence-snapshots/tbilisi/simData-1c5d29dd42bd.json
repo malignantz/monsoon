@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://cellfie.ge/en/kvelaferi-ulimito",
+ "finalUrl": "https://cellfie.ge/en/kvelaferi-ulimito",
+ "fetchedAt": "2026-12-03T18:47:51Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "1c5d29dd42bd0893b7ac81ac2adab24ced9916e4b4edf25f7c58ba8f089d8f23",
+ "bytes": 202207,
+ "city": "tbilisi",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Premium 30 days --> 39 ₾ / 30 Days ထ Internet ထ Min. with all networks ထ SMS",
+   "matchedIn": "visible-text",
+   "excerpt": "he site MyCellfie Gifts are waiting for you! Open For Business For You For Business WOW Days Buy Number Top Up MyCellfie News All Unlimited Unlimited Internet Internet Tariffs Roaming Travel eSIM Mix packages Services eSIM 5G VoLTE Port In Buy Number International Applications Games Sport Contact All Unlimited Unlimited Internet Internet Tariffs Roaming Travel eSIM Top Up Buy Number All Unlimited Premium 30 days 39 ₾ / 30 Days ထ Internet ထ Min. with all networks ထ SMS *200*12# Activation More 14 days 19 ₾ / 14 Days ထ Internet ထ Min. with all networks ထ SMS *200*13# Activation More 7 days 10 ₾ / 7 Days ထ Internet ထ Min. with all networks ထ SMS *316*52# Activation More 1 day 3 ₾ / 1 Days ထ Internet ထ Min. with all networks ထ SMS *316*53# Activation More Premium 12 months 350 ₾ / 360 Days ထ Internet ထ Min. with all networks ထ SMS -30 % On Roaming *200*9# Activati"
+  }
+ ]
+}

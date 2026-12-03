@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.metrolisboa.pt/en/wp-content/uploads/sites/3/2025/12/Tarifas_site_2026_UK-1.pdf",
+ "finalUrl": "https://www.metrolisboa.pt/en/wp-content/uploads/sites/3/2025/12/Tarifas_site_2026_UK-1.pdf",
+ "fetchedAt": "2026-12-03T18:44:27Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "application/pdf",
+ "sha256": "0090c3aa35c4368bd9e9abe6974e398e820d3f77edcaef7bf7328db058c8af32",
+ "bytes": 1513392,
+ "city": "lisbon",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "navegante® metropolitano navegante® municipal monthly monthly 40.00 30.00",
+   "matchedIn": "visible-text",
+   "excerpt": "for 24 hours after the first validation. Zapping The following amounts may be stored in the navegante occasional or customized cards: 3€, 5€, 10€, 15€, 20€, 25€, 30€, 35€ and 40€. Metro journey 1.72 Bank card (EMV) Metro journey 1.92 Valid across the entire network Take out the card you want to use and validate the same card at the entrance and exit of the access gates. Passes validity navegante® navegante® metropolitano navegante® municipal monthly monthly 40.00 30.00 30.00 22.50 20.00 15.00 navegante® metropolitano +65 senior/ret./pens. navegante® família metropolitano navegante® família municipal monthly monthly monthly 20.00 80.00 60.00 15.00 10.00 Others urbano senior/ret./pens. Carris/Metro/estacionamento Metro/Parque Alvalade XXI 3 30 days 30 days 30 days 15.00 55.00 46.50 Lisboa, Amadora or Odivelas Lisboa, Amadora or Odivelas 3 normal Circula PT Tier B"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.capetown.gov.za/Family%20and%20home/Residential-utility-services/Residential-electricity-services/the-cost-of-electricity",
+ "finalUrl": "https://www.capetown.gov.za/family-and-home/residential-utility-services/residential-electricity-services/the-cost-of-electricity/",
+ "fetchedAt": "2026-12-03T18:48:12Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "a108edb0c0ee0acc21d403d2c6bb40fca1a963923ad544ecc639d0f0a378db24",
+ "bytes": 65447,
+ "city": "cape-town",
+ "component": "utilities",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Up to 600kWh 359.82 c/kWh 413.79 c/kWh",
+   "matchedIn": "visible-text",
+   "excerpt": " and Wires Charge of R65.02 per month (excl. VAT) or R74.77 (incl. VAT) applies. This charge is recovered through the Vending System as a daily amount based on the number of days since your previous electricity purchase. Rate excluding VAT Rate including VAT Daily charge recovered through prepaid purchases R2.14 per day R2.46 per day Energy Charge Monthly use Rate excluding VAT Rate including VAT Up to 600kWh 359.82 c/kWh 413.79 c/kWh Above 600kWh 429.48 c/kWh 493.90 c/kWh Example of average monthly account billing on the Domestic tariff Units received (kWh) 2025/26 2026/27 % increase 250 R1 046.24 R1 109.25 6,02% 450 R1 828.12 R1 936.83 5,95% 600 R2 414.53 R2 557.51 5,92% 800 R3 344.03 R3 545.31 6,02% 1 000 R4 273.53 R4 533.11 6,07% 1 500 R6 597.28 R7 002.61 6,14% Home User tariff The Home User tariff is the standard resident"
+  }
+ ]
+}

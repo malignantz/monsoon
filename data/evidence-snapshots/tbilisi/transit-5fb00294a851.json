@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://ttc.com.ge/en/tariff/10",
+ "finalUrl": "https://ttc.com.ge/en/tariff/10",
+ "fetchedAt": "2026-12-03T18:46:21Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "5fb00294a851448642e2a264863980cc2102e955f446244f256cab6f45160d0e",
+ "bytes": 25241,
+ "city": "tbilisi",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "40 GEL – 1-month unlimited travel - package purchase is possible only with a subscription card",
+   "matchedIn": "visible-text",
+   "excerpt": "ption fare for municipal transport (metro, bus, minibus, Bagebi-University ropeway): 1 GEL - 90 minutes unlimited free travel - payment is possible with \" Metromoney\" card, as well as with different bank cards*. 3 GEL – 1-day unlimited travel - package purchase is possible only with a subscription card. 20 GEL - 1-week unlimited travel - package purchase is possible only with a subscription card. 40 GEL – 1-month unlimited travel - package purchase is possible only with a subscription card. 100 GEL – 3-months unlimited travel - package purchase is possible only with a subscription card. 150 GEL – 6-months unlimited travel - package purchase is possible only with a subscription card. 250 GEL – 1-year unlimited travel - package purchase is possible only with a subscription card. In municipal transport (metro, bus, Bagebi-University ropeway ) there are also preferential and free fares"
+  }
+ ]
+}

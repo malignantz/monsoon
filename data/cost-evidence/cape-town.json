@@ -1,27 +1,194 @@
 {
-  "city": "Cape Town",
-  "anchor": "solo-nomad-midrange",
-  "currency": "USD",
-  "asOf": "2026-06",
-  "provenance": "researched",
-  "components": {
-    "rent":      {"usd": 2298, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 28 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 28, "p25Usd": 1961, "p40Usd": 2298, "medianUsd": 2478, "p75Usd": 3483, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 750, "party": "shared", "source": "property24.com Green Point Jun 2026 / worldcostofliving.com", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR in Green Point/Sea Point nomad area; R17,000/mo (~$935) or R13,000 ($715); midpoint; peak Jan-Mar higher"}},
-    "utilities": {"usd": 110, "party": "shared",              "source": "worldcostofliving.com Cape Town 2026", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; load-shedding sometimes requires generator/inverter costs"},
-    "groceries": {"usd": 180, "party": "perPerson",           "source": "coworkingsafari.com Cape Town nomad guide 2026", "asOf": "2026-06", "confidence": "med", "note": "Woolworths/Pick n Pay/Checkers; Cape Town food scene excellent; $180-250/mo range"},
-    "diningOut": {"usd": 200, "party": "perPerson",           "source": "thefabryk.com Cape Town digital nomad", "asOf": "2026-06", "confidence": "med", "note": "cheap restaurants and groceries but top food scene; $8-15 sit-down lunch; cafes $3-5"},
-    "transit":   {"usd": 80,  "party": "perPerson",           "source": "casabasilico.com South Africa nomad 2026", "asOf": "2026-06", "confidence": "med", "note": "Uber + MyCiTi bus; Cape Town requires transport; $60-100/mo realistic"},
-    "coworking": {"usd": 120, "party": "perPersonDiscounted", "source": "capetownoffice.com / ideascartel.com 2026", "asOf": "2026-06", "confidence": "high", "note": "Ideas Cartel R2,000/mo (~$110); Cape Town Office dedicated desk R4,500 ex VAT; hot desk ~R1,090"},
-    "simData":   {"usd": 15,  "party": "perPerson",           "source": "stampednomad.com South Africa nomad 2026", "asOf": "2026-06", "confidence": "high", "note": "Vodacom/MTN/Telkom; data bundles 15GB+ ~R200-250/mo ($11-14)"},
-    "misc":      {"usd": 150, "party": "perPersonDiscounted", "source": "coworkingsafari.com Cape Town nomad guide 2026", "asOf": "2026-06", "confidence": "med", "note": "hiking (free), beaches, vineyards, gym, entertainment, personal care, buffer"}
+ "city": "Cape Town",
+ "anchor": "solo-nomad-midrange",
+ "currency": "USD",
+ "asOf": "2026-06",
+ "provenance": "researched",
+ "components": {
+  "rent": {
+   "usd": 2298,
+   "party": "shared",
+   "source": "airbnb.com",
+   "asOf": "2026-12",
+   "confidence": "med",
+   "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 28 listings, price before taxes",
+   "pass": {
+    "id": "2026-12-flex",
+    "fetched": "2026-12-03",
+    "stayMonths": [
+     2,
+     3
+    ],
+    "kept": 28,
+    "p25Usd": 1961,
+    "p40Usd": 2298,
+    "medianUsd": 2478,
+    "p75Usd": 3483,
+    "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"
+   },
+   "previous": {
+    "usd": 750,
+    "party": "shared",
+    "source": "property24.com Green Point Jun 2026 / worldcostofliving.com",
+    "asOf": "2026-06",
+    "confidence": "med",
+    "note": "furnished 1BR in Green Point/Sea Point nomad area; R17,000/mo (~$935) or R13,000 ($715); midpoint; peak Jan-Mar higher"
+   }
   },
-  "accomSeasonality": {
-    "_doc": "12 monthly multipliers applied to RENT ONLY (Jan..Dec). 1.0 = base. Raise for peak tourist/weather months, lower for off-peak.",
-    "values": [1.35, 1.35, 1.2, 1.0, 0.85, 0.75, 0.75, 0.8, 0.9, 1.0, 1.1, 1.3]
+  "utilities": {
+   "usd": 140,
+   "party": "shared",
+   "source": "capetown.gov.za",
+   "asOf": "2026-12",
+   "confidence": "med",
+   "note": "electricity ~300 kWh x R4.1379 (Domestic tariff incl VAT) + R74.77 services charge + R2.46/day x 30 = R1,390 / 17.3701 = $80; plus fibre ~R767/mo (Octotel 55 Mbps via Afrihost, read not snapshotted) = $44; plus water ~R300 = $17 (our estimate). Total $141 ~ 140. kWh and water are assumptions",
+   "previous": {
+    "usd": 110,
+    "source": "worldcostofliving.com Cape Town 2026",
+    "asOf": "2026-06",
+    "confidence": "med",
+    "note": "electric + water + internet; load-shedding sometimes requires generator/inverter costs"
+   }
   },
-  "evidence": [
-    {"claim": "Cape Town Green Point furnished 1BR R17,000/mo (~$935); shared room from R13,000 ($715)", "quote": "A 1-bedroom fully furnished apartment in Green Point is available for R17,000 per month. A fully furnished room in a shared apartment in Green Point is available from January 1 to July 1, 2026, for R13,000 per month", "source": "property24.com / roomies.co.za", "url": "https://www.property24.com/apartments-to-rent/green-point/cape-town/western-cape/11017", "date": "2026-06", "confidence": "med"},
-    {"claim": "Cape Town nomad plan ~$1,332/month; single person costs $2,092", "quote": "A digital nomad should plan for approximately $1,332/month in Cape Town, covering coworking, accommodation, food, and local transport. A single person costs $2,092 per month", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/cape-town", "date": "2026-06", "confidence": "med"},
-    {"claim": "Ideas Cartel coworking R2,000/month; Cape Town Office dedicated desk R4,500 ex VAT; entry R1,090/mo", "quote": "Ideas Cartel offers monthly coworking memberships at R2,000/month (ex. VAT). Cape Town Office offers a Dedicated Desk plan at R4,500 ex VAT. you can expect to pay around R1,090 per month for entry-level access", "source": "ideascartel.com / capetownoffice.com", "url": "https://www.ideascartel.com/coworking-in-south-africa/inner-city-coworking", "date": "2026-06", "confidence": "high"},
-    {"claim": "Green Point and Sea Point best for nomads; fast WiFi, safety, cafes nearby", "quote": "Green Point and Sea Point are the top choices for digital nomads, offering fast Wi-Fi, safety, and easy access to cafés and coworking spaces", "source": "coworkingsafari.com", "url": "https://www.coworkingsafari.com/blog/digital-nomad-guides/cape-town-digital-nomad-guide-1", "date": "2026-06", "confidence": "high"}
+  "groceries": {
+   "usd": 180,
+   "party": "perPerson",
+   "source": "coworkingsafari.com Cape Town nomad guide 2026",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "Woolworths/Pick n Pay/Checkers; Cape Town food scene excellent; $180-250/mo range"
+  },
+  "diningOut": {
+   "usd": 200,
+   "party": "perPerson",
+   "source": "thefabryk.com Cape Town digital nomad",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "cheap restaurants and groceries but top food scene; $8-15 sit-down lunch; cafes $3-5"
+  },
+  "transit": {
+   "usd": 80,
+   "party": "perPerson",
+   "source": "myciti.org.za",
+   "asOf": "2026-12",
+   "confidence": "med",
+   "note": "MyCiTi monthly pass R1500 (from 1 July 2026) / 17.3701 = $86 for unlimited bus; old $80 for MyCiTi + some Uber is plausible, kept; Uber share is assumption",
+   "previous": {
+    "usd": 80,
+    "source": "casabasilico.com South Africa nomad 2026",
+    "asOf": "2026-06",
+    "confidence": "med",
+    "note": "Uber + MyCiTi bus; Cape Town requires transport; $60-100/mo realistic"
+   }
+  },
+  "coworking": {
+   "usd": 132,
+   "party": "perPersonDiscounted",
+   "source": "ideascartel.com",
+   "asOf": "2026-12",
+   "confidence": "high",
+   "note": "Ideas Cartel monthly coworking membership R2000 ex VAT x 1.15 VAT = R2,300 / 17.3701 = $132",
+   "previous": {
+    "usd": 120,
+    "source": "capetownoffice.com / ideascartel.com 2026",
+    "asOf": "2026-06",
+    "confidence": "high",
+    "note": "Ideas Cartel R2,000/mo (~$110); Cape Town Office dedicated desk R4,500 ex VAT; hot desk ~R1,090"
+   }
+  },
+  "simData": {
+   "usd": 15,
+   "party": "perPerson",
+   "source": "stampednomad.com South Africa nomad 2026",
+   "asOf": "2026-06",
+   "confidence": "high",
+   "note": "Vodacom/MTN/Telkom; data bundles 15GB+ ~R200-250/mo ($11-14)"
+  },
+  "misc": {
+   "usd": 150,
+   "party": "perPersonDiscounted",
+   "source": "coworkingsafari.com Cape Town nomad guide 2026",
+   "asOf": "2026-06",
+   "confidence": "med",
+   "note": "hiking (free), beaches, vineyards, gym, entertainment, personal care, buffer"
+  }
+ },
+ "accomSeasonality": {
+  "_doc": "12 monthly multipliers applied to RENT ONLY (Jan..Dec). 1.0 = base. Raise for peak tourist/weather months, lower for off-peak.",
+  "values": [
+   1.35,
+   1.35,
+   1.2,
+   1.0,
+   0.85,
+   0.75,
+   0.75,
+   0.8,
+   0.9,
+   1.0,
+   1.1,
+   1.3
   ]
+ },
+ "evidence": [
+  {
+   "claim": "utilities: City of Cape Town 2026/27 Domestic tariff up to 600 kWh R3.5982/kWh excl VAT, R4.1379 incl VAT",
+   "quote": "Up to 600kWh 359.82 c/kWh 413.79 c/kWh",
+   "source": "City of Cape Town",
+   "url": "https://www.capetown.gov.za/Family%20and%20home/Residential-utility-services/Residential-electricity-services/the-cost-of-electricity",
+   "date": "2026-12-03",
+   "confidence": "high",
+   "snapshot": "cape-town/utilities-a108edb0c0ee.json"
+  },
+  {
+   "claim": "coworking: Ideas Cartel monthly coworking membership R2000 ex VAT",
+   "quote": "Balance flexibility and focus with a monthly coworking pass. R2000/ month (ex. VAT)",
+   "source": "Ideas Cartel",
+   "url": "https://www.ideascartel.com/coworking-in-south-africa/inner-city-coworking",
+   "date": "2026-12-03",
+   "confidence": "high",
+   "snapshot": "cape-town/coworking-c7cc53c4abde.json"
+  },
+  {
+   "claim": "transit: MyCiTi 2026/27 monthly pass R1500 (from 1 July 2026)",
+   "quote": "the Monthly Pass still offers good value for money for regular passengers",
+   "source": "MyCiTi",
+   "url": "https://www.myciti.org.za/en/contact/media-releases/fare-adjustments-2026/",
+   "date": "2026-12-03",
+   "confidence": "high",
+   "snapshot": "cape-town/transit-6751f908bc08.json"
+  },
+  {
+   "claim": "Cape Town Green Point furnished 1BR R17,000/mo (~$935); shared room from R13,000 ($715)",
+   "quote": "A 1-bedroom fully furnished apartment in Green Point is available for R17,000 per month. A fully furnished room in a shared apartment in Green Point is available from January 1 to July 1, 2026, for R13,000 per month",
+   "source": "property24.com / roomies.co.za",
+   "url": "https://www.property24.com/apartments-to-rent/green-point/cape-town/western-cape/11017",
+   "date": "2026-06",
+   "confidence": "med"
+  },
+  {
+   "claim": "Cape Town nomad plan ~$1,332/month; single person costs $2,092",
+   "quote": "A digital nomad should plan for approximately $1,332/month in Cape Town, covering coworking, accommodation, food, and local transport. A single person costs $2,092 per month",
+   "source": "nomads.com",
+   "url": "https://nomads.com/cost-of-living/in/cape-town",
+   "date": "2026-06",
+   "confidence": "med"
+  },
+  {
+   "claim": "Ideas Cartel coworking R2,000/month; Cape Town Office dedicated desk R4,500 ex VAT; entry R1,090/mo",
+   "quote": "Ideas Cartel offers monthly coworking memberships at R2,000/month (ex. VAT). Cape Town Office offers a Dedicated Desk plan at R4,500 ex VAT. you can expect to pay around R1,090 per month for entry-level access",
+   "source": "ideascartel.com / capetownoffice.com",
+   "url": "https://www.ideascartel.com/coworking-in-south-africa/inner-city-coworking",
+   "date": "2026-06",
+   "confidence": "high"
+  },
+  {
+   "claim": "Green Point and Sea Point best for nomads; fast WiFi, safety, cafes nearby",
+   "quote": "Green Point and Sea Point are the top choices for digital nomads, offering fast Wi-Fi, safety, and easy access to cafés and coworking spaces",
+   "source": "coworkingsafari.com",
+   "url": "https://www.coworkingsafari.com/blog/digital-nomad-guides/cape-town-digital-nomad-guide-1",
+   "date": "2026-06",
+   "confidence": "high"
+  }
+ ]
 }

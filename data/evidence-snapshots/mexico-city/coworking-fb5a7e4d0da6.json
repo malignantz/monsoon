@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://workin.space/en/mexico/mexico-city?d=month&t=coworking",
+ "finalUrl": "https://workin.space/en/mexico/mexico-city?d=month&t=coworking",
+ "fetchedAt": "2026-12-03T18:50:58Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "fb5a7e4d0da65e1201d2ce42d25b6dbf5e878d81807cd6321b53135fc2de37b9",
+ "bytes": 479638,
+ "city": "mexico-city",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "a coworking membership costs a median of $189 per month, ranging from $139 to $379",
+   "matchedIn": "visible-text",
+   "excerpt": " Mexico City Workspace prices in Mexico City Monthly prices by type of space in Mexico City (USD, excluding tax) In Mexico City, a private office rents for a median of $1,568 per month, ranging from $330 to $29,493 depending on the offer. In Mexico City, a virtual office (registered business address) costs a median of $79 per month, ranging from $59 to $115 depending on the space. In Mexico City, a coworking membership costs a median of $189 per month, ranging from $139 to $379 depending on the offer. Monthly prices by type of space in Mexico City (USD, excluding tax) Type of space Offers Spaces Minimum Median Average Maximum Private office 130 16 $330 $1,568 $2,729 $29,493 Coworking 10 10 $139 $189 $221 $379 Virtual office 19 19 $59 $79 $86 $115 Private offices in Mexico City: monthly rent by team size (USD, excluding tax) In Mexico City, a private office for 1 to 2 pe"
+  }
+ ]
+}

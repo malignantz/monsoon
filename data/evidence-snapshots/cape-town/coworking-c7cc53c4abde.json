@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.ideascartel.com/coworking-in-south-africa/inner-city-coworking",
+ "finalUrl": "https://www.ideascartel.com/coworking-in-south-africa/inner-city-coworking",
+ "fetchedAt": "2026-12-03T18:46:52Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "c7cc53c4abdee0d262ca25a57d65f360a21fb2a1462215d8434962446f6f3306",
+ "bytes": 304694,
+ "city": "cape-town",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Balance flexibility and focus with a monthly coworking pass. R2000/ month (ex. VAT)",
+   "matchedIn": "visible-text",
+   "excerpt": "d catalyse connection. Book a boardroom Coworking rates Coworking Memberships available: Month to Month or Long Term Benefits include: Hot desks Business address 24/7 access and security Communal kitchens Bathroom and shower facilities Open lounges Meeting rooms at reduced rates Cleaning service Courier receiving Ideas Cartel app access COWORKING UNLIMITED Take a seat beside your next connection. Balance flexibility and focus with a monthly coworking pass. R2000/ month (ex. VAT) Enquire FIXED DESK Choose a desk and make it your own, without losing the potential for meaningful interaction. R3500/ month (ex. VAT) Enquire Private spaces Bring your teams together in a selection of private spaces with all the benefits of a flexible, shared office solution. From private offices and enterprise suites, to meeting rooms and boardrooms. CONFERENCING Dedicate a bespoke, private wo"
+  }
+ ]
+}

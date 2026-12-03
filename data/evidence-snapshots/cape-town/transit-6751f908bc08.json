@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.myciti.org.za/en/contact/media-releases/fare-adjustments-2026/",
+ "finalUrl": "https://www.myciti.org.za/en/contact/media-releases/fare-adjustments-2026/",
+ "fetchedAt": "2026-12-03T18:47:08Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "6751f908bc08c07394b7a2489e386b6346582a442076ece5050bf9288ecbf288",
+ "bytes": 140414,
+ "city": "cape-town",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "the Monthly Pass still offers good value for money for regular passengers",
+   "matchedIn": "visible-text",
+   "excerpt": "ow for the fares to be decreased during the course of the financial year in order to protect customers from paying too much in the event of significant, sustained decreases in the price of diesel. The new fares are planned to be formally adopted when Council approves the City's 2026/27 Budget on 29 June 2026. Despite the increase in fares, MyCiTi remains the safe, affordable way to get around and the Monthly Pass still offers good value for money for regular passengers travelling long distances. Product 2026/27 my connect card R40 my connect replacement fee R30 Penalty R15 for first two times R41 thereafter Full fare evasion penalty R700 Monthly Pass R1500 One Day Pass R130 Three Day Pass R290 Seven Day Pass R420 Mover fares Distance Band Mover Peak * Mover Saver* 0-5km R19.50 R15.00 5-10km R25.50 R19.50 10-20km R32.50 R25.50 20-30km R34.50 R29.50 30-40km R37.5"
+  },
+  {
+   "quote": "Monthly Pass R1500 One Day Pass",
+   "matchedIn": "visible-text",
+   "excerpt": "when Council approves the City's 2026/27 Budget on 29 June 2026. Despite the increase in fares, MyCiTi remains the safe, affordable way to get around and the Monthly Pass still offers good value for money for regular passengers travelling long distances. Product 2026/27 my connect card R40 my connect replacement fee R30 Penalty R15 for first two times R41 thereafter Full fare evasion penalty R700 Monthly Pass R1500 One Day Pass R130 Three Day Pass R290 Seven Day Pass R420 Mover fares Distance Band Mover Peak * Mover Saver* 0-5km R19.50 R15.00 5-10km R25.50 R19.50 10-20km R32.50 R25.50 20-30km R34.50 R29.50 30-40km R37.50 R32.00 40-50km R42.50 R38.50 50-60km R48.50 R43.50 60km+ R52.50 R46.00 *Peak fares apply to journeys starting on weekdays from 06:45 to 08:00 and from 16:15 to 17:30. Off peak or Saver fares apply to al"
+  }
+ ]
+}

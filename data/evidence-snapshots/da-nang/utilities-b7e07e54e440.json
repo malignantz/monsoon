@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://nhandan.vn/gia-dien-gio-cao-diem-khong-ap-dung-voi-ho-sinh-hoat-post1000159.html",
+ "finalUrl": "https://nhandan.vn/gia-dien-gio-cao-diem-khong-ap-dung-voi-ho-sinh-hoat-post1000159.html",
+ "fetchedAt": "2026-12-03T18:49:47Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=utf-8",
+ "sha256": "b7e07e54e4406b3065a826420a5f250e45f0ab3c3e3894360f9f4ed7335d3136",
+ "bytes": 94518,
+ "city": "da-nang",
+ "component": "utilities",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Bậc 1: Từ 0 đến 100kWh là 1.901 đồng/kWh; Bậc 2: Từ 101 đến 200kWh là 2.289 đồng/kWh; Bậc 3: Từ 201 đến 400kWh là 2.894 đồng/kWh",
+   "matchedIn": "visible-text",
+   "excerpt": "đồng một kWh. Theo cơ cấu biểu giá bán lẻ điện sinh hoạt mới, bậc thang đầu tiên được mở rộng từ 0 đến 100kWh, với mức giá 1.901 đồng mỗi kWh. Việc rút gọn biểu giá nhằm giúp người dân dễ theo dõi sản lượng điện và tính toán chi phí sử dụng. Biểu giá điện 5 bậc sẽ có tác động khác nhau đến từng nhóm hộ gia đình. (Ảnh: EVN cung cấp) Cụ thể: Biểu giá điện bán lẻ điện sinh hoạt từ 1/11/2026 như sau: Bậc 1: Từ 0 đến 100kWh là 1.901 đồng/kWh; Bậc 2: Từ 101 đến 200kWh là 2.289 đồng/kWh; Bậc 3: Từ 201 đến 400kWh là 2.894 đồng/kWh; Bậc 4: Từ 401 đến 700kWh là 3.456 đồng/kWh và bậc 5: Từ 701kWh trở lên là 3.844 đồng/kWh. Ông Nguyễn Đình Phước, Phó Tổng giám đốc EVN cho biết, khi điều chỉnh cơ cấu giá bán lẻ điện sinh hoạt từ 6 bậc xuống 5 bậc, kết hợp với việc giảm 2% giá bán lẻ điện bình quân từ tháng 11 sẽ tác động khác nhau đến tiền điện của các nhóm hộ tiêu thụ. Ngoài ra, đối với hộ nghèo và hộ chính sách xã hội, EVN ti"
+  }
+ ]
+}

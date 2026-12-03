@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://mexicocity.cdmx.gob.mx/?p=26",
+ "finalUrl": "https://mexicocity.cdmx.gob.mx/e/getting-around/using-the-metro/",
+ "fetchedAt": "2026-12-03T18:52:02Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "8be0b54d70b3b1f614310de0530d144cfdd1ae160433f4c1ddddeb2ac0fe422b",
+ "bytes": 182573,
+ "city": "mexico-city",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "El costo universal por viaje es de $5.00 MXN, sin importar la distancia o los transbordos internos",
+   "matchedIn": "visible-text",
+   "excerpt": " hacia el Tren Ligero con rumbo al Estadio Ciudad de México. Mantenimiento de flota: Se realizó una revisión exhaustiva y “puesta a punto” de los trenes NM02 de la Línea 2 (incluyendo sistemas de frenado con materiales sintéticos avanzados) para garantizar traslados eficientes y seguros durante los partidos y los Festivales Futboleros. Preguntas Frecuentes ¿Cuál es la tarifa y cómo pago el viaje? El costo universal por viaje es de $5.00 MXN , sin importar la distancia o los transbordos internos. El acceso es exclusivo mediante la Tarjeta de Movilidad Integrada (MI) . Como gran novedad tecnológica para los visitantes, ya es posible pagar el acceso directamente en los torniquetes utilizando tarjetas bancarias de crédito o débito con tecnología contactless , así como billeteras digitales desde tu teléfono inteligente o reloj inteligente (Apple Pay, Google Wallet, etc.). ¿Dónde consigo la T"
+  }
+ ]
+}
