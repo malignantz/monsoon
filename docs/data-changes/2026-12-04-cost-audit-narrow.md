@@ -14,13 +14,14 @@ Fifteen sonnet researchers worked in waves of four; every diff was reviewed befo
 
 ## Result per line (113 cities each)
 
-| Line | Source improved, figure kept | Figure changed | Left as was (nothing better found) | Blocked | Not searched |
-|---|---:|---:|---:|---:|---:|
-| Transit | 14 | 20 | 50 | 23 | 6 |
-| Phone data | 23 | 25 | 38 | 21 | 6 |
-| Coworking | 7 | 1 | 94 | 5 | 6 |
+| Line | Source improved, figure kept | Figure changed | Left as was (nothing better found) | Blocked |
+|---|---:|---:|---:|---:|
+| Transit | 16 | 18 | 57 | 22 |
+| Phone data | 20 | 18 | 52 | 23 |
+| Coworking | 11 | 2 | 95 | 5 |
 
-Counts come from comparing each city file with the pilot head. "Improved" means the line now cites an operator
+(These are the counts after the follow-up below; the first-pass counts were 14/20/50/23/6, 23/25/38/21/6 and
+7/1/94/5/6 with a "not searched" column.) Counts come from comparing each city file with the pilot head. "Improved" means the line now cites an operator
 page that is linked and snapshotted. "Left as was" is the researcher's finding that no first-party page turned
 up; the lines are unchanged, and confidence was not lowered. These are not all equally well searched: the
 shared web-search allowance ran out partway through the last wave. Because of that, the six cities of the final
@@ -47,18 +48,15 @@ Transit:
 - Athens 38 to 29 (-24%)* oasa.gr, 30-day urban pass EUR 27
 - Barcelona 55 to 25 (-55%)* tmb.cat, T-usual 30-day zone 1 EUR 22.80 (stored figure was a 10-trip ticket)
 - Berlin 95 to 68 (-28%)* bvg.de, Deutschlandticket EUR 63 (stored figure was from the old EUR 49 price)
-- Bologna 45 to 34 (-24%)* tper.it, personal monthly EUR 31 (transferable EUR 39 = USD 42; the page also shows
-  other cities' prices, so a human should glance at it)
 - Bratislava 25 to 44 (+76%)* dpb.sk, 30-day ticket EUR 40.50 (regular price, the half-price promo ended 30 Nov)
 - Bucharest 22 to 33 (+50%)* stb.ro, integrated surface + metro pass RON 160 (surface only RON 80)
 - Funchal 38 to 44 (+16%) horariosdofunchal.pt, 30-day municipal EUR 41
-- Gdańsk 35 to 29 (-17%) ztm.gda.pl, named monthly PLN 117 (tariff list dated April 2023, may be stale)
 - Ljubljana 45 to 40 (-11%) lpp.si, EUR 37
 - Madrid 55 to 35 (-36%)* crtm.es, Abono 30 días zone A EUR 32.70
+- Málaga 42 to 26 (-38%)* malaga.eu, city notice: EMT monthly card EUR 23.95 with the 40% discount valid all of 2026 (undiscounted EUR 39.95 = USD 43)
 - Porto 42 to 33 (-21%)* stcp.pt, Andante 3-zone / municipal EUR 30 (metropolitan-wide is EUR 40 = USD 43)
 - Prague 28 to 25 (-11%) pid.cz, CZK 550
 - Sofia 20 to 28 (+40%)* metrosofia.com, EUR 25.50 from 1 Jan 2026
-- Split 30 to 38 (+27%)* promet-split.hr, personalised monthly coupon EUR 35 (price list undated)
 - The Hague 100 to 112 (+12%) htm.nl, Regio Vrij zone DH74 EUR 103
 - Vancouver 110 to 82 (-25%)* translink.ca, 1-zone monthly CA$117.20
 - Vilnius 36 to 41 (+14%) judu.lt, 30-day EUR 38
@@ -70,43 +68,33 @@ Phone data:
 - Antigua 12 to 16 (+33%)* claro.com.gt, 17 GB Q120
 - Arequipa 12 to 6 (-50%)* claro.com.pe, 24 GB S/20
 - Bali 12 to 3 (-75%)* telkomsel.com, 23 GB Rp 57,000
-- Barcelona 18 to 11 (-39%)* digimobil.es, 50 GB EUR 7 plus a top-up buffer; confidence med
 - Belgrade 8 to 9 (+12%) yettel.rs, 50 GB RSD 999
 - Budapest 10 to 19 (+90%)* telekom.hu, 10 GB HUF 6,490 (only Telekom checked)
-- Busan 29 to 54 (+86%)* roaming.kt.com, KT 30-day plan KRW 71,500 (a bigger, unlimited allowance than the
-  10-30 GB class; KT's 5 GB prepaid is KRW 55,000 = USD 41)
-- Catania 18 to 6 (-67%)* ho-mobile.it, 100 GB EUR 5.95 (SIM needs ID; first month free promo)
-- Cluj-Napoca 8 to 3 (-62%)* digi.ro, 100 GB EUR 2.50 ex VAT (a much bigger pack than the 10-30 GB class)
 - Florianópolis 15 to 5 (-67%)* tim.com.br, 16 GB R$30 (chip not included)
 - Gdańsk 10 to 8 (-20%) orange.pl, 30 GB PLN 31
-- Granada 18 to 5 (-72%)* digimobil.es, 25 GB EUR 5
 - Ipoh 12 to 7 (-42%)* celcomdigi.com, 50 GB RM30
 - João Pessoa 15 to 5 (-67%)* claro.com.br, 17 GB R$30 (chip not included)
 - Lagos (Algarve) 18 to 12 (-33%)* vodafone.pt, 55 GB EUR 10 per 4 weeks
-- Las Palmas 18 to 5 (-72%)* digimobil.es, 25 GB EUR 5 (cheapest operator, so the low end)
 - Ljubljana 18 to 11 (-39%)* bob.si, 70 GB EUR 9.99 (no tier at 10-30 GB)
 - Melbourne 28 to 20 (-29%)* amaysim.com.au, 15 GB AUD 30 per 28 days
 - Novi Sad 8 to 12 (+50%)* yettel.rs, 10 GB add-on RSD 1,249; confidence med
 - Porto 18 to 12 (-33%)* vodafone.pt, 55 GB EUR 10 per 4 weeks
 - San José 15 to 11 (-27%)* kolbi.cr, 10 GB CRC 5,000
-- Taipei 18 to 30 (+67%)* cht.com.tw, visitor 30-day unlimited pass NT$1,000 (stored figure was a resident plan)
 - Tallinn 12 to 14 (+17%) elisa.ee, 12 GB EUR 13.20
 - Warsaw 10 to 8 (-20%), Wrocław 10 to 8 (-20%) orange.pl, 30 GB PLN 31 (same national plan as Kraków)
 
 Coworking:
+- Utrecht 260 to 175 (-33%)* hubbzoffices.com, three operators (Hubbz EUR 139, Frame Offices EUR 150-250, MyOffice EUR 98, all ex VAT)
 - Lagos (Algarve) 180 to 244 (+36%)* nestcoworking.eu EUR 250 and a second operator EUR 200, midpoint EUR 225,
   tax not stated; confidence med
 
-Weak spots to look at (kept, but a person should glance): the three Digi Spain SIM changes (Barcelona, Granada,
-Las Palmas) rest on a page that does not say prepaid vs contract. Madrid, Valencia and Palermo were left alone
-for the same reason, so the treatment is not consistent. Single-operator SIM changes of more than 30%
-(Budapest, Catania, Cluj-Napoca, Bali, Taipei, Busan) are first-party prices but one carrier each.
 
 ## Solo totals that moved
 
-40 cities moved. The largest is Lagos (Algarve) 2784 to 2842 (+2.1%, the coworking change). Next: Busan
-2286 to 2311 (+1.1%), Barcelona 3869 to 3832 (-1.0%), Berlin 3579 to 3552 (-0.8%), Bratislava 2682 to 2701
-(+0.7%), Vancouver 4256 to 4228 (-0.7%). The other 34 moved 0.6% or less. No city moved more than 5%.
+34 cities moved against the pilot head (`5d664e2`), none by more than 5%. The largest are Lagos (Algarve)
+2784 to 2842 (+2.1%, the coworking change), Utrecht 4568 to 4483 (-1.9%, the coworking change), Barcelona
+3869 to 3839 (-0.8%), Berlin 3579 to 3552 (-0.8%), Bratislava 2682 to 2701 (+0.7%), Vancouver 4256 to 4228
+(-0.7%). The rest moved 0.6% or less.
 
 ## Reverted in review
 
@@ -118,10 +106,48 @@ for the same reason, so the treatment is not consistent. Single-operator SIM cha
 
 ## Not done / caveats
 
-- The six cities listed above and most last-wave coworking lines are unaudited (search allowance ran out).
-- Pre-existing references to Numbeo still sit in 28 evidence files (on lines outside this scope, or on lines
-  left as they were, for example Agadir, Izmir, Yerevan, Palermo, Thessaloniki, João Pessoa). They were not
-  added by this pass, and the lines were left untouched on instruction. Where a line was re-sourced, the old
-  source stays in `previous`. They should be cleaned up in a separate pass.
+- Older Numbeo citations were removed in the follow-up below; see there for what remains in notes.
 - Snapshot bodies are archived outside git; the repo holds the snapshot records.
 - Some tariff pages are undated or old (Gdańsk 2023, Split, Wrocław); noted in the line notes.
+
+## Follow-up, later on 2026-12-04 (approved by Garrett)
+
+Digi Spain SIM changes reverted. Barcelona (18), Granada (18) and Las Palmas (18) went back to their previous
+figure, source and confidence, and their snapshots were deleted. The Digi page does not say whether the plan is
+prepaid or a contract, and Madrid, Valencia and Palermo had been left alone for that reason, so the Spanish
+cities are now treated alike. (Alicante and Costa Adeje still cite the Digi page as a source with the figure kept.)
+
+Single-carrier SIM moves of more than 30%, second carrier looked for:
+- Budapest stays 19: Yettel's own page (10 GB, 30 days, HUF 6,250 full price, about USD 18) agrees with Telekom (USD 19).
+- Bali stays 3: Telkomsel's pack is 13 GB general plus 10 GB social-media quota for 30 days, and XL's 22 GB / 28
+  days at Rp 62,000 is also about USD 3.
+- Taipei back to 18, Busan back to 29, Cluj-Napoca back to 8, Catania back to 18. In Taipei and Busan the new
+  page is a visitor or unlimited plan that is not comparable (the only other carrier pages were 3-7 day SIMs, or
+  blocked by robots). In Cluj and Catania the carriers sell 100 GB or more, far outside the 10-30 GB class, and the
+  second carrier was more than 30% away from the first. The pages are kept as supporting evidence rows; the
+  figures are the previous ones.
+
+Transit fare tables rechecked once: Gdańsk (still only the 2023 table), Split (price list undated, non-resident
+eligibility unstated) and Bologna (the EUR 31 pass on the TPER page sits under Ferrara and Imola; for Bologna it
+lists only the EUR 39 impersonal pass) went back to 35, 30 and 45, with the pages kept as supporting rows.
+
+Cities that had not been searched: Málaga transit 42 to 26 (city notice, see above); Málaga SIM stays 18 (Orange
+prepaid is a clear page but Digi is not, same rule as above); Paphos transit 65 and SIM 22 got operator sources
+with the figures kept; Paphos coworking stays 200 (one operator at EUR 150, not enough); Sarandë SIM stays 8
+(one carrier, +160%); Valletta SIM stays 22 (the second carrier's plan is postpaid) and Valletta transit stays 50
+(the operator lists no monthly pass, so the stored figure is still unsupported); Da Lat and Hoi An: no first-party
+page (transit there is a rental basket; Viettel's page is behind a script challenge). Coworking was searched again
+for Belgrade, Cuenca, Helsinki, London, Oslo, Santiago, Utrecht, Cusco, Madrid, Palermo, Sarajevo and Berlin: London,
+Cusco, Madrid and Berlin got an operator page with the figure kept, Utrecht changed (above), the rest found nothing.
+Coworking in Ho Chi Minh City and Valencia was already sourced in the first pass.
+
+Numbeo citations removed. 49 cost lines in 24 cities had Numbeo in their source (35 lines in 21 cities on the
+site, the rest in Dakar, La Paz (Baja) and Viña del Mar, which are not on the site yet). Each now says source
+"estimated" with confidence "low" (the rubric's level for an unsourced estimate; "estimated" is the label the
+site already shows as "Estimated (no source named)"), the Numbeo name and any "(Numbeo ...)" remark was cut from the
+note, and the 22 evidence rows whose source was Numbeo were deleted. Where a "previous" block named Numbeo, the
+name was replaced by "estimated" (16 lines). Figures were not changed and no stored snapshot contained Numbeo.
+Visible effect on the site: no city total moves. On the 35 lines the confidence chip changes: 21 from Medium to
+Low, 10 from High to Low, 4 were already Low. Some notes still carry numbers that came from Numbeo (for example
+a utilities figure for an 85 m2 flat) because the figure was kept as it was; the name is gone, the numbers are
+not, and those lines are now honestly marked as estimates.
