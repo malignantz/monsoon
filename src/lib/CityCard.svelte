@@ -347,6 +347,10 @@
     padding-right: 30px;
   }
 
+  .names {
+    min-width: 0;
+  }
+
   .city-name {
     display: block;
     font-family: var(--display);
@@ -365,6 +369,7 @@
     flex-direction: column;
     align-items: center;
     min-width: 64px;
+    flex-shrink: 0;
     border-radius: 10px;
     padding: 6px 8px 4px;
   }
@@ -390,6 +395,7 @@
     font-size: 11px;
     letter-spacing: 0;
     text-transform: uppercase;
+    white-space: nowrap;
     opacity: 0.85;
   }
 
