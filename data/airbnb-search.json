@@ -1,6 +1,6 @@
 {
  "note": "Search names and stay dates for the month-long Airbnb pass. Names are fixed per city and reviewed; see docs/plans/2026-12-02-airbnb-full-pass.md.",
- "paceSeconds": 20,
+ "paceSeconds": 45,
  "radiusKm": 15,
  "minListings": 12,
  "passes": {

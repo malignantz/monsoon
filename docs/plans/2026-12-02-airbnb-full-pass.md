@@ -118,5 +118,75 @@ Twelve searches, page one only (18 listings each), same filters as the pass. Raw
   (`date_picker_type=flexible_dates`, `flexible_trip_lengths[]=one_month`,
   `flexible_trip_dates[]=<month>`; `date_picker_type=monthly_stay`, `monthly_start_date`,
   `monthly_length`).
-- Not settled: whether the monthly-stay mode price covers 28 or 30 nights, and how many nights
-  Airbnb picks in flexible mode.
+- Settled from the raw results: Airbnb's price line is a per-month figure whatever the night
+  count (the same listing at 30 and 35 nights differs by about 1%, 32 shared listings), so
+  nothing is scaled by nights. In flexible mode Airbnb picks a window of 28 to 32 nights for
+  each listing inside the allowed months; most start on 1 February, some slide into March.
+  The same listing is about 5% cheaper in flexible mode than at the fixed 30 nights.
+
+## Definition changed to flexible month (Garrett, 2026-12-02)
+
+This replaces the fixed 1 February to 3 March search and the median described above.
+
+- Search: flexible dates, "one month", February or March 2027. Same filters as before.
+  Reason: the site is for people who would move a trip by a week or two to save money, and
+  exact dates nearly always cost more. People travelling for an event are not the audience
+  for this figure.
+- City figure: the 40th percentile of the kept listings, not the median. Stored as `p40Usd`
+  beside the median, the quartiles and the cheapest listing.
+- Still open: whether the 40th percentile is the right point. The trial figures are 1.5 to 3
+  times the rent the site shows today, while the cheapest listing seen sits near today's
+  figure in most cities. Garrett is spot-checking listings before this is fixed.
+- Sample noise: page one alone and pages one and two together differed by about 15% in
+  Lisbon (1,944 against 2,427). Two pages is the minimum.
+
+Twelve-city trial, two pages, US dollars a month before tax:
+
+| City | Site today | 40th percentile | Median | Cheapest | Listings kept |
+|---|---|---|---|---|---|
+| Siem Reap | 370 | 621 | 770 | 326 | 23 |
+| Sarandë | 430 | 664 | 728 | 414 | 30 |
+| Chiang Mai | 400 | 827 | 909 | 387 | 35 |
+| Bangkok | 650 | 1,160 | 1,286 | 478 | 34 |
+| João Pessoa | 380 | 1,182 | 1,298 | 666 | 16 |
+| Kraków | 650 | 1,366 | 1,399 | 827 | 35 |
+| Medellín | 700 | 1,375 | 1,521 | 777 | 21 |
+| Mexico City | 850 | 1,758 | 1,837 | 937 | 26 |
+| Málaga | 1,000 | 2,028 | 2,084 | 1,425 | 19 |
+| Cape Town | 750 | 2,298 | 2,478 | 1,198 | 28 |
+| Lisbon | 1,500 | 2,427 | 2,620 | 1,331 | 33 |
+| Barcelona | 1,400 | 2,721 | 2,834 | 1,922 | 21 |
+
+The full pass is `2026-12-flex`, started 2026-12-02 from the box at one search every 45
+seconds (Garrett asked for a slow pace). Run with
+`node scripts/rent/airbnb_pass.mjs 2026-12-flex <page>`, then
+`python3 scripts/rent/summarize_airbnb_pass.py 2026-12-flex --write`.
+
+## Local price as a second figure (discussion, 2026-12-02)
+
+Not decided and nothing collected. Recorded so the reasoning is not lost.
+
+Garrett looked up Barcelona one-bedroom rentals on Idealista, sorted cheapest first, 551
+listings, and sent three of them:
+
+| Position | Price a month | What it is |
+|---|---|---|
+| 7 of 551 | EUR 850, plus EUR 150 utilities | Seasonal rental, El Raval, furnished, two months' deposit, agency fee and tax extra |
+| not placed | EUR 900 | Habitual-residence lease, El Putxet, rent-capped (stressed-area index EUR 637.82) |
+| 222 of 551 (40th percentile) | EUR 1,550 | Temporary rental, La Bordeta, one month's deposit; the ad requires "reliable justification for the temporary nature of the stay" |
+
+- Barcelona's local 40th percentile, EUR 1,550, is about 60 to 65% of the Airbnb flexible
+  40th percentile (USD 2,721).
+- The 551 mixes long leases and seasonal rentals, furnished and unfurnished. It is the price
+  of all one-bedrooms, not only those a visitor can sign.
+- Seasonal rentals can be as cheap as capped leases, but come with strings: deposit, agency
+  fee, utilities on top, proof that the stay is temporary, usually a viewing in person.
+- Working view: one figure cannot serve both cases. Airbnb is what anyone can book from
+  abroad for a month. The local figure is what someone on the ground pays for two months or
+  more if they pass the landlord's checks. If both are shown they are labelled as such and
+  never blended.
+- The obstacle is collecting it the same way everywhere. Idealista covers Spain, Italy and
+  Portugal only and answers scripts from the box with a captcha, which will not be worked
+  around. It publishes price reports and sells a data service; neither has been checked.
+- Next step when picked up: scout what is openly published per country before collecting
+  anything. This may also answer decision 3 (cities without enough Airbnb listings).
