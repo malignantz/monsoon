@@ -87,3 +87,12 @@ Not yet tested: a run of more than a few searches from the box, the 12-listing m
 3. Open: what to show for a city without enough listings. Garrett may want other data there; to be discussed. Until decided, nothing publishes.
 
 The first pass is `2026-12-feb` in `data/airbnb-search.json`, run with `node scripts/rent/airbnb_pass.mjs 2026-12-feb <page>`.
+
+## First pass result (run 2026-12-02)
+
+- 242 searches from the box, no refusals. Summary per city: `data/rent-samples/airbnb-monthly/2026-12-feb.json`.
+- 115 of 121 cities have 12 or more studio or one-bedroom listings. Short: Valencia 9, Tokyo 11, Osaka 11, Busan 8, Ipoh 5, Wellington 0.
+- The new figure is higher than the stored rent in every city: 1.4 to 4.7 times, typically 2.3 times. City order mostly holds (rank correlation 0.87).
+- Stability inside the method: for five cities pages 3 and 4 were fetched too. Their median was within 10% of pages 1 and 2 in every case (Lisbon 2,530 against 2,340; Sarandë 777 against 808).
+- Not stable across settings: the hosted test the same day, without the bedroom filter, gave Lisbon about $1,700 and Sarandë about $620 for the same dates. Only half of the Lisbon listings were the same. Airbnb's default ordering changes with the filters, so the level of the number depends on the exact search. The cause is not established. Every pass must use identical settings, and numbers from different settings must never be mixed.
+- Málaga needs a map box (the name returns Ronda). Phuket needs a 30 km radius. Both are recorded in `data/airbnb-search.json`.

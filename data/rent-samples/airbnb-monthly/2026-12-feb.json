@@ -1,0 +1,2427 @@
+{
+ "pass": "2026-12-feb",
+ "checkin": "2027-02-01",
+ "checkout": "2027-03-03",
+ "radiusKm": 15,
+ "minListings": 12,
+ "priceBasis": "Price after discount, before taxes, USD as shown by Airbnb",
+ "cities": {
+  "chiang-mai": {
+   "search": "Chiang Mai, Thailand",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 30,
+   "kinds": {
+    "1br": 30,
+    "studio": 0,
+    "big": 1,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.4,
+   "medianUsd": 967,
+   "p25Usd": 825,
+   "p75Usd": 1297,
+   "state": "ok"
+  },
+  "bangkok": {
+   "search": "Bangkok, Thailand",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 34,
+   "withinRadius": 32,
+   "kept": 32,
+   "kinds": {
+    "1br": 32,
+    "studio": 0,
+    "big": 0,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 7.9,
+   "medianUsd": 1337,
+   "p25Usd": 1159,
+   "p75Usd": 1721,
+   "state": "ok"
+  },
+  "hoi-an": {
+   "search": "Hoi An, Vietnam",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 12,
+   "kinds": {
+    "1br": 12,
+    "studio": 0,
+    "big": 23,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.4,
+   "medianUsd": 1007,
+   "p25Usd": 636,
+   "p75Usd": 1347,
+   "state": "ok"
+  },
+  "da-nang": {
+   "search": "Da Nang, Vietnam",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 34,
+   "withinRadius": 33,
+   "kept": 30,
+   "kinds": {
+    "1br": 30,
+    "studio": 0,
+    "big": 3,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 4.7,
+   "medianUsd": 830,
+   "p25Usd": 706,
+   "p75Usd": 1177,
+   "state": "ok"
+  },
+  "hanoi": {
+   "search": "Hanoi, Vietnam",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 30,
+   "withinRadius": 30,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 4.5,
+   "medianUsd": 907,
+   "p25Usd": 697,
+   "p75Usd": 1447,
+   "state": "ok"
+  },
+  "bali-canggu-ubud": {
+   "search": "Canggu, Bali, Indonesia",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 14,
+   "kinds": {
+    "1br": 14,
+    "studio": 0,
+    "big": 21,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.0,
+   "medianUsd": 2084,
+   "p25Usd": 1411,
+   "p75Usd": 2507,
+   "state": "ok"
+  },
+  "george-town-penang": {
+   "search": "George Town, Penang, Malaysia",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 16,
+   "kinds": {
+    "1br": 16,
+    "studio": 0,
+    "big": 19,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.5,
+   "medianUsd": 1421,
+   "p25Usd": 1348,
+   "p75Usd": 1729,
+   "state": "ok"
+  },
+  "siem-reap": {
+   "search": "Siem Reap, Cambodia",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 26,
+   "kinds": {
+    "1br": 26,
+    "studio": 0,
+    "big": 10,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.0,
+   "medianUsd": 571,
+   "p25Usd": 460,
+   "p75Usd": 983,
+   "state": "ok"
+  },
+  "tbilisi": {
+   "search": "Tbilisi, Georgia",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 29,
+   "kinds": {
+    "1br": 29,
+    "studio": 0,
+    "big": 6,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.9,
+   "medianUsd": 1309,
+   "p25Usd": 1022,
+   "p75Usd": 1576,
+   "state": "ok"
+  },
+  "krakow": {
+   "search": "Krakow, Poland",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 32,
+   "kinds": {
+    "1br": 32,
+    "studio": 0,
+    "big": 3,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.3,
+   "medianUsd": 1458,
+   "p25Usd": 1256,
+   "p75Usd": 1785,
+   "state": "ok"
+  },
+  "budapest": {
+   "search": "Budapest, Hungary",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 26,
+   "kinds": {
+    "1br": 26,
+    "studio": 0,
+    "big": 10,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.8,
+   "medianUsd": 1521,
+   "p25Usd": 1351,
+   "p75Usd": 1702,
+   "state": "ok"
+  },
+  "sofia": {
+   "search": "Sofia, Bulgaria",
+   "pages": 2,
+   "fetched": "2026-12-02",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 22,
+   "kinds": {
+    "1br": 22,
+    "studio": 0,
+    "big": 11,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.2,
+   "medianUsd": 1337,
+   "p25Usd": 1175,
+   "p75Usd": 1471,
+   "state": "ok"
+  },
+  "belgrade": {
+   "search": "Belgrade, Serbia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 31,
+   "kinds": {
+    "1br": 31,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.3,
+   "medianUsd": 1582,
+   "p25Usd": 1349,
+   "p75Usd": 1993,
+   "state": "ok"
+  },
+  "kotor": {
+   "search": "Kotor, Montenegro",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 27,
+   "kinds": {
+    "1br": 27,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.0,
+   "medianUsd": 1695,
+   "p25Usd": 1314,
+   "p75Usd": 1958,
+   "state": "ok"
+  },
+  "split": {
+   "search": "Split, Croatia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 19,
+   "kinds": {
+    "1br": 19,
+    "studio": 0,
+    "big": 13,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.4,
+   "medianUsd": 1142,
+   "p25Usd": 1029,
+   "p75Usd": 1279,
+   "state": "ok"
+  },
+  "sarande": {
+   "search": "Sarande, Albania",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 29,
+   "kinds": {
+    "1br": 29,
+    "studio": 0,
+    "big": 6,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.7,
+   "medianUsd": 777,
+   "p25Usd": 626,
+   "p75Usd": 1209,
+   "state": "ok"
+  },
+  "granada": {
+   "search": "Granada, Spain",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 17,
+   "kinds": {
+    "1br": 17,
+    "studio": 0,
+    "big": 9,
+    "block": 7,
+    "unknown": 0
+   },
+   "medianKm": 0.5,
+   "medianUsd": 2652,
+   "p25Usd": 1960,
+   "p75Usd": 3190,
+   "state": "ok"
+  },
+  "seville": {
+   "search": "Seville, Spain",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 24,
+   "kinds": {
+    "1br": 24,
+    "studio": 0,
+    "big": 4,
+    "block": 8,
+    "unknown": 0
+   },
+   "medianKm": 1.1,
+   "medianUsd": 2825,
+   "p25Usd": 2160,
+   "p75Usd": 3916,
+   "state": "ok"
+  },
+  "valencia": {
+   "search": "Valencia, Spain",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 9,
+   "kinds": {
+    "1br": 9,
+    "studio": 0,
+    "big": 11,
+    "block": 13,
+    "unknown": 0
+   },
+   "medianKm": 1.5,
+   "medianUsd": 2668,
+   "p25Usd": 2332,
+   "p75Usd": 3538,
+   "state": "too-few"
+  },
+  "lisbon": {
+   "search": "Lisbon, Portugal",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 33,
+   "kinds": {
+    "1br": 33,
+    "studio": 0,
+    "big": 2,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.1,
+   "medianUsd": 2530,
+   "p25Usd": 2166,
+   "p75Usd": 2969,
+   "state": "ok"
+  },
+  "lagos-algarve": {
+   "search": "Lagos, Algarve, Portugal",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 16,
+   "kinds": {
+    "1br": 16,
+    "studio": 0,
+    "big": 15,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.8,
+   "medianUsd": 2226,
+   "p25Usd": 1709,
+   "p75Usd": 3492,
+   "state": "ok"
+  },
+  "catania-sicily": {
+   "search": "Catania, Sicily, Italy",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 30,
+   "kept": 22,
+   "kinds": {
+    "1br": 22,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.9,
+   "medianUsd": 2206,
+   "p25Usd": 1773,
+   "p75Usd": 2673,
+   "state": "ok"
+  },
+  "athens": {
+   "search": "Athens, Greece",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 28,
+   "kinds": {
+    "1br": 28,
+    "studio": 0,
+    "big": 7,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.0,
+   "medianUsd": 1597,
+   "p25Usd": 1322,
+   "p75Usd": 1775,
+   "state": "ok"
+  },
+  "chania-crete": {
+   "search": "Chania, Crete, Greece",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 6,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.6,
+   "medianUsd": 1475,
+   "p25Usd": 1128,
+   "p75Usd": 1842,
+   "state": "ok"
+  },
+  "mexico-city": {
+   "search": "Mexico City, Mexico",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 26,
+   "kinds": {
+    "1br": 26,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 4.0,
+   "medianUsd": 2123,
+   "p25Usd": 1497,
+   "p75Usd": 2441,
+   "state": "ok"
+  },
+  "oaxaca": {
+   "search": "Oaxaca, Mexico",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 9,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.5,
+   "medianUsd": 1094,
+   "p25Usd": 765,
+   "p75Usd": 1382,
+   "state": "ok"
+  },
+  "merida": {
+   "search": "Merida, Yucatan, Mexico",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 22,
+   "kinds": {
+    "1br": 22,
+    "studio": 0,
+    "big": 10,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 4.3,
+   "medianUsd": 1303,
+   "p25Usd": 966,
+   "p75Usd": 1639,
+   "state": "ok"
+  },
+  "antigua": {
+   "search": "Antigua Guatemala, Guatemala",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 29,
+   "withinRadius": 29,
+   "kept": 16,
+   "kinds": {
+    "1br": 16,
+    "studio": 0,
+    "big": 13,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.9,
+   "medianUsd": 1814,
+   "p25Usd": 1334,
+   "p75Usd": 2150,
+   "state": "ok"
+  },
+  "medellin": {
+   "search": "Medellin, Colombia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 24,
+   "kinds": {
+    "1br": 24,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 3.8,
+   "medianUsd": 1881,
+   "p25Usd": 1156,
+   "p75Usd": 2234,
+   "state": "ok"
+  },
+  "lake-atitlan-panajachel": {
+   "search": "Panajachel, Solola, Guatemala",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 20,
+   "kinds": {
+    "1br": 20,
+    "studio": 0,
+    "big": 15,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.7,
+   "medianUsd": 1318,
+   "p25Usd": 861,
+   "p75Usd": 1557,
+   "state": "ok"
+  },
+  "buenos-aires": {
+   "search": "Buenos Aires, Argentina",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 32,
+   "kinds": {
+    "1br": 32,
+    "studio": 0,
+    "big": 2,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 4.6,
+   "medianUsd": 1673,
+   "p25Usd": 1320,
+   "p75Usd": 1915,
+   "state": "ok"
+  },
+  "florianopolis": {
+   "search": "Florianopolis, Brazil",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 29,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 4,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 9.9,
+   "medianUsd": 2653,
+   "p25Usd": 1784,
+   "p75Usd": 3878,
+   "state": "ok"
+  },
+  "montevideo": {
+   "search": "Montevideo, Uruguay",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 29,
+   "kinds": {
+    "1br": 29,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.2,
+   "medianUsd": 1865,
+   "p25Usd": 1668,
+   "p75Usd": 2337,
+   "state": "ok"
+  },
+  "cuenca": {
+   "search": "Cuenca, Ecuador",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 27,
+   "kinds": {
+    "1br": 27,
+    "studio": 0,
+    "big": 9,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.0,
+   "medianUsd": 792,
+   "p25Usd": 708,
+   "p75Usd": 946,
+   "state": "ok"
+  },
+  "cusco": {
+   "search": "Cusco, Peru",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 23,
+   "kinds": {
+    "1br": 23,
+    "studio": 0,
+    "big": 10,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.8,
+   "medianUsd": 1198,
+   "p25Usd": 1002,
+   "p75Usd": 1370,
+   "state": "ok"
+  },
+  "santiago": {
+   "search": "Santiago, Chile",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 32,
+   "kinds": {
+    "1br": 32,
+    "studio": 0,
+    "big": 3,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 5.3,
+   "medianUsd": 1248,
+   "p25Usd": 869,
+   "p75Usd": 1374,
+   "state": "ok"
+  },
+  "tirana": {
+   "search": "Tirana, Albania",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 29,
+   "kinds": {
+    "1br": 29,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.8,
+   "medianUsd": 1215,
+   "p25Usd": 1078,
+   "p75Usd": 1376,
+   "state": "ok"
+  },
+  "san-miguel-de-allende": {
+   "search": "San Miguel de Allende, Mexico",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 19,
+   "kinds": {
+    "1br": 19,
+    "studio": 0,
+    "big": 14,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.1,
+   "medianUsd": 1588,
+   "p25Usd": 960,
+   "p75Usd": 2134,
+   "state": "ok"
+  },
+  "ljubljana": {
+   "search": "Ljubljana, Slovenia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 31,
+   "kinds": {
+    "1br": 31,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.0,
+   "medianUsd": 2410,
+   "p25Usd": 1994,
+   "p75Usd": 2894,
+   "state": "ok"
+  },
+  "porto": {
+   "search": "Porto, Portugal",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 31,
+   "kinds": {
+    "1br": 31,
+    "studio": 0,
+    "big": 4,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.0,
+   "medianUsd": 1691,
+   "p25Usd": 1443,
+   "p75Usd": 2038,
+   "state": "ok"
+  },
+  "yerevan": {
+   "search": "Yerevan, Armenia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 23,
+   "kinds": {
+    "1br": 23,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.6,
+   "medianUsd": 1822,
+   "p25Usd": 1518,
+   "p75Usd": 2125,
+   "state": "ok"
+  },
+  "puebla": {
+   "search": "Puebla, Mexico",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 26,
+   "kinds": {
+    "1br": 26,
+    "studio": 0,
+    "big": 10,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.6,
+   "medianUsd": 1088,
+   "p25Usd": 844,
+   "p75Usd": 1291,
+   "state": "ok"
+  },
+  "ho-chi-minh-city": {
+   "search": "Ho Chi Minh City, Vietnam",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 31,
+   "kept": 24,
+   "kinds": {
+    "1br": 24,
+    "studio": 0,
+    "big": 7,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 9.8,
+   "medianUsd": 1134,
+   "p25Usd": 982,
+   "p75Usd": 1696,
+   "state": "ok"
+  },
+  "kuala-lumpur": {
+   "search": "Kuala Lumpur, Malaysia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 27,
+   "kinds": {
+    "1br": 27,
+    "studio": 0,
+    "big": 7,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.9,
+   "medianUsd": 1340,
+   "p25Usd": 1058,
+   "p75Usd": 1841,
+   "state": "ok"
+  },
+  "da-lat": {
+   "search": "Da Lat, Vietnam",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 19,
+   "kinds": {
+    "1br": 19,
+    "studio": 0,
+    "big": 12,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.9,
+   "medianUsd": 940,
+   "p25Usd": 692,
+   "p75Usd": 1199,
+   "state": "ok"
+  },
+  "marrakech": {
+   "search": "Marrakech, Morocco",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 3.2,
+   "medianUsd": 1294,
+   "p25Usd": 1066,
+   "p75Usd": 1684,
+   "state": "ok"
+  },
+  "istanbul": {
+   "search": "Istanbul, Turkey",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 29,
+   "kinds": {
+    "1br": 29,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.6,
+   "medianUsd": 1958,
+   "p25Usd": 1763,
+   "p75Usd": 2382,
+   "state": "ok"
+  },
+  "boquete": {
+   "search": "Boquete, Panama",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 32,
+   "kept": 19,
+   "kinds": {
+    "1br": 19,
+    "studio": 0,
+    "big": 13,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 3.2,
+   "medianUsd": 1723,
+   "p25Usd": 1119,
+   "p75Usd": 2002,
+   "state": "ok"
+  },
+  "arequipa": {
+   "search": "Arequipa, Peru",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 21,
+   "kinds": {
+    "1br": 21,
+    "studio": 0,
+    "big": 13,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.6,
+   "medianUsd": 924,
+   "p25Usd": 806,
+   "p75Usd": 1163,
+   "state": "ok"
+  },
+  "taipei": {
+   "search": "Taipei, Taiwan",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 26,
+   "kinds": {
+    "1br": 26,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 3.2,
+   "medianUsd": 1915,
+   "p25Usd": 1666,
+   "p75Usd": 2348,
+   "state": "ok"
+  },
+  "cape-town": {
+   "search": "Cape Town, South Africa",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 30,
+   "kinds": {
+    "1br": 30,
+    "studio": 0,
+    "big": 4,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.2,
+   "medianUsd": 3083,
+   "p25Usd": 2503,
+   "p75Usd": 4053,
+   "state": "ok"
+  },
+  "san-jose": {
+   "search": "San Jose, Costa Rica",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 28,
+   "kinds": {
+    "1br": 28,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.8,
+   "medianUsd": 1633,
+   "p25Usd": 1320,
+   "p75Usd": 1889,
+   "state": "ok"
+  },
+  "paphos": {
+   "search": "Paphos, Cyprus",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 24,
+   "kinds": {
+    "1br": 24,
+    "studio": 0,
+    "big": 12,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.7,
+   "medianUsd": 1823,
+   "p25Usd": 1521,
+   "p75Usd": 2057,
+   "state": "ok"
+  },
+  "barcelona": {
+   "search": "Barcelona, Spain",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 19,
+   "kinds": {
+    "1br": 19,
+    "studio": 0,
+    "big": 9,
+    "block": 6,
+    "unknown": 0
+   },
+   "medianKm": 1.5,
+   "medianUsd": 6006,
+   "p25Usd": 4948,
+   "p75Usd": 7785,
+   "state": "ok"
+  },
+  "madrid": {
+   "search": "Madrid, Spain",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 18,
+   "kinds": {
+    "1br": 18,
+    "studio": 0,
+    "big": 2,
+    "block": 11,
+    "unknown": 0
+   },
+   "medianKm": 1.0,
+   "medianUsd": 2862,
+   "p25Usd": 2371,
+   "p75Usd": 3564,
+   "state": "ok"
+  },
+  "malaga": {
+   "search": "Malaga, Andalusia, Spain",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 15,
+   "kinds": {
+    "1br": 15,
+    "studio": 0,
+    "big": 9,
+    "block": 9,
+    "unknown": 0
+   },
+   "medianKm": 1.0,
+   "medianUsd": 2196,
+   "p25Usd": 1708,
+   "p75Usd": 2609,
+   "state": "ok"
+  },
+  "rome": {
+   "search": "Rome, Italy",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 27,
+   "kinds": {
+    "1br": 27,
+    "studio": 0,
+    "big": 6,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.8,
+   "medianUsd": 2667,
+   "p25Usd": 2173,
+   "p75Usd": 3566,
+   "state": "ok"
+  },
+  "florence": {
+   "search": "Florence, Italy",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 26,
+   "kinds": {
+    "1br": 26,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.8,
+   "medianUsd": 2476,
+   "p25Usd": 1982,
+   "p75Usd": 3106,
+   "state": "ok"
+  },
+  "bologna": {
+   "search": "Bologna, Italy",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 23,
+   "kinds": {
+    "1br": 23,
+    "studio": 0,
+    "big": 12,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.8,
+   "medianUsd": 2905,
+   "p25Usd": 2088,
+   "p75Usd": 3083,
+   "state": "ok"
+  },
+  "palermo": {
+   "search": "Palermo, Sicily, Italy",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 30,
+   "kinds": {
+    "1br": 30,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.7,
+   "medianUsd": 1621,
+   "p25Usd": 1357,
+   "p75Usd": 2117,
+   "state": "ok"
+  },
+  "valletta": {
+   "search": "Valletta, Malta",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 28,
+   "kinds": {
+    "1br": 28,
+    "studio": 0,
+    "big": 7,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.5,
+   "medianUsd": 2741,
+   "p25Usd": 1980,
+   "p75Usd": 3250,
+   "state": "ok"
+  },
+  "thessaloniki": {
+   "search": "Thessaloniki, Greece",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 23,
+   "kinds": {
+    "1br": 23,
+    "studio": 0,
+    "big": 10,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.9,
+   "medianUsd": 1526,
+   "p25Usd": 1320,
+   "p75Usd": 1859,
+   "state": "ok"
+  },
+  "funchal-madeira": {
+   "search": "Funchal, Madeira, Portugal",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 9,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.4,
+   "medianUsd": 2972,
+   "p25Usd": 2448,
+   "p75Usd": 3265,
+   "state": "ok"
+  },
+  "las-palmas": {
+   "search": "Las Palmas de Gran Canaria, Spain",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 16,
+   "kinds": {
+    "1br": 16,
+    "studio": 0,
+    "big": 6,
+    "block": 11,
+    "unknown": 0
+   },
+   "medianKm": 2.0,
+   "medianUsd": 3214,
+   "p25Usd": 2681,
+   "p75Usd": 3916,
+   "state": "ok"
+  },
+  "nice": {
+   "search": "Nice, France",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 30,
+   "kept": 26,
+   "kinds": {
+    "1br": 26,
+    "studio": 0,
+    "big": 4,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.6,
+   "medianUsd": 2553,
+   "p25Usd": 1720,
+   "p75Usd": 3385,
+   "state": "ok"
+  },
+  "prague": {
+   "search": "Prague, Czech Republic",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 35,
+   "kinds": {
+    "1br": 35,
+    "studio": 0,
+    "big": 1,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.5,
+   "medianUsd": 2056,
+   "p25Usd": 1675,
+   "p75Usd": 2437,
+   "state": "ok"
+  },
+  "warsaw": {
+   "search": "Warsaw, Poland",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 31,
+   "kinds": {
+    "1br": 31,
+    "studio": 0,
+    "big": 3,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.4,
+   "medianUsd": 1562,
+   "p25Usd": 1362,
+   "p75Usd": 1839,
+   "state": "ok"
+  },
+  "vilnius": {
+   "search": "Vilnius, Lithuania",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 30,
+   "kinds": {
+    "1br": 30,
+    "studio": 0,
+    "big": 3,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.1,
+   "medianUsd": 1660,
+   "p25Usd": 1367,
+   "p75Usd": 2054,
+   "state": "ok"
+  },
+  "tallinn": {
+   "search": "Tallinn, Estonia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 20,
+   "kinds": {
+    "1br": 20,
+    "studio": 0,
+    "big": 12,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.0,
+   "medianUsd": 1652,
+   "p25Usd": 1385,
+   "p75Usd": 2050,
+   "state": "ok"
+  },
+  "riga": {
+   "search": "Riga, Latvia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 34,
+   "kinds": {
+    "1br": 34,
+    "studio": 0,
+    "big": 1,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.1,
+   "medianUsd": 1287,
+   "p25Usd": 1087,
+   "p75Usd": 1444,
+   "state": "ok"
+  },
+  "bucharest": {
+   "search": "Bucharest, Romania",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 29,
+   "kinds": {
+    "1br": 29,
+    "studio": 0,
+    "big": 4,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.9,
+   "medianUsd": 1546,
+   "p25Usd": 1237,
+   "p75Usd": 1966,
+   "state": "ok"
+  },
+  "cluj-napoca": {
+   "search": "Cluj-Napoca, Romania",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 28,
+   "kinds": {
+    "1br": 28,
+    "studio": 0,
+    "big": 7,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.7,
+   "medianUsd": 1192,
+   "p25Usd": 969,
+   "p75Usd": 1370,
+   "state": "ok"
+  },
+  "bratislava": {
+   "search": "Bratislava, Slovakia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 27,
+   "kinds": {
+    "1br": 27,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.4,
+   "medianUsd": 1729,
+   "p25Usd": 1534,
+   "p75Usd": 1939,
+   "state": "ok"
+  },
+  "plovdiv": {
+   "search": "Plovdiv, Bulgaria",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 29,
+   "withinRadius": 29,
+   "kept": 24,
+   "kinds": {
+    "1br": 24,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.8,
+   "medianUsd": 1307,
+   "p25Usd": 1110,
+   "p75Usd": 1422,
+   "state": "ok"
+  },
+  "sarajevo": {
+   "search": "Sarajevo, Bosnia and Herzegovina",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 24,
+   "kinds": {
+    "1br": 24,
+    "studio": 0,
+    "big": 7,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 5.1,
+   "medianUsd": 1101,
+   "p25Usd": 996,
+   "p75Usd": 1355,
+   "state": "ok"
+  },
+  "amsterdam": {
+   "search": "Amsterdam, Netherlands",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 23,
+   "kinds": {
+    "1br": 23,
+    "studio": 0,
+    "big": 12,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.3,
+   "medianUsd": 4947,
+   "p25Usd": 3725,
+   "p75Usd": 5941,
+   "state": "ok"
+  },
+  "berlin": {
+   "search": "Berlin, Germany",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 32,
+   "kinds": {
+    "1br": 32,
+    "studio": 0,
+    "big": 4,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 3.1,
+   "medianUsd": 2839,
+   "p25Usd": 2450,
+   "p75Usd": 4335,
+   "state": "ok"
+  },
+  "vienna": {
+   "search": "Vienna, Austria",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 28,
+   "kinds": {
+    "1br": 28,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.1,
+   "medianUsd": 2042,
+   "p25Usd": 1935,
+   "p75Usd": 2525,
+   "state": "ok"
+  },
+  "zurich": {
+   "search": "Zurich, Switzerland",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 29,
+   "kinds": {
+    "1br": 29,
+    "studio": 0,
+    "big": 7,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.6,
+   "medianUsd": 4281,
+   "p25Usd": 3717,
+   "p75Usd": 5177,
+   "state": "ok"
+  },
+  "london": {
+   "search": "London, United Kingdom",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 29,
+   "kinds": {
+    "1br": 29,
+    "studio": 0,
+    "big": 3,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 4.7,
+   "medianUsd": 4335,
+   "p25Usd": 3841,
+   "p75Usd": 5148,
+   "state": "ok"
+  },
+  "paris": {
+   "search": "Paris, France",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 23,
+   "kinds": {
+    "1br": 23,
+    "studio": 0,
+    "big": 10,
+    "block": 1,
+    "unknown": 0
+   },
+   "medianKm": 1.8,
+   "medianUsd": 4197,
+   "p25Usd": 3287,
+   "p75Usd": 6259,
+   "state": "ok"
+  },
+  "dublin": {
+   "search": "Dublin, Ireland",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 18,
+   "kinds": {
+    "1br": 18,
+    "studio": 0,
+    "big": 13,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.8,
+   "medianUsd": 4411,
+   "p25Usd": 2866,
+   "p75Usd": 4891,
+   "state": "ok"
+  },
+  "copenhagen": {
+   "search": "Copenhagen, Denmark",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 11,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.7,
+   "medianUsd": 4296,
+   "p25Usd": 3521,
+   "p75Usd": 4738,
+   "state": "ok"
+  },
+  "stockholm": {
+   "search": "Stockholm, Sweden",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 27,
+   "kinds": {
+    "1br": 27,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.9,
+   "medianUsd": 2729,
+   "p25Usd": 1872,
+   "p75Usd": 3559,
+   "state": "ok"
+  },
+  "geneva": {
+   "search": "Geneva, Switzerland",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 31,
+   "kinds": {
+    "1br": 31,
+    "studio": 0,
+    "big": 4,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.1,
+   "medianUsd": 4590,
+   "p25Usd": 3316,
+   "p75Usd": 5462,
+   "state": "ok"
+  },
+  "munich": {
+   "search": "Munich, Germany",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 34,
+   "kept": 27,
+   "kinds": {
+    "1br": 27,
+    "studio": 0,
+    "big": 7,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.3,
+   "medianUsd": 3098,
+   "p25Usd": 2214,
+   "p75Usd": 4081,
+   "state": "ok"
+  },
+  "helsinki": {
+   "search": "Helsinki, Finland",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 24,
+   "kinds": {
+    "1br": 24,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.9,
+   "medianUsd": 2074,
+   "p25Usd": 1702,
+   "p75Usd": 2310,
+   "state": "ok"
+  },
+  "oslo": {
+   "search": "Oslo, Norway",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.1,
+   "medianUsd": 2840,
+   "p25Usd": 2525,
+   "p75Usd": 3314,
+   "state": "ok"
+  },
+  "utrecht": {
+   "search": "Utrecht, Netherlands",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 33,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.6,
+   "medianUsd": 4257,
+   "p25Usd": 3474,
+   "p75Usd": 5822,
+   "state": "ok"
+  },
+  "the-hague": {
+   "search": "The Hague, Netherlands",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 32,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 7,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 3.3,
+   "medianUsd": 2857,
+   "p25Usd": 2571,
+   "p75Usd": 3969,
+   "state": "ok"
+  },
+  "vancouver": {
+   "search": "Vancouver, Canada",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 25,
+   "kinds": {
+    "1br": 25,
+    "studio": 0,
+    "big": 9,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.3,
+   "medianUsd": 2975,
+   "p25Usd": 2654,
+   "p75Usd": 3745,
+   "state": "ok"
+  },
+  "melbourne": {
+   "search": "Melbourne, Australia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 18,
+   "kinds": {
+    "1br": 18,
+    "studio": 0,
+    "big": 15,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.7,
+   "medianUsd": 3517,
+   "p25Usd": 3183,
+   "p75Usd": 4103,
+   "state": "ok"
+  },
+  "auckland": {
+   "search": "Auckland, New Zealand",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 29,
+   "withinRadius": 26,
+   "kept": 20,
+   "kinds": {
+    "1br": 20,
+    "studio": 0,
+    "big": 6,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.0,
+   "medianUsd": 3132,
+   "p25Usd": 2149,
+   "p75Usd": 3680,
+   "state": "ok"
+  },
+  "wellington": {
+   "search": "Wellington, New Zealand",
+   "pages": 1,
+   "fetched": "2026-12-02",
+   "seen": 14,
+   "withinRadius": 12,
+   "kept": 0,
+   "kinds": {
+    "1br": 0,
+    "studio": 0,
+    "big": 12,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 5.2,
+   "state": "too-few"
+  },
+  "tokyo": {
+   "search": "Tokyo, Japan",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 26,
+   "kept": 11,
+   "kinds": {
+    "1br": 11,
+    "studio": 0,
+    "big": 2,
+    "block": 13,
+    "unknown": 0
+   },
+   "medianKm": 7.1,
+   "medianUsd": 2112,
+   "p25Usd": 1506,
+   "p75Usd": 2814,
+   "state": "too-few"
+  },
+  "osaka": {
+   "search": "Osaka, Japan",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 11,
+   "kinds": {
+    "1br": 11,
+    "studio": 0,
+    "big": 3,
+    "block": 18,
+    "unknown": 0
+   },
+   "medianKm": 4.5,
+   "medianUsd": 1179,
+   "p25Usd": 1071,
+   "p75Usd": 1904,
+   "state": "too-few"
+  },
+  "nha-trang": {
+   "search": "Nha Trang, Vietnam",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 19,
+   "kinds": {
+    "1br": 19,
+    "studio": 0,
+    "big": 15,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.4,
+   "medianUsd": 1072,
+   "p25Usd": 656,
+   "p75Usd": 1331,
+   "state": "ok"
+  },
+  "ipoh": {
+   "search": "Ipoh, Malaysia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 5,
+   "kinds": {
+    "1br": 5,
+    "studio": 0,
+    "big": 30,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.2,
+   "medianUsd": 1019,
+   "p25Usd": 906,
+   "p75Usd": 1676,
+   "state": "too-few"
+  },
+  "kuching": {
+   "search": "Kuching, Malaysia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 19,
+   "kinds": {
+    "1br": 19,
+    "studio": 0,
+    "big": 17,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.2,
+   "medianUsd": 982,
+   "p25Usd": 795,
+   "p75Usd": 1158,
+   "state": "ok"
+  },
+  "dumaguete": {
+   "search": "Dumaguete, Philippines",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 18,
+   "kinds": {
+    "1br": 18,
+    "studio": 0,
+    "big": 18,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.9,
+   "medianUsd": 675,
+   "p25Usd": 507,
+   "p75Usd": 744,
+   "state": "ok"
+  },
+  "novi-sad": {
+   "search": "Novi Sad, Serbia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 26,
+   "kinds": {
+    "1br": 26,
+    "studio": 0,
+    "big": 6,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.6,
+   "medianUsd": 1113,
+   "p25Usd": 936,
+   "p75Usd": 1304,
+   "state": "ok"
+  },
+  "skopje": {
+   "search": "Skopje, North Macedonia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 29,
+   "kinds": {
+    "1br": 29,
+    "studio": 0,
+    "big": 3,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.8,
+   "medianUsd": 911,
+   "p25Usd": 777,
+   "p75Usd": 1010,
+   "state": "ok"
+  },
+  "ohrid": {
+   "search": "Ohrid, North Macedonia",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 28,
+   "kinds": {
+    "1br": 28,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.1,
+   "medianUsd": 918,
+   "p25Usd": 646,
+   "p75Usd": 1095,
+   "state": "ok"
+  },
+  "brno": {
+   "search": "Brno, Czech Republic",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 30,
+   "kinds": {
+    "1br": 30,
+    "studio": 0,
+    "big": 5,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.1,
+   "medianUsd": 1885,
+   "p25Usd": 1460,
+   "p75Usd": 2126,
+   "state": "ok"
+  },
+  "wroc-aw": {
+   "search": "Wroclaw, Poland",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 27,
+   "kinds": {
+    "1br": 27,
+    "studio": 0,
+    "big": 6,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.2,
+   "medianUsd": 1402,
+   "p25Usd": 1301,
+   "p75Usd": 1611,
+   "state": "ok"
+  },
+  "gdansk": {
+   "search": "Gdansk, Poland",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 32,
+   "kinds": {
+    "1br": 32,
+    "studio": 0,
+    "big": 3,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.1,
+   "medianUsd": 1268,
+   "p25Usd": 1192,
+   "p75Usd": 1558,
+   "state": "ok"
+  },
+  "mendoza": {
+   "search": "Mendoza, Argentina",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 33,
+   "kept": 27,
+   "kinds": {
+    "1br": 27,
+    "studio": 0,
+    "big": 6,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.8,
+   "medianUsd": 1358,
+   "p25Usd": 1146,
+   "p75Usd": 1741,
+   "state": "ok"
+  },
+  "salta": {
+   "search": "Salta, Argentina",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 30,
+   "kept": 26,
+   "kinds": {
+    "1br": 26,
+    "studio": 0,
+    "big": 4,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 1.7,
+   "medianUsd": 968,
+   "p25Usd": 801,
+   "p75Usd": 1230,
+   "state": "ok"
+  },
+  "queretaro": {
+   "search": "Queretaro, Mexico",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 32,
+   "kept": 20,
+   "kinds": {
+    "1br": 20,
+    "studio": 0,
+    "big": 12,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 2.3,
+   "medianUsd": 1064,
+   "p25Usd": 786,
+   "p75Usd": 1249,
+   "state": "ok"
+  },
+  "guanajuato": {
+   "search": "Guanajuato, Mexico",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 33,
+   "kept": 14,
+   "kinds": {
+    "1br": 14,
+    "studio": 0,
+    "big": 19,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 0.8,
+   "medianUsd": 829,
+   "p25Usd": 637,
+   "p75Usd": 1074,
+   "state": "ok"
+  },
+  "joao-pessoa": {
+   "search": "Joao Pessoa, Brazil",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 24,
+   "kinds": {
+    "1br": 24,
+    "studio": 0,
+    "big": 10,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 3.0,
+   "medianUsd": 1802,
+   "p25Usd": 1371,
+   "p75Usd": 2094,
+   "state": "ok"
+  },
+  "agadir": {
+   "search": "Agadir, Morocco",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 34,
+   "kept": 13,
+   "kinds": {
+    "1br": 13,
+    "studio": 0,
+    "big": 21,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 3.0,
+   "medianUsd": 1074,
+   "p25Usd": 910,
+   "p75Usd": 1374,
+   "state": "ok"
+  },
+  "alicante": {
+   "search": "Alicante, Spain",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 36,
+   "kept": 16,
+   "kinds": {
+    "1br": 16,
+    "studio": 0,
+    "big": 17,
+    "block": 3,
+    "unknown": 0
+   },
+   "medianKm": 0.8,
+   "medianUsd": 2295,
+   "p25Usd": 2052,
+   "p75Usd": 3003,
+   "state": "ok"
+  },
+  "almaty": {
+   "search": "Almaty, Kazakhstan",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 35,
+   "withinRadius": 35,
+   "kept": 34,
+   "kinds": {
+    "1br": 34,
+    "studio": 0,
+    "big": 1,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 7.8,
+   "medianUsd": 1399,
+   "p25Usd": 995,
+   "p75Usd": 1551,
+   "state": "ok"
+  },
+  "busan": {
+   "search": "Busan, South Korea",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 33,
+   "kept": 8,
+   "kinds": {
+    "1br": 8,
+    "studio": 0,
+    "big": 25,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 5.4,
+   "medianUsd": 1464,
+   "p25Usd": 851,
+   "p75Usd": 1647,
+   "state": "too-few"
+  },
+  "costa-adeje-tenerife": {
+   "search": "Costa Adeje, Tenerife, Spain",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 29,
+   "withinRadius": 28,
+   "kept": 14,
+   "kinds": {
+    "1br": 14,
+    "studio": 0,
+    "big": 11,
+    "block": 3,
+    "unknown": 0
+   },
+   "medianKm": 1.3,
+   "medianUsd": 4696,
+   "p25Usd": 3534,
+   "p75Usd": 5274,
+   "state": "ok"
+  },
+  "fukuoka": {
+   "search": "Fukuoka, Japan",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 31,
+   "withinRadius": 31,
+   "kept": 14,
+   "kinds": {
+    "1br": 14,
+    "studio": 0,
+    "big": 2,
+    "block": 15,
+    "unknown": 0
+   },
+   "medianKm": 3.4,
+   "medianUsd": 2389,
+   "p25Usd": 1366,
+   "p75Usd": 3344,
+   "state": "ok"
+  },
+  "hua-hin": {
+   "search": "Hua Hin, Thailand",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 33,
+   "withinRadius": 29,
+   "kept": 20,
+   "kinds": {
+    "1br": 20,
+    "studio": 0,
+    "big": 9,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 4.0,
+   "medianUsd": 974,
+   "p25Usd": 707,
+   "p75Usd": 1363,
+   "state": "ok"
+  },
+  "izmir": {
+   "search": "Izmir, Turkey",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 36,
+   "withinRadius": 35,
+   "kept": 16,
+   "kinds": {
+    "1br": 16,
+    "studio": 0,
+    "big": 19,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 3.3,
+   "medianUsd": 1722,
+   "p25Usd": 1470,
+   "p75Usd": 2141,
+   "state": "ok"
+  },
+  "phuket": {
+   "search": "Phuket, Thailand",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 32,
+   "withinRadius": 32,
+   "kept": 24,
+   "kinds": {
+    "1br": 24,
+    "studio": 0,
+    "big": 8,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 15.7,
+   "medianUsd": 2594,
+   "p25Usd": 1795,
+   "p75Usd": 3328,
+   "state": "ok"
+  },
+  "antalya": {
+   "search": "Antalya, Turkey",
+   "pages": 2,
+   "fetched": "2026-12-03",
+   "seen": 34,
+   "withinRadius": 33,
+   "kept": 17,
+   "kinds": {
+    "1br": 17,
+    "studio": 0,
+    "big": 16,
+    "block": 0,
+    "unknown": 0
+   },
+   "medianKm": 4.2,
+   "medianUsd": 1328,
+   "p25Usd": 1067,
+   "p75Usd": 2237,
+   "state": "ok"
+  }
+ }
+}
