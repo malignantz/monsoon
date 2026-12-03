@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.orange.pl/lp/for-foreigners",
+ "finalUrl": "https://www.orange.pl/lp/for-foreigners",
+ "fetchedAt": "2026-12-03T19:42:01Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=utf-8",
+ "sha256": "2de0a0d24ab03fe766111bf6591907e8e9867260dc90e1cc4c26f3f9f64cb5c7",
+ "bytes": 382665,
+ "city": "wroc-aw",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Orange na kartę, czyli 31 zł za 31 dni Nielimitowane połączenia, SMS-y i MMS-y 30 GB szybkiego internetu",
+   "matchedIn": "visible-text",
+   "excerpt": "t, gdziekolwiek jesteś. Aktywuj wpisując kod: *101*2*31# Aktywuj wysyłając SMS o treści START CYKL na numer 630 Aktywuj online Orange pay as you go With our prepaid tourist offer you get the following for one month: Unlimited calls, Texts and MMS + 75 GB for one month, to all Polish networks More details Спілкуйтеся без обмежень зі своїми близькими в Orange Безлімітні дзвінки по Польщі Детальніше Orange na kartę, czyli 31 zł za 31 dni Nielimitowane połączenia, SMS-y i MMS-y 30 GB szybkiego internetu 30 GB to 15 GB z usługi oraz 15 GB z doładowania za 30 zł Masz już starter Orange? Aktywuj swój pakiet, gdziekolwiek jesteś. Aktywuj wpisując kod: *101*2*31# Aktywuj wysyłając SMS o treści START CYKL na numer 630 Aktywuj online In Orange to start you get With our prepaid employees offer you get the following for one month With this starter you can get 9900 GB extra for a year More details Znajdź "
+  }
+ ]
+}

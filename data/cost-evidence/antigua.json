@@ -11,7 +11,7 @@
     "diningOut": {"usd": 150, "party": "perPerson",           "source": "sonomad.com", "asOf": "2026-06", "confidence": "med", "note": "local comedores affordable; tourist restaurants mid-range"},
     "transit":   {"usd": 25,  "party": "perPerson",           "source": "livinginguatemala.com", "asOf": "2026-06", "confidence": "high", "note": "walking + chicken buses + occasional taxi/Uber to Guatemala City"},
     "coworking": {"usd": 90,  "party": "perPersonDiscounted", "source": "sonomad.com", "asOf": "2026-06", "confidence": "med", "note": "hot-desk monthly; several cafes double as work spots"},
-    "simData":   {"usd": 12,  "party": "perPerson",           "source": "twoticketsanywhere.com", "asOf": "2026-06", "confidence": "high", "note": "Claro/Tigo 30-day plan"},
+    "simData":   {"usd": 16, "party": "perPerson", "source": "claro.com.gt", "asOf": "2026-12", "confidence": "high", "note": "Claro Guatemala own prepaid page: Superpack Todo Incluido 17 GB, 30 days, Q120; Q120 / 7.6474 (open.er-api.com, 2026-12-03) = USD 16. The page lists only three packs (1.5 GB/1 day, 9 GB/7 days, 17 GB/30 days).", "previous": {"usd": 12, "source": "twoticketsanywhere.com", "asOf": "2026-06", "confidence": "high", "note": "Claro/Tigo 30-day plan"}},
     "misc":      {"usd": 100, "party": "perPersonDiscounted", "source": "livinginguatemala.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, Spanish lessons, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.05, 1.05, 1.0, 1.0, 1.0, 0.97, 0.97, 0.97, 0.97, 1.0, 1.0, 1.05]
   },
   "evidence": [
+    {"claim": "simData: Claro Guatemala prepaid 17 GB / 30 days Q120", "quote": "TODO INCLUIDO 17GB Ver detalle de plan Redes Ilimitadas Apps de Música Llamadas Nacionales / USA Claro sin Fronteras Centroamérica para navegación Más información Precio Q120 30 Días de Vigencia", "source": "claro.com.gt", "url": "https://www.claro.com.gt/personas/servicios/servicios-moviles/prepago/", "date": "2026-12-03", "confidence": "high", "snapshot": "antigua/simData-850f174b29eb.json"},
     {"claim": "comfortable nomad budget $1,200–$1,700/month", "quote": "Comfortable tier ($1,200–$1,700): Private 1-bedroom apartment with a courtyard, eating out 3–4 times a week, good internet for remote work", "source": "livinginguatemala.com", "url": "https://livinginguatemala.com/guides/cost-of-living-antigua-guatemala/", "date": "2026-06", "confidence": "high"},
     {"claim": "1BR apartments $400–$700/month in central area", "quote": "One-bedroom apartments in the central area cost $400–$700 per month", "source": "expatlife.ai", "url": "https://expatlife.ai/guatemala/cities/antigua/cost-of-living", "date": "2026-06", "confidence": "high"},
     {"claim": "groceries $150–$250/month", "quote": "Groceries average $150–$250 per month", "source": "livinginguatemala.com", "url": "https://livinginguatemala.com/guides/cost-of-living-antigua-guatemala/", "date": "2026-06", "confidence": "med"},

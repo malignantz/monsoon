@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
+ "finalUrl": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow",
+ "fetchedAt": "2026-12-03T19:39:27Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "4ea773b0f96b36720b6a48e3f577329e6df3643fa531719010741a2ae9a32018",
+ "bytes": 344317,
+ "city": "wroc-aw",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "30-dniowy wszystkie linie 110,00 55,00 90,00 45,00",
+   "matchedIn": "visible-text",
+   "excerpt": "zystkie linie 4,00 2,00 60-minutowy wszystkie linie 5,20 2,60 90-minutowy wszystkie linie 7,00 3,50 24-godzinny wszystkie linie 15,00 7,50 48-godzinny wszystkie linie 26,00 13,00 72-godzinny wszystkie linie 32,00 16,00 168-godzinny (7-dobowy) wszystkie linie 54,00 27,00 bilety imienne MPK Wrocław 7-dniowy wszystkie linie 38,00 19,00 30,00 15,00 30-dniowy dwie dowolne linie 74,00 37,00 60,00 30,00 30-dniowy wszystkie linie 110,00 55,00 90,00 45,00 60-dniowe wszystkie linie 208,00 104,00 170,00 85,00 90-dniowe wszystkie linie 302,00 151,00 240,00 120,00 180-dniowe wszystkie linie 560,00 280,00 420,00 210,00 365-dniowy wszystkie linie 1050,00 525,00 800,00 400,00 semestralny 4-miesięczny dwie dowolne linie 260,00 130,00 194,00 97,00 semestralny 4-miesięczny wszystkie linie 400,00 200,00 300,00 150,00 semestralny 5-miesięczny dwie dowolne lin"
+  }
+ ]
+}

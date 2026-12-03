@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.zvv.ch/en/travelcards-and-tickets/travelcards/network-pass.html",
+ "finalUrl": "https://www.zvv.ch/en/travelcards-and-tickets/travelcards/network-pass.html",
+ "fetchedAt": "2026-12-03T19:38:56Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=utf-8",
+ "sha256": "2c834e7d486fcebeffd12a38abb19bd2dfe57aa3993df1e4e26d45d6233ea900",
+ "bytes": 90424,
+ "city": "zurich",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "1–2 Zones 88.00 144.00 813.00 1345.00",
+   "matchedIn": "visible-text",
+   "excerpt": "vely, you can opt for a yearly travelcard, allowing unlimited travel for an entire year while saving over 20%. Both passes are available as a personal or transferable travelcard. Personal travelcards are issued on SwissPass . >>> Buy your NetworkPass online Personal ZVV NetworkPass Adult Monthly Annual 2nd class CHF 1st class CHF 2nd class CHF 1st class CHF Local network 51.00 86.00 474.00 794.00 1–2 Zones 88.00 144.00 813.00 1345.00 3 Zones 130.00 212.00 1200.00 1971.00 4 Zones 171.00 283.00 1579.00 3203.00 5 Zones 210.00 347.00 1939.00 3203.00 All Zones 250.00 413.00 2308.00 3812.00 Transferable ZVV NetworkPass Adult Monthly Annual 2nd class CHF 1st class CHF 2nd class CHF 1st class CHF Local Network 59.00 99.00 549.00 914.00 1–2 Zones 101.00 166.00 933.00 1539.00 3 Zones 150.00 244.00 1385.00 2289.00 4 Zones 197.00 325.00 "
+  }
+ ]
+}

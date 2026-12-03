@@ -11,7 +11,7 @@
     "diningOut": {"usd": 130, "party": "perPerson", "source": "foodtravelexplore.com", "asOf": "2026-06", "confidence": "med", "note": "local menus $2–4; growing gastronomy scene; cheaper than Lima/Cusco"},
     "transit": {"usd": 20, "party": "perPerson", "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "combis + taxis; city center very walkable (flat sillar stone streets)"},
     "coworking": {"usd": 70, "party": "perPersonDiscounted", "source": "nomads.com / local coworking listings", "asOf": "2026-06", "confidence": "med", "note": "limited formal coworking; budget assumes cafe work plus occasional coworking/day access"},
-    "simData": {"usd": 12, "party": "perPerson", "source": "thebrokebackpacker.com", "asOf": "2026-06", "confidence": "high", "note": "Claro/Movistar 30-day plan; good 4G in city"},
+    "simData": {"usd": 6, "party": "perPerson", "source": "claro.com.pe", "asOf": "2026-12", "confidence": "high", "note": "Claro Peru prepaid 'Plan Prepagado': S/20 top-up gives 30 days, 24 GB (S/30 gives 40 GB, S/40 gives 60 GB), unlimited calls and SMS in-network. S/20 / 3.4816 (open.er-api.com, 2026-12-03) = USD 6. Stored 12 was a blog guess; operator price is lower, so changed 12 -> 6 (S/30 40 GB would be USD 9). SIM chip costs about S/5 once.", "previous": {"usd": 12, "source": "thebrokebackpacker.com", "asOf": "2026-06", "confidence": "high", "note": "Claro/Movistar 30-day plan; good 4G in city"}},
     "misc": {"usd": 100, "party": "perPersonDiscounted", "source": "foodtravelexplore.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, Colca Canyon excursions, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1,1,1,1,1,1,1,1,1,1,1,1]
   },
   "evidence": [
+    {"claim": "simData: Claro Peru Prepagado 20: S/20, 30 days, 24 GB", "quote": "Prepagado 20 Recarga: S/ 20 Vigencia: 30 días Internet 24 GB", "source": "claro.com.pe", "url": "https://www.claro.com.pe/personas/movil/prepago/plan-prepagado/", "date": "2026-12-03", "confidence": "high", "snapshot": "arequipa/simData-cfe9ab2d41ec.json"},
     {"claim": "comfortable nomad budget $1,000–$1,300/month; avg single ~$685/month bare-bones", "quote": "Arequipa is estimated at $1,000-1,300/month for a comfortable digital nomad lifestyle; A single person's monthly expenses are estimated at $685", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/arequipa", "date": "2026-05", "confidence": "high"},
     {"claim": "rent $300–$500 for 1BR; 20–40% cheaper than Lima", "quote": "similar accommodations in Arequipa might cost $300-500 for a one-bedroom flat; Cities like Arequipa have lower living costs, with rents 20%–40% cheaper than Lima", "source": "foodtravelexplore.com", "url": "https://foodtravelexplore.com/south-america/peru/cost-of-living-peru/", "date": "2026-06", "confidence": "high"},
     {"claim": "Arequipa 87% cheaper than New York City", "quote": "Arequipa is 87% cheaper than New York City", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/arequipa", "date": "2026-05", "confidence": "med"},

@@ -9,7 +9,7 @@
     "utilities": {"usd": 120,  "party": "shared",              "source": "nomadoffshoreacademy.com",            "asOf": "2026-04", "confidence": "med",  "note": "electric + water + internet; mild climate keeps bills low"},
     "groceries": {"usd": 230,  "party": "perPerson",           "source": "nomads.com",                          "asOf": "2026-04", "confidence": "med",  "note": "home cooking; local produce cheap, imports pricier"},
     "diningOut": {"usd": 210,  "party": "perPerson",           "source": "migaku.com",                          "asOf": "2026-04", "confidence": "med",  "note": "restaurants €10–15/meal; good value"},
-    "transit":   {"usd": 38,   "party": "perPerson",           "source": "nomads.com",                          "asOf": "2026-04", "confidence": "high", "note": "monthly urban bus pass ~€30"},
+    "transit":   {"usd": 44, "party": "perPerson", "source": "horariosdofunchal.pt", "asOf": "2026-12", "confidence": "high", "note": "Horarios do Funchal (bus operator) fare table: Passe 30 dias EUR 41.00 municipal (EUR 51.00 intermunicipal), standard adult; EUR 41 / 0.9219 (open.er-api.com, 2026-12-03) = USD 44. The stored EUR 30 was out of date.", "previous": {"usd": 38, "source": "nomads.com", "asOf": "2026-04", "confidence": "high", "note": "monthly urban bus pass ~€30"}},
     "coworking": {"usd": 160,  "party": "perPersonDiscounted", "source": "madeira-holidays.eu",                 "asOf": "2026-04", "confidence": "med",  "note": "hot-desk monthly; nomad village ecosystem"},
     "simData":   {"usd": 18,   "party": "perPerson",           "source": "estimated",                           "asOf": "2026-06", "confidence": "high", "note": "Portuguese SIM ~€15–20/mo"},
     "misc":      {"usd": 160,  "party": "perPersonDiscounted", "source": "estimated",                           "asOf": "2026-06", "confidence": "med",  "note": "gym, toiletries, outdoor activities, buffer"}
@@ -19,6 +19,7 @@
     "values": [1.0, 1.0, 1.05, 1.05, 1.05, 1.05, 1.1, 1.1, 1.05, 1.05, 1.0, 1.0]
   },
   "evidence": [
+    {"claim": "transit: Horarios do Funchal 30-day pass EUR 41 municipal", "quote": "Passe 30 dias 41,00€ | 51,00€ Título de transporte com validade mensal, para 30 dias consecutivos", "source": "horariosdofunchal.pt", "url": "https://www.horariosdofunchal.pt/index.php/tarifario/passes", "date": "2026-12-03", "confidence": "high", "snapshot": "funchal-madeira/transit-6ac61067cd07.json"},
     {"claim": "Funchal 1BR central €750–1,100/mo", "quote": "Studio or 1-bedroom apartments in central Funchal typically run €750 to €1,100/month", "source": "migaku.com", "url": "https://migaku.com/blog/language-fun/cost-of-living-in-madeira-funchal-prices-for-long-stays", "date": "2026-04", "confidence": "high"},
     {"claim": "Funchal single monthly spend €1,400–2,000 incl rent", "quote": "A single person typically spends €1,400 to €2,000 per month in Funchal once rent is included", "source": "portugalbuyersagent.com", "url": "https://portugalbuyersagent.com/cost-of-living-in-madeira-portugal/", "date": "2026-04", "confidence": "high"},
     {"claim": "Funchal expenses excl rent ~€611 ($708)/mo", "quote": "Estimated monthly costs for a single person excluding rent are around €611 ($708)", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/madeira", "date": "2026-04", "confidence": "high"},

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.claro.com.br/celular/planos-pre/prezao",
+ "finalUrl": "https://www.claro.com.br/celular/planos-pre/prezao",
+ "fetchedAt": "2026-12-03T19:44:23Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "f61edbcda1d51926ce13ad141ba7e79dd81fca2174df4f0717ee21724d7feab0",
+ "bytes": 1268169,
+ "city": "joao-pessoa",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Valor do saldo R$ 30,00 R$ 25,00 R$ 20,00 R$ 15,00 PREZÃO R$1 POR DIA 17GB + 3GB Youtube / 30 dias",
+   "matchedIn": "visible-text",
+   "excerpt": ", você poderá escolher um novo valor de recarga. Escolha o valor da recarga Lembrando que o valor escolhido é igual a quantidade de dias que os créditos irão durar. Pronto! Ao final dos dias da validade, faça uma nova recarga. Prezão R$1 por dia Entenda como funciona a oferta e seus benefícios Confira o vídeo Seta anterior Seta próximo Conheça as recargas da renovação parcial​ Prezão R$ 1 por dia Valor do saldo R$ 30,00 R$ 25,00 R$ 20,00 R$ 15,00 PREZÃO R$1 POR DIA 17GB + 3GB Youtube / 30 dias 10GB + 2GB Youtube / 25 dias 8GB + 2GB Youtube / 20 dias 5GB / 15 dias Seta anterior Seta próximo WhatsApp ilimitado com videochamadas + Ligações para todo Brasil Se o seu saldo for inferior a R$15, você será tarifado automaticamente em R$2,19 por dia, ao utilizar algum serviço. Com a renovação parcial você permanece conectado, mesmo não tendo o saldo total para renovar o seu Prezão. ! Saiba mais"
+  }
+ ]
+}

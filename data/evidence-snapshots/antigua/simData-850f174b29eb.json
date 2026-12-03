@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.claro.com.gt/personas/servicios/servicios-moviles/prepago/",
+ "finalUrl": "https://www.claro.com.gt/personas/servicios/servicios-moviles/prepago/",
+ "fetchedAt": "2026-12-03T19:40:23Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html",
+ "sha256": "850f174b29eb9d9f64864a6784696fe7f7d4233044378496b479d4a682ea51d1",
+ "bytes": 631150,
+ "city": "antigua",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "TODO INCLUIDO 17GB Ver detalle de plan Redes Ilimitadas Apps de Música Llamadas Nacionales / USA Claro sin Fronteras Centroamérica para navegación Más información Precio Q120 30 Días de Vigencia",
+   "matchedIn": "visible-text",
+   "excerpt": "o Q10 1 Día de Vigencia Solo datos aplican para Roaming Tu SuperPack Incluye: Compralo Aquí Superpack Todo Incluido TODO INCLUIDO 9GB Ver detalle de plan Redes Ilimitadas Apps de Música Llamadas Nacionales / USA Claro sin Fronteras Centroamérica para navegación Más información Precio Q40 7 Días de Vigencia Solo datos aplican para Roaming Tu SuperPack Incluye: Compralo Aquí Superpack Todo Incluido TODO INCLUIDO 17GB Ver detalle de plan Redes Ilimitadas Apps de Música Llamadas Nacionales / USA Claro sin Fronteras Centroamérica para navegación Más información Precio Q120 30 Días de Vigencia Solo datos aplican para Roaming Tu SuperPack Incluye: Compralo Aquí Ver todos los paquetes Selecciona una opcion de contratación: Adquirilo aquí Contrata Online Llámeme Ahora Ingresa tu número de contacto: Móvil Fijo +569 Enviar Enviando... Ver otras opciones ¿Elige cómo quieres continuar? Aún no tengo un servicio contratado Ya tengo un Servicio Móvil contratado Solicitalo aquí Estas solicitando:"
+  }
+ ]
+}

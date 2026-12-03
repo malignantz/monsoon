@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.ho-mobile.it/",
+ "finalUrl": "https://www.ho-mobile.it/",
+ "fetchedAt": "2026-12-03T19:40:44Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "e640b06e7ceff1825448e59ff7310677bd774fc1fcdbfd1643ab4caf45897fcf",
+ "bytes": 90258,
+ "city": "catania-sicily",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "100 Giga Minuti illimitati e 200 SMS 5 ,95 € al mese",
+   "matchedIn": "visible-text",
+   "excerpt": "offerta! Scopri tutte le offerte Conosci già l'eSIM? Più pratica, più sicura e veloce: nessuna attesa per la spedizione, inizi a navigare da subito con la tua nuova offerta! Scopri tutte le offerte Menu Accedi Accedi Menu Area Personale Profilo ho.fficina Esci Menu Il Black Friday che aspettavi Porta il tuo numero in ho. mancano solo Giorni Ore Minuti Secondi SCOPRI L'OFFERTA Passa a ho. entro il 100 Giga Minuti illimitati e 200 SMS 5 ,95 € al mese +1 mese omaggio Attivazione a partire da 29,99€ 2,99€ per alcuni operatori SCOPRI L'OFFERTA Massima velocità 150 Giga Minuti illimitati e 200 SMS +1 mese omaggio 9 ,95 € al mese scopri Attivazione a partire da 2,99€ per alcuni operatori 150 Giga Minuti illimitati e 200 SMS +1 mese omaggio 6 ,95 € al mese scopri Attivazione a partire da 2,99€ per alcuni operatori 250 Giga Minuti illimitati e 200 S"
+  }
+ ]
+}

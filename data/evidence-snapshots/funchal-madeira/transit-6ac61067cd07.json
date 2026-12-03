@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.horariosdofunchal.pt/index.php/tarifario/passes",
+ "finalUrl": "https://www.horariosdofunchal.pt/index.php/tarifario/passes",
+ "fetchedAt": "2026-12-03T19:42:30Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "6ac61067cd07a8a6de7111e609311b99564936cbcb246f797cb6e805fb8a8e44",
+ "bytes": 116528,
+ "city": "funchal-madeira",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Passe 30 dias 41,00€ | 51,00€ Título de transporte com validade mensal, para 30 dias consecutivos",
+   "matchedIn": "visible-text",
+   "excerpt": "claração da entidade patronal que seja detentora de licença válida para o exercício da atividade de transporte público regular coletivo de passageiros e, simultaneamente, concessionária operadora de serviço público de transporte regular rodoviário de passageiros, comprovativa do efetivo exercício de funções à data ou, que se encontrava vinculado à mesma à data da passagem à situação de reformado. Passe 30 dias 41,00€ | 51,00€ Título de transporte com validade mensal, para 30 dias consecutivos a partir da data de carregamento, aplicável aos passageiros que não apresentem comprovativo de residência fiscal na RAM, válido para os percursos que não ultrapassem o número de zonas tarifárias para o qual foi adquirido, sem limitação do número de viagens, em carreiras do serviço público regular, exceto serviço aerobus, de qualquer Operador da RAM. Fotografia recente, tipo passe; Formulário corr"
+  }
+ ]
+}

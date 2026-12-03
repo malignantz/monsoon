@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://m.roaming.kt.com/download/esim_manual_eng.pdf",
+ "finalUrl": "https://m.roaming.kt.com/download/esim_manual_eng.pdf",
+ "fetchedAt": "2026-12-03T19:42:44Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "application/pdf",
+ "sha256": "953ad4d1762db69e146ec97ac1d659076b39082eb685e0b295b973574ccc8437",
+ "bytes": 1361057,
+ "city": "busan",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "30days 60days 90days KRW 71,500 KRW 107,200 KRW 143,000",
+   "matchedIn": "visible-text",
+   "excerpt": "M, up to 4 data SIMs) ※ ‌\u0007KT (e)SIM is a service for short-term international visitors to Korea and can be extended for up to 90 days only. 2 I Korea SIM Charge ● Data plan 3days(72h) 4days(96h) 5days(120h) 1day(24h) 2days(48h) KRW 6,500 KRW 12,000 KRW 18,000 KRW 23,000 KRW 27,500 6days(144h) 7days(168h) 10days(240h) 15days(360h) 20days(480h) KRW 31,500 KRW 35,000 KRW 38,500 KRW 55,000 KRW 60,500 30days 60days 90days KRW 71,500 KRW 107,200 KRW 143,000 ※ ‌\u0007Incoming voice calls and SMS are available free of charge upon completion of Identity verification (Entry check) ※ Outgoing voice calls are available after voice credit top-up ● Data + Voice plan 3days(72h) 4days(96h) 5days(120h) 6days(144h) 7days(168h) KRW 23,500 KRW 28,500 KRW 33,000 KRW 37,000 KRW 40,500 10days(240h) 15days(360h) 20days(480h) 30days 60days KRW 44,000 KRW 60,500 KRW 66,000 "
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.hallon.se/",
+ "finalUrl": "https://www.hallon.se/",
+ "fetchedAt": "2026-12-03T19:39:28Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "c00926cd0374dc9e9bdb80760ad838849c317f8941e5d6bef1f18199d47f0b0b",
+ "bytes": 339981,
+ "city": "stockholm",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "10 GB 100 GB extra surfpott 19 kr/mån i 4 mån , därefter 159 kr/mån",
+   "matchedIn": "visible-text",
+   "excerpt": "dband Kontantkort Julen Support Varukorg Logga in Meny Mobilabonnemang Mobiler & prylar Bredband Kontantkort Julen Mer jul med extra mobilsurf Skaffa 5 GB 9:- Per mån i 4 mån, därefter 109 kr/mån. Jul-deals på alla mobilabonnemang Behåll ditt nummer Spara oanvänd surf Ingen bindningstid 5G ingår Se allt som ingår Populär 5 GB 100 GB extra surfpott 9 kr/mån i 4 mån , därefter 109 kr/mån Beställ nu 10 GB 100 GB extra surfpott 19 kr/mån i 4 mån , därefter 159 kr/mån Beställ nu 25 GB 100 GB extra surfpott 29 kr/mån i 4 mån , därefter 259 kr/mån Beställ nu 50 GB 100 GB extra surfpott 49 kr/mån i 4 mån , därefter 309 kr/mån Beställ nu 100 GB 100 GB extra surfpott 59 kr/mån i 4 mån , därefter 359 kr/mån Beställ nu Erbjudandet gäller vid köp av nytt abonnemang. Se alla våra mobilabonnemang Vilket abonnemang är du? Över 55 Student Barn & ungdom Bredband Att låna k"
+  }
+ ]
+}

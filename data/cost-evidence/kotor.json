@@ -11,7 +11,7 @@
     "diningOut": {"usd": 180, "party": "perPerson", "source": "gigigriffis.com Kotor", "asOf": "2026-06", "confidence": "med", "note": "restaurants along waterfront; tourist premium in season"},
     "transit": {"usd": 40, "party": "perPerson", "source": "montenegrodigitalnomad.com / local bus-taxi guidance", "asOf": "2026-06", "confidence": "med", "note": "limited local bus; budget assumes walking plus occasional bus/taxi/scooter"},
     "coworking": {"usd": 150, "party": "perPersonDiscounted", "source": "montenegrodigitalnomad.com / local coworking-coliving listings", "asOf": "2026-06", "confidence": "med", "note": "limited coworking; coliving spaces €555-€830/mo include workspace"},
-    "simData": {"usd": 15, "party": "perPerson", "source": "esim.holafly.com Montenegro", "asOf": "2026-06", "confidence": "med", "note": "Telenor or T-Mobile Montenegro SIM"},
+    "simData": {"usd": 15, "party": "perPerson", "source": "mtel.me", "asOf": "2026-12", "confidence": "med", "note": "m:tel Montenegro (operator) tourist prepaid page: 500 GB/30 days EUR 12 (USD 13), 1 TB/30 days EUR 20 (USD 22) at 0.9219 (open.er-api.com, 2026-12-03); stored 15 sits inside that range so the figure is kept. Crnogorski Telekom's tourist page shows the same EUR 20 for 1 TB/30 days.", "previous": {"usd": 15, "source": "esim.holafly.com Montenegro", "asOf": "2026-06", "confidence": "med", "note": "Telenor or T-Mobile Montenegro SIM"}},
     "misc": {"usd": 120, "party": "perPersonDiscounted", "source": "montenegrodigitalnomad.com / Montenegro cost cross-checks", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, bay activities, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [0.75,0.75,0.8,0.9,1,1.3,1.6,1.6,1.2,0.9,0.8,0.75]
   },
   "evidence": [
+    {"claim": "simData: m:tel tourist prepaid 500 GB/30 days EUR 12, 1 TB/30 days EUR 20", "quote": "1 TB/30 days/€20, 500 GB/30 days/€12, 500 GB/15 days/€15, 500 GB/7 days/€10", "source": "mtel.me", "url": "https://mtel.me/for-tourists", "date": "2026-12-03", "confidence": "med", "snapshot": "kotor/simData-11264dcb4c5b.json"},
     {"claim": "1BR Kotor area from €600/mo; coliving spaces €555–€830 incl. utilities and workspace", "quote": "Private rooms in coliving spaces range from €555-830 ($600-900) per month, including utilities, fast internet, and shared workspaces", "source": "montenegrodigitalnomad.com", "url": "https://montenegrodigitalnomad.com/montenegro-blog/cost-of-living-in-montenegro/", "date": "2026-06", "confidence": "med"},
     {"claim": "coastal towns like Kotor cost 20–40% more in summer; rents can double in high season", "quote": "In coastal cities like Budva or Kotor, rents can double in high season. Coastal towns like Budva and Kotor cost 20–40% more in summer", "source": "montenegrodigitalnomad.com", "url": "https://montenegrodigitalnomad.com/montenegro-blog/cost-of-living-in-montenegro/", "date": "2026-06", "confidence": "high"},
     {"claim": "comfortable single person budget €1,400–€1,800/mo in Kotor/Budva area", "quote": "In Budva or Kotor, budget €1,400–€1,800 for a single person living comfortably", "source": "liveandinvestoverseas.com", "url": "https://www.liveandinvestoverseas.com/country-hub/europe/montenegro/kotor/", "date": "2026-06", "confidence": "med"},

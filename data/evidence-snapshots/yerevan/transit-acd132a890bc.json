@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.yerevan.am/en/news/150-dram-mek-owgheworowt-yan-hamar-ew-ansahmanap-ak-p-at-et-neri-erkarats-owm/",
+ "finalUrl": "https://www.yerevan.am/en/news/150-dram-mek-owgheworowt-yan-hamar-ew-ansahmanap-ak-p-at-et-neri-erkarats-owm/",
+ "fetchedAt": "2026-12-03T19:45:51Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "acd132a890bcc1c9a6666eccd55f8c64ba0c1e39953c2bf24896cb78e437b7db",
+ "bytes": 66366,
+ "city": "yerevan",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "we have decided to introduce a new transport tariff of 150 drams per trip from February 1",
+   "matchedIn": "visible-text",
+   "excerpt": "we have excluded any cash fares inside the transport. I can claim with confidence that the money you pay is not wasted but serves to improve the transport system. Taking into account thousands of calls, complaints and suggestions received from you, as a result of discussions with the \"Civil Contract\" and \"Republic\" factions, as well as some members of the opposition wing of the Council of Elders, we have decided to introduce a new transport tariff of 150 drams per trip from February 1. This change will be in effect throughout 2025. Our goal is to create a ticket system that is convenient and accessible to everyone on the one hand, and on the other hand will make it possible to solve the problems of long waits at bus stops, traffic jams, constant renewal of the bus fleet, the formation of new bus stops and other problems. The proposed 150 drams per trip can change by a maximum "
+  }
+ ]
+}

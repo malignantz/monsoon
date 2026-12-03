@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://bkk.hu/jegyek-es-berletek/arak/havi-berletek/",
+ "finalUrl": "https://bkk.hu/jegyek-es-berletek/arak/",
+ "fetchedAt": "2026-12-03T19:38:22Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "8909cc933627983fa40028996b91d28e8c690bb8d26f3f75aed9d530ce43794e",
+ "bytes": 97136,
+ "city": "budapest",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Népszerű bérletek Havi Budapest-bérlet 8 950 Ft",
+   "matchedIn": "visible-text",
+   "excerpt": "zínen váltott vonaljegy (városhatáron kívül és belül, kék VOLÁN buszokra érvényes) 600 Ft Bővebben 10 db-os gyűjtőjegy 4 500 Ft Bővebben Repülőtéri vonaljegy 2 500 Ft Bővebben Kiegészítő repülőtéri vonaljegy 1 000 Ft Bővebben Népszerű időalapú és napijegyek 30 perces jegy 600 Ft Bővebben 90 perces jegy 850 Ft Bővebben Budapest 24 órás jegy 2 750 Ft Bővebben Budapest 72 órás jegy 5 750 Ft Bővebben Népszerű bérletek Havi Budapest-bérlet 8 950 Ft Bővebben Pest megyebérlet, teljesárú 9 450 Ft Bővebben Pest megyebérlet, kedvezményes (tanulóknak, nyugdíjasoknak) 945 Ft Bővebben Országbérlet, teljesárú 18 900 Ft Bővebben Országbérlet, kedvezményes (tanulóknak, nyugdíjasoknak) 1 890 Ft Bővebben Havi Budapest-bérlet közoktatásban tanulóknak 3 450 Ft Bővebben Havi Budapest-bérlet felsőoktatásban tanulóknak 3 450 Ft Bővebben Havi Budapest-bérlet "
+  }
+ ]
+}

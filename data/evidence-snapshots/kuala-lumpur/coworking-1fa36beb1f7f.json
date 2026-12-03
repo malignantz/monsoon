@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://commonground.work/malaysia/klcc/",
+ "finalUrl": "https://commonground.work/malaysia/klcc/",
+ "fetchedAt": "2026-12-03T19:43:43Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "1fa36beb1f7fc862b064625522673c6a7ba2899b7685a85cc2c96b4a8ac220f4",
+ "bytes": 183314,
+ "city": "kuala-lumpur",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Hot Desk From RM 499 / person / month Work anywhere, achieve everywhere",
+   "matchedIn": "visible-text",
+   "excerpt": "elevates your business in KLCC. OUR MEMBERS Step into Kuala Lumpur’s Premier Workspace Community – Visit Common Ground KLCC Today! Find your Fit Work Here, Your Way. Office without Lease Private Office From MYR 1,299 / person / month A private space for your team to thrive in Book a Tour Remote-First Fixed Desk From MYR 799 / person / month Your own dedicated office desk Book a Tour Growing Teams Hot Desk From RM 499 / person / month Work anywhere, achieve everywhere: your flexible desk awaits. Book a Tour Most Popular Virtual Office From MYR 120 / person / month Your personal concierge service. Enquire Now Most Flexible Day Pass MYR 50 / person / day Drop in, plug in, upgrade your remote workday! Book a Day Pass EVENT SPACE & MEETING ROOMS Get Together, Host Events and Discussions Indoor Space Up to 80 pax Designed for Product Launches, Seminars, Business Ta"
+  }
+ ]
+}

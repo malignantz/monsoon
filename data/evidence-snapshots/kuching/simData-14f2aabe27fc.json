@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://help.celcomdigi.com/en/support/solutions/articles/70000683465-faq-celcomdigi-tourist-sim-effective-1-july-2026-",
+ "finalUrl": "https://help.celcomdigi.com/solutions-plans/70000683465-faq-celcomdigi-tourist-sim-effective-1-july-2026",
+ "fetchedAt": "2026-12-03T19:40:44Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "14f2aabe27fce9ee5e60ec6047cc692643ff9fdf68d6e540e779633e4224b0a8",
+ "bytes": 109524,
+ "city": "kuching",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Price RM25 RM35 RM60 RM90 Validity 7 days 14 days 30 days 90 days",
+   "matchedIn": "visible-text",
+   "excerpt": "ning SIM which offers a variety of internet passes to choose from. ‍ 4. Where can I sign up for the CelcomDigi Tourist SIM? You may purchase CelcomDigi Tourist SIM at all CelcomDigi Stores and authorized partners. ‍ 5. What are the plans available with the CelcomDigi Tourist SIM? 7-Day Unlimited Tourist Pass 14-Day Unlimited Tourist Pass 30-Day Unlimited Tourist Pass 90-Day Unlimited Tourist Pass Price RM25 RM35 RM60 RM90 Validity 7 days 14 days 30 days 90 days Quota Unlimited (18mbps) FUP: 100GB Unlimited (18mbps) FUP: 200GB Unlimited (Uncapped Speed) FUP: 400GB Unlimited (Uncapped Speed) FUP: 400GB Hotspot Yes Roaming Internet 10 ASEAN Countries Quota: 3GB 10 ASEAN Countries Quota: 3GB 10 ASEAN Countries Quota: 3GB 10 ASEAN Countries Quota: 3GB IDD Calls 10 ASEAN Countries Calls: 15 mins 10 ASEAN Countries Calls: 15 mins 10 ASEAN Countries Calls: 30 m"
+  }
+ ]
+}

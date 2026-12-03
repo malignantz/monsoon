@@ -9,9 +9,9 @@
     "utilities": {"usd": 200,  "party": "shared",              "source": "nomads.com / citycost.org", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; Zurich utilities avg $185/mo + CHF internet ~$60"},
     "groceries": {"usd": 420,  "party": "perPerson",           "source": "nomads.com / holafly.com", "asOf": "2026-06", "confidence": "high", "note": "home cooking; Migros/Coop; expensive by European standards; Aldi cheaper option"},
     "diningOut": {"usd": 400,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "cheap restaurant ~$22/meal; mid-range dinner for two ~$100; very expensive eating out"},
-    "transit":   {"usd": 125,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "ZVV monthly pass CHF ~$119; excellent tram/bus/train network"},
+    "transit":   {"usd": 104, "party": "perPerson", "source": "zvv.ch", "asOf": "2026-12", "confidence": "high", "note": "ZVV personal NetworkPass adult, 1-2 zones (City of Zurich, zone 110), 2nd class, monthly CHF 88.00 / 0.849057 CHF per USD (open.er-api.com, 2026-12-03) = USD 104. Transferable pass is CHF 101 (USD 119).", "previous": {"usd": 125, "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "ZVV monthly pass CHF ~$119; excellent tram/bus/train network"}},
     "coworking": {"usd": 280,  "party": "perPersonDiscounted", "source": "nomadranker.com / nomadlio.com", "asOf": "2026-06", "confidence": "med", "note": "hot-desk monthly; TomoDomo coliving option from CHF ~€1,577; budget hot desk ~CHF 250"},
-    "simData":   {"usd": 35,   "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "SIM-only plan (Salt/Yallo) unlimited data; Switzerland mobile costs elevated"},
+    "simData":   {"usd": 35, "party": "perPerson", "source": "salt.ch", "asOf": "2026-12", "confidence": "high", "note": "Salt PrePay Switzerland data pack 25 GB CHF 29.95 / 30 days / 0.849057 CHF per USD (open.er-api.com, 2026-12-03) = USD 35; matches stored figure, which is kept.", "previous": {"usd": 35, "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "SIM-only plan (Salt/Yallo) unlimited data; Switzerland mobile costs elevated"}},
     "misc":      {"usd": 300,  "party": "perPersonDiscounted", "source": "citycost.org", "asOf": "2026-06", "confidence": "med", "note": "gym (~$80), toiletries, entertainment, health insurance buffer (mandatory in CH)"}
   },
   "accomSeasonality": {
@@ -19,6 +19,8 @@
     "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
   },
   "evidence": [
+    {"claim": "simData: Salt prepaid data packs Switzerland, 25 GB CHF 29.95 for 30 days", "quote": "1GB / CHF 9.95 5GB / CHF 14.95 25GB / CHF 29.95", "source": "Salt Mobile", "url": "https://www.salt.ch/en/mobile/plan/prepay", "date": "2026-12-03", "confidence": "high", "snapshot": "zurich/simData-06053a0c1e49.json"},
+    {"claim": "transit: ZVV personal adult monthly NetworkPass, zones 1-2 (Zurich), 2nd class CHF 88.00", "quote": "1–2 Zones 88.00 144.00 813.00 1345.00", "source": "ZVV", "url": "https://www.zvv.ch/en/travelcards-and-tickets/travelcards/network-pass.html", "date": "2026-12-03", "confidence": "high", "snapshot": "zurich/transit-2c834e7d486f.json"},
     {"claim": "Zurich solo monthly cost with rent", "quote": "A single person costs $4,756 per month", "source": "citycost.org", "url": "https://citycost.org/zurich/", "date": "2026-06", "confidence": "med"},
     {"claim": "Zurich 1BR rent center vs outside", "quote": "A 1-bedroom apartment in the city centre averages $2,057/month; Moving outside the centre saves approximately $526/month, bringing rent to $1,531", "source": "nomadranker.com", "url": "https://nomadranker.com/cities/zurich/cost-of-living/", "date": "2026-06", "confidence": "high"},
     {"claim": "Zurich transit monthly pass", "quote": "monthly public transport in Zurich costs $119, and utilities average $185/month", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/zurich", "date": "2026-04", "confidence": "high"},

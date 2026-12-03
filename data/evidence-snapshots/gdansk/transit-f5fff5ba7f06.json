@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+ "finalUrl": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+ "fetchedAt": "2026-12-03T19:39:50Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "f5fff5ba7f0627de5a3f85ea00f7e19d229f66df828609da1304e76c1c6639c1",
+ "bytes": 37569,
+ "city": "gdansk",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "w granicach Gdańska 117,00 58,50 180,00",
+   "matchedIn": "visible-text",
+   "excerpt": "Zasady przewozu rowerów w komunikacji miejskiej Rowerowy Gdańsk Rowery Mevo Strona Główna Bilety Ceny biletów Bilety okresowe ZAKRES OBOWIĄZYWANIA BILETÓW OKRESOWYCH - kliknij tutaj Cennik ważny od 03 kwietnia 2023 r. Bilety okresowe 1. Miesięczne Rodzaj biletu - na wszystkie linie imienne na okaziciela ważne we wszystkie dni tygodnia ważne we wszystkie dni tygodnia pełnopłatne ulgowe pełnopłatne w granicach Gdańska 117,00 58,50 180,00 w granicach Gminy Kolbudy albo Pruszcza Gd. albo Gminy Pruszcz Gd. albo Gminy Żukowo albo Sopotu 81,00 40,50 96,00 w granicach Gdańska, Gminy Kolbudy, Pruszcza Gd., Gminy Pruszcz Gd., Gminy Żukowo i Sopotu 140,00 70,00 200,00 2. Semestralne Rodzaj biletu - na wszystkie linie 4-miesięczne ważne we wszystkie dni tygodnia 1.10 - 31.01 lub 1.02 - 31.05 5-miesięczne ważne we wszystkie dni tygodnia 1.0"
+  }
+ ]
+}

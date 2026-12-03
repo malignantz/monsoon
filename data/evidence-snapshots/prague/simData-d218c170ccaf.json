@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.o2.cz/osobni/predplacena-karta",
+ "finalUrl": "https://www.o2.cz/osobni/volani/predplacena-karta",
+ "fetchedAt": "2026-12-03T19:39:19Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=utf-8",
+ "sha256": "d218c170ccaf33725710b2f65dc6ac28050778bdaba42ababf7d040bc5360364",
+ "bytes": 357910,
+ "city": "prague",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "GO 10 GB 100 minut v ČR do všech sítí 10 GB dat na 30 dní 1,90 Kč za SMS EU Roaming 299 Kč Na 30 dní",
+   "matchedIn": "visible-text",
+   "excerpt": "erte si předplacenou kartu, která nejlépe odpovídá vašim potřebám. GO na den neomezené volání v ČR do všech sítí 1 GB dat na den platíte, jen když používáte Platíte jen za dny, kdy voláte nebo se připojíte na internet. 100 Kč přednabitý kredit 99 Kč 29 Kč na den při použití karty Objednat GO Junior 200 minut v ČR do všech sítí 2 GB dat na 30 dní 1,90 Kč za SMS EU Roaming 199 Kč Na 30 dní Objednat GO 10 GB 100 minut v ČR do všech sítí 10 GB dat na 30 dní 1,90 Kč za SMS EU Roaming 299 Kč Na 30 dní Objednat Dobijte si kredit vaší SIM karty jednoduše a online Dobít kredit Proč si vybrat předplacenku od O₂? Data naplno za 49 Kč na den Potřebujete rychlá data na jeden den? Zapněte si v aplikaci Moje O₂ neomezená mobilní data na 24 hodin a surfujte plnou rychlostí 5G. Zavřít okno Předplacenka je bez závazku S předplacenou kartou GO od O₂ jste flexibilní a k ničemu se nezavazujete. Zavřít okno D"
+  }
+ ]
+}

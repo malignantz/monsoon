@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.salt.ch/en/mobile/plan/prepay",
+ "finalUrl": "https://www.salt.ch/en/mobile/plan/prepay",
+ "fetchedAt": "2026-12-03T19:40:42Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "06053a0c1e49f22edc187c688552cfbd3a8b24cdb753d7e2e8db8ce10ed47867",
+ "bytes": 92436,
+ "city": "geneva",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "1GB / CHF 9.95 5GB / CHF 14.95 25GB / CHF 29.95",
+   "matchedIn": "visible-text",
+   "excerpt": " mind surfing with Salt Prepay Unlimited Surf: 1.99/day Or, you can buy additional Data Packs to surf in Switzerland. Or you can buy additional Data Packs to surf in Switzerland. Data Packs in Switzerland With the Salt PrePay offer, you can choose the Data Pack that suits you best, valid for 30 days, by accessing https://costcontrol.salt.ch/status via the mobile network (does not work via Wi-Fi). 1GB / CHF 9.95 5GB / CHF 14.95 25GB / CHF 29.95 Data Packs are valid in Switzerland only, and only until the date indicated during the purchase process. Unused Data volume expires at the specified time. Roaming Roaming spending limit: The spending limit for calls in roaming corresponds to the amount charged on your PrePay card. Data can only be used abroad by purchasing a data package. Data Packs lt is possible to buy Data Packs in order to su"
+  }
+ ]
+}

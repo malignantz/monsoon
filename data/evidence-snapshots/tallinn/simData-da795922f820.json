@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.elisa.ee/en/elisast/teenuste-tingimused-ja-hinnakiri/elisa-konekaardi-tingimused",
+ "finalUrl": "https://www.elisa.ee/en/elisast/teenuste-tingimused-ja-hinnakiri/elisa-konekaardi-tingimused",
+ "fetchedAt": "2026-12-03T19:40:43Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html",
+ "sha256": "da795922f8202f39454d4253364e52c0ad8d30a7d303387306e3cade8a6ddcea",
+ "bytes": 308440,
+ "city": "tallinn",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Monthly pass L 30 days Unlimited 12 GB €13.20",
+   "matchedIn": "visible-text",
+   "excerpt": "es but also with the terms and conditions of use of the Internet service of Elisa Eesti AS, which can be reviewed here . All prices include VAT. Internet pass Period of validity Speed Data Price Text for ordering Number for ordering Day pass Calendar day Unlimited 500 MB €2.02 NET4G1 95000 Weekly pass 7 days Unlimited 2 GB €6.09 NET4G7 95000 Monthly pass 30 days Unlimited 8 GB €9.14 NET4G30 95000 Monthly pass L 30 days Unlimited 12 GB €13.20 NET4G30L 95000 Monthly pass XL 30 days Unlimited 25 GB €23.37 NET4G30XL 95000 Monthly pass* 30 days Up to 2 Mbit/s 15 GB €8.12 NET30 15300 Prices and terms and conditions of Europe Internet passes for the Elisa prepaid card Europe Internet passes can be ordered by all Elisa prepaid card users. The passes are valid throughout the European Union (including Estonia) as well as in the Faroe Islands, "
+  }
+ ]
+}

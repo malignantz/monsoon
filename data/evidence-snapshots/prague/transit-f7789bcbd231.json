@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://pid.cz/en/tickets-and-fare/",
+ "finalUrl": "https://pid.cz/en/tickets-and-fare/",
+ "fetchedAt": "2026-12-03T19:38:23Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "f7789bcbd231d4f64eabcf1145270e41236c6fb3916e2eff58e285ab16755cf8",
+ "bytes": 129391,
+ "city": "prague",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Long-term tickets Full price Half price One month 550 CZK 130 CZK",
+   "matchedIn": "visible-text",
+   "excerpt": "e funicular to Petřín . A special single-ride ticket for funicular can be bought for 100 CZK at the funicular station or 90 CZK in the Lítačka app. You can use the funicular without paying extra if you have: a 24-hour or 72-hour ticket valid for Prague a long-term travel pass valid for Prague entitlement to free travel on Prague public transport Prague Visitor Pass Subscription tickets for Prague Long-term tickets Full price Half price One month 550 CZK 130 CZK Three months 1 480 CZK 360 CZK Annual 3 650 CZK 1 280 CZK Full price| From 18 until 60 years Half price| Adolescents from 15 until 18 years , Students from 18 to 26 years (only full-time students of high schools and colleges bearing a valid study certificate ) a Seniors from 60 until 65 years . More information Anonymous subscription tickets Anonymous subscription tickets are not bound to one per"
+  }
+ ]
+}

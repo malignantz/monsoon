@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://futureward.com/en/portfolio-item/hot-desk/",
+ "finalUrl": "https://futureward.com/en/portfolio-item/hot-desk/",
+ "fetchedAt": "2026-12-03T19:42:01Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "35907e51a8d3c627302dbf3704b51e9ebfa0ce79a0bda172b9e5e5110849e75d",
+ "bytes": 141724,
+ "city": "taipei",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Hot Desk NT$ 5,000 / month FutureWard – Central x 1 Enjoy an open spot in our common area",
+   "matchedIn": "visible-text",
+   "excerpt": "Hot Desk - FutureWard Hot Desk - FutureWard 地點：台北市東區 Find Your Space Spaces Private Office Coworking Space Event Space Ecosystem Business Services Partners Community Blog Events About Us About FutureWard History Team Contact Us 繁體中文 Search Menu Menu Space Intro Hot Desk NT$ 5,000 / month FutureWard – Central x 1 Enjoy an open spot in our common area, including our award-winning Atrium. Pick a seat and start working right away. You can change a seat every time you come in. Enjoy the relaxed and laid-back atmosphere and have an enjoyable workspace. Our Hot Desks are a flexible, workspace solution for anyone (during business hours only). Book A Tour Pictures AMENITIES Desks, Chairs Table Lamps Mail Services Free Coffee Free Snacks Free Tea Kitc"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.metlink.org.nz/tickets-and-fares/tickets-and-fares",
+ "finalUrl": "https://www.metlink.org.nz/tickets-and-fares/tickets-and-fares",
+ "fetchedAt": "2026-12-03T19:41:04Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "19e3b38695962fa2cce5f58bd9417f28d4947817cfc28381feac937a7a2003bf",
+ "bytes": 311372,
+ "city": "wellington",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Fare product Price 30 Day Pass – Wellington $187.00",
+   "matchedIn": "visible-text",
+   "excerpt": "d using credit on a Snapper card . With all Snapper fares and passes, if you forget to tag off, you will be charged a default fare. 30-Day bus passes allow unlimited travel on eligible Metlink buses under the terms and conditions specified for the pass . 30- D ay bus passes cannot be used on the Airport Express or ferry. Concessions and off-peak discount do not apply to the 30- D ay bus pass es . Fare product Price 30 Day Pass – Wellington $187.00 30 Day Pass – Eastbourne $249.40 Day pass for Bus and Rail expand_more Metlink Explorer day passes Weekdays after 9am Weekends and public holidays Metlink Explorer Day P asses can be purchased with cash on board buses or trains or can be loaded onto your Snapper card. Keep your paper-based D ay P ass in a safe place, as it won't be replaced or refunded if you lose it. You can b uy Metlink Explore"
+  }
+ ]
+}

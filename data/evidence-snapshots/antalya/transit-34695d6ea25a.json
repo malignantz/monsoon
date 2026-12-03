@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.antalyakart.com.tr/Page/Faqs",
+ "finalUrl": "https://www.antalyakart.com.tr/Page/Faqs",
+ "fetchedAt": "2026-12-03T19:43:24Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "34695d6ea25af549120b5f37e607e7c2a1dd415a13f9c212c5057149a222c6f2",
+ "bytes": 77735,
+ "city": "antalya",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Tam Ücret: 42.00 TL Emekli - Öğretmen: 40.00 TL Öğrenci 20.00 TL",
+   "matchedIn": "visible-text",
+   "excerpt": "ve aktarma hakkından yararlanamaz. Kullan At Biletlere dolum yapılamaz. Antalyakart ücretleri ne kadar? Plastik Kart Bedeli: * Tam Kart (100.00) TL * Kişiselleştirilmiş Kart (200.00) TL * Kullan At Kart (20.00) TL Kullan At Kart Bedeli: * 2 Binişlik Kullan-At (112.00) TL * 5 Binişlik Kullan-At (250.00) TL Mobil Antalyakart Bedeli: * NFC (19.00) TL Toplu taşıma araçlarına biniş ücretleri ne kadar? Tam Ücret: 42.00 TL Emekli - Öğretmen: 40.00 TL Öğrenci 20.00 TL Kullan At Bilet (1 Biniş İçin): 46.00 TL Kredi Kartı: 50.00 TL Aktarma: Ücretsiz (Kredi Kartı ve Kullan At Kartlarda aktarma yapılamamaktadır.) Aktarma Sistemi Nasıl Çalışır? Aktarmaların oluşması ve usulsüz kullanımların engellenmesi için 5 dakika koruma süresi mevcuttur. Bu süre içerisinde tekrar biniş yapılır veya kartı/bakiyesi olmayan kişilere araç içerisinde 2. okutma yapılırsa aktarma hakk"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://mtel.me/for-tourists",
+ "finalUrl": "https://mtel.me/for-tourists",
+ "fetchedAt": "2026-12-03T19:43:23Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "11264dcb4c5b573b617ced33d9d259012627a0053e562508d17ec3699150b035",
+ "bytes": 59128,
+ "city": "kotor",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "1 TB/30 days/€20, 500 GB/30 days/€12, 500 GB/15 days/€15, 500 GB/7 days/€10",
+   "matchedIn": "visible-text",
+   "excerpt": "sage MOVE AKTIVACIJA to the free number 14555, and you will get a reply message with the username and password to log into the app. Activation is also available through My m:tel app (details are listed on the prepaid package packaging). After the initial quota is used or after 15/30/45 days expire, the Internet connection is suspended until you top up or activate one of the offers via *105# menu: 1 TB/30 days/€20, 500 GB/30 days/€12, 500 GB/15 days/€15, 500 GB/7 days/€10 or 2 GB/1 day/€2. Data resources that users get by activating the card are also valid in the WB6 zone (Albania, Bosnia and Herzegovina, North Macedonia, Serbia and Kosovo), where fair use policy is applied. For more info, follow the LINK. You can install My m:tel app and manage services to suit your needs. Place for your questions E-mail Send us an e-mail to Korisnička podrška Customer service Ca"
+  }
+ ]
+}

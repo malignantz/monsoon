@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
+ "finalUrl": "https://www.oasa.gr/en/tickets/prices-of-products/",
+ "fetchedAt": "2026-12-03T19:38:57Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "770493656085cd544a54ba44fdcb839f06826b6bca2e9648f3a8fb0c57206aba",
+ "bytes": 384136,
+ "city": "athens",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "30 DAY PASS Full price: 27 € Discounted: 13,50 €",
+   "matchedIn": "visible-text",
+   "excerpt": "m fare products may be loaded only on a personalized card. FOR ALL MEANS OF TRANSPORT (Urban Zone Except Airport routes) OASA S.A. - OSY S.A. - STASY S.A. OSY (Road Transport): buses (except for Airport Express bus lines & X80 bus line), trolleybuses STASY (Urban Rail Transport): Tramway, metro lines 1, 2, 3 (to Koropi station) TRAINOSE (Suburban Railway): Route part of Magoula - Piraeus - Koropi 30 DAY PASS Full price: 27 € Discounted: 13,50 € This pass is valid for unlimited number of journeys using all Athens Urban Transport Organization (OASA) means: buses, trolley-buses, tramway and Metro Lines 1, 2 and 3 (to Koropi Station) and for the Suburban Railway route part of Magoula – Piraeus – Koropi for 30 days (30 x 24 hours), from its first validation at any blue ticket reader on the subway station gate, bus, trolley-bus or tramway. "
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.cht.com.tw/en/home/cht/about-cht/products-and-services/mobile/pre-paid-services",
+ "finalUrl": "https://www.cht.com.tw/en/home/cht/about-cht/products-and-services/mobile/pre-paid-services",
+ "fetchedAt": "2026-12-03T19:41:46Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "5967f4a9ebeeb936a67f62ff4f482ad0a28e75af5c39afd3a9fcc821e18aa844",
+ "bytes": 144464,
+ "city": "taipei",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "15-Day Pass 800 360 250 30-Day Pass 1000 720 430",
+   "matchedIn": "visible-text",
+   "excerpt": "ata Usage 3-Day Pass 500 72 3 100 Unlimited 5-Day Pass 600 120 5 50 7-Day Pass 800 168 7 300 4G Traveller SIM 4G Traveller SIM Product List (by validity period) Price (NT$) Validity Period (hours) Package Content Domestic Voice Credit (NT$) Data Usage 3-Day Pass 300 72 100 Unlimited 5-Day Pass 300 120 50 5-Day Pass 500 120 300 7-Day Pass 500 168 150 10-Day Pass 500 240 100 15-Day Pass 700 360 100 15-Day Pass 800 360 250 30-Day Pass 1000 720 430 Product List (by data usage) Price (NT$) Validity Period Domestic Voice Credit (NT$) Data Usage (GB) 1.2GB 280 16 Days (384 hours) 100 1.2 2.2GB 400 100 2.2 5GB 699 0 5 About CHT Content Quick Links About CHT Main Invested Enterprise Organization & Services Board of Directors Awards Intellectual Property Management See More Collapse Upwards Products and Services Mobile Broadband International Abo"
+  }
+ ]
+}

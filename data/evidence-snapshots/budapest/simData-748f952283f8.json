@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.telekom.hu/lakossagi/english/plans/mobile/prepaid-plans",
+ "finalUrl": "https://www.telekom.hu/lakossagi/english/plans/mobile/prepaid-plans",
+ "fetchedAt": "2026-12-03T19:41:04Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=UTF-8",
+ "sha256": "748f952283f824ef704b9e7ac77daec58f18088029d6b3301073556da1ec70b5",
+ "bytes": 39673,
+ "city": "budapest",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Domino Next Includes: 10 GB + 50 minutes Renews every 30 days",
+   "matchedIn": "visible-text",
+   "excerpt": "ational ID card or driving licence. Choose from the plans at a Telekom store: Domino Fix Includes: 3 GB + 50 minutes After you use your included minutes: 29 HUF / minutes* 25 HUF / SMS* Valid for 366 days 990 Ft stores near me Domino First Includes: 3 GB + 50 minutes Renews every 30 days After you use your included minutes: 37 HUF / minutes* 25 HUF / SMS* Valid for 366 days 1990 Ft stores near me Domino Next Includes: 10 GB + 50 minutes Renews every 30 days After you use your included minutes: 37 HUF / minutes* 25 HUF / SMS* Valid for 366 days 6490 Ft stores near me * The rates shown above apply to standard-rate calls and SMS to Hungarian and EU numbers, from Hungary or while roaming in the EU. Top up your balance! Top up anytime in the Telekom app or on our website. Details Data and call add-ons Need more data or minutes? Choose an add-on that suit"
+  },
+  {
+   "quote": "Domino Next Includes: 10 GB + 50 minutes Renews every 30 days After you use your included minutes: 37 HUF / minutes* 25 HUF / SMS* Valid for 366 days 6490 Ft",
+   "matchedIn": "visible-text",
+   "excerpt": "ational ID card or driving licence. Choose from the plans at a Telekom store: Domino Fix Includes: 3 GB + 50 minutes After you use your included minutes: 29 HUF / minutes* 25 HUF / SMS* Valid for 366 days 990 Ft stores near me Domino First Includes: 3 GB + 50 minutes Renews every 30 days After you use your included minutes: 37 HUF / minutes* 25 HUF / SMS* Valid for 366 days 1990 Ft stores near me Domino Next Includes: 10 GB + 50 minutes Renews every 30 days After you use your included minutes: 37 HUF / minutes* 25 HUF / SMS* Valid for 366 days 6490 Ft stores near me * The rates shown above apply to standard-rate calls and SMS to Hungarian and EU numbers, from Hungary or while roaming in the EU. Top up your balance! Top up anytime in the Telekom app or on our website. Details Data and call add-ons Need more data or minutes? Choose an add-on that suits your needs and activate it in the Telekom app. One-time data Need extra data? Choose 1 GB or u"
+  }
+ ]
+}

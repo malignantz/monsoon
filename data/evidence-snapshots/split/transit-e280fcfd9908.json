@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.promet-split.hr/Portals/0/adam/Documents/nxTsFBBAZEqNiue6f6kkVQ/Files/Cjenik%20personaliziranih%20mjese%C4%8Dnih%20karata%20s%20popisom%20JLS-ova%20na%20podru%C4%8Dju%20kojih%20se%20ostvaruje%20pravo%20prijevoza.pdf",
+ "finalUrl": "https://www.promet-split.hr/Portals/0/adam/Documents/nxTsFBBAZEqNiue6f6kkVQ/Files/Cjenik%20personaliziranih%20mjese%C4%8Dnih%20karata%20s%20popisom%20JLS-ova%20na%20podru%C4%8Dju%20kojih%20se%20ostvaruje%20pravo%20prijevoza.pdf",
+ "fetchedAt": "2026-12-03T19:45:57Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "application/pdf",
+ "sha256": "e280fcfd9908766ca768ec8467fc5f61644fbb93e9dcc48dced94cc8407bf7fd",
+ "bytes": 448201,
+ "city": "split",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Split-Split Split-Solin Split-Omiš (priobalje)",
+   "matchedIn": "visible-text",
+   "excerpt": "JESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI MJESEČNI NAZIV ARTIKLA Split-Split Split-Solin Split-Omiš (priobalje) Split-Omiš (Zagora) Split-Podstrana Split-Klis Split-Kaštela Split-Dugopolje Split-Muć Split-Ružić Split-Dicmo (Ercegovci) Split-Prgomet Split-Trilj (Bisko) Split-Lećevica Split-Šestanovac Split-Trogir Split-Seget Split-Marina Split-Primorski Dolac Split-Drniš Split-Dugi Rat Split-Okrug Split-Slatine (Split) Šolta-Šolta Solin-Solin Solin-Omiš (priobalje) Solin-Omiš (Zagora) Solin-Podstrana Solin"
+  },
+  {
+   "quote": "CIJENA (EUR) 35,00 Split 45,00 Solin, Split 70,00 Dugi Rat",
+   "matchedIn": "visible-text",
+   "excerpt": "Solin-Šestanovac (priobalje) Solin-Šestanovac (Zagora) Solin-Trogir Solin-Seget Solin-Marina Solin-Primorski Dolac Solin-Drniš Solin-Dugi Rat Solin-Okrug Solin-Slatine (Split) Omiš-Omiš Omiš-Podstrana (Dugi Rat) Omiš-Podstrana (Split) Omiš-Podstrana (Zagora) Omiš-Klis (priobalje) Omiš-Klis (Zagora) Omiš-Kaštela (priobalje) JEDINICE LOKALNE SAMOUPRAVE NA PODRUČJU KOJIH SE OSTVARUJE PRAVO PRIJEVOZA CIJENA (EUR) 35,00 Split 45,00 Solin, Split 70,00 Dugi Rat, Omiš, Podstrana, Split 70,00 Dicmo (Ercegovci), Dugopolje, Klis, Omiš, Solin,Split, Trilj (Bisko) 45,00 Podstrana, Split 60,00 Klis, Solin, Split 60,00 Kaštela, Solin, Split 60,00 Dicmo (Ercegovci), Dugopolje, Klis, Solin, Split 70,00 Klis, Muć, Solin, Split 85,00 Klis, Muć, Ružić, Solin, Split 60,00 Dicmo (Ercegovci), Dugopolje, Klis, Solin, Split, 85,00 Kaštela, Lećevica, Prgomet, Primorski Do"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "http://www.amt.ct.it/?page_id=44",
+ "finalUrl": "https://www.amts.ct.it/biglietti-e-abbonamenti",
+ "fetchedAt": "2026-12-03T19:42:29Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "592e595c0bd3fd1c53517099c9aba0fa41ece838a96aafed7e10b0b70a175d8d",
+ "bytes": 249651,
+ "city": "catania-sicily",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Abbonamento Tariffa E Impersonale 40 Mensile",
+   "matchedIn": "visible-text",
+   "excerpt": "A ONLINE Abbonamento Tariffa B Studenti e Universitari non residenti 20 Agosto RINNOVA ONLINE Abbonamento Tariffa C Casalinghe coniugate 27 Giugno RINNOVA ONLINE Abbonamento Gratuita Ex Combattenti Gratuita Giugno Abbonamento Tariffa C Invalidi 27 Giugno RINNOVA ONLINE Abbonamento Tariffa D Lavoratori dipendenti 22 Giugno RINNOVA ONLINE Abbonamento Tariffa H Disoccupati 20 Febbraio RINNOVA ONLINE Abbonamento Tariffa E Impersonale 40 Mensile ← → Trascina verso destra e sinista per vedere la tabella Integrazione con FCE (Metro) METROBUS CITY Abbonamento mensile integrato “ MetroBus City ”, al costo di 35 €/mese, che consente di utilizzare la metropolitana FCE e tutte le linee AMTS (escluso Alibus e 524S). L’abbonamento integrato potrà essere sottoscritto presso la biglietteria della Stazione Borgo FCE , via Caronda n°352/A. La validit"
+  }
+ ]
+}
