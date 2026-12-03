@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 420, "party": "shared",              "source": "worldcostofliving.com Hanoi 2026 / nomads.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Tay Ho or Ba Dinh nomad area; $365-525 range"},
+    "rent":      {"usd": 955, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 29 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 29, "p25Usd": 774, "p40Usd": 955, "medianUsd": 1054, "p75Usd": 1564, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 420, "party": "shared", "source": "worldcostofliving.com Hanoi 2026 / nomads.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Tay Ho or Ba Dinh nomad area; $365-525 range"}},
     "utilities": {"usd": 65,  "party": "shared",              "source": "novad.app Hanoi nomad guide 2026", "asOf": "2026-06", "confidence": "med", "note": "electric + water + fiber internet; hot summers mean higher A/C bills"},
     "groceries": {"usd": 110, "party": "perPerson",           "source": "thebrokebackpacker.com Vietnam cost 2026", "asOf": "2026-06", "confidence": "med", "note": "local wet markets; fresh produce very cheap"},
     "diningOut": {"usd": 160, "party": "perPerson",           "source": "nomads.com Hanoi cost of living 2026", "asOf": "2026-06", "confidence": "med", "note": "street pho $1-2, mid-range $3-8; mix of local + expat cafes"},

@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1200, "party": "shared",              "source": "freenance.io / nomads.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area (Neubau, Mariahilf); €900-1,200 city-center avg"},
+    "rent":      {"usd": 1939, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 24 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 24, "p25Usd": 1617, "p40Usd": 1939, "medianUsd": 1993, "p75Usd": 2294, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1200, "party": "shared", "source": "freenance.io / nomads.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area (Neubau, Mariahilf); €900-1,200 city-center avg"}},
     "utilities": {"usd": 130,  "party": "shared",              "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; total utilities 85m² avg €200-340 but 1BR lower"},
     "groceries": {"usd": 280,  "party": "perPerson",           "source": "freenance.io / wise.com", "asOf": "2026-06", "confidence": "high", "note": "home cooking; Hofer/Billa; weekly ~€50 → €200-300/mo"},
     "diningOut": {"usd": 280,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "Vienna cafes / Würstelstand; lunch ~€10-14, dinner €20-30"},

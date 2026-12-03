@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 650, "party": "shared",              "source": "expatlife.ai/poland/cities/krakow", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in city centre; €500–€800 range"},
+    "rent":      {"usd": 1366, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 35 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 35, "p25Usd": 1225, "p40Usd": 1366, "medianUsd": 1399, "p75Usd": 1738, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 650, "party": "shared", "source": "expatlife.ai/poland/cities/krakow", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in city centre; €500–€800 range"}},
     "utilities": {"usd": 140, "party": "shared",              "source": "luggage24.pl", "asOf": "2026-06", "confidence": "high", "note": "electric + water + internet; higher in winter"},
     "groceries": {"usd": 180, "party": "perPerson",           "source": "luggage24.pl / nomads.com", "asOf": "2026-03", "confidence": "high", "note": "home cooking; affordable supermarkets"},
     "diningOut": {"usd": 160, "party": "perPerson",           "source": "nomads.com Krakow", "asOf": "2026-03", "confidence": "high", "note": "cafes and restaurants; coffee ~$1.60"},

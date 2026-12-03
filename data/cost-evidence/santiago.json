@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 800, "party": "shared",              "source": "expatlife.ai / ellaoffline.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Providencia/Ñuñoa; range $550–$950"},
+    "rent":      {"usd": 1036, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 32 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 32, "p25Usd": 817, "p40Usd": 1036, "medianUsd": 1190, "p75Usd": 1485, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 800, "party": "shared", "source": "expatlife.ai / ellaoffline.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Providencia/Ñuñoa; range $550–$950"}},
     "utilities": {"usd": 100, "party": "shared",              "source": "ellaoffline.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet $20–25 (100+ Mbps); total ~$100"},
     "groceries": {"usd": 280, "party": "perPerson",           "source": "expatlife.ai", "asOf": "2026-06", "confidence": "med", "note": "home cooking; $250–$350 range; supermarkets well-stocked"},
     "diningOut": {"usd": 220, "party": "perPerson",           "source": "ellaoffline.com", "asOf": "2026-06", "confidence": "med", "note": "diverse restaurant scene; pricier than most LATAM cities"},

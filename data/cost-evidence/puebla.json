@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 600, "party": "shared",              "source": "getwherenext.com / outtathecomfortzone.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in central nomad-friendly neighborhood; range $450–$800"},
+    "rent":      {"usd": 1020, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 26 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 26, "p25Usd": 851, "p40Usd": 1020, "medianUsd": 1039, "p75Usd": 1226, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 600, "party": "shared", "source": "getwherenext.com / outtathecomfortzone.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in central nomad-friendly neighborhood; range $450–$800"}},
     "utilities": {"usd": 60,  "party": "shared",              "source": "getwherenext.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + fiber internet; mild highland climate keeps bills low"},
     "groceries": {"usd": 160, "party": "perPerson",           "source": "outtathecomfortzone.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking; large mercados + Walmart/Costco present"},
     "diningOut": {"usd": 160, "party": "perPerson",           "source": "getwherenext.com", "asOf": "2026-06", "confidence": "med", "note": "diverse food scene; cemitas and mole affordable"},

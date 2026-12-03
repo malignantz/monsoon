@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 580,  "party": "shared",              "source": "numbeo.com / iland.co.com", "asOf": "2026-04", "confidence": "high", "note": "furnished 1BR in city centre; €400–700/mo; sea-view areas higher"},
+    "rent":      {"usd": 1415, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 24 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 24, "p25Usd": 1208, "p40Usd": 1415, "medianUsd": 1457, "p75Usd": 1634, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 580, "party": "shared", "source": "numbeo.com / iland.co.com", "asOf": "2026-04", "confidence": "high", "note": "furnished 1BR in city centre; €400–700/mo; sea-view areas higher"}},
     "utilities": {"usd": 145,  "party": "shared",              "source": "novad.app",                 "asOf": "2026-04", "confidence": "med",  "note": "electric + water + internet; €150–300/mo heating in winter"},
     "groceries": {"usd": 200,  "party": "perPerson",           "source": "getwherenext.com",          "asOf": "2026-04", "confidence": "med",  "note": "home cooking; excellent local markets"},
     "diningOut": {"usd": 195,  "party": "perPerson",           "source": "iland.co.com",              "asOf": "2026-04", "confidence": "med",  "note": "tavernas and cafes; great food culture, affordable"},

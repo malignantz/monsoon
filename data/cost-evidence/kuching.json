@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent": {"usd": 350, "party": "shared", "source": "mudah.my Kuching listings Jun 2026 / liveandinvestoverseas.com", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR in Kuching; RM 700-3,900 range; mid-range ~RM 1,500 ($335)"},
+    "rent": {"usd": 862, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 22 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 22, "p25Usd": 554, "p40Usd": 862, "medianUsd": 1003, "p75Usd": 1171, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 350, "party": "shared", "source": "mudah.my Kuching listings Jun 2026 / liveandinvestoverseas.com", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR in Kuching; RM 700-3,900 range; mid-range ~RM 1,500 ($335)"}},
     "utilities": {"usd": 60, "party": "shared", "source": "pacificprime.com Malaysia cost 2026", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; Sarawak electricity slightly cheaper than Peninsular"},
     "groceries": {"usd": 110, "party": "perPerson", "source": "liveandinvestoverseas.com Kuching 2026", "asOf": "2026-06", "confidence": "med", "note": "Pasar Satok weekend market; local food very affordable; Sarawak laksa and kolo mee"},
     "diningOut": {"usd": 140, "party": "perPerson", "source": "liveandinvestoverseas.com Kuching 2026", "asOf": "2026-06", "confidence": "med", "note": "Kuching known for food scene; hawker prices very low; $1-3 meals common"},

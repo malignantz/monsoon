@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1000, "party": "shared",              "source": "welcome-malaga.com / expatlife.ai", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Soho or Pedregalejo; €850–1,300 historic centre"},
+    "rent":      {"usd": 2028, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 19 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 19, "p25Usd": 1661, "p40Usd": 2028, "medianUsd": 2084, "p75Usd": 3359, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1000, "party": "shared", "source": "welcome-malaga.com / expatlife.ai", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Soho or Pedregalejo; €850–1,300 historic centre"}},
     "utilities": {"usd": 125,  "party": "shared",              "source": "casabasilico.com",                 "asOf": "2026-05", "confidence": "med",  "note": "electric + water + internet"},
     "groceries": {"usd": 235,  "party": "perPerson",           "source": "nomads.com",                       "asOf": "2026-06", "confidence": "med",  "note": "home cooking; non-tourist markets affordable"},
     "diningOut": {"usd": 235,  "party": "perPerson",           "source": "sunwaverelocation.com",            "asOf": "2026-05", "confidence": "med",  "note": "menú del día; beach bars; tapas circuit"},

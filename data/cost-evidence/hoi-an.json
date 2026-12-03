@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent": {"usd": 380, "party": "shared", "source": "vietnam-immigrations.org digital nomad guide 2026", "asOf": "2026-06", "confidence": "med", "note": "furnished studio/1BR in nomad area; tourist town premium over inland Vietnam"},
+    "rent": {"usd": 1250, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 17 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 17, "p25Usd": 867, "p40Usd": 1250, "medianUsd": 1402, "p75Usd": 2108, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 380, "party": "shared", "source": "vietnam-immigrations.org digital nomad guide 2026", "asOf": "2026-06", "confidence": "med", "note": "furnished studio/1BR in nomad area; tourist town premium over inland Vietnam"}},
     "utilities": {"usd": 55, "party": "shared", "source": "thevietnamyield.com cost of living Vietnam 2026", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; often bundled in rental"},
     "groceries": {"usd": 110, "party": "perPerson", "source": "internationalliving.com Vietnam cost of living 2026", "asOf": "2026-06", "confidence": "med", "note": "local wet markets; fresh produce very affordable"},
     "diningOut": {"usd": 150, "party": "perPerson", "source": "vietnam-immigrations.org digital nomad guide 2026", "asOf": "2026-06", "confidence": "med", "note": "mix of local Vietnamese pho/banh mi + tourist-area cafes"},

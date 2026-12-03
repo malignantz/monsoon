@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1000, "party": "shared",              "source": "nomads.com / expatistan.com",  "asOf": "2026-03", "confidence": "high", "note": "furnished 1BR in Las Canteras or Vegueta; ~€13.8/m² avg; 80m² ~€1,100"},
+    "rent":      {"usd": 2092, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 24 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 24, "p25Usd": 1906, "p40Usd": 2092, "medianUsd": 2155, "p75Usd": 3126, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1000, "party": "shared", "source": "nomads.com / expatistan.com", "asOf": "2026-03", "confidence": "high", "note": "furnished 1BR in Las Canteras or Vegueta; ~€13.8/m² avg; 80m² ~€1,100"}},
     "utilities": {"usd": 115,  "party": "shared",              "source": "citycost.org",                 "asOf": "2026-01", "confidence": "med",  "note": "electric + water + internet; mild climate keeps A/C use low"},
     "groceries": {"usd": 210,  "party": "perPerson",           "source": "nomads.com",                   "asOf": "2026-03", "confidence": "med",  "note": "home cooking; groceries $229/mo avg"},
     "diningOut": {"usd": 245,  "party": "perPerson",           "source": "nomads.com",                   "asOf": "2026-03", "confidence": "med",  "note": "dining out $425/mo avg; cafes, fish restaurants, local bars"},

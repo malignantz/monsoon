@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 520, "party": "shared",              "source": "nomad-labs.com", "asOf": "2026-02", "confidence": "high", "note": "furnished 1BR in Vera or Vake nomad area"},
+    "rent":      {"usd": 1167, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 25 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 25, "p25Usd": 968, "p40Usd": 1167, "medianUsd": 1281, "p75Usd": 1548, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 520, "party": "shared", "source": "nomad-labs.com", "asOf": "2026-02", "confidence": "high", "note": "furnished 1BR in Vera or Vake nomad area"}},
     "utilities": {"usd": 90,  "party": "shared",              "source": "nomads.com", "asOf": "2026-05", "confidence": "high", "note": "electric + water + internet (~21 USD for fiber)"},
     "groceries": {"usd": 180, "party": "perPerson",           "source": "enoughmoney.ai", "asOf": "2026-06", "confidence": "med", "note": "home cooking; local markets affordable"},
     "diningOut": {"usd": 150, "party": "perPerson",           "source": "tbilisi-expat.com", "asOf": "2026-02", "confidence": "med", "note": "mix of local restaurants and cafes"},

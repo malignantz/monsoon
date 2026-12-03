@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 850, "party": "shared",              "source": "midlifenomads.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Roma Norte / Condesa nomad belt; budget end $600, prime $1,200+"},
+    "rent":      {"usd": 1758, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 26 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 26, "p25Usd": 1545, "p40Usd": 1758, "medianUsd": 1837, "p75Usd": 2650, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 850, "party": "shared", "source": "midlifenomads.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Roma Norte / Condesa nomad belt; budget end $600, prime $1,200+"}},
     "utilities": {"usd": 65,  "party": "shared",              "source": "earthsims.com", "asOf": "2026-06", "confidence": "high", "note": "electric + water + internet (fiber ~$40 + utilities ~$25)"},
     "groceries": {"usd": 180, "party": "perPerson",           "source": "outtathecomfortzone.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking, mix of markets and supermarkets"},
     "diningOut": {"usd": 200, "party": "perPerson",           "source": "shareuhack.com", "asOf": "2026-06", "confidence": "med", "note": "tacos, fondas, corridas + occasional mid-range restaurant"},

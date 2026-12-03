@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent": {"usd": 430, "party": "shared", "source": "nomads.com/sarande / themobileretiree.com", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR off-season or shoulder season; sea-view adds $100–$200; summer prices spike sharply"},
+    "rent": {"usd": 664, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 30 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 30, "p25Usd": 589, "p40Usd": 664, "medianUsd": 728, "p75Usd": 1268, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 430, "party": "shared", "source": "nomads.com/sarande / themobileretiree.com", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR off-season or shoulder season; sea-view adds $100–$200; summer prices spike sharply"}},
     "utilities": {"usd": 85, "party": "shared", "source": "themobileretiree.com / albania-blog.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + home internet; A/C use drives summer bills"},
     "groceries": {"usd": 155, "party": "perPerson", "source": "nomadoffshoreacademy.com / happyirishwanderers.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking with local produce; imported goods costlier"},
     "diningOut": {"usd": 145, "party": "perPerson", "source": "wanderinghartz.com / happyirishwanderers.com", "asOf": "2026-06", "confidence": "med", "note": "local tavernas and seafood; beachfront/tourist areas higher in summer"},

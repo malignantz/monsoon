@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1250, "party": "shared",              "source": "rentremote.com / worldcostofliving.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Malasaña or Chueca; €900–1,500/mo city centre"},
+    "rent":      {"usd": 2797, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 16 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 16, "p25Usd": 2500, "p40Usd": 2797, "medianUsd": 2914, "p75Usd": 3242, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1250, "party": "shared", "source": "rentremote.com / worldcostofliving.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Malasaña or Chueca; €900–1,500/mo city centre"}},
     "utilities": {"usd": 130,  "party": "shared",              "source": "casabasilico.com",                      "asOf": "2026-05", "confidence": "med",  "note": "electric + water + internet (~€120)"},
     "groceries": {"usd": 245,  "party": "perPerson",           "source": "casabasilico.com",                      "asOf": "2026-05", "confidence": "med",  "note": "home cooking; Mercadona + markets"},
     "diningOut": {"usd": 255,  "party": "perPerson",           "source": "rentremote.com",                        "asOf": "2026-06", "confidence": "med",  "note": "bars, restaurants, menú del día; active social scene"},

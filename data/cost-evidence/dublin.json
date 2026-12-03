@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1950, "party": "shared",              "source": "nomadranker.com / citycost.org", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area; city center avg $3,140 is extreme — non-central furnished ~€1,800-2,000 ($1,950-2,100)"},
+    "rent":      {"usd": 3597, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 27 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 27, "p25Usd": 3239, "p40Usd": 3597, "medianUsd": 3825, "p75Usd": 4656, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1950, "party": "shared", "source": "nomadranker.com / citycost.org", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area; city center avg $3,140 is extreme — non-central furnished ~€1,800-2,000 ($1,950-2,100)"}},
     "utilities": {"usd": 170,  "party": "shared",              "source": "wise.com / citycost.org", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; basic utilities 85m² avg €188 + internet ~€50"},
     "groceries": {"usd": 330,  "party": "perPerson",           "source": "nomads.com / citycost.org", "asOf": "2026-06", "confidence": "high", "note": "home cooking; Tesco/Lidl/Aldi; $324 reported monthly avg"},
     "diningOut": {"usd": 400,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "Dublin dining expensive; cheap meal ~$15, mid-range dinner for two ~$60; pubs add up"},

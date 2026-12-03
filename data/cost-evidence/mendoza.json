@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent": {"usd": 450, "party": "shared", "source": "novad.app / citycost.org", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR in Ciudad/Godoy Cruz; range $350–$600 USD; peso-pricing favors USD holders"},
+    "rent": {"usd": 1202, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 24 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 24, "p25Usd": 1047, "p40Usd": 1202, "medianUsd": 1263, "p75Usd": 1515, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 450, "party": "shared", "source": "novad.app / citycost.org", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR in Ciudad/Godoy Cruz; range $350–$600 USD; peso-pricing favors USD holders"}},
     "utilities": {"usd": 60, "party": "shared", "source": "theworldtravelindex.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; budget $30–$80; hot summers need A/C but winters cold"},
     "groceries": {"usd": 200, "party": "perPerson", "source": "foodtravelexplore.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking; excellent local produce + wine at very low USD prices"},
     "diningOut": {"usd": 180, "party": "perPerson", "source": "novad.app", "asOf": "2026-06", "confidence": "med", "note": "parrillas + local eateries; wine culture makes dining rich and affordable for USD holders"},

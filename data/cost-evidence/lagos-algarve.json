@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent": {"usd": 1050, "party": "shared", "source": "nomads.com / tenhoopenrealty.com", "asOf": "2026-02", "confidence": "high", "note": "furnished 1BR in Lagos old town or Meia Praia; €800–1,200/mo annual lease"},
+    "rent": {"usd": 1786, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 18 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 18, "p25Usd": 1623, "p40Usd": 1786, "medianUsd": 1898, "p75Usd": 2789, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1050, "party": "shared", "source": "nomads.com / tenhoopenrealty.com", "asOf": "2026-02", "confidence": "high", "note": "furnished 1BR in Lagos old town or Meia Praia; €800–1,200/mo annual lease"}},
     "utilities": {"usd": 130, "party": "shared", "source": "expatlife.ai", "asOf": "2026-01", "confidence": "med", "note": "electric + water + internet"},
     "groceries": {"usd": 230, "party": "perPerson", "source": "estimated", "asOf": "2026-06", "confidence": "med", "note": "home cooking; Algarve prices slightly above national avg"},
     "diningOut": {"usd": 220, "party": "perPerson", "source": "expatlife.ai", "asOf": "2026-01", "confidence": "med", "note": "restaurants and beach cafes; seasonal pricing"},

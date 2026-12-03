@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1500, "party": "shared",              "source": "searchspot.ai / globalcitizensolutions.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Príncipe Real or Mouraria; €1,100–1,400/mo"},
+    "rent":      {"usd": 2427, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 33 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 33, "p25Usd": 2227, "p40Usd": 2427, "medianUsd": 2620, "p75Usd": 3462, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1500, "party": "shared", "source": "searchspot.ai / globalcitizensolutions.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Príncipe Real or Mouraria; €1,100–1,400/mo"}},
     "utilities": {"usd": 155,  "party": "shared",              "source": "wise.com",                                   "asOf": "2026-05", "confidence": "high", "note": "electric + water + internet (~€135/mo)"},
     "groceries": {"usd": 270,  "party": "perPerson",           "source": "searchspot.ai",                              "asOf": "2026-06", "confidence": "med",  "note": "home cooking; Pingo Doce / Continente"},
     "diningOut": {"usd": 280,  "party": "perPerson",           "source": "searchspot.ai",                              "asOf": "2026-06", "confidence": "med",  "note": "restaurants and cafes; value eroding"},

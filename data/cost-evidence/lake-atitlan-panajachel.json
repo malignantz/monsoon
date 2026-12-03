@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent": {"usd": 550, "party": "shared", "source": "sababaresort.com / livinginguatemala.com", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR or private room in Panajachel; range $300–$800"},
+    "rent": {"usd": 1165, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 22 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 22, "p25Usd": 846, "p40Usd": 1165, "medianUsd": 1286, "p75Usd": 1978, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 550, "party": "shared", "source": "sababaresort.com / livinginguatemala.com", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR or private room in Panajachel; range $300–$800"}},
     "utilities": {"usd": 50, "party": "shared", "source": "sababaresort.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet (25–80 Mbps at coworking); lake climate, no A/C needed"},
     "groceries": {"usd": 130, "party": "perPerson", "source": "foodtravelexplore.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking; local market produce very cheap"},
     "diningOut": {"usd": 120, "party": "perPerson", "source": "foodtravelexplore.com", "asOf": "2026-06", "confidence": "med", "note": "local comedores $2–4; Western spots $6–12"},

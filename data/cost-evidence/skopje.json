@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent": {"usd": 330, "party": "shared", "source": "nomads.com/skopje / getwherenext.com/North-Macedonia", "asOf": "2026-05", "confidence": "high", "note": "furnished 1BR city centre; avg ~15,000 MKD (~$240–$350); $330 midpoint"},
+    "rent": {"usd": 820, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 24 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 24, "p25Usd": 677, "p40Usd": 820, "medianUsd": 934, "p75Usd": 1062, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 330, "party": "shared", "source": "nomads.com/skopje / getwherenext.com/North-Macedonia", "asOf": "2026-05", "confidence": "high", "note": "furnished 1BR city centre; avg ~15,000 MKD (~$240–$350); $330 midpoint"}},
     "utilities": {"usd": 80, "party": "shared", "source": "nomadoffshoreacademy.com/North-Macedonia", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; low utility costs"},
     "groceries": {"usd": 150, "party": "perPerson", "source": "nomad.watch/Skopje", "asOf": "2026-06", "confidence": "med", "note": "home cooking; North Macedonia cheap for food"},
     "diningOut": {"usd": 120, "party": "perPerson", "source": "rewireabroad.com/North-Macedonia", "asOf": "2026-06", "confidence": "med", "note": "local restaurants; very affordable"},

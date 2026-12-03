@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 420, "party": "shared",              "source": "nomadexpenses.com Da Nang cost of living 2026", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR near My Khe beach or nomad area; $350-500 range"},
+    "rent":      {"usd": 672, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 25 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 25, "p25Usd": 615, "p40Usd": 672, "medianUsd": 870, "p75Usd": 1125, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 420, "party": "shared", "source": "nomadexpenses.com Da Nang cost of living 2026", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR near My Khe beach or nomad area; $350-500 range"}},
     "utilities": {"usd": 65,  "party": "shared",              "source": "mvpvietnam.com Da Nang cost 2026", "asOf": "2026-06", "confidence": "high", "note": "electric + water + fiber internet; A/C usage moderate"},
     "groceries": {"usd": 120, "party": "perPerson",           "source": "hitchhive.app Da Nang digital nomad 2026", "asOf": "2026-06", "confidence": "high", "note": "local wet markets + Han Market; affordable fresh produce"},
     "diningOut": {"usd": 180, "party": "perPerson",           "source": "nomadexpenses.com Da Nang cost of living 2026", "asOf": "2026-06", "confidence": "high", "note": "mix of Vietnamese street food + Western beach cafes; $250-350/mo range"},

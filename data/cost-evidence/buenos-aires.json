@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 600, "party": "shared",              "source": "wanderwallet.io / citycost.org", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Palermo/Recoleta; USD blue-market pricing; range $400–$800"},
+    "rent":      {"usd": 1551, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 27 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 27, "p25Usd": 1504, "p40Usd": 1551, "medianUsd": 1680, "p75Usd": 2324, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 600, "party": "shared", "source": "wanderwallet.io / citycost.org", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Palermo/Recoleta; USD blue-market pricing; range $400–$800"}},
     "utilities": {"usd": 75,  "party": "shared",              "source": "midlifenomads.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; $50–$100 range at blue-rate USD equivalent"},
     "groceries": {"usd": 180, "party": "perPerson",           "source": "casabasilico.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking; supermarkets well-stocked; pricing in USD favorable at blue rate"},
     "diningOut": {"usd": 200, "party": "perPerson",           "source": "wanderwallet.io", "asOf": "2026-06", "confidence": "med", "note": "excellent restaurant scene; USD holders get ~2x purchasing power vs peso official rate"},

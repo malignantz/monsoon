@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1550, "party": "shared",              "source": "citycost.org / wise.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area (Maxvorstadt, Schwabing); city center €1,300-1,500; co-living from ~€900"},
+    "rent":      {"usd": 2248, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 29 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 29, "p25Usd": 1743, "p40Usd": 2248, "medianUsd": 2628, "p75Usd": 3668, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1550, "party": "shared", "source": "citycost.org / wise.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area (Maxvorstadt, Schwabing); city center €1,300-1,500; co-living from ~€900"}},
     "utilities": {"usd": 145,  "party": "shared",              "source": "citycost.org", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; German heating costs notable in winter; internet ~€35"},
     "groceries": {"usd": 320,  "party": "perPerson",           "source": "citycost.org / esimcard.com", "asOf": "2026-06", "confidence": "high", "note": "home cooking; Aldi/Lidl/Rewe; $302 monthly avg; Munich higher than Berlin"},
     "diningOut": {"usd": 300,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "Munich restaurants moderate-expensive; lunch €10-15, dinner €18-30; beer garden culture"},

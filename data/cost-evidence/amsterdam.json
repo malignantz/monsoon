@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1650, "party": "shared",              "source": "citycost.org / thebrokebackpacker.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area (De Pijp, Jordaan); central avg ~$2000 but non-central furnished lets ~$1500-1700"},
+    "rent":      {"usd": 4289, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 22 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 22, "p25Usd": 3905, "p40Usd": 4289, "medianUsd": 4525, "p75Usd": 5728, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1650, "party": "shared", "source": "citycost.org / thebrokebackpacker.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area (De Pijp, Jordaan); central avg ~$2000 but non-central furnished lets ~$1500-1700"}},
     "utilities": {"usd": 130,  "party": "shared",              "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; internet ~€35 included"},
     "groceries": {"usd": 360,  "party": "perPerson",           "source": "thebrokebackpacker.com", "asOf": "2026-06", "confidence": "high", "note": "home cooking; Albert Heijn / Lidl; €300-400/mo reported"},
     "diningOut": {"usd": 340,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "mix of cafes, weekday lunches, occasional dinner; lunch €10-15, dinner €20-35"},

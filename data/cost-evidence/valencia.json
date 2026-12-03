@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 950,  "party": "shared",              "source": "nomads.com / yournewbase.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Ruzafa or El Carmen; €900–1,100 typical"},
+    "rent":      {"usd": 2292, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 13 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 13, "p25Usd": 2029, "p40Usd": 2292, "medianUsd": 2501, "p75Usd": 2807, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 950, "party": "shared", "source": "nomads.com / yournewbase.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Ruzafa or El Carmen; €900–1,100 typical"}},
     "utilities": {"usd": 135,  "party": "shared",              "source": "casabasilico.com",             "asOf": "2026-05", "confidence": "med",  "note": "electric + water + fiber internet"},
     "groceries": {"usd": 235,  "party": "perPerson",           "source": "casabasilico.com",             "asOf": "2026-05", "confidence": "med",  "note": "home cooking; €250–350/mo range"},
     "diningOut": {"usd": 215,  "party": "perPerson",           "source": "yournewbase.com",              "asOf": "2026-05", "confidence": "high", "note": "menú del día €10–15; cafes and restaurants"},

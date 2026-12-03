@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1500, "party": "shared",              "source": "nomads.com / wise.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area; center avg ~€1,300-1,500 ($1,566-1,800); Utrecht cheaper than Amsterdam"},
+    "rent":      {"usd": 3248, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 26 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 26, "p25Usd": 2890, "p40Usd": 3248, "medianUsd": 3445, "p75Usd": 4140, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1500, "party": "shared", "source": "nomads.com / wise.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area; center avg ~€1,300-1,500 ($1,566-1,800); Utrecht cheaper than Amsterdam"}},
     "utilities": {"usd": 130,  "party": "shared",              "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; Netherlands energy costs moderate; internet ~€35"},
     "groceries": {"usd": 300,  "party": "perPerson",           "source": "nomads.com / numbeo.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking; Albert Heijn/Lidl; weekly €50-75 → ~€260-300/mo"},
     "diningOut": {"usd": 290,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "Utrecht dining €15-30/meal; good cafe culture; slightly cheaper than Amsterdam"},

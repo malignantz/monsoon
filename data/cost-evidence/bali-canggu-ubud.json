@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 650, "party": "shared",              "source": "bali.com cost of living 2026 / visa-indonesia.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR villa/apt in Canggu or Ubud; Canggu 12M-18M IDR, Ubud 8M-14M IDR; midpoint"},
+    "rent":      {"usd": 1863, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 12 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 12, "p25Usd": 1574, "p40Usd": 1863, "medianUsd": 2246, "p75Usd": 2995, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 650, "party": "shared", "source": "bali.com cost of living 2026 / visa-indonesia.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR villa/apt in Canggu or Ubud; Canggu 12M-18M IDR, Ubud 8M-14M IDR; midpoint"}},
     "utilities": {"usd": 80,  "party": "shared",              "source": "investlandbali.com cost of living 2026", "asOf": "2026-06", "confidence": "med", "note": "electric (A/C heavy) + water + internet; Bali electric can be expensive"},
     "groceries": {"usd": 130, "party": "perPerson",           "source": "johnnyafrica.com cost of living Bali 2026", "asOf": "2026-06", "confidence": "med", "note": "local warungs + Pepito/Bintang markets; warungs $250/mo vs Western $700/mo"},
     "diningOut": {"usd": 200, "party": "perPerson",           "source": "bali.com cost of living 2026", "asOf": "2026-06", "confidence": "med", "note": "mix of warung ($2-4/meal) + nomad-friendly cafes in Canggu"},

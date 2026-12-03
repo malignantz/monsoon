@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1250, "party": "shared",              "source": "getwherenext.com / citycost.org", "asOf": "2026-04", "confidence": "high", "note": "furnished 1BR in Oltrarno or Campo di Marte; €900–1,400 typical; Duomo area much higher"},
+    "rent":      {"usd": 2111, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 30 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 30, "p25Usd": 2011, "p40Usd": 2111, "medianUsd": 2343, "p75Usd": 2913, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1250, "party": "shared", "source": "getwherenext.com / citycost.org", "asOf": "2026-04", "confidence": "high", "note": "furnished 1BR in Oltrarno or Campo di Marte; €900–1,400 typical; Duomo area much higher"}},
     "utilities": {"usd": 155,  "party": "shared",              "source": "expatica.com",                   "asOf": "2026-04", "confidence": "med",  "note": "electric + water + internet; older stone buildings"},
     "groceries": {"usd": 260,  "party": "perPerson",           "source": "nomad.watch",                    "asOf": "2026-04", "confidence": "med",  "note": "home cooking; markets and supermarkets"},
     "diningOut": {"usd": 265,  "party": "perPerson",           "source": "nomad.watch",                    "asOf": "2026-04", "confidence": "med",  "note": "trattorias and wine bars; tourist inflation near Duomo"},

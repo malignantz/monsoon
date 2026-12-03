@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 750, "party": "shared",              "source": "lifeinmerida.com / casaloltun.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Centro/Santa Ana; range $600–$1,100 as of 2026"},
+    "rent":      {"usd": 1620, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 17 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 17, "p25Usd": 1079, "p40Usd": 1620, "medianUsd": 1747, "p75Usd": 2011, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 750, "party": "shared", "source": "lifeinmerida.com / casaloltun.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Centro/Santa Ana; range $600–$1,100 as of 2026"}},
     "utilities": {"usd": 90,  "party": "shared",              "source": "lifeinmerida.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; A/C heavy in summer inflates electric bill"},
     "groceries": {"usd": 160, "party": "perPerson",           "source": "getwherenext.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking; local mercados offer very low produce prices"},
     "diningOut": {"usd": 160, "party": "perPerson",           "source": "casaloltun.com", "asOf": "2026-06", "confidence": "med", "note": "cocinas economicas + mid-range restaurants"},

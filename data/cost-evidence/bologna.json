@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1000, "party": "shared",              "source": "wise.com / expatlife.ai",  "asOf": "2026-05", "confidence": "high", "note": "furnished 1BR in Centro Storico or Pratello; ~€834/mo avg; €800–1,200 range"},
+    "rent":      {"usd": 2378, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 24 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 24, "p25Usd": 1959, "p40Usd": 2378, "medianUsd": 2409, "p75Usd": 2757, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1000, "party": "shared", "source": "wise.com / expatlife.ai", "asOf": "2026-05", "confidence": "high", "note": "furnished 1BR in Centro Storico or Pratello; ~€834/mo avg; €800–1,200 range"}},
     "utilities": {"usd": 200,  "party": "shared",              "source": "wise.com",                 "asOf": "2026-05", "confidence": "med",  "note": "electric + water + internet; ~€180/mo; heating costs in winter"},
     "groceries": {"usd": 255,  "party": "perPerson",           "source": "housinganywhere.com",      "asOf": "2026-05", "confidence": "med",  "note": "home cooking; excellent local markets and delis"},
     "diningOut": {"usd": 245,  "party": "perPerson",           "source": "nomads.com",               "asOf": "2026-05", "confidence": "med",  "note": "trattorias and osterie; Bologna food scene is world-class"},

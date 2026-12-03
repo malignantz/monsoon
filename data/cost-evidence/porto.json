@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1150, "party": "shared",              "source": "portugalbuyersagent.com / expatlife.ai", "asOf": "2026-05", "confidence": "high", "note": "furnished 1BR in Cedofeita or Bonfim; €900–1,300/mo city centre"},
+    "rent":      {"usd": 1433, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 32 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 32, "p25Usd": 1333, "p40Usd": 1433, "medianUsd": 1488, "p75Usd": 1805, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1150, "party": "shared", "source": "portugalbuyersagent.com / expatlife.ai", "asOf": "2026-05", "confidence": "high", "note": "furnished 1BR in Cedofeita or Bonfim; €900–1,300/mo city centre"}},
     "utilities": {"usd": 140,  "party": "shared",              "source": "lexidy.com",                            "asOf": "2026-04", "confidence": "med",  "note": "electric + water + internet"},
     "groceries": {"usd": 250,  "party": "perPerson",           "source": "portugalbuyersagent.com",               "asOf": "2026-05", "confidence": "med",  "note": "home cooking; Continente/Lidl staples"},
     "diningOut": {"usd": 240,  "party": "perPerson",           "source": "expatlife.ai",                          "asOf": "2026-05", "confidence": "med",  "note": "restaurants and wine bars; good value vs Lisbon"},

@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 500, "party": "shared",              "source": "expatecuador.com / ecuapass.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in expat-popular neighborhood; range $350–$650"},
+    "rent":      {"usd": 775, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 22 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 22, "p25Usd": 691, "p40Usd": 775, "medianUsd": 850, "p75Usd": 1013, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 500, "party": "shared", "source": "expatecuador.com / ecuapass.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in expat-popular neighborhood; range $350–$650"}},
     "utilities": {"usd": 70,  "party": "shared",              "source": "expatecuador.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; USD-dollarized economy; mild highland climate"},
     "groceries": {"usd": 160, "party": "perPerson",           "source": "ecuapass.com", "asOf": "2026-06", "confidence": "high", "note": "home cooking; mercados exceptional value; USD pricing = predictable"},
     "diningOut": {"usd": 120, "party": "perPerson",           "source": "thenest.blog / cuencaexpat.com", "asOf": "2026-06", "confidence": "high", "note": "almuerzos $2.50–$3.50 for 3-course lunch; best value in Ecuador"},

@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 700, "party": "shared",              "source": "evncoworking.com / moveabroadiq.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Kentron district; $700–$1,100 range for central"},
+    "rent":      {"usd": 1712, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 28 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 28, "p25Usd": 1513, "p40Usd": 1712, "medianUsd": 1735, "p75Usd": 1884, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 700, "party": "shared", "source": "evncoworking.com / moveabroadiq.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in Kentron district; $700–$1,100 range for central"}},
     "utilities": {"usd": 110, "party": "shared",              "source": "evncoworking.com", "asOf": "2026-06", "confidence": "high", "note": "electric + water + internet; $70–$150 depending on season"},
     "groceries": {"usd": 220, "party": "perPerson",           "source": "evncoworking.com / numbeo.com Yerevan", "asOf": "2026-05", "confidence": "high", "note": "home cooking; $200–$350 range"},
     "diningOut": {"usd": 180, "party": "perPerson",           "source": "evncoworking.com", "asOf": "2026-06", "confidence": "high", "note": "cafes $2–4; casual meals $8–15; mid-range $20–35"},

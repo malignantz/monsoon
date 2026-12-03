@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1400, "party": "shared",              "source": "nomadranker.com / numbeo.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area; city center avg $1,178; broader furnished furnished market ~€1,100-1,400"},
+    "rent":      {"usd": 2515, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 25 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 25, "p25Usd": 2373, "p40Usd": 2515, "medianUsd": 2645, "p75Usd": 3265, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1400, "party": "shared", "source": "nomadranker.com / numbeo.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad area; city center avg $1,178; broader furnished furnished market ~€1,100-1,400"}},
     "utilities": {"usd": 175,  "party": "shared",              "source": "nomadranker.com / housinganywhere.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; avg €269/mo utility bills reported; internet ~€35"},
     "groceries": {"usd": 280,  "party": "perPerson",           "source": "nomadranker.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking; Albert Heijn/Lidl; €200-300/mo reported range"},
     "diningOut": {"usd": 270,  "party": "perPerson",           "source": "nomadranker.com", "asOf": "2026-06", "confidence": "med", "note": "The Hague affordable vs Amsterdam; cheap meal ~€7-10, mid-range dinner ~€25 for two"},
