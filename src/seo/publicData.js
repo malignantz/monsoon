@@ -29,7 +29,7 @@ export const PUBLIC_FIELDS = {
   womens: ['sub', 'cs', 'dataSource', 'url'],
   drawDetail: ['narrative'],
   // Cost line items: label, amount, where it came from, how sure. No notes.
-  costItem: ['label', 'usd', 'source', 'url', 'asOf', 'confidence'],
+  costItem: ['label', 'usd', 'source', 'url', 'asOf', 'confidence', 'n'],
   costProv: ['asOf', 'lowest']
 };
 

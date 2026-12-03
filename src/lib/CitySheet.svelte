@@ -5,8 +5,8 @@
   import Sources from './Sources.svelte';
   import { focusTrap, isTopLayer } from './focusTrap.js';
   import { cityShareUrl } from './urlState.js';
-  import { stripCells, qolFor, fmtMoney, fmtUsd, moneyNote, fmtTemp, fmtMonthRange, swimNow, MONTHS, PRESETS, detailStatus, retryDetail, cityCost, partyWord, isFavorite, toggleFavorite, shareUrl, shareOrCopy, settings, sources, dataAsOf } from './data.svelte.js';
-  import { monthRows, safetyRows, costRows, cityDataDates, reportUrl, fmtDate, CHIP_LABEL, normConfidence } from './provenance.js';
+  import { stripCells, qolFor, fmtMoney, fmtUsd, moneyNote, fmtTemp, fmtMonthRange, swimNow, MONTHS, PRESETS, detailStatus, retryDetail, cityCost, partyWord, isFavorite, toggleFavorite, shareUrl, shareOrCopy, settings, sources, dataAsOf, rentPass } from './data.svelte.js';
+  import { monthRows, safetyRows, costRows, cityDataDates, reportUrl, fmtDate, CHIP_LABEL, normConfidence, rentLine, fmtStayMonths } from './provenance.js';
 
   // oncompare is only passed where a comparison can be built (over This month,
   // and not when this sheet was opened from the comparison itself).
@@ -123,6 +123,7 @@
   const safetySrcRows = $derived(detailStatus.ready ? safetyRows(city) : []);
   const costSrcRows = $derived(detailStatus.ready ? costRows(city, fmtMoney) : []);
   const costLowest = $derived(normConfidence(city.costProv?.lowest));
+  const rentSrc = $derived(rentLine(city));
 
   // What the selected month's Events score counts: the month's scored event
   // (detail layer), or "none" for tier 0.
@@ -283,15 +284,27 @@
             <tr class="tot"><td>Total</td><td>{fmtMoney(costBd.total)}/mo</td></tr>
           </tbody>
         </table>
+        {#if rentSrc}
+          <p class="srcp rentsrc">
+            <strong>Rent:</strong>
+            {#if rentSrc.older}<span class="olderest">older estimate</span>{/if}
+            {rentSrc.text}
+          </p>
+        {/if}
         <p class="srcp">
           {#if costBd.isSolo}
-            Anchored to one solo nomad living mid-range: furnished 1BR in a nomad-popular area,
+            Anchored to one solo nomad living mid-range: a furnished studio or one-bedroom,
             some cooking and eating out, a coworking desk.
           {:else}
             Couple scales from the solo budget: rent and utilities ×1.15; groceries, eating out,
             transport and SIM ×1.9; coworking and everything else ×1.6.
           {/if}
-          Rent reflects {MONTHS[month]} seasonality; other costs are held flat across the year.
+          {#if rentSrc && !rentSrc.older && rentPass?.months}
+            Rent is the {fmtStayMonths(rentPass.months)} price; other months follow a hand-set
+            seasonal curve. Other costs are held flat across the year.
+          {:else}
+            Rent reflects {MONTHS[month]} seasonality; other costs are held flat across the year.
+          {/if}
         </p>
         {#if moneyNote()}<p class="srcp">{moneyNote()}</p>{/if}
         {#if detailStatus.ready && city.costProv}
@@ -722,6 +735,16 @@
   .costbd td:first-child { color: var(--ink-2); }
   .costbd td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 14px; }
   .costbd .tot td { border-top: 1px solid var(--line); font-weight: 600; color: var(--ink); padding-top: 5px; }
+  .rentsrc strong { font-weight: 600; color: var(--ink-2); }
+  .olderest {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: var(--line-soft);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
 
   .events { list-style: none; margin: 0; padding: 0; }
 

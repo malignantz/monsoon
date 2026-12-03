@@ -20,6 +20,11 @@
 //   detail costProv   — compact summary of data/cost-evidence/<slug>.json,
 //                       derived here at build time (display only — the cost
 //                       numbers themselves are still baked by build_costs.py).
+//   core rentSrc      — where the rent figure comes from, for the line under it
+//                       on the city sheet: {n, on} when it is from the newest
+//                       month-long Airbnb pass (scripts/rent/apply_airbnb_pass.py),
+//                       else {asOf} (an older estimate, shown as such), plus
+//                       {few} when that pass found too few listings.
 //   detail month evt  — the per-month events string that drives eventScore,
 //                       so the sheet can name what an Events score counts.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
@@ -123,9 +128,10 @@ function loadCostProv() {
       if (c.asOf && c.asOf !== asOf) item.asOf = c.asOf;
       if (conf) item.confidence = conf;
       if (c.note) item.note = c.note;
+      if (c.pass) item.n = c.pass.kept;
       return item;
     });
-    byCity.set(ev.city, { asOf, lowest, items });
+    byCity.set(ev.city, { asOf, lowest, items, rentPass: ev.components.rent?.pass ?? null });
   }
   return byCity;
 }
@@ -142,10 +148,35 @@ function readMeta(rel, pickDate) {
 
 const latest = (xs) => xs.filter(Boolean).sort().at(-1) ?? null;
 
+// The newest Airbnb pass any city's rent comes from, and that pass's summary.
+function loadRentPass(costProv) {
+  const id = latest([...costProv.values()].map((c) => c.rentPass?.id));
+  if (!id) return { id: null, on: null, months: null, cities: {} };
+  const sum = JSON.parse(readFileSync(join(root, `data/rent-samples/airbnb-monthly/${id}.json`), 'utf8'));
+  const on = latest([...costProv.values()].filter((c) => c.rentPass?.id === id).map((c) => c.rentPass.fetched));
+  const months = [...costProv.values()].find((c) => c.rentPass?.id === id).rentPass.stayMonths;
+  return { id, on, months, cities: sum.cities };
+}
+
+function rentSrc(name, costProv, pass) {
+  const cp = costProv.get(name);
+  if (!cp) return {};
+  const p = cp.rentPass;
+  if (p && p.id === pass.id) return { rentSrc: { n: p.kept, on: p.fetched } };
+  const rent = cp.items.find((i) => i.label === COST_LABELS.rent);
+  const got = pass.cities[slugOf(name)];
+  return { rentSrc: { asOf: rent?.asOf ?? cp.asOf, ...(got?.state === 'too-few' ? { few: got.kept } : {}) } };
+}
+
+// Repo-wide slug (scripts/city_inputs.py slug()): strip accents, non-alphanumerics -> '-'.
+const slugOf = (name) =>
+  name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export function splitTravelData() {
   const raw = JSON.parse(readFileSync(join(root, 'data/travel-data.json'), 'utf8'));
 
   const costProv = loadCostProv();
+  const rentPass = loadRentPass(costProv);
   const asOf = {
     safety: latest(raw.cities.map((c) => c.safety?.asOf)),
     advisory: latest(raw.cities.map((c) => c.safety?.date)),
@@ -160,9 +191,12 @@ export function splitTravelData() {
     // Top-level source table; absent until the climate/air pipeline writes it.
     sources: raw.sources ?? null,
     asOf,
+    // The newest Airbnb pass behind rentSrc: when it was checked and the stay months searched (1-12).
+    rentPass: rentPass.id ? { on: rentPass.on, months: rentPass.months } : null,
     months: raw.months,
     cities: raw.cities.map((c) => ({
       ...pick(c, CORE_CITY),
+      ...rentSrc(c.name, costProv, rentPass),
       // Slim safety: just what qolFor and the list/table views read.
       safety: c.safety && {
         score: c.safety.score,
@@ -178,7 +212,7 @@ export function splitTravelData() {
       safety: c.safety,
       drawDetail: c.drawDetail,
       ...(c.prov ? { prov: c.prov } : {}),
-      ...(costProv.has(c.name) ? { costProv: costProv.get(c.name) } : {}),
+      ...(costProv.has(c.name) ? { costProv: (({ rentPass, ...cp }) => cp)(costProv.get(c.name)) } : {}),
       months: c.months.map((m) => ({
         ...pick(m, DETAIL_MONTH),
         ...(m.events ? { evt: m.events } : {})

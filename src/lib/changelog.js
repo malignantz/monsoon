@@ -5,6 +5,17 @@ export const METHOD_VERSION = 'v6';
 
 export const CHANGELOG = [
   {
+    date: '2026-12-02',
+    title: 'Rent is now a month-long Airbnb price',
+    body:
+      'Rent in 120 cities is now measured the same way everywhere: a flexible one-month Airbnb stay ' +
+      'in February or March 2027, entire studio or one-bedroom, within 15 km of the centre, price ' +
+      'before taxes. The figure is the 40th percentile of the listings found (12 to 35 per city). It ' +
+      'is higher than the old figures, typically about twice, because it is what anyone can book ' +
+      'from abroad for a month rather than a local lease. Budget steps were raised to match. Ipoh had ' +
+      'too few listings and keeps its older estimate, labelled as such. Best Value rankings shifted.'
+  },
+  {
     date: '2026-10-03',
     title: 'Antalya added; corrections to the newest cities',
     body:

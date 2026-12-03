@@ -23,6 +23,8 @@ export const sources = core.sources ?? null;
 // Build-time "as of" dates per input family (safety, advisory, cost, womens,
 // swim, content) — see scripts/split-data.mjs.
 export const dataAsOf = core.asOf ?? {};
+// The newest month-long Airbnb rent pass: {on: 'YYYY-MM-DD', months: [2, 3]}.
+export const rentPass = core.rentPass ?? null;
 
 // ---- User settings (onboarding identity, not the exploratory lens) ----
 // Persisted separately from the view/mode/preset "lens" that App.svelte owns:

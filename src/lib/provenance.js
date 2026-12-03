@@ -271,6 +271,31 @@ export function safetyRows(city) {
   return rows;
 }
 
+// ---- Rent: where the figure comes from (city sheet, under the cost table) ----
+const MONTH_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// "2026-12-03" or "2026-12" -> "December 2026".
+export function fmtMonthYear(d) {
+  const m = /^(\d{4})-(\d{2})/.exec(String(d ?? ''));
+  return m ? `${MONTH_LONG[Number(m[2]) - 1]} ${m[1]}` : '';
+}
+
+// [2, 3] -> "February–March".
+export const fmtStayMonths = (months) => (months ?? []).map((m) => MONTH_LONG[m - 1]).filter(Boolean).join('–');
+
+// One plain line for city.rentSrc (scripts/split-data.mjs): the Airbnb pass, or an
+// older estimate when the city's rent is not from the newest pass.
+export function rentLine(city) {
+  const r = city.rentSrc;
+  if (!r) return null;
+  if (r.n) {
+    return { older: false, text: `Month-long Airbnb, studio or one-bedroom, 40th percentile of ${r.n} listings, checked ${fmtMonthYear(r.on)}.` };
+  }
+  const when = fmtMonthYear(r.asOf);
+  const few = r.few != null ? ` Airbnb had too few month-long listings here (${r.few}) to measure it like the other cities.` : '';
+  return { older: true, text: `From a cost-of-living source${when ? `, ${when}` : ''}.${few}` };
+}
+
 // ---- Cost group: the city's itemized components ----
 // fmt formats a US-dollar amount (the app passes fmtMoney so the line items
 // follow the display currency); the default keeps this module standalone.
@@ -282,7 +307,7 @@ export function costRows(city, fmt = (usd) => formatMoney(usd, 'USD')) {
     value: fmt(i.usd),
     input: i.note || '',
     sources: i.url ? [{ name: i.source ?? i.url, url: i.url }] : [],
-    sourceText: i.url ? null : i.source ? (/estimat/i.test(i.source) ? 'Estimated (no source named)' : `${i.source} (no page link stored)`) : 'No source named',
+    sourceText: i.url ? null : i.n ? `Airbnb search results, ${i.n} listings` : i.source ? (/estimat/i.test(i.source) ? 'Estimated (no source named)' : `${i.source} (no page link stored)`) : 'No source named',
     when: fmtDate(i.asOf ?? cp.asOf),
     chip: normConfidence(i.confidence)
   }));

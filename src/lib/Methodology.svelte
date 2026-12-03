@@ -3,13 +3,17 @@
   // language, but a scrollable sources-and-methods write-up instead of controls.
   // Opened from the footer's "methodology" link and from the city sheet footer
   // ("How this is sourced"), so it stacks above the sheet.
-  import { sources, dataAsOf, cities, detailStatus, DEFAULT_COST_WEIGHT } from './data.svelte.js';
-  import { provFor, fmtDate, fmtWindow, FEEDBACK_REPO } from './provenance.js';
+  import { sources, dataAsOf, cities, detailStatus, DEFAULT_COST_WEIGHT, rentPass } from './data.svelte.js';
+  import { provFor, fmtDate, fmtWindow, fmtStayMonths, FEEDBACK_REPO } from './provenance.js';
   import { METHOD_VERSION, CHANGELOG, LAST_UPDATED } from './changelog.js';
 
   let { onclose } = $props();
 
   let cardEl = $state(null);
+
+  // Cities whose rent is not from the newest Airbnb pass (labelled "older estimate").
+  const olderRent = cities.filter((c) => c.rentSrc && !c.rentSrc.n).map((c) => c.name);
+  const listNames = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 
   const BRAND_BANDS = ['ok', 'ok', 'good', 'good', 'good', 'great', 'great', 'good', 'good', 'good', 'ok', 'ok'];
 
@@ -116,8 +120,19 @@
     { input: "Women's street-safety city adjustment", source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.safety) || '—' },
     { input: 'Season phase (peak, in, shoulder, off)', source: null, type: 'Editorial estimate', refreshed: '—' },
     { input: 'Event tiers and the event each month counts', source: null, type: 'Editorial estimate', refreshed: '—' },
+    ...(rentPass
+      ? [{
+          input: 'Rent (entire studio or one-bedroom, one month)',
+          source: { name: 'Airbnb search results' },
+          type: 'Measured (listing sample)',
+          refreshed: fmtDate(rentPass.on) || '—',
+          note: '40th percentile of the listings kept in each city, price before taxes.'
+        }]
+      : []),
     {
-      input: 'Cost line items (rent, utilities, food, transport, coworking, SIM, other)',
+      input: rentPass
+        ? 'Other cost line items (utilities, food, transport, coworking, SIM, other)'
+        : 'Cost line items (rent, utilities, food, transport, coworking, SIM, other)',
       source: { name: 'Cited cost-of-living pages, linked per item on each city sheet' },
       type: 'Sourced estimate',
       refreshed: fmtDate(dataAsOf.cost) || '—',
@@ -234,13 +249,23 @@
     <section class="q">
       <span class="qlabel">Cost &amp; Best Value</span>
       <p class="qhint">Each city's monthly cost is the sum of eight itemized components for one anchor
-        persona (a solo nomad living mid-range), each with its own cited page, date and confidence,
+        persona (a solo nomad living mid-range), each with its own source, date and confidence,
         then scaled for a couple and adjusted for accommodation seasonality. <strong>Best Value</strong>
         is the only place the Score meets cost: Score ÷ (monthly cost in $1,000s)<sup>w</sup>, where
         <em>w</em> is the cost weight. The default <em>w</em> = {DEFAULT_COST_WEIGHT} damps cost so a
         great month at a fair price outranks a merely cheap one; <em>w</em> = 1 is the classic Score
         per $1,000. You can change <em>w</em> on any Best Value ranking. A unitless index for
         comparing cities.</p>
+      {#if rentPass}
+        <p class="qhint"><strong>Rent</strong> is what a month in an entire studio or one-bedroom
+          costs on Airbnb: a flexible one-month stay in {fmtStayMonths(rentPass.months)}, within 15 km
+          of the city centre, price before taxes. The city figure is the 40th percentile of the
+          listings found, a little below the typical one. It is higher than a local lease, because it
+          is what anyone can book from abroad for a month. Other months follow a hand-set seasonal
+          curve.{#if olderRent.length}
+            {listNames(olderRent)} had too few listings and {olderRent.length === 1 ? 'keeps its' : 'keep their'}
+            older estimate, labelled as such on the city sheet.{/if}</p>
+      {/if}
     </section>
 
     <section class="q">
