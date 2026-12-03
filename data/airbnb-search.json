@@ -7,6 +7,17 @@
   "2026-12-feb": {
    "checkin": "2027-02-01",
    "checkout": "2027-03-03"
+  },
+  "2026-12-flex": {
+   "extraParams": {
+    "date_picker_type": "flexible_dates",
+    "flexible_trip_lengths[]": "one_month",
+    "flexible_trip_dates[]": [
+     "february",
+     "march"
+    ]
+   },
+   "note": "Airbnb picks a 28 to 32 night window per listing inside February to March 2027"
   }
  },
  "cities": {

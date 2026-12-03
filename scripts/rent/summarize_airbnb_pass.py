@@ -47,6 +47,8 @@ for slug, city in cfg["cities"].items():
     if kept:
         q = st.quantiles(kept, n=4) if len(kept) >= 4 else [kept[0], st.median(kept), kept[-1]]
         e.update(medianUsd=round(st.median(kept)), p25Usd=round(q[0]), p75Usd=round(q[2]))
+        ks = sorted(kept); i = (len(ks) - 1) * 0.4; lo = int(i); hi = min(lo + 1, len(ks) - 1)
+        e["p40Usd"] = round(ks[lo] + (ks[hi] - ks[lo]) * (i - lo))
     e["state"] = "not-fetched" if not pages else "wrong-place" if rows and len(near) < len(rows) / 2 else "ok" if len(kept) >= MIN else "too-few"
     out[slug] = e
     print(f"{slug:28} {e['state']:11} seen {e['seen']:3} near {e['withinRadius']:3} kept {e['kept']:3} median {e.get('medianUsd','-'):>6} km {e.get('medianKm','-')}")
