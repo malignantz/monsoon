@@ -9,7 +9,8 @@ Reads data/rent-samples/airbnb-monthly/<pass-id>.json. For every city whose stat
 components.rent becomes the pass's 40th percentile (p40Usd), with the pass summary under
 rent.pass and the component it replaced under rent.previous (kept for audit and revert;
 a rerun of the same pass changes nothing). Cities that are not "ok" keep their rent as it
-is; the site labels any rent not from the newest pass as an older estimate.
+is; the site labels any rent not from the newest pass as an older estimate. A rent set
+by hand (rent.estimate, e.g. Ipoh 2026-12) is never overwritten: edit or remove it by hand.
 
 rent.pass.stayMonths are the months the search covered. build_costs.py scales the city's
 accomSeasonality curve so those months average 1.0, so the searched months show the
@@ -51,6 +52,10 @@ def main():
         s = slug(ev["city"])
         old = ev["components"]["rent"]
         e = p["cities"].get(s)
+        if old.get("estimate"):
+            kept += 1
+            print(f"  hand {s:28} {old['usd']:>6}  (set by hand {old['estimate'].get('date')}; not overwritten)")
+            continue
         if not e or e.get("state") != "ok":
             kept += 1
             print(f"  keep {s:28} {old['usd']:>6}  ({e.get('state') if e else 'not in pass'}, {e.get('kept', 0) if e else 0} listings)")

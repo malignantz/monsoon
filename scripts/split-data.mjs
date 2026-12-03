@@ -23,8 +23,9 @@
 //   core rentSrc      — where the rent figure comes from, for the line under it
 //                       on the city sheet: {n, on} when it is from the newest
 //                       month-long Airbnb pass (scripts/rent/apply_airbnb_pass.py),
-//                       else {asOf} (an older estimate, shown as such), plus
-//                       {few} when that pass found too few listings.
+//                       {est, few, on} when set by hand from too few pass listings
+//                       (rent.estimate), else {asOf} (an older estimate, shown as
+//                       such), plus {few} when that pass found too few listings.
 //   detail month evt  — the per-month events string that drives eventScore,
 //                       so the sheet can name what an Events score counts.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
@@ -131,7 +132,7 @@ function loadCostProv() {
       if (c.pass) item.n = c.pass.kept;
       return item;
     });
-    byCity.set(ev.city, { asOf, lowest, items, rentPass: ev.components.rent?.pass ?? null });
+    byCity.set(ev.city, { asOf, lowest, items, rentPass: ev.components.rent?.pass ?? null, rentEst: ev.components.rent?.estimate ?? null });
   }
   return byCity;
 }
@@ -163,6 +164,8 @@ function rentSrc(name, costProv, pass) {
   if (!cp) return {};
   const p = cp.rentPass;
   if (p && p.id === pass.id) return { rentSrc: { n: p.kept, on: p.fetched } };
+  const est = cp.rentEst;
+  if (est) return { rentSrc: { est: true, few: est.kept, on: est.date } };
   const rent = cp.items.find((i) => i.label === COST_LABELS.rent);
   const got = pass.cities[slugOf(name)];
   return { rentSrc: { asOf: rent?.asOf ?? cp.asOf, ...(got?.state === 'too-few' ? { few: got.kept } : {}) } };
@@ -212,7 +215,7 @@ export function splitTravelData() {
       safety: c.safety,
       drawDetail: c.drawDetail,
       ...(c.prov ? { prov: c.prov } : {}),
-      ...(costProv.has(c.name) ? { costProv: (({ rentPass, ...cp }) => cp)(costProv.get(c.name)) } : {}),
+      ...(costProv.has(c.name) ? { costProv: (({ rentPass, rentEst, ...cp }) => cp)(costProv.get(c.name)) } : {}),
       months: c.months.map((m) => ({
         ...pick(m, DETAIL_MONTH),
         ...(m.events ? { evt: m.events } : {})

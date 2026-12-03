@@ -47483,11 +47483,11 @@
           "note": "Visa-free up to 90 days; MDAC digital arrival card required."
         }
       },
-      "rent": 310,
+      "rent": 1000,
       "util": 55,
       "var": 462,
-      "solo": 827,
-      "couple": 1247,
+      "solo": 1517,
+      "couple": 2040,
       "months": [
         {
           "mo": "Jan",
@@ -47509,9 +47509,9 @@
           "seasonScore": 90,
           "eventScore": 83.3,
           "qol": 83.1,
-          "cost1": 842,
-          "cost2": 1265,
-          "value": 81.17,
+          "cost1": 1541,
+          "cost2": 2068,
+          "value": 77.28,
           "qolBase": 83.1
         },
         {
@@ -47534,9 +47534,9 @@
           "seasonScore": 90,
           "eventScore": 83.3,
           "qol": 82.7,
-          "cost1": 842,
-          "cost2": 1265,
-          "value": 80.78,
+          "cost1": 1541,
+          "cost2": 2068,
+          "value": 76.9,
           "qolBase": 82.7
         },
         {
@@ -47559,9 +47559,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 73.9,
-          "cost1": 827,
-          "cost2": 1247,
-          "value": 72.29,
+          "cost1": 1493,
+          "cost2": 2012,
+          "value": 68.91,
           "qolBase": 73.9
         },
         {
@@ -47584,9 +47584,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 72.8,
-          "cost1": 821,
-          "cost2": 1240,
-          "value": 71.25,
+          "cost1": 1473,
+          "cost2": 1990,
+          "value": 67.96,
           "qolBase": 72.8
         },
         {
@@ -47609,9 +47609,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 73.2,
-          "cost1": 812,
-          "cost2": 1229,
-          "value": 71.71,
+          "cost1": 1444,
+          "cost2": 1956,
+          "value": 68.45,
           "qolBase": 73.2
         },
         {
@@ -47634,9 +47634,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 76.8,
-          "cost1": 812,
-          "cost2": 1229,
-          "value": 75.23,
+          "cost1": 1444,
+          "cost2": 1956,
+          "value": 71.82,
           "qolBase": 76.8
         },
         {
@@ -47659,9 +47659,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 77.2,
-          "cost1": 821,
-          "cost2": 1240,
-          "value": 75.56,
+          "cost1": 1473,
+          "cost2": 1990,
+          "value": 72.07,
           "qolBase": 77.2
         },
         {
@@ -47684,9 +47684,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 76.7,
-          "cost1": 827,
-          "cost2": 1247,
-          "value": 75.03,
+          "cost1": 1493,
+          "cost2": 2012,
+          "value": 71.52,
           "qolBase": 76.7
         },
         {
@@ -47709,9 +47709,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 74.2,
-          "cost1": 827,
-          "cost2": 1247,
-          "value": 72.58,
+          "cost1": 1493,
+          "cost2": 2012,
+          "value": 69.19,
           "qolBase": 74.2
         },
         {
@@ -47734,9 +47734,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 68.8,
-          "cost1": 821,
-          "cost2": 1240,
-          "value": 67.34,
+          "cost1": 1473,
+          "cost2": 1990,
+          "value": 64.22,
           "qolBase": 68.8
         },
         {
@@ -47759,9 +47759,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 69.0,
-          "cost1": 821,
-          "cost2": 1240,
-          "value": 67.53,
+          "cost1": 1473,
+          "cost2": 1990,
+          "value": 64.41,
           "qolBase": 69.0
         },
         {
@@ -47784,9 +47784,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 75.5,
-          "cost1": 842,
-          "cost2": 1265,
-          "value": 73.75,
+          "cost1": 1541,
+          "cost2": 2068,
+          "value": 70.21,
           "qolBase": 75.5
         }
       ],

@@ -11,8 +11,10 @@
 
   let cardEl = $state(null);
 
-  // Cities whose rent is not from the newest Airbnb pass (labelled "older estimate").
-  const olderRent = cities.filter((c) => c.rentSrc && !c.rentSrc.n).map((c) => c.name);
+  // Cities whose rent is set by hand from too few pass listings ("estimate"), and
+  // those not from the newest Airbnb pass at all ("older estimate").
+  const handRent = cities.filter((c) => c.rentSrc?.est).map((c) => c.name);
+  const olderRent = cities.filter((c) => c.rentSrc && !c.rentSrc.n && !c.rentSrc.est).map((c) => c.name);
   const listNames = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 
   const BRAND_BANDS = ['ok', 'ok', 'good', 'good', 'good', 'great', 'great', 'good', 'good', 'good', 'ok', 'ok'];
@@ -262,8 +264,10 @@
           of the city centre, price before taxes. The city figure is the 40th percentile of the
           listings found, a little below the typical one. It is higher than a local lease, because it
           is what anyone can book from abroad for a month. Other months follow a hand-set seasonal
-          curve.{#if olderRent.length}{' '}{listNames(olderRent)} had too few listings and {olderRent.length === 1 ? 'keeps its' : 'keep their'}
-            older estimate, labelled as such on the city sheet.{/if}</p>
+          curve.{#if handRent.length}{' '}{listNames(handRent)} had too few listings to measure this
+            way, so {handRent.length === 1 ? 'its rent is' : 'their rent is'} set by hand from the
+            listings that were found and labelled as an estimate on the city sheet.{/if}{#if olderRent.length}{' '}{listNames(olderRent)}
+            {olderRent.length === 1 ? 'keeps its' : 'keep their'} older estimate, labelled as such.{/if}</p>
       {/if}
     </section>
 

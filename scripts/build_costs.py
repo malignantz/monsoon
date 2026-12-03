@@ -78,11 +78,12 @@ def components_totals(comps):
 def monthly_from_components(comps, season):
     """cost1/cost2 with accomSeasonality applied to rent only.
 
-    A rent measured for particular stay months (an Airbnb pass, rent.pass.stayMonths)
-    is the price in those months, so the curve is rescaled to average 1.0 over them:
+    A rent measured for particular stay months (an Airbnb pass, rent.pass.stayMonths, or a
+    hand estimate from that pass's listings, rent.estimate.stayMonths) is the price in those months, so the curve is rescaled to average 1.0 over them:
     the searched months show the measured price and the rest keep the curve's swing."""
     rent = comps["rent"]["usd"]
-    stay = (comps["rent"].get("pass") or {}).get("stayMonths")
+    r = comps["rent"]
+    stay = (r.get("pass") or r.get("estimate") or {}).get("stayMonths")
     if stay:
         anchor = sum(season[m - 1] for m in stay) / len(stay)
         season = [v / anchor for v in season]

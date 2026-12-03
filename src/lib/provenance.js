@@ -283,17 +283,22 @@ export function fmtMonthYear(d) {
 // [2, 3] -> "February–March" (or "February or March" with sep ' or ').
 export const fmtStayMonths = (months, sep = '–') => (months ?? []).map((m) => MONTH_LONG[m - 1]).filter(Boolean).join(sep);
 
-// One plain line for city.rentSrc (scripts/split-data.mjs): the Airbnb pass, or an
-// older estimate when the city's rent is not from the newest pass.
+// One plain line for city.rentSrc (scripts/split-data.mjs): the Airbnb pass, a hand
+// estimate from too few pass listings, or an older estimate when the city's rent is
+// not from the newest pass. badge is the short label shown before the text, if any.
 export function rentLine(city) {
   const r = city.rentSrc;
   if (!r) return null;
   if (r.n) {
-    return { older: false, text: `month-long Airbnb, studio or one-bedroom, 40th percentile of ${r.n} listings, checked ${fmtMonthYear(r.on)}.` };
+    return { badge: null, text: `month-long Airbnb, studio or one-bedroom, 40th percentile of ${r.n} listings, checked ${fmtMonthYear(r.on)}.` };
+  }
+  if (r.est) {
+    const few = r.few != null ? ` (${r.few})` : '';
+    return { badge: 'estimate', text: `Airbnb had too few month-long studio or one-bedroom listings here${few} to measure it like the other cities; set by hand from those listings, ${fmtMonthYear(r.on)}.` };
   }
   const when = fmtMonthYear(r.asOf);
   const few = r.few != null ? ` Airbnb had too few month-long listings here (${r.few}) to measure it like the other cities.` : '';
-  return { older: true, text: `from a cost-of-living source${when ? `, ${when}` : ''}.${few}` };
+  return { badge: 'older estimate', text: `from a cost-of-living source${when ? `, ${when}` : ''}.${few}` };
 }
 
 // ---- Cost group: the city's itemized components ----

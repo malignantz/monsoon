@@ -287,7 +287,7 @@
         {#if rentSrc}
           <p class="srcp rentsrc">
             <strong>Rent:</strong>
-            {#if rentSrc.older}<span class="olderest">older estimate</span>{/if}
+            {#if rentSrc.badge}<span class="rentbadge">{rentSrc.badge}</span>{/if}
             {rentSrc.text}
           </p>
         {/if}
@@ -299,7 +299,7 @@
             Couple scales from the solo budget: rent and utilities ×1.15; groceries, eating out,
             transport and SIM ×1.9; coworking and everything else ×1.6.
           {/if}
-          {#if rentSrc && !rentSrc.older && rentPass?.months}
+          {#if rentSrc && rentSrc.badge !== 'older estimate' && rentPass?.months}
             Rent is the {fmtStayMonths(rentPass.months)} price; other months follow a hand-set
             seasonal curve. Other costs are held flat across the year.
           {:else}
@@ -736,7 +736,7 @@
   .costbd td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 14px; }
   .costbd .tot td { border-top: 1px solid var(--line); font-weight: 600; color: var(--ink); padding-top: 5px; }
   .rentsrc strong { font-weight: 600; color: var(--ink-2); }
-  .olderest {
+  .rentbadge {
     display: inline-block;
     padding: 0 6px;
     border-radius: 4px;
