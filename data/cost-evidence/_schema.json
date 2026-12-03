@@ -36,10 +36,10 @@
 
   "evidence": [
     {
-      "_doc": "Free-form qualitative receipts — the bespoke part. Reddit/forum quotes, blog figures, Numbeo snapshots. Not read by the builder; this is the audit trail behind the component numbers.",
+      "_doc": "Free-form qualitative receipts — the bespoke part. Reddit/forum quotes, blog figures. Not read by the builder; this is the audit trail behind the component numbers.",
       "claim": "what this supports, e.g. '1BR furnished Nimman ~12-15k THB/mo'",
       "quote": "verbatim snippet",
-      "source": "Numbeo | NomadList | r/digitalnomad | blog name",
+      "source": "NomadList | r/digitalnomad | blog name",
       "url": "https://...",
       "date": "YYYY-MM (rows written before 2026-11-26) or YYYY-MM-DD (from 2026-11-26)",
       "confidence": "low|med|high",

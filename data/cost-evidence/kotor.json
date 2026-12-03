@@ -6,7 +6,7 @@
   "provenance": "researched",
   "components": {
     "rent": {"usd": 1455, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 23 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 23, "p25Usd": 1235, "p40Usd": 1455, "medianUsd": 1606, "p75Usd": 1949, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 600, "party": "shared", "source": "montenegrodigitalnomad.com / portomontenegro.com", "asOf": "2026-06", "confidence": "med", "note": "furnished 1BR off-season base; Kavač area €500–€700"}},
-    "utilities": {"usd": 110, "party": "shared", "source": "numbeo.com Kotor", "asOf": "2026-04", "confidence": "med", "note": "electric + water + internet"},
+    "utilities": {"usd": 110, "party": "shared", "source": "estimated", "asOf": "2026-04", "confidence": "low", "note": "electric + water + internet"},
     "groceries": {"usd": 190, "party": "perPerson", "source": "montenegrodigitalnomad.com", "asOf": "2026-06", "confidence": "med", "note": "home cooking; Montenegro food costs mid-range"},
     "diningOut": {"usd": 180, "party": "perPerson", "source": "gigigriffis.com Kotor", "asOf": "2026-06", "confidence": "med", "note": "restaurants along waterfront; tourist premium in season"},
     "transit": {"usd": 40, "party": "perPerson", "source": "montenegrodigitalnomad.com / local bus-taxi guidance", "asOf": "2026-06", "confidence": "med", "note": "limited local bus; budget assumes walking plus occasional bus/taxi/scooter"},

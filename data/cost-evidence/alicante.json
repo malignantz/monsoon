@@ -7,12 +7,12 @@
   "components": {
     "rent":      {"usd": 2188, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 21 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-03", "stayMonths": [2, 3], "kept": 21, "p25Usd": 1747, "p40Usd": 2188, "medianUsd": 2382, "p75Usd": 3406, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 1182, "party": "shared", "source": "idealista.com", "asOf": "2026-10", "confidence": "high", "note": "furnished 1BR in Centro / Mercado / Ensanche ~€1,050/mo: idealista Centro index €14.3/m² (~€860 for 60 m²) + furnished/medium-term premium; Centro 1BR listings median ~€1,150; EUR->USD 1.1254"}},
     "utilities": {"usd": 113,  "party": "shared",              "source": "energias-renovables.com / digimobil.es", "asOf": "2026-10", "confidence": "med", "note": "~€100: electricity ~€50 (summer AC), water ~€18, fibre €30 (Digi 1 Gb)"},
-    "groceries": {"usd": 225,  "party": "perPerson",           "source": "numbeo.com", "asOf": "2026-10", "confidence": "med", "note": "~€200/mo home cooking; Mercado Central"},
-    "diningOut": {"usd": 225,  "party": "perPerson",           "source": "numbeo.com", "asOf": "2026-10", "confidence": "med", "note": "~€200/mo: menú del día, tapas in El Barrio, cafés (€1.94 cappuccino)"},
+    "groceries": {"usd": 225,  "party": "perPerson",           "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~€200/mo home cooking; Mercado Central"},
+    "diningOut": {"usd": 225,  "party": "perPerson",           "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~€200/mo: menú del día, tapas in El Barrio, cafés (€1.94 cappuccino)"},
     "transit":   {"usd": 34,   "party": "perPerson",           "source": "alicante.es", "asOf": "2026-10", "confidence": "med", "note": "TAM Bono 30 días €24 with the 40% subsidy (bus + TRAM) through Dec 2026, ~€40 if it lapses; blended ~€30"},
     "coworking": {"usd": 191,  "party": "perPersonDiscounted", "source": "workin.space (Skyblue / Sotelo Space)", "asOf": "2026-10", "confidence": "med", "note": "central open desks €140–150/mo + 21% IVA ≈ €170"},
     "simData":   {"usd": 11,   "party": "perPerson",           "source": "digimobil.es", "asOf": "2026-12", "confidence": "high", "note": "Digi (digimobil.es/movil) lists 50 GB, unlimited national calls, EUR 7/mo final price (page shows Contrato and Prepago tabs; prepaid tab not separately quoted). EUR 7 / 0.921906 = USD 8; stored USD 11 adds a ~EUR 3 buffer (EUR 10 / 0.921906 = USD 11), kept. Rate open.er-api.com 2026-12-03"},
-    "misc":      {"usd": 158,  "party": "perPersonDiscounted", "source": "numbeo.com / estimated", "asOf": "2026-10", "confidence": "low", "note": "~€140: gym ~€37 (Numbeo) + toiletries, outings, buffer"}
+    "misc":      {"usd": 158,  "party": "perPersonDiscounted", "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~€140: gym ~€37 + toiletries, outings, buffer"}
   },
   "accomSeasonality": {
     "_doc": "Editorial: July–August beach peak dominates; mild uplift in June (Hogueras); winter has steady northern-European demand but long-term listings dominate, so only slight softening Oct–Mar.",
@@ -29,7 +29,6 @@
     {"claim": "Digi prepaid 50 GB for €7/month (table row as rendered)", "quote": "50 GB | 50 GB | €7/month | Unlimited national calls", "source": "digimobil.es", "url": "https://www.digimobil.es/movil/", "date": "2026-10", "confidence": "high"},
     {"claim": "Digi fibre 1 Gbps €30/month", "quote": "30 €/mes", "source": "digimobil.es", "url": "https://www.digimobil.es/fibra-optica", "date": "2026-10", "confidence": "high"},
     {"claim": "Spanish households average €690/yr electricity (~€57.50/mo) and ~€218/yr water", "quote": "Los hogares españoles destinan 690 euros al año de media para pagar el recibo de la luz", "source": "energias-renovables.com", "url": "https://www.energias-renovables.com/panorama/los-hogares-espa-oles-destinan-690-euros-20260205", "date": "2026-02", "confidence": "med"},
-    {"claim": "Numbeo Alicante: single person ex-rent €734; inexpensive meal €17.50; transport pass €23.50; utilities (85 m²) €125; internet €26.69; gym €36.78; 1BR centre €898", "quote": "$826.6 (€734.3)", "source": "numbeo.com", "url": "https://www.numbeo.com/cost-of-living/in/Alicante", "date": "2026-10", "confidence": "med"},
     {"claim": "EUR->USD rate used: 1.1254 (mid-market, 3 Oct 2026)", "quote": "1 EUR = 1.12540445 USD", "source": "xe.com", "url": "https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD", "date": "2026-10", "confidence": "high"}
   ]
 }
