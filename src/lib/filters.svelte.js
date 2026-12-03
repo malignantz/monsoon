@@ -30,7 +30,7 @@
 // deliberately not a filter: it stays local and out of the URL.
 import { regions, cities, cityCost, qolFor, swimNow, favorites, prefs, fmtMoney, fmtTemp, MONTHS, slug } from './data.svelte.js';
 import { RATES, isCurrency } from './currency.js';
-import { RAIN_OPTIONS } from './planner.js';
+import { COST_OPTIONS, RAIN_OPTIONS } from './planner.js';
 
 export const GROUPS = [
   { id: 'show', label: 'Show' },
@@ -46,7 +46,7 @@ export const GROUPS = [
 // its own even ladder of round amounts over that range, so a euro visitor sees
 // €1,500 / €2,000 / €2,500 rather than converted oddments like €1,639. The
 // stored value is the USD equivalent, which is what the test compares against.
-const USD_LADDER = { solo: [1500, 2000, 2500, 3000], couple: [2000, 2500, 3000, 3500, 4000] };
+const USD_LADDER = COST_OPTIONS;
 const BUDGET_STEP = 500;
 export function budgetOptions(ctx) {
   const cur = isCurrency(ctx.currency) ? ctx.currency : 'USD';

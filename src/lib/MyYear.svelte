@@ -221,7 +221,7 @@
 
   let filters = $state(loadFilters());
 
-  // Budget caps are per party size (couple's list has no 1500), so a Solo ↔
+  // Budget caps are per party size (couple's list has no 2000), so a Solo ↔
   // Couple switch re-snaps the saved cap — otherwise the filter keeps applying
   // while the dropdown shows blank.
   $effect(() => {

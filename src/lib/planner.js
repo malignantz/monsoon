@@ -21,9 +21,11 @@ export const defaultFilters = () => structuredClone(DEFAULT_FILTERS);
 // The discrete choices offered by the My Year filter dropdowns — the single
 // source of truth shared by the UI and the saved-value migration below. Budget
 // caps scale with party size (the displayed cost figure is solo or couple).
+// Raised by $500 with the month-long Airbnb rent (December 2026) so the steps
+// still split the list: in February they keep 40 to 109 of 121 cities solo.
 export const COST_OPTIONS = {
-  solo: [1500, 2000, 2500, 3000],
-  couple: [2000, 2500, 3000, 3500, 4000]
+  solo: [2000, 2500, 3000, 3500, 4000],
+  couple: [2500, 3000, 3500, 4000, 4500, 5000]
 };
 export const SAFETY_OPTIONS = [
   { v: 70, label: 'Fair (70+)' },
@@ -62,7 +64,7 @@ const ceilTo = (v, opts) => opts.find((o) => o >= v) ?? '';
 const floorTo = (v, opts) => opts.reduce((r, o) => (o <= v ? o : r), '');
 
 // Snap a budget cap onto the party's dropdown options, rounding UP so a snap
-// never makes the filter stricter (solo 1500 → couple 2000; a cap above every
+// never makes the filter stricter (solo 2000 → couple 2500; a cap above every
 // option clears to '' = Any). Needed whenever party size changes: the couple
 // list doesn't contain the solo caps, so an unsnapped value would keep
 // filtering while the <select> showed blank. Cleared values pass through.
