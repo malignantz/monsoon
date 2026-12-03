@@ -190,3 +190,8 @@ listings, and sent three of them:
   around. It publishes price reports and sells a data service; neither has been checked.
 - Next step when picked up: scout what is openly published per country before collecting
   anything. This may also answer decision 3 (cities without enough Airbnb listings).
+
+## Go with Airbnb figures first (Garrett, 2026-12-02)
+
+The site moves to the Airbnb flexible-month figure now, without waiting for local figures.
+Local figures are worked out separately and added later as a second labelled number.
