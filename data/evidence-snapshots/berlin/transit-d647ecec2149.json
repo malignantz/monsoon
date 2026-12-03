@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.bvg.de/en/deutschland-ticket",
+ "finalUrl": "https://www.bvg.de/en/deutschland-ticket",
+ "fetchedAt": "2026-12-03T19:59:27Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "d647ecec214984b99e3ab82b8f6c822c7ac8f249a0d940150aa82a9e94b56265",
+ "bytes": 76474,
+ "city": "berlin",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "The subscription costs just €63 a month",
+   "matchedIn": "visible-text",
+   "excerpt": "icket for new customers The Deutschland Ticket by BVG Get the Deutschlandticket now for €63 a month. It’s good value from just 4 journeys* a week. Now also available as a mobile ticket. *Compared to buying a single AB ticket, the Deutschlandticket is good value from just four journeys a week. Order the subscription as a chip card Order the subscription as a mobile ticket Full benefits at a glance The subscription costs just €63 a month. You can easily cancel your subscription at the end of the month. Travel on all local and regional trains throughout Germany (excludes long-distance IC, EC, and ICE trains). Choose between the personalised fahrCard or the digital phone ticket. Compare the Deutschland Ticket with other subscriptions Deutschland Ticket Compare with Choose product VBB Eco-Ticket School Student Ticket Berlin VBB Trai"
+  }
+ ]
+}

@@ -9,7 +9,7 @@
     "utilities": {"usd": 130,  "party": "shared",              "source": "casabasilico.com",                      "asOf": "2026-05", "confidence": "med",  "note": "electric + water + internet (~€120)"},
     "groceries": {"usd": 245,  "party": "perPerson",           "source": "casabasilico.com",                      "asOf": "2026-05", "confidence": "med",  "note": "home cooking; Mercadona + markets"},
     "diningOut": {"usd": 255,  "party": "perPerson",           "source": "rentremote.com",                        "asOf": "2026-06", "confidence": "med",  "note": "bars, restaurants, menú del día; active social scene"},
-    "transit":   {"usd": 55,   "party": "perPerson",           "source": "spainexpat.com",                        "asOf": "2026-05", "confidence": "high", "note": "monthly Abono pass ~€54"},
+    "transit": {"usd": 35, "party": "perPerson", "source": "crtm.es", "asOf": "2026-12", "confidence": "high", "note": "CRTM Abono 30 dias, zone A (Madrid city), normal adult fare EUR 32.70 / 0.921906 = USD 35 (open.er-api.com, 2026-12-03). Stored 55 reflected the older ~EUR 54 abono.", "previous": {"usd": 55, "source": "spainexpat.com", "asOf": "2026-05", "confidence": "high", "note": "monthly Abono pass ~€54"}},
     "coworking": {"usd": 175,  "party": "perPersonDiscounted", "source": "casabasilico.com",                      "asOf": "2026-06", "confidence": "med",  "note": "hot-desk monthly €150–250; abundant options"},
     "simData":   {"usd": 18,   "party": "perPerson",           "source": "casabasilico.com",                      "asOf": "2026-06", "confidence": "high", "note": "Spanish SIM ~€15–20/mo"},
     "misc":      {"usd": 185,  "party": "perPersonDiscounted", "source": "estimated",                             "asOf": "2026-06", "confidence": "med",  "note": "gym, toiletries, entertainment, buffer"}
@@ -19,6 +19,7 @@
     "values": [0.92, 0.92, 0.95, 1.0, 1.02, 1.05, 1.12, 1.12, 1.02, 1.0, 0.95, 0.9]
   },
   "evidence": [
+    {"claim": "CRTM Abono 30 dias zone A normal fare", "quote": "30 días / Una sola zona Zona / Abono A B1 B2 B3 C1 C2 E1 E2 Normal 32,70€", "source": "crtm.es", "url": "https://www.crtm.es/billetes-y-tarifas/buscador/abono-30-dias/", "date": "2026-12-03", "confidence": "high", "snapshot": "madrid/transit-c135d702b963.json"},
     {"claim": "Madrid monthly costs $2,808 for digital nomad", "quote": "Digital nomads should plan for approximately $2,808/month in Madrid, covering coworking, accommodation, food, and local transport", "source": "worldcostofliving.com", "url": "https://www.worldcostofliving.com/city/madrid-spain", "date": "2026-05", "confidence": "high"},
     {"claim": "Madrid 1BR city centre €900–1,500/mo", "quote": "In Madrid or Barcelona, expect to pay between €900 to €1,500 for a one-bedroom apartment in the city center", "source": "rentremote.com", "url": "https://rentremote.com/travel-guide/madrid/activities/cost-of-living-in-madrid-a-complete-budget-guide-for-2026", "date": "2026-06", "confidence": "high"},
     {"claim": "Average 1BR Madrid $1,155/mo", "quote": "The average 1-bedroom apartment in Madrid costs $1,155.00/month", "source": "worldcostofliving.com", "url": "https://www.worldcostofliving.com/city/madrid-spain", "date": "2026-05", "confidence": "med"},

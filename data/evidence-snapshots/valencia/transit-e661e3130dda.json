@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.metrovalencia.es/ca/tarifes/",
+ "finalUrl": "https://www.metrovalencia.es/ca/tarifes/",
+ "fetchedAt": "2026-12-03T20:03:19Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "e661e3130ddaf65d6dd74303997563197123d8fe0f4763029cea0501ff6e540a",
+ "bytes": 117292,
+ "city": "valencia",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "SUMA Mensual 35,00 € 53,00 € 88,00 € 131,00 €",
+   "matchedIn": "visible-text",
+   "excerpt": "e coordinació vàlids en Metrovalencia, EMT, MetroBus i RENFE Rodalia Taula de tarifes i àmbit zonal dels Títols de coordinació vàlids en Metrovalencia, EMT, MetroBus i RENFE Rodalia Àmbit zonal A, B, C o D AB, BC o CD ABC o BCD ABCD SUMA 10 ( 1 ) 9,00 € 12,50 € 21,00 € 33,00 € B+ AB+ o BC+ ABC+ o BCD+ ABCD+ SUMA 10 ( 1 ) 12,50 € 21,00 € 29,00 € 41,00 € A, B+, C o D AB+, BC+ o CD ABC+ o BCD+ ABCD+ SUMA Mensual 35,00 € 53,00 € 88,00 € 131,00 € Móbilis30 / SUMA Mensual Jove ( 2 ) 29,75 € 45,05 € 74,80 € 111,35 € AB AB+ > SUMA T1 ( 3 ) 4,50 € — SUMA T1+ ( 4 ) — 9,00 € SUMA T2 ( 3 ) 7,50 € — SUMA T2+ ( 4 ) — 14,00 € SUMA T3 ( 3 ) 11,00 € — SUMA T3+ ( 4 ) — 17,00 € ( 1 ) SUMA 10 : 10 viatges per les zones de validesa, inclòs un transbord. Recarregable de 10 en 10 fins a un màxim de 30 viatges. Pot utilitzar-se per a realitzar fins a 15 v"
+  }
+ ]
+}

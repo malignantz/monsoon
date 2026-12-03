@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.giffgaff.com/sim-only-deals/15pound-goodybag",
+ "finalUrl": "https://www.giffgaff.com/sim-only-deals/15pound-goodybag",
+ "fetchedAt": "2026-12-03T20:00:51Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "a8b3b79988008cc3490e67633f65be94ce696ade3fc018a14a9efb4e635d0edf",
+ "bytes": 525643,
+ "city": "london",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "30 GB 5G-ready. Unlimited minutes and texts.",
+   "matchedIn": "visible-text",
+   "excerpt": "ard with giffgaff and choose a plan that suits you. No nasty surprises at the end of the month, just great value. Visit us. Get your giffgaff SIM too I just ordered a giffgaff SIM card. Get your giffgaff SIM card too so we can call and text each other for free. 30GB Data SIM deal | giffgaff Skip to main content Skip to main content Already a member? Login to buy Order your free SIM to get started 30 GB 5G-ready. Unlimited minutes and texts. Flexible plans. See all monthly deals One SIM fits all Our giffgaff triple SIMs have a special all-in-one design to fit all phones (standard, micro and nano). First name Last name Email Postcode Address line 1 Address line 2 (optional) Town Address line 1 Address line 2 (optional) Town State Postcode You accept our terms and conditions and privacy policy by clicking below. We’ll be in touch afte"
+  }
+ ]
+}

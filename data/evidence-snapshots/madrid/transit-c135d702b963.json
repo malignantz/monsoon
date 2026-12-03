@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.crtm.es/billetes-y-tarifas/buscador/abono-30-dias/",
+ "finalUrl": "https://www.crtm.es/billetes-y-tarifas/buscador/abono-30-dias/",
+ "fetchedAt": "2026-12-03T20:00:03Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "c135d702b963847941cdb17c3c1cba5686d3d95356b28bfd487c601c923beb6d",
+ "bytes": 113838,
+ "city": "madrid",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "30 días / Una sola zona Zona / Abono A B1 B2 B3 C1 C2 E1 E2 Normal 32,70€",
+   "matchedIn": "visible-text",
+   "excerpt": "id CM-66: Interurbanos A-6 eje Sierra-Madrid CM-71: Interurbanos eje M-607 Abono 30 días Este título, personal e intransferible, te permite viajar de forma ilimitada en todos los transportes de la zona elegida durante 30 días. Para ello solo tendrás que validarlo al inicio de cada viaje. Nº de viajes: Ilimitados Validez: 30 días Precio: Desde 28,70€ Disponible: Tarjeta Transporte Público Personal 30 días / Una sola zona Zona / Abono A B1 B2 B3 C1 C2 E1 E2 Normal 32,70€ 38,20 € 43,20 € 49,20 € 49,20 € 49,20 € 66,30 € 79,00 € 30 días / Interzonales Zona / Abono B1-B2 B2-B3 B2-C1 B2-C2 B3-C1 B3-C2 C1-C2 C2-E1 B1-B3 B1-C1 B1-C2 C1-E1 C2-E2 B3-E1 C1-E2 B2-E1 B3-E2 B1-E1 B2-E2 B1-E2 Normal 28,70 € 32,70 € 38,20 € 43,20 € 49,20€ 53,70 € Zona tarifaria Validez de la carga Los Abonos Transporte cargados en las Tarjetas Transporte Público Personales tienen un periodo de"
+  }
+ ]
+}

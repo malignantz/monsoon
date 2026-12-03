@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.tper.it/tariffe",
+ "finalUrl": "https://www.tper.it/tariffe",
+ "fetchedAt": "2026-12-03T19:58:36Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "24ece9c02b3aa56fba3b23f15e58789d89375656e4977198fa6968652d90e37b",
+ "bytes": 321911,
+ "city": "bologna",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Mensile Personale 31€ Il titolo è caricato sulla tessera personale di riconoscimento",
+   "matchedIn": "visible-text",
+   "excerpt": "esto titolo carta contactless punti Tper rivendite emettitrice automatica Abbonamenti Seleziona l'abbonamento di tuo interesse per visualizzare tutti i dettagli su acquisto, validità e modalità di utilizzo ed eventuali agevolazioni. Gli abbonamenti Tper, validi nell’area urbana di Bologna, permettono anche l’accesso ai servizi ferroviari Trenitalia Tper tra le stazioni presenti nell’area urbana . Mensile Personale 31€ Il titolo è caricato sulla tessera personale di riconoscimento , del costo di 5€ , emessa in biglietteria e valida 5 anni . Vale fino all’ultimo giorno del mese in cui viene convalidato e permette di circolare tutti i giorni senza limitazione di corse e di orari. Agevolazioni Giovani di età inferiore ai 27 anni L'abbonamento è disponibile alle stesse condizioni di utilizzo ad una tariffa ridotta per i giovani di età inferiore ai 27 anni. Il costo dell'abbona"
+  }
+ ]
+}

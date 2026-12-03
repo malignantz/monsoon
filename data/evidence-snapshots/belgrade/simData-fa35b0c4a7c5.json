@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.yettel.rs/sr/privatni/ponuda/mobilni-internet/prepaid",
+ "finalUrl": "https://www.yettel.rs/sr/privatni/ponuda/mobilni-internet/prepaid",
+ "fetchedAt": "2026-12-03T20:00:50Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "fa35b0c4a7c5fe989d9fef6377b9fa07ff26876d840af24e7f744fa68d60df82",
+ "bytes": 209411,
+ "city": "belgrade",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "po ceni od 999 RSD, uz rok važenja 30 dana",
+   "matchedIn": "visible-text",
+   "excerpt": "ana aktivacije paketa. Ukoliko potrošiš besplatan saobraćaj pre isteka 30 dana, možeš da nastaviš surfovanje tako što ćeš dopuniti kredit onlajn Standardnom dopunom, Internet dopunom nekog od tarifnih dodataka* ili nastaviti surfovanje iz kredita po ceni od 1 dinar za 1 MB. Internet dopuna podrazumeva: 50 GB interneta u nacionalnom saobraćaju i 2 GB internet saobraćaja u regionu Zapadnog Balkana, po ceni od 999 RSD, uz rok važenja 30 dana. *Aktivacija ili dopuna tarifnog dodatka ne produžava rok važenja broja i kartice. Turistički paket + MiFi × Paket sadrži MiFi modemm, SIM karticu i 50 GB promotivnog saobraćaja. 3,5 GB dostupno je u regionu Zapadnog Balkana (Bosna i Hercegovina, Crna Gora, Severna Makedonija, Albanija i AP Kosovo i Metohija). Za aktivaciju najpre registruj svoj pripejd broj, a potom pošalji besplatnu poruku sa t"
+  }
+ ]
+}

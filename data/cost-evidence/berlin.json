@@ -9,7 +9,7 @@
     "utilities": {"usd": 140,  "party": "shared",              "source": "xolo.io / nomads.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; German utilities run high in winter"},
     "groceries": {"usd": 290,  "party": "perPerson",           "source": "xolo.io / citycost.org", "asOf": "2026-06", "confidence": "high", "note": "home cooking; Aldi/Lidl budget €240-360/mo; mid estimate"},
     "diningOut": {"usd": 280,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "Berlin has good cheap eats; kebabs ~€4, mid restaurant €12-18/meal"},
-    "transit":   {"usd": 95,   "party": "perPerson",           "source": "citycost.org", "asOf": "2026-06", "confidence": "high", "note": "BVG Deutschlandticket €49/mo national transit pass"},
+    "transit": {"usd": 68, "party": "perPerson", "source": "bvg.de", "asOf": "2026-12", "confidence": "high", "note": "BVG Deutschlandticket EUR 63/month (valid Germany-wide, incl. Berlin AB) / 0.921906 = USD 68 (open.er-api.com, 2026-12-03). Stored 95 was based on the old EUR 49 price and did not match the EUR 63 fare.", "previous": {"usd": 95, "source": "citycost.org", "asOf": "2026-06", "confidence": "high", "note": "BVG Deutschlandticket €49/mo national transit pass"}},
     "coworking": {"usd": 230,  "party": "perPersonDiscounted", "source": "genki.world / digitalnomads.world", "asOf": "2026-06", "confidence": "med", "note": "hot-desk monthly; Mindspace/St. Oberholz/Betahaus €200-450/mo"},
     "simData":   {"usd": 18,   "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "SIM-only plan (Aldi Talk / Congstar) unlimited data ~€15-20/mo"},
     "misc":      {"usd": 220,  "party": "perPersonDiscounted", "source": "citycost.org", "asOf": "2026-06", "confidence": "med", "note": "gym (~€30), toiletries, entertainment, nightlife buffer"}
@@ -19,6 +19,7 @@
     "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
   },
   "evidence": [
+    {"claim": "BVG Deutschlandticket monthly price", "quote": "The subscription costs just €63 a month", "source": "bvg.de", "url": "https://www.bvg.de/en/deutschland-ticket", "date": "2026-12-03", "confidence": "high", "snapshot": "berlin/transit-d647ecec2149.json"},
     {"claim": "Berlin solo monthly cost including rent", "quote": "A solo digital nomad should estimate monthly costs of $1,010 (excluding rent) and $2,445 including rent", "source": "citycost.org", "url": "https://citycost.org/berlin/", "date": "2026-06", "confidence": "med"},
     {"claim": "Berlin 1BR rent range city center", "quote": "One-bedroom apartment: €1,000–€1,400, higher in Mitte or Prenzlauer Berg; 1-bedroom apartments in the city center: €1,200–€1,700 per month", "source": "xolo.io", "url": "https://blog.xolo.io/freelance-expat-in-berlin-cost-of-living-guide", "date": "2026-06", "confidence": "high"},
     {"claim": "Berlin grocery costs monthly", "quote": "average weekly supermarket shop costs €60–€90 for a single person, which translates to roughly €240–€360 per month", "source": "xolo.io", "url": "https://blog.xolo.io/freelance-expat-in-berlin-cost-of-living-guide", "date": "2026-06", "confidence": "high"},

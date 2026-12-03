@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.amat.pa.it/abbonamentiamat/",
+ "finalUrl": "https://www.amat.pa.it/abbonamentiamat/",
+ "fetchedAt": "2026-12-03T20:00:04Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "fe866f8f7cc3b7a8d63bf3a801fe949404deb191cbac6233e23268efeba23960",
+ "bytes": 175560,
+ "city": "palermo",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "ORDINARIO Linee utilizzabili: intera rete € 32,00 30 giorni 30 giorni = € 32,00",
+   "matchedIn": "visible-text",
+   "excerpt": " Line Abbonamenti Bus/Tram Abbonamenti Online bus e tram Sosta tariffata (Zone blu) Biglietti Punti vendita Amat Punti Vendita Mooneygo Distribuzione titoli Amat alle rivendite autorizzate Lavora con noi ZTL Sportello Online Call center ZTL Disciplinare Tecnico ZTL Statistiche Modalità attivazione pass giornaliero Richiesta Pass ZTL Centrale Ultime notizie Z.T.L. Pubblicità Abbonamenti bus e tram ORDINARIO Linee utilizzabili: intera rete € 32,00 30 giorni 30 giorni = € 32,00 60 giorni = € 59,00 90 giorni = € 86,00 120 giorni = € 112.00 150 giorni = € 139.00 180 giorni = € 165.00 210 giorni = € 185.00 240 giorni = € 206.00 270 giorni = € 228.00 300 giorni = € 251.00 330 giorni = € 275.00 360 giorni = € 300.00 Scarica il modulo Occorre presentare documento di riconoscimento in corso di validità e una foto tessera aggiornata IMPERSONALE Linee utilizzabili: intera rete -"
+  }
+ ]
+}

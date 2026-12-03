@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://dreamplex.co/",
+ "finalUrl": "https://dreamplex.co/",
+ "fetchedAt": "2026-12-03T20:05:12Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "875dfaa6b17e5d4667fdcdeb190abb7eb9840b6334eebefe774a797fce2d79b5",
+ "bytes": 168805,
+ "city": "ho-chi-minh-city",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Co-working space Phù hợp nhất cho từ 1-5 người chỉ từ 2,500,000đ/người/tháng",
+   "matchedIn": "visible-text",
+   "excerpt": "h sự kiện, và văn phòng ảo tại 6 địa điểm ở TP. Hồ Chí Minh và Hà Nội. Chuyển vào ngay, quản lý bởi đội ngũ chuyên nghiệp, chi phí theo tháng – không đầu tư ban đầu. Đặt lịch ngay Gọi Hotline Văn phòng riêng trọn gói Phù hợp nhất cho nhóm 5-150 người chỉ từ 4,000,000đ/người/tháng Phòng suite chuyên nghiệp phối hợp thiết kế, thể hiện bản sắc, thương hiệu và nhu cầu của công ty bạn. Văn phòng riêng Co-working space Phù hợp nhất cho từ 1-5 người chỉ từ 2,500,000đ/người/tháng Các bàn làm việc linh động hoặc cố định tại không gian chung. Văn phòng chia sẻ Phòng họp và sảnh sự kiện Phù hợp nhất cho từ 4-80 người chỉ từ 250,000đ/h Đặt phòng họp và không gian sự kiện theo giờ tại 1 trong 6 chi nhánh của chúng tôi. Phòng họp Văn phòng ảo Địa chỉ hợp pháp để đăng ký kinh doanh chỉ từ 30,000đ/ngày Dễ dàng đăng kí kinh doanh và giao dịch hiệu quả với đối tác tại các vị trí tr"
+  }
+ ]
+}

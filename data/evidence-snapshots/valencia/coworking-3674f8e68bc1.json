@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.wayco.es/",
+ "finalUrl": "https://wayco.es/",
+ "fetchedAt": "2026-12-03T20:05:09Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "3674f8e68bc1cf4f2b4ec4706d3d2302f37ae06b75eb7d3f189a502aee354da5",
+ "bytes": 1171075,
+ "city": "valencia",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "FLEXIBLE 235€/mes + IVA Uso: ilimitado Puesto flexible",
+   "matchedIn": "visible-text",
+   "excerpt": "función del tamaño de tu equipo Permanencia negociable Amplia oferta por si aumenta o disminuye tu plantilla. CONSULTAR Tarifas Wayco Cabanyal Membresía mensual FLEX 5 90€/mes + IVA 5 días/mes Puesto flexible Dto. alquiler salas Recepción paquetería COMPRAR FLEX 10 185€/mes + IVA 10 días/mes Puesto flexible 1h/día uso cabinas 1h/semana sala reunión Dto. alquiler salas Recepción paquetería COMPRAR FLEXIBLE 235€/mes + IVA Uso: ilimitado Puesto flexible 2h/día uso cabinas 2h/semana sala reunión Dto. alquiler salas Recepción paquetería COMPRAR FIJO 280€/mes + IVA Uso: ilimitado Puesto fijo 2h/día uso cabinas 2h/semana sala reunión Taquilla Dto. alquiler salas Recepción paquetería COMPRAR FIJO PLUS 330€/mes + IVA Uso: ilimitado Puesto fijo con mesas elevables 2h/día uso cabinas 3h/semana sala reunión Taquilla Dto. alquiler salas Recepción paqueter"
+  }
+ ]
+}

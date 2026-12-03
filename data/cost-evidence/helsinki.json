@@ -11,7 +11,7 @@
     "diningOut": {"usd": 310,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "Helsinki dining expensive esp. alcohol; lunch ~€12-16, dinner €25-40; lunch sets common"},
     "transit":   {"usd": 75,   "party": "perPerson",           "source": "wise.com", "asOf": "2026-06", "confidence": "high", "note": "HSL monthly pass ~€62 (~$68); excellent metro/tram network"},
     "coworking": {"usd": 220,  "party": "perPersonDiscounted", "source": "nomads.com / finlandflag.fi", "asOf": "2026-06", "confidence": "med", "note": "hot-desk monthly; Helsinki coworking ~€180-300/mo; smaller market than Stockholm"},
-    "simData":   {"usd": 20,   "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "SIM-only plan (DNA/Elisa/Telia FI); unlimited data ~€15-25/mo; competitive market"},
+    "simData": {"usd": 20, "party": "perPerson", "source": "dna.fi", "asOf": "2026-12", "confidence": "high", "note": "DNA prepaid Tehonetti 30-day unlimited domestic data on phone EUR 19.99 / 0.9219 (open.er-api.com 2026-12-03) = USD 22; calls billed separately. Stored 20 kept (within 10%). Rajaton 30 day with calls EUR 29.99 (USD 33) not used.", "previous": {"usd": 20, "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "SIM-only plan (DNA/Elisa/Telia FI); unlimited data ~€15-25/mo; competitive market"}},
     "misc":      {"usd": 230,  "party": "perPersonDiscounted", "source": "citycost.org", "asOf": "2026-06", "confidence": "med", "note": "gym (~€35), toiletries, entertainment, sauna culture, seasonal clothing buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
   },
   "evidence": [
+    {"claim": "simData: DNA prepaid Tehonetti 30 days EUR 19.99, unlimited data", "quote": "Tehonetti 30 vrk 100M Nopea nettipaketti puhelimeen, tablettiin tai läppäriin", "source": "DNA (mobile operator)", "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe/prepaid", "date": "2026-12-03", "confidence": "high", "snapshot": "helsinki/simData-84c6f0c3ae29.json"},
     {"claim": "Helsinki 1BR rent range city center vs outside", "quote": "Helsinki city center: €1,049–1,300 for a one-bedroom apartment, while outside the center: €800–1,000", "source": "wise.com", "url": "https://wise.com/gb/cost-of-living/finland/helsinki", "date": "2026-06", "confidence": "high"},
     {"claim": "Helsinki monthly transit pass cost", "quote": "A monthly public transport pass is typically priced at £62", "source": "wise.com", "url": "https://wise.com/gb/cost-of-living/finland/helsinki", "date": "2026-06", "confidence": "high"},
     {"claim": "Helsinki grocery monthly budget", "quote": "you should budget around $270–430 a month for groceries and the occasional meal out", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/helsinki", "date": "2026-03", "confidence": "med"},

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe/prepaid",
+ "finalUrl": "https://www.dna.fi/liittymat-ja-palvelut/puhe/prepaid",
+ "fetchedAt": "2026-12-03T20:01:40Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=UTF-8",
+ "sha256": "84c6f0c3ae2948556a482076299ed5a806bb242fdcea7a52ecd2b9cf8a6b3152",
+ "bytes": 475309,
+ "city": "helsinki",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Tehonetti 30 vrk 100M Nopea nettipaketti puhelimeen, tablettiin tai läppäriin",
+   "matchedIn": "visible-text",
+   "excerpt": "€ Rajaton 5G 90 vrk 400M Rajaton käyttö huippunopealla netillä puhelimeen Voimassaoloaika 90 vuorokautta Netin nopeus jopa 400 Mbit/s 131 Gt netin käyttöä EU/ETA-maissa Lataa Nettipaketit (DNA Super Prepaid) Nettipaketti on prepaid liittymä, joka sopii huolettomaan nettisurffailuun ilman datakattoa kotimaassa. Puhelut ja tekstiviestit veloitetaan erikseen liittymän saldolta käytön mukaan. 19,99 € Tehonetti 30 vrk 100M Nopea nettipaketti puhelimeen, tablettiin tai läppäriin Voimassaoloaika 30 vuorokautta Rajaton netti kotimaassa, nopeus jopa 100 Mbit/s 29 Gt netin käyttöä EU/ETA-maissa Lataa 24,99 € Hypernetti 30 vrk 300M Erittäin nopea nettipaketti puhelimeen, tablettiin tai läppäriin Voimassaoloaika 30 vuorokautta Rajaton netti kotimaassa, nopeus jopa 300 Mbit/s 37 Gt netin käyttöä EU/ETA-maissa Lataa 29,99 € Hypernetti 5G 30 vrk 400M Huippunopea 5G-nettipaketti p"
+  }
+ ]
+}
