@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.dublinbus.ie/fares-and-tickets/adult",
+ "finalUrl": "https://www.dublinbus.ie/fares-and-tickets/adult",
+ "fetchedAt": "2026-12-03T19:26:54Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "51e3d22750fd519122a49f038de5b980ce384b7a09f7f063825d2fb861b99f07",
+ "bytes": 43743,
+ "city": "dublin",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Travelwide Multimodal Monthly €96.00 Valid for unlimited travel for 1 calendar month",
+   "matchedIn": "visible-text",
+   "excerpt": "companion do not count towards the cap. Bus / Luas / Dart Commuter Rail Daily Weekly Adult Cap €6.00 €24.00 Monthly and Annual Tickets Perfect for the everyday commuter. Ticket Type Price Travelwide Multimodal Annual €960.00 Valid for unlimited travel for 12 consecutive months. Valid on Dublin City Bus / Luas / DART and Commuter Rail travel Available on a personalised Leap Card. Ticket Type Price Travelwide Multimodal Monthly €96.00 Valid for unlimited travel for 1 calendar month. Valid on Dublin City Bus / Luas / DART and Commuter Rail travel Available on a personalised Leap Card. Nitelink and 24hr Bus Services Working late or starting the day early? We offer reliable, low-cost alternatives that take the hassle out of late night travel. Dublin Bus operates Nitelink routes departing from Westmoreland Street and D’Olier Street. All routes operate Friday and Saturday servic"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://stcp.pt/en/andante-passes",
+ "finalUrl": "https://stcp.pt/en/andante-passes",
+ "fetchedAt": "2026-12-03T19:25:35Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "f5b2906c3f1d9cb4694f918eb8633aa622df72bc6d16f9d8d7970788af6d72ac",
+ "bytes": 678226,
+ "city": "porto",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Andante 3Z = €30 Valid for travel in 3 zones selected by the customer on the lines and operators that are part of the Andante intermodal system. Municipal Andante = €30",
+   "matchedIn": "visible-text",
+   "excerpt": " Service changes Tariff Accessibility Lines Culture and People Organizational Culture Recruitment News Tourism Airport Connection Porto Tram City Tour Electric Car Museum VisitPorto Contact and Support Contact us STCP on WhatsApp Follows Lina Companies Press Select language pt en Home Travel Tariff Andante Passes Andante Passes Discover Andante Passes Passes for use in the Porto Metropolitan Area Andante 3Z = €30 Valid for travel in 3 zones selected by the customer on the lines and operators that are part of the Andante intermodal system. Municipal Andante = €30 Valid for travel within a set of zones belonging to a municipality on the lines and operators that make up the Andante intermodal system. Andante Metropolitano = 40 € Valid for travel on all lines and operators integrated into the Andante intermodal system. Andante Family 3Z/ Municipal = €60 Monthly pass assigned to each member of the household that allows the total payment of the amount equivale"
+  }
+ ]
+}

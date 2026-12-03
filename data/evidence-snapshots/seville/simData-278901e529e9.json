@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://esimprepago.vodafone.es/en/dataonly",
+ "finalUrl": "https://esimprepago.vodafone.es/en/dataonly",
+ "fetchedAt": "2026-12-03T19:28:25Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "278901e529e99de58afe4f4f877cd4b507773f9929fe3c3c247fe435b6e8a842",
+ "bytes": 118352,
+ "city": "seville",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "30 days 15 GB 15 € Buy now 140 GB 42 € Buy now For more than 30 days",
+   "matchedIn": "visible-text",
+   "excerpt": "only eSIM for travelers, no roaming fees, no commitment. Choose your ideal data plan for your trip to Spain Where are you traveling to? Spain Spain + EU Duration Data Price Buy now 3 days 2 GB 4 € Buy now 25 GB 10 € Buy now 5 days 5 GB 5 € Buy now 30 GB 12 € Buy now 7 days 7 GB 7 € Buy now 35 GB 15 € Buy now 10 days 8 GB 8 € Buy now 55 GB 19 € Buy now 15 days 10 GB 10 € Buy now 75 GB 23 € Buy now 30 days 15 GB 15 € Buy now 140 GB 42 € Buy now For more than 30 days, see our Vodafone prepaid eSIM plans No daily data caps No confusing \"limited data\" restrictions Vodafone Network Reliable premium coverage 5G Speed Always enjoy high-speed 5G connectivity Buy in under a minute You'll get your eSIM instantly Instant activation Your eSIM ready to use as you arrive No daily data caps No confusing \"limited data\" restrictions Vodafone Network Reliable premium coverag"
+  }
+ ]
+}

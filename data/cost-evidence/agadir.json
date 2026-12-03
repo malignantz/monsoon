@@ -11,7 +11,7 @@
     "diningOut": {"usd": 156, "party": "perPerson",           "source": "numbeo.com", "asOf": "2026-10", "confidence": "med", "note": "~1,550 MAD: ~15 local meals at 50–60 MAD, cafés (21 MAD cappuccino), two mid-range dinners"},
     "transit":   {"usd": 40,  "party": "perPerson",           "source": "combien-coute.net / estimated", "asOf": "2026-10", "confidence": "low", "note": "~400 MAD: Alsa city bus ~5 MAD/ride (fares rose 0.5–1 MAD in Jan 2026) plus metered petit taxis"},
     "coworking": {"usd": 91,  "party": "perPersonDiscounted", "source": "workin.space (Hub Station Agadir)", "asOf": "2026-10", "confidence": "med", "note": "open-space nomad desk 800 MAD/mo HT (~960 incl. 20% VAT); other central spaces 599–800 MAD; ~900 MAD used"},
-    "simData":   {"usd": 10,  "party": "perPerson",           "source": "yoxo.ma", "asOf": "2026-10", "confidence": "high", "note": "Yoxo (Orange) 100 MAD/mo for 60 GB, no commitment, SIM or eSIM"},
+    "simData":   {"usd": 10,  "party": "perPerson", "source": "yoxo.ma", "asOf": "2026-12", "confidence": "high", "note": "Yoxo (Orange Maroc) 100 DHS/month plan: 60 GB data, 5 h national calls, SMS, no commitment, billed monthly (SIM free, 100 DHS activation fee); 100 MAD / 10.102732 (open.er-api.com, 2026-12-03) = USD 10.", "previous": {"usd": 10, "source": "yoxo.ma", "asOf": "2026-10", "confidence": "high", "note": "Yoxo (Orange) 100 MAD/mo for 60 GB, no commitment, SIM or eSIM"}},
     "misc":      {"usd": 101, "party": "perPersonDiscounted", "source": "numbeo.com / estimated", "asOf": "2026-10", "confidence": "low", "note": "~1,000 MAD: gym ~250 MAD (Numbeo) + hammam, toiletries, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.10, 1.10, 1.05, 1.00, 0.90, 0.95, 1.10, 1.15, 0.95, 0.95, 1.00, 1.10]
   },
   "evidence": [
+    {"claim": "simData: Yoxo 100 DHS/month, 60 GB", "quote": "Madayraaach !! 60G O 5H d'appels* SMS illimité* 100 DHS /mois", "source": "Yoxo / Orange Maroc (mobile carrier)", "url": "https://www.yoxo.ma/", "date": "2026-12-03", "confidence": "high", "snapshot": "agadir/simData-e23c48fb0b97.json"},
     {"claim": "Avito Agadir furnished flats (3 Oct 2026): Haut-Founty studio 5,000 MAD; Founty/Agadir Bay furnished 2-room 6,000–8,000 MAD; Hay Salam furnished 3,500–4,500 MAD (local districts)", "quote": "Studio meublé Haut Founty 1 chambre Étage 4 5 000 DH Agadir, Haut-Founty", "source": "avito.ma listings", "url": "https://www.avito.ma/fr/agadir/appartements-%C3%A0_louer", "date": "2026-10", "confidence": "med"},
     {"claim": "Founty furnished example: 96 m² 'Appartement meublé à Agadir Bay' 8,000 MAD; Haut-Founty furnished 2-room 7,000 MAD", "quote": "Appartement meublé 2 chambres à louer Haut Founti URGENT 2 chambres 1 sdb Étage 2 7 000 DH", "source": "avito.ma listings", "url": "https://www.avito.ma/fr/agadir/appartements-%C3%A0_louer", "date": "2026-10", "confidence": "med"},
     {"claim": "Numbeo Agadir: 1BR centre 4,120 MAD (mostly unfurnished long-term); inexpensive meal 50 MAD; cappuccino 20.94; utilities 232 MAD; internet 287.50; gym 250", "quote": "This city had 192 entries in the past 12 months by 18 different contributors.", "source": "numbeo.com", "url": "https://www.numbeo.com/cost-of-living/in/Agadir", "date": "2026-10", "confidence": "med"},

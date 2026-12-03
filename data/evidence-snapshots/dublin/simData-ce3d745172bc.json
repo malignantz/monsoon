@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.three.ie/pdfs/legal/3prepay-20-for-customers-from-13-may-2026.pdf",
+ "finalUrl": "https://www.three.ie/pdfs/legal/3prepay-20-for-customers-from-13-may-2026.pdf",
+ "fetchedAt": "2026-12-03T19:28:18Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "application/pdf",
+ "sha256": "ce3d745172bc57c2c9c5bdd4c9928f1d894d6055c3980c6d517aa454ca5d3afa",
+ "bytes": 110212,
+ "city": "dublin",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "All You Can Eat Data for use in Republic of Ireland",
+   "matchedIn": "visible-text",
+   "excerpt": "d by Three for various promotions will have an expiry period of 30 days, unless otherwise advised by Three in a particular promotion. 4. The 3 Prepay 20 Plan includes 60 minutes to Other Networks for use within Republic of Ireland and the EU (when roaming in the EU), unlimited Three to Three calls, unlimited Any Network Texts for use within Republic of Ireland and the EU (when roaming in the EU), All You Can Eat Data for use in Republic of Ireland and 33GB of data for use in EU (when roaming in the EU) (collectively called the “ Plan Benefits”) for €20 Top Up. 5. Unlimited elements of the Plans are subject to a Fair Usage Policy. Any Network Texts have a fair usage policy limit of 3,000 texts for use within the Republic of Ireland and the EU (when roaming in the EU) for the 28 day period succeeding your Top Up. Three to Three minutes have "
+  }
+ ]
+}

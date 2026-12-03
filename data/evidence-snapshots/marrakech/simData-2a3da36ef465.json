@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.yoxo.ma/",
+ "finalUrl": "https://www.yoxo.ma/",
+ "fetchedAt": "2026-12-03T19:26:30Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "2a3da36ef46541b962f760922efdfdbe6af8e571d680b548b877dbab3c5c61cf",
+ "bytes": 127343,
+ "city": "marrakech",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Madayraaach !! 60G O 5H d'appels* SMS illimité* 100 DHS /mois",
+   "matchedIn": "visible-text",
+   "excerpt": "s Forfait 250 Dhs Mes premiers pas Gérer ma ligne Les pass Payer ma facture Consulter mon solde Assistance Suivre ma commande FAQ Djingo, assistant virtuel Chat avec un agent LES FORFAITS MOBILES YOXO UN MAX DE GÉNÉROSITÉ EXCLUSIVEMENT EN LIGNE 100% digital et sans engagement SKHAWA DIAL SA7? KAYNA HNA!! 20G O 1H d'appels* SMS illimité* 50 DHS /mois *vers le national ACHETER en savoir plus skhawa Madayraaach !! 60G O 5H d'appels* SMS illimité* 100 DHS /mois *vers le national ACHETER en savoir plus HDAR W T'CONNECTA W NTA MERTAAAA7 !! 80G O Appels illimités* 2Go Roaming ** 200 DHS /mois *vers le national **valable sur la Zone 1 ACHETER en savoir plus askha Ma kaaayn !! 120G O Appels illimités* 5Go Roaming ** 250 DHS /mois *vers le national **valable sur la Zone 1 ACHETER en savoir plus YOXO, C'EST QUOI ? Des avantages inédits ! MAX DE GÉNÉROSITÉ Les "
+  }
+ ]
+}

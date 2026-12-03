@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.a1.mk/en/pripejd/dopolnitelni-pripejd-paketi",
+ "finalUrl": "https://www.a1.mk/en/pripejd/dopolnitelni-pripejd-paketi",
+ "fetchedAt": "2026-12-03T19:32:54Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=UTF-8",
+ "sha256": "588942e41ea74791300022e8852f75e6ef553af8f998ba08f4fc5e552e9aa0cd",
+ "bytes": 183014,
+ "city": "skopje",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Monthly bundle 22GB 399 MKD 20GB internet trafic 2GB internet in West Balkan valid for 30 days",
+   "matchedIn": "visible-text",
+   "excerpt": "ta as needed to stay connected without any interruptions. The bundles are available to all new and current A1 Prepaid customers. Monthly data bundles Monthly bundle 66GB 599 MKD 60GB National internet 6GB Roaming in 9 countries valid for 30 days Send SMS on 1410: Activation 66GB Deactivation STOP 66GB Roaming availability Greece, Croatia, Turkey, Bulgaria and the Western Balkan countries Activate Monthly bundle 22GB 399 MKD 20GB internet trafic 2GB internet in West Balkan valid for 30 days Send SMS on 1410: Activation 22GB Deactivation STOP 22GB Activate Monthly bundle 3GB 199 MKD 3GB internet trafic valid for 30 days Send SMS on 1410: Activation 3GB Deactivation STOP 3GB Activate Monthly bundle 1GB 99 MKD 1GB internet trafic valid for 30 days Send SMS on 1410: Activation 1GB Deactivation STOP 1GB Activate Weekly and daily internet packages Weekly bundle 400MB 49 MKD 400MB internet"
+  }
+ ]
+}

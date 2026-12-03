@@ -11,7 +11,7 @@
     "diningOut": {"usd": 230, "party": "perPerson",           "source": "iamkohchang.com", "asOf": "2026-09", "confidence": "med", "note": "street food 60-80 THB a meal plus some Western mains at 350-600 THB; food total ~$380 vs a 15k THB (~$447) comfortable budget"},
     "transit":   {"usd": 125, "party": "perPerson",           "source": "byklo.rent; iamkohchang.com; phuketsmartbus.com", "asOf": "2026-09", "confidence": "med", "note": "monthly scooter ~3,500 THB (Rawai 3,000-4,800) + fuel ~600 THB; Grab rides are 150-250 THB, Smart Bus airport-Rawai 100 THB"},
     "coworking": {"usd": 115, "party": "perPersonDiscounted", "source": "thaiholidayguide.com (Grind Time 3,745 THB; The Project 3,900 THB)", "asOf": "2026-07", "confidence": "med", "note": "hot-desk monthly in Chalong/Rawai, ~3,850 THB; island range ~3,500-7,000 THB"},
-    "simData":   {"usd": 12,  "party": "perPerson",           "source": "dtac.co.th", "asOf": "2026-10", "confidence": "med", "note": "Thai prepaid: dtac 10GB/30 days 214 THB incl. VAT; ~400 THB for a larger monthly allowance"},
+    "simData":   {"usd": 12,  "party": "perPerson",           "source": "dtac.co.th", "asOf": "2026-12", "confidence": "med", "note": "dtac prepaid 5G Net 10GB/30 days is 200 THB (214 THB incl. VAT; USD 6 at 34.038058); stored USD 12 reflects ~400 THB for a larger monthly allowance (400 / 34.038058 = USD 12), not on a first-party page, kept. Rate open.er-api.com 2026-12-03"},
     "misc":      {"usd": 120, "party": "perPersonDiscounted", "source": "editorial (iamkohchang.com misc 5,000 THB)", "asOf": "2026-09", "confidence": "low", "note": "gym/Muay Thai, toiletries, entertainment, buffer; set above Chiang Mai's $100 for resort pricing"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.25, 1.25, 1.1, 1.0, 0.85, 0.8, 0.85, 0.85, 0.8, 0.85, 1.05, 1.3]
   },
   "evidence": [
+    {"claim": "dtac prepaid 10 GB for 30 days at 200 baht", "quote": "offers 10 GB of internet data, for 30 days for a price of 200 baht per billing cycle", "source": "dtac.co.th", "url": "https://www.dtac.co.th/en/package/prepaid/UP2U/detail/21234150", "date": "2026-12-03", "confidence": "med", "snapshot": "phuket/simData-3d7ca43972b7.json"},
     {"claim": "FazWaz Rawai: 1BR average asking rent $1,107/mo (206 listings); studio $908", "quote": "1 Bedroom (View 206 Condos) $1,107", "source": "fazwaz.com", "url": "https://www.fazwaz.com/condo-for-rent/thailand/phuket/mueang-phuket/rawai?bedrooms=1", "date": "2026-10", "confidence": "high"},
     {"claim": "FazWaz Chalong: 1BR average asking rent $1,182/mo (165 listings); studio $503", "quote": "1 Bedroom (View 165 Condos) $1,182", "source": "fazwaz.com", "url": "https://www.fazwaz.com/condo-for-rent/thailand/phuket/phuket-town/chalong?bedrooms=1", "date": "2026-10", "confidence": "high"},
     {"claim": "DDproperty Rawai 1BR listings (Sep-Oct 2026), first page: 13k-68k THB; median ~29.5k THB (~$880). Examples: Nai Harn Re-Life 25,000; At The Tree 20,000; The Proud 22,515; NOON Village (Chalong) 16,000-20,000", "quote": "21 Condos for Rent - 1 Bedrooms, Rawai", "source": "ddproperty.com", "url": "https://www.ddproperty.com/en/condo-for-rent?freetext=Rawai&beds=1", "date": "2026-10", "confidence": "high"},

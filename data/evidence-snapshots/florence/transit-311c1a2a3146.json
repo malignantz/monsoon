@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.at-bus.it/en/ticket/urban-passes/urbano-capoluogo-monthly-pass",
+ "finalUrl": "https://www.at-bus.it/en/ticket/urban-passes/urbano-capoluogo-monthly-pass",
+ "fetchedAt": "2026-12-03T19:27:34Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "311c1a2a314630046b975acdcd201ec0995b8c520e846ca06506d270b58b7584",
+ "bytes": 121596,
+ "city": "florence",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Urbano capoluogo monthly pass € 42,20 To purchase season passes you must register",
+   "matchedIn": "visible-text",
+   "excerpt": "s holders Destination Tuscany Va' dove ti porta il bus Atlas of The New World Torpedone - il vodcast Tootbus Talk with at Talk with at FAQ - Frequently asked questions English Italiano Shop my at English Italiano Search Search Cancel Search 24-hour strike across the entire regional territory. Maggiori informazioni Close Service status Previous Home Fares Urban passes Urbano capoluogo monthly pass Urbano capoluogo monthly pass € 42,20 To purchase season passes you must register on our e-shop . If you need assistance, please follow our registration guide. It allows you to use the urban service in the provincial capitals of Tuscany for one calendar month: Arezzo, Carrara, Grosseto, Livorno, Lucca, Massa, Pisa, Pistoia, Prato, Siena and the MIV (Mobilità in Valdarno) area (Bucine, Castelfranco Piandiscò, Cavriglia, Laterina Pergine Valdarno, Loro Ciuffenna, Montevarchi, Sa"
+  }
+ ]
+}

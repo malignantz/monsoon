@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.smart.com.kh/plans/traveller-sim",
+ "finalUrl": "https://www.smart.com.kh/plans/traveller-sim",
+ "fetchedAt": "2026-12-03T19:34:44Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "358e258e2812bacb1da191d467c3dc99defb0f7035dbe8fad9b0a8b615a8cc03",
+ "bytes": 215135,
+ "city": "siem-reap",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "60 GB Data Calls 600 on-net minutes Calls 40 off-net & International minutes SMS 600 on-net SMS Validity 30 days Plan fee 10 USD",
+   "matchedIn": "visible-text",
+   "excerpt": "ecker Devices Apple OPPO Samsung realme vivo Smart 5G Self-service SmartNas Smart Multi-SIM Smart eSIM Schedule top up​ SmartNas Multi Account Top​​ up Get My Number SIM Registration Data Usage Coverage Checker Smart 5G Prepaid Services Home Internet Devices Self-service 30 GB Data Calls 300 on-net minutes Calls 30 off-net & International minutes SMS 300 on-net SMS Validity 15 days Plan fee 5 USD 60 GB Data Calls 600 on-net minutes Calls 40 off-net & International minutes SMS 600 on-net SMS Validity 30 days Plan fee 10 USD Smart Traveller SIM | Smart Axiata Stay connected while visiting Cambodia​. Smart Traveller SIM Stay connected while visiting Cambodia​."
+  }
+ ]
+}

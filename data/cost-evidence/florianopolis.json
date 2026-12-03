@@ -11,7 +11,7 @@
     "diningOut": {"usd": 200, "party": "perPerson",           "source": "vibelobby.com", "asOf": "2026-06", "confidence": "med", "note": "mix of prato feito (cheap) and beach restaurants (mid-range)"},
     "transit":   {"usd": 40,  "party": "perPerson",           "source": "riotimesonline.com", "asOf": "2026-06", "confidence": "med", "note": "buses + occasional rideshare; car/moto helpful in beach suburbs"},
     "coworking": {"usd": 120, "party": "perPersonDiscounted", "source": "vibelobby.com", "asOf": "2026-06", "confidence": "med", "note": "hot-desk monthly; strong coworking growth driven by nomad boom"},
-    "simData":   {"usd": 15,  "party": "perPerson",           "source": "getbrazilvisa.com", "asOf": "2026-06", "confidence": "high", "note": "TIM/Claro/Vivo 30-day plan"},
+    "simData":   {"usd": 5,  "party": "perPerson",           "source": "tim.com.br", "asOf": "2026-12", "confidence": "high", "note": "TIM Pré (prepaid) chip plus top-up: 16 GB for R$30 valid 30 days. R$30 / 5.589458 = USD 5 (rates open.er-api.com 2026-12-03). Chip purchase not included.", "previous": {"usd": 15, "source": "getbrazilvisa.com", "asOf": "2026-06", "confidence": "high", "note": "TIM/Claro/Vivo 30-day plan"}},
     "misc":      {"usd": 150, "party": "perPersonDiscounted", "source": "vibelobby.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, surf lessons, beach lifestyle, entertainment, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.35, 1.35, 1.10, 1.0, 0.92, 0.90, 0.90, 0.90, 0.95, 1.0, 1.05, 1.30]
   },
   "evidence": [
+    {"claim": "simData: TIM Pré 16 GB for R$30, 30 days", "quote": "compre o Chip Pré Pago - TIM Pré XIP | Chip + Recarga pelo site e ganhe 16GB de internet por 30 reais com os benefícios válidos por 30 dias", "source": "TIM Brasil (mobile carrier)", "url": "https://www.tim.com.br/sc/para-voce/planos/pre-pago", "date": "2026-12-03", "confidence": "high", "snapshot": "florianopolis/simData-bb1681a16394.json"},
     {"claim": "comfortable nomad budget ~$1,150–$1,500/month; day-to-day beyond rent $520–$620", "quote": "A comfortable month for one person runs roughly US$1,150; day-to-day living beyond rent runs just US$520 to US$620 a month, putting a comfortable all-in nomad budget around US$1,250 to US$2,000", "source": "riotimesonline.com", "url": "https://www.riotimesonline.com/florianopolis-nomad-boom-2026/", "date": "2026-06", "confidence": "high"},
     {"claim": "furnished apartments R$3,500–7,000/month (~$700–$1,400 USD)", "quote": "furnished apartments and houses in the popular neighbourhoods rent for 3,500 to 7,000 reais ($700 to $1,400); average rents near R$60/sq meter — making a 70 sqm apartment roughly R$4,200/month", "source": "riotimesonline.com", "url": "https://www.riotimesonline.com/living-in-florianopolis-expat-guide-2026/", "date": "2026-06", "confidence": "high"},
     {"claim": "nomad boom driving growth and rising prices", "quote": "Florianópolis: a Nomad Boom and Its Rising Bill", "source": "riotimesonline.com", "url": "https://www.riotimesonline.com/florianopolis-nomad-boom-2026/", "date": "2026-06", "confidence": "high"},

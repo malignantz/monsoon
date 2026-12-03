@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.stb.ro/tarife",
+ "finalUrl": "https://www.stb.ro/tarife",
+ "fetchedAt": "2026-12-03T19:27:10Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=utf-8",
+ "sha256": "0221d0e007ebdd7f612eb82accd5611257777b7a30eee1842b23b324be8e8a71",
+ "bytes": 69241,
+ "city": "bucharest",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Abonament metropolitan și metrou – 7 zile 66 lei Abonament metropolitan și metrou – 1 lună 160 lei",
+   "matchedIn": "visible-text",
+   "excerpt": "ă) Tarif (TVA inclus) Abonament – 24 ore 8 lei Abonament – 72 ore 20 lei Abonament – 7 zile 30 lei Abonament – 1 lună 80 lei Abonament redus 50% (donatori) – 1 lună 40 lei Abonament – 6 luni 400 lei Abonament – 12 luni 700 lei Abonamente metropolitane integrate (Suprafață + Metrou) Tarif (TVA inclus) Abonament metropolitan și metrou – 24 ore 18 lei Abonament metropolitan și metrou – 72 ore 49 lei Abonament metropolitan și metrou – 7 zile 66 lei Abonament metropolitan și metrou – 1 lună 160 lei Abonament metropolitan și metrou – 6 luni 800 lei Abonament metropolitan și metrou – 12 luni 1410 lei Abonamentele sunt titluri de călătorie care pot fi încărcate pe cardul de transport. Validarea este obligatorie doar în cazul abonamentelor de 24 ore și 72 ore, în primul vehicul cu care se efectuează călătoria, la echipamentele electronice montate în acest scop. Titlurile de călătorie metropolit"
+  }
+ ]
+}

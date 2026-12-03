@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.dpmb.cz/en/travel-card",
+ "finalUrl": "https://www.dpmb.cz/en/travel-card",
+ "fetchedAt": "2026-12-03T19:25:21Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "f4147f8445899691f170fee45e3909b8ed2f441b9e7be8e3c35f03dcfb7f6947",
+ "bytes": 117365,
+ "city": "brno",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "14-Day (14 days) 100 + 101 420 Kč – Buy Monthly (30 days) 100 + 101 750 Kč",
+   "matchedIn": "visible-text",
+   "excerpt": "101 + 3 zóny 13 510 Kč 6 755 Kč 9 520 Kč Buy *Complete range of tickets can be found here . Transferable travel passes This type is not person-bound . It can be used, for example, by authorities or companies for their employees’ trips, as anyone can use it. Travel pass Zones Base price Reduced price 1 Buy on BrnoID 1-Day (24 hours) 100 + 101 90 Kč 2 45 Kč Buy 5-Day (5 days) 100 + 101 250 Kč – Buy 14-Day (14 days) 100 + 101 420 Kč – Buy Monthly (30 days) 100 + 101 750 Kč – Buy Annual I (365 days) 2 100 + 101 6 100 Kč – Buy *1 Can be used for transporting children under 15 or to carry a dog and luggage. This ticket can also be used by persons aged 15–18, students under 26 and persons over 65; however, the discounted ticket for these three groups of passengers does not apply for trips beginning and ending in Zones 100 or 101 on lines numbered 1–99, including lines "
+  }
+ ]
+}

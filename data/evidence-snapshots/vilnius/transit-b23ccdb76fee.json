@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://judu.lt/en/for-public-transport-passengers/bilietu-rusys-ir-kainos",
+ "finalUrl": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
+ "fetchedAt": "2026-12-03T19:26:37Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "b23ccdb76feede7fdd20f35df16b282117b30b96450c96a8d332daaf09c20b3a",
+ "bytes": 383448,
+ "city": "vilnius",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Standard price 30 days Full 38,00 € Weekdays only 35,00 €",
+   "matchedIn": "visible-text",
+   "excerpt": "s between vehicles. Standard price 1 day 7,50 € 3 days 13,50 € 50% discount 1 day 3,75 € 3 days 6,75 € 80% discount 1 day 1,50 € 3 days 2,70 € Long-term tickets Long-term tickets are recommended for passengers who travel frequently by public transport every day of the week. Tickets become valid from the moment of activation for the specified number of calendar days — until 23:59 on the final day. Standard price 30 days Full 38,00 € Weekdays only 35,00 € 90 days (3 months) Full 110,00 € Weekdays only 99,00 € 365 days (12 months) Full 342,00 € Weekdays only 315,00 € 50% discount 30 days Full 19,00 € Weekdays only 17,50 € 90 days (3 months) Full 55,00 € Weekdays only 49,00 € 365 days (12 months) Full 171,00 € Weekdays only 157,50 € 80% discount 30 days Full 7,60 € Weekdays only 7,00 € 90 days (3 months) Full 22,00 € Weekdays only 19,80 € 365 days"
+  }
+ ]
+}

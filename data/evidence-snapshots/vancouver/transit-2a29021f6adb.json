@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.translink.ca/transit-fares/pricing-and-fare-zones",
+ "finalUrl": "https://www.translink.ca/transit-fares/pricing-and-fare-zones",
+ "fetchedAt": "2026-12-03T19:25:16Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "2a29021f6adbaad87a6c94a95be17f11abb7c3c9e301302246a5b342f2c2b2b9",
+ "bytes": 1174474,
+ "city": "vancouver",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "1-Zone: $117.20 2-Zone: $156.70 3-Zone: $211.65",
+   "matchedIn": "visible-text",
+   "excerpt": "ion Fares 1-Zone: $2.30 2-Zone: $3.40 3-Zone: $4.60 Monthly Pass (Compass Card) Monthly Passes provide unlimited travel on SkyTrain and SeaBus within the number of zones purchased, plus unlimited travel on buses and HandyDART at any time, and across all zones on all modes on weekends, statutory holidays, and after 6:30 p.m. on weekday evenings. Learn more about Monthly Passes . Adult Monthly Pass 1-Zone: $117.20 2-Zone: $156.70 3-Zone: $211.65 Concession Monthly Pass All Zones: $66.95 DayPass (Compass Card/Ticket) A DayPass provides unlimited transit use on all buses, SkyTrains, SeaBuses, and HandyDART for one full day from the start of the first transit service until 4 a.m. the following day. You can use it for travel through all zones, and save money over buying single fares when you take multiple trips in the same day. Not valid for"
+  }
+ ]
+}

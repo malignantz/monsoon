@@ -11,7 +11,7 @@
     "diningOut": {"usd": 130, "party": "perPerson",           "source": "visittocambodia.com Siem Reap cost 2026", "asOf": "2026-06", "confidence": "med", "note": "street food under $3; mid-range restaurant $2.50-5; Pub Street area"},
     "transit":   {"usd": 50,  "party": "perPerson",           "source": "moveabroadiq.com Siem Reap nomad guide 2026", "asOf": "2026-06", "confidence": "med", "note": "tuk-tuk $0.50-1.25/ride; monthly budget for local transport"},
     "coworking": {"usd": 70,  "party": "perPersonDiscounted", "source": "morethantemples.com Level Up Siem Reap coworking 2026", "asOf": "2026-06", "confidence": "high", "note": "Level Up Siem Reap $60/mo; AngkorHUB ~$100-150/mo range"},
-    "simData":   {"usd": 10,  "party": "perPerson",           "source": "freakingnomads.com Siem Reap digital nomad guide", "asOf": "2026-06", "confidence": "high", "note": "Smart/Cellcard unlimited data SIM; cheap and effective"},
+    "simData":   {"usd": 10,  "party": "perPerson",           "source": "smart.com.kh", "asOf": "2026-12", "confidence": "high", "note": "Smart Traveller SIM premium tier: 60 GB data, 600 on-net minutes, 30 days validity, plan fee USD 10 (USD-priced, no conversion)", "previous": {"usd": 10, "source": "freakingnomads.com Siem Reap digital nomad guide", "asOf": "2026-06", "confidence": "high", "note": "Smart/Cellcard unlimited data SIM; cheap and effective"}},
     "misc":      {"usd": 80,  "party": "perPersonDiscounted", "source": "visittocambodia.com Siem Reap cost 2026", "asOf": "2026-06", "confidence": "med", "note": "gym, Angkor temple passes, entertainment, personal care, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.2, 1.2, 1.1, 1.0, 0.85, 0.75, 0.75, 0.75, 0.85, 1.0, 1.1, 1.2]
   },
   "evidence": [
+    {"claim": "Smart Traveller SIM 60 GB, 30 days, USD 10", "quote": "60 GB Data Calls 600 on-net minutes Calls 40 off-net & International minutes SMS 600 on-net SMS Validity 30 days Plan fee 10 USD", "source": "smart.com.kh", "url": "https://www.smart.com.kh/plans/traveller-sim", "date": "2026-12-03", "confidence": "high", "snapshot": "siem-reap/simData-358e258e2812.json"},
     {"claim": "Siem Reap average rent $374/month; total monthly costs ~$715-$853", "quote": "Monthly rent costs average $374 per month. A single person's monthly costs are approximately $853", "source": "visittocambodia.com", "url": "https://www.visittocambodia.com/2026/03/cost-of-living-in-siem-reap-for-digital.html", "date": "2026-03", "confidence": "med"},
     {"claim": "Level Up Siem Reap coworking $60/month with coffee/drinks included", "quote": "Level Up Siem Reap offers a monthly membership for $60 USD as of January 2026, with basic passes including unlimited tea, coffee, drinks from their soda fountain", "source": "morethantemples.com", "url": "https://morethantemples.com/level-up-siem-reap-coworking-cambodia/", "date": "2026-01", "confidence": "high"},
     {"claim": "Street food under $3; mid-range restaurant $2.50-5", "quote": "Street food meals cost under $3, with mid-range restaurant meals ranging from $2.50 - $5 USD per meal", "source": "visittocambodia.com", "url": "https://www.visittocambodia.com/2026/03/cost-of-living-in-siem-reap-for-digital.html", "date": "2026-03", "confidence": "high"},

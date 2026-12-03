@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://warszawa19115.pl/en/-/bilety-d%C5%82ugookresowe-w-komunikacji-miejskiej",
+ "finalUrl": "https://warszawa19115.pl/en/-/bilety-d%C5%82ugookresowe-w-komunikacji-miejskiej",
+ "fetchedAt": "2026-12-03T19:25:00Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=UTF-8",
+ "sha256": "96874b71256c3cfe47c7db3fa31a4808c0c8c5b065f092523b98ad09df672f75",
+ "bytes": 89275,
+ "city": "warsaw",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "strefa 1: normalny 110 zł, ulgowy 55 zł strefa 2: normalny 112 zł, ulgowy 56 zł strefa 1+2: normalny 180 zł",
+   "matchedIn": "visible-text",
+   "excerpt": "zby przejazdów wszystkimi liniami dziennymi i nocnymi od momentu skasowania biletu do godziny 23:59 ostatniego dnia terminu ważności biletu. Bilety są kodowane na Warszawskiej Karcie Miejskiej lub lub innych dopuszczalnych nośnikach ( legitymacjach elektronicznych ). Bilety obowiązują w ofercie Wspólny bilet ZTM-KM-WKD . Bilety 30-dniowe Ukryj Bilety 30-dniowe Pokaż Bilety 30-dniowe Bilet Imienny strefa 1: normalny 110 zł, ulgowy 55 zł strefa 2: normalny 112 zł, ulgowy 56 zł strefa 1+2: normalny 180 zł, ulgowy 90 zł. Bilet Warszawiaka strefa 1+2: normalny 98 zł, ulgowy 49 zł. Bilet Młodego Warszawiaka strefa 1+2: ulgowy 49 zł﻿. Na okaziciela 30-dniowy strefa 1+2: normalny 230 zł﻿, ulgowy 115 zł. Bilety 90-dniowe Ukryj Bilety 90-dniowe Pokaż Bilety 90-dniowe Bilet Imienny strefa 1: normalny 280 zł, ulgowy 140 zł strefa 2: normalny 282 zł, ulgowy 141 zł strefa 1+2: normalny 460 zł, ulgowy 230 zł."
+  }
+ ]
+}

@@ -11,7 +11,7 @@
     "diningOut": {"usd": 280,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "Vienna cafes / Würstelstand; lunch ~€10-14, dinner €20-30"},
     "transit":   {"usd": 65,   "party": "perPerson",           "source": "freenance.io", "asOf": "2026-06", "confidence": "high", "note": "Wiener Linien monthly pass €51; excellent transit network"},
     "coworking": {"usd": 200,  "party": "perPersonDiscounted", "source": "nomadranker.com", "asOf": "2026-06", "confidence": "med", "note": "hot-desk monthly from €160-370; mid estimate ~€180"},
-    "simData":   {"usd": 18,   "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "SIM-only plan (A1/Magenta) unlimited data ~€15-20/mo"},
+    "simData":   {"usd": 18,   "party": "perPerson",           "source": "yesss.at", "asOf": "2026-12", "confidence": "high", "note": "yesss! SIMple L Wertkarte (prepaid) base fee EUR 14.99/mo per its Entgeltbestimmung valid for activations from 30.11.2026 (allowance not stated in the quoted text; document computes ~13.9 GB EU-usable minimum). EUR 14.99 / 0.921906 = USD 16; stored USD 18 (EUR 15-20 range) kept. Rate open.er-api.com 2026-12-03", "previous": {"usd": 18, "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "SIM-only plan (A1/Magenta) unlimited data ~€15-20/mo"}},
     "misc":      {"usd": 200,  "party": "perPersonDiscounted", "source": "freenance.io", "asOf": "2026-06", "confidence": "med", "note": "gym (~€30), toiletries, entertainment, museum passes, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
   },
   "evidence": [
+    {"claim": "yesss! SIMple L Wertkarte base fee EUR 14.99/month", "quote": "Grundentgelt von 14,99 EUR dividiert durch den Vorleistungspreis pro GB", "source": "yesss.at", "url": "https://www.yesss.at/en/medien/entgelte/entgelte-yesss-simple-l-5g-wertkarte.pdf", "date": "2026-12-03", "confidence": "med", "snapshot": "vienna/simData-13ad7d850728.json"},
     {"claim": "Vienna solo nomad monthly cost", "quote": "A single person's total monthly costs are approximately $2,801 per month", "source": "nomadranker.com", "url": "https://nomadranker.com/cities/vienna/cost-of-living/", "date": "2026-06", "confidence": "med"},
     {"claim": "Vienna 1BR rent in city center", "quote": "accommodation ranges from €600–€1,200/month for a one-bedroom stay in Vienna, with rent for a one-bedroom apartment in the city center averaging €900 per month", "source": "freenance.io", "url": "https://freenance.io/cost-of-living/cost-of-living-vienna/", "date": "2026-06", "confidence": "high"},
     {"claim": "Vienna transit monthly pass", "quote": "monthly public transport passes are €51", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/vienna", "date": "2026-06", "confidence": "high"},

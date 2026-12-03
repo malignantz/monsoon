@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.huckletree.com/coworking-space/dublin",
+ "finalUrl": "https://www.huckletree.com/coworking-space/dublin",
+ "fetchedAt": "2026-12-03T19:29:52Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "af40782287261a0c26f1f959d248afccfefd43bdf16e9419b7f11077bbd3bf98",
+ "bytes": 217316,
+ "city": "dublin",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Our flexible monthly membership from €260/Month Flex From €260 pp/month Keep it flexible and work 10 days per month from our shared workspaces",
+   "matchedIn": "visible-text",
+   "excerpt": "s across London, Manchester & Ireland. Book a day pass in Dublin Dublin Coworking Amenities • Showers • Lockers • Event Space • Bike Storage • Tea & Coffee • Phone Booths • Meeting Rooms • WiFi & Printing • Outdoor Terrace • Dedicated Desks • Maintenance & Cleaning • Meditation or Wellness Rooms • Breakout Spaces & Focus Zones • Mail Handling & Delivery Services Dublin coworking space memberships Our flexible monthly membership from €260/Month Flex From €260 pp/month Keep it flexible and work 10 days per month from our shared workspaces. Get Flex in Dublin Unlimited From €350 pp/month Unlock unlimited everyday access to our shared communal workspaces. Perfect for smaller teams, startups and freelancers. Get Unlimited in Dublin Dedicated Desk From €450 pp/month Your own assigned desk in a shared workspace, With all the benefits of coworking. Get a Dedicated Desk Enquire Now in Dublin Coworking for Teams Our coworking memberships "
+  },
+  {
+   "quote": "Unlimited From €350 pp/month Unlock unlimited everyday access to our shared communal workspaces",
+   "matchedIn": "visible-text",
+   "excerpt": " Booths • Meeting Rooms • WiFi & Printing • Outdoor Terrace • Dedicated Desks • Maintenance & Cleaning • Meditation or Wellness Rooms • Breakout Spaces & Focus Zones • Mail Handling & Delivery Services Dublin coworking space memberships Our flexible monthly membership from €260/Month Flex From €260 pp/month Keep it flexible and work 10 days per month from our shared workspaces. Get Flex in Dublin Unlimited From €350 pp/month Unlock unlimited everyday access to our shared communal workspaces. Perfect for smaller teams, startups and freelancers. Get Unlimited in Dublin Dedicated Desk From €450 pp/month Your own assigned desk in a shared workspace, With all the benefits of coworking. Get a Dedicated Desk Enquire Now in Dublin Coworking for Teams Our coworking memberships are perfect for small teams with big ideas who need a collaborative space without the long-term commitment. Work alo"
+  }
+ ]
+}

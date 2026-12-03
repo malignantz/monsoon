@@ -11,7 +11,7 @@
     "diningOut": {"usd": 120, "party": "perPerson", "source": "rewireabroad.com/North-Macedonia", "asOf": "2026-06", "confidence": "med", "note": "local restaurants; very affordable"},
     "transit": {"usd": 20, "party": "perPerson", "source": "expatlife.ai/north-macedonia", "asOf": "2026-06", "confidence": "med", "note": "city bus monthly pass; reasonable network"},
     "coworking": {"usd": 120, "party": "perPersonDiscounted", "source": "nomadglory.com/Skopje / local coworking listings", "asOf": "2026-06", "confidence": "med", "note": "limited but growing; cafe work common; ~$120 estimate"},
-    "simData": {"usd": 8, "party": "perPerson", "source": "rewireabroad.com/North-Macedonia", "asOf": "2026-06", "confidence": "med", "note": "Macedonian SIM; T-Mobile or A1; cheap plans"},
+    "simData": {"usd": 8, "party": "perPerson", "source": "a1.mk", "asOf": "2026-12", "confidence": "high", "note": "A1 North Macedonia prepaid add-on page: monthly bundle 20 GB + 2 GB West Balkans roaming, 30 days, MKD 399. MKD 399 / 56.642207 = USD 7 (open.er-api.com, 2026-12-03). A1's prepaid price list dated 23.06.2026 shows a 20 GB monthly bundle at MKD 299 (USD 5), so the pages disagree; stored USD 8 kept as the figure sits about 12% above the higher A1 price.", "previous": {"usd": 8, "source": "rewireabroad.com/North-Macedonia", "asOf": "2026-06", "confidence": "med", "note": "Macedonian SIM; T-Mobile or A1; cheap plans"}},
     "misc": {"usd": 90, "party": "perPersonDiscounted", "source": "getwherenext.com/North-Macedonia", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [0.9,0.9,0.95,1,1.05,1.05,1.1,1.1,1.05,1,0.9,0.9]
   },
   "evidence": [
+    {"claim": "simData: A1 prepaid monthly bundle 20 GB (+2 GB West Balkans), 30 days, MKD 399", "quote": "Monthly bundle 22GB 399 MKD 20GB internet trafic 2GB internet in West Balkan valid for 30 days", "source": "A1 North Macedonia (mobile operator)", "url": "https://www.a1.mk/en/pripejd/dopolnitelni-pripejd-paketi", "date": "2026-12-03", "confidence": "high", "snapshot": "skopje/simData-588942e41ea7.json"},
     {"claim": "1BR city centre ~$240–$350/mo; nomad budget $600–$1,000/mo comfortable", "quote": "Rent for a one-bedroom apartment in the city center averages around 15,000 MKD (€240) per month. A single person can live comfortably in Skopje for $600 to $1,000 per month", "source": "getwherenext.com", "url": "https://getwherenext.com/blog/complete-guide-to-moving-to-north-macedonia", "date": "2026-06", "confidence": "high"},
     {"claim": "nomad total $1,142/mo; single person $801/mo all-in", "quote": "A single person costs $801 per month, while the cost of living in Skopje is $1142 per month for digital nomads", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/skopje", "date": "2026-05", "confidence": "high"},
     {"claim": "North Macedonia DNV requires proof of €1,500/mo income; 10% flat tax", "quote": "The country introduced a digital nomad visa pathway requiring proof of €1,500 monthly income", "source": "nomadoffshoreacademy.com", "url": "https://nomadoffshoreacademy.com/cost-living-north-macedonia/", "date": "2026-06", "confidence": "med"},

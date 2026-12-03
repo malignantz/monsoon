@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://dpb.sk/polovica",
+ "finalUrl": "https://dpb.sk/polovica",
+ "fetchedAt": "2026-12-03T19:33:12Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "b44c87fa43418421c5b872d5a7b8a9ed457b0018ff309ad023efb0597ff99246",
+ "bytes": 63522,
+ "city": "bratislava",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "7-dňový predplatný lístok 30-dňový predplatný lístok 8,10 € 16,20 € 20,25 € 40,50 €",
+   "matchedIn": "visible-text",
+   "excerpt": " sa SMS lístok Papierový lístok 30 minút 0,55 € 1,09 € 0,60 € 1,20 € (40 minút) 0,60 € 1,20 € 60 minút 0,80 € 1,60 € 0,90 € 1,80 € (70 minút) 0,90 € 1,80 € 24 hodín 2,43 € 4,85 € (denný strop) 2,70 € 5,40 € 2,70 € 5,40 € 72 hodín - - 5,35 € 10,70 € Ceny základných predplatných cestovných lístkov pre mestské zóny 100+101 od 11. do 30. novembra. Od 1. decembra 2026 sa ceny vrátia na pôvodnú úroveň. 7-dňový predplatný lístok 30-dňový predplatný lístok 8,10 € 16,20 € 20,25 € 40,50 € Predplatný lístok za polovičnú cenu si môžete zakúpiť od 11. do 30. novembra 2026 . Do 10. novembra sa predáva za pôvodnú cenu. Od 1. decembra 2026 sa ceny vrátia na pôvodnú úroveň. Kde si lístok kúpite TAPni sa: stačí priložiť platobnú kartu k označovaču, nová cena sa uplatní automaticky. Viac o službe TAPni sa nájdete na tapnisa.sk → SMS lístok: pošlete SMS ako doteraz, cena bude nižšia. Viac"
+  },
+  {
+   "quote": "Od 1. decembra 2026 sa ceny vrátia na pôvodnú úroveň",
+   "matchedIn": "visible-text",
+   "excerpt": "linka 144 na trase Koliba – Kamzík. Prevádzka linky: 15:00 – 19:00, v 30-minútovom intervale. Odchody autobusov linky 144 z Koliby nadväzujú na príchody trolejbusovej linky 44. Viac informácií . Polovičné cestovné od 12. októbra do 30. novembra: čo potrebujete vedieť pred 3 dňami Aktualizované 30. 11. 2026: Polovičné cestovné na jednorazové a predplatné cestovné lístky platí do 30. novembra 2026. Od 1. decembra 2026 sa ceny vrátia na pôvodnú úroveň. Ktoré lístky zlacnejú Zlacnejú: základné jednorazové lístky (30 a 60 minút, 24 a 72 hodín) a predplatné lístky s platnosťou 7 a 30 dní. Nezlacnejú: 90-dňové a 365-dňové predplatné lístky. Bez zmeny zostáva: zľavnené cestovné pre deti, žiakov, študentov, dôchodcov, seniorov a držiteľov preukazu ŤZP, ako aj bezplatná preprava. Nové ceny Ceny základných jednorazových cestovných lístkov pre mestské "
+  }
+ ]
+}

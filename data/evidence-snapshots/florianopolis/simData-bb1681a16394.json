@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.tim.com.br/sc/para-voce/planos/pre-pago",
+ "finalUrl": "https://www.tim.com.br/sc/para-voce/planos/pre-pago",
+ "fetchedAt": "2026-12-03T19:31:12Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "bb1681a16394ce5dbb22835507e52a0ed9b9d5ba12e2969669e687b2e70d1ad4",
+ "bytes": 1033496,
+ "city": "florianopolis",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "compre o Chip Pré Pago - TIM Pré XIP | Chip + Recarga pelo site e ganhe 16GB de internet por 30 reais com os benefícios válidos por 30 dias",
+   "matchedIn": "visible-text",
+   "excerpt": "atória determinada pela ANATEL para prosseguir com o seu pedido. Comece a usar seu TIM Assim que a portabilidade for concluída, você será avisado por SMS. Insira o chip TIM no aparelho na data indicada no SMS e aproveite seu plano com recarga. Venha ser TIM Pré XIP Plus Mais internet e benefícios exclusivos para você aproveitar todos os dias does not have a token Compre o Chip + Recarga Primeiro, compre o Chip Pré Pago - TIM Pré XIP | Chip + Recarga pelo site e ganhe 16GB de internet por 30 reais com os benefícios válidos por 30 dias. does not have a token Espere seu chip chegar Depois da compra, é só esperar o seu chip chegar direto na sua casa. does not have a token Ative o seu chip Com o chip em mãos, faça a ativação da sua linha e comece a usar sua internet, redes sociais e outros benefícios do TIM Pré XIP Plus. Precisa de Ajuda? Ative seu chip pelo site. does not have a token Atenção: Para continuar aproveitando os benef"
+  }
+ ]
+}

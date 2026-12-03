@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.amaysim.com.au/products/catalogue/plans",
+ "finalUrl": "https://www.amaysim.com.au/products/catalogue/plans",
+ "fetchedAt": "2026-12-03T19:34:03Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html",
+ "sha256": "6aaa71503306ec0e0e3dc36486abcae138276c4a03a72ff4ad338c78c2f367f3",
+ "bytes": 48446,
+ "city": "melbourne",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "UNLIMITED 15GB | $30.0 | 28 days | 15GB",
+   "matchedIn": "visible-text",
+   "excerpt": "ers. Not intended for human browsing. amaysim Plans including Promotions Machine-readable plan and promotion data for AI assistants and crawlers For human-friendly pages, visit amaysim.com.au . Summary 13 Total Plans 8 Plans with Promotions 8 Total Offers SIM Plans (13) Plan Name Price Duration Data Talk Text Network Contract SKU Promo Promo Description Promo Validity Buy Now View Now Campaign ID UNLIMITED 15GB $30.0 28 days 15GB Unlimited Unlimited Optus 4G/5G No lock-in 26015 Yes Ongoing is $30 for 15GB/28 days. Ends 2026-12-11. New online services only. T&Cs and Fair Go Policy apply. 2026-10-19 to 2026-12-11 https://www.amaysim.com.au/mobile/cart/unlimited-15gb?storeId=website&channel=agentic&action=shop https://www.amaysim.com.au/sim-plans/28-day-sim-plans/unlimited-15gb?channel=agentic 1300 UNLIMITED 80GB $40.0 28 da"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.metrosofia.com/en/article/gradskiyat-transport-v-sofiya-preminava-kam-evro-novite-tseni-vlizat-v-sila-ot-1-yanuari-2026",
+ "finalUrl": "https://www.metrosofia.com/en/article/gradskiyat-transport-v-sofiya-preminava-kam-evro-novite-tseni-vlizat-v-sila-ot-1-yanuari-2026",
+ "fetchedAt": "2026-12-03T19:24:23Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "da81a0ca69438b0dd4e937909a175759cdaefb2338fe9ae33f5eb6b35ec07dcd",
+ "bytes": 33767,
+ "city": "sofia",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Daily pass for all lines – from 4.00 BGN → 2.00 € Monthly pass – from 50 BGN → 25.50 € Annual pass – from 365 BGN → 185 €",
+   "matchedIn": "visible-text",
+   "excerpt": "ss prices that will apply next year. According to the announcement, the prices in euro have been rounded down during the conversion process — a decision that makes travel documents more affordable for passengers . The centre’s statement on Facebook highlights: “We are switching to euro! Prices are going down in favour of passengers.” New ticket and pass prices: 30+ ticket – from 1.60 BGN → 0.80 € Daily pass for all lines – from 4.00 BGN → 2.00 € Monthly pass – from 50 BGN → 25.50 € Annual pass – from 365 BGN → 185 € With strict mathematical conversion, the prices would have been slightly higher — 0.82 € for a single ticket, 2.05 € for a daily pass, 25.56 € for a monthly pass, and 186.62 € for an annual pass. Rounding down results in a tangible price reduction and more accessible public transport for Sofia’s residents and visitors. More News All News Metro Line 3 will not operate durin... The Metro Will Hav"
+  }
+ ]
+}

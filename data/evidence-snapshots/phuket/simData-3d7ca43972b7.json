@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.dtac.co.th/en/package/prepaid/UP2U/detail/21234150",
+ "finalUrl": "https://www.dtac.co.th/en/package/prepaid/UP2U/detail/21234150",
+ "fetchedAt": "2026-12-03T19:34:23Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "3d7ca43972b74acf4b4824ee6904f639f652ddb35d6fea38df5cbc469100983b",
+ "bytes": 56015,
+ "city": "phuket",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "offers 10 GB of internet data, for 30 days for a price of 200 baht per billing cycle",
+   "matchedIn": "visible-text",
+   "excerpt": "scount coupons value 200B (100B, 2codes) 10 GB 30 days 30 days 200 THB Terms & Conditions 1. This extra package is available to mobile phone network subscribers of True Move H Universal Communication Company Limited (\"The Company\"), for both prepaid and postpaid subscribers who are registered under individual names (\"Subscriber\"). Subscribers can subscribe to this extra 5G internet package, which offers 10 GB of internet data, for 30 days for a price of 200 baht per billing cycle (month). This extra package can be automatically renewed for up to 12 billing cycles (month). The last auto-renewal will occur on 1st September 2025. You will receive 2 cash coupons for food worth 100 Baht each. 2. The extra package price of 200 baht does not include value-added tax. 3. The subscription for this extra package is limited to 1 mobile phone number per 2 coupons for 30 days. 4. This "
+  }
+ ]
+}

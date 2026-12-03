@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.yesss.at/en/medien/entgelte/entgelte-yesss-simple-l-5g-wertkarte.pdf",
+ "finalUrl": "https://www.yesss.at/en/medien/entgelte/entgelte-yesss-simple-l-5g-wertkarte.pdf",
+ "fetchedAt": "2026-12-03T19:35:28Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "application/pdf",
+ "sha256": "13ad7d8507288f83d5ffbd58ea228e250edc993dafcd2954818e6c705603cf3b",
+ "bytes": 337153,
+ "city": "vienna",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Grundentgelt von 14,99 EUR dividiert durch den Vorleistungspreis pro GB",
+   "matchedIn": "visible-text",
+   "excerpt": "hnen wir solange, bis innerhalb des dynamischen Beobachtungszeitraums der letzten 4 Monate wieder eine überwiegende Inlandsnutzung oder ein überwiegender Inlandsaufenthalt vorliegt. 2 Stand 30.11.2026 Nutzungseinschränkungen für Datenroamingdienste in der EU/EWR Wieviel Datenvolumen Ihres Tarifes innerhalb der EU/EWR ohne Aufschläge genutzt werden kann, errechnet sich wie folgt: Beispiel SIMple L Grundentgelt von 14,99 EUR dividiert durch den Vorleistungspreis pro GB (2023 €1,80 exkl. USt - €2,16 inkl. USt.) und multipliziert mit 2. Das von Ihrem Inlandsdatenvolumen errechnete in der EU/EWR nutzbare Mindestdatenvolumen würde ca. 13,87 GB ergeben. Wenn sich aufgrund der Senkung der Vorleistungspreise in den nächsten Jahren ein höheres als das oben angegeben nutzbare EU-Datenvolumen ergibt passen wir dies selbstverständlich an. Die Berechnung des vom Inlandsvol"
+  }
+ ]
+}

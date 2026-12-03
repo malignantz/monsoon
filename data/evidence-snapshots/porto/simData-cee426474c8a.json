@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.vodafone.pt/telemoveis/tarifarios/ready.html",
+ "finalUrl": "https://www.vodafone.pt/telemoveis/tarifarios/ready.html",
+ "fetchedAt": "2026-12-03T19:34:02Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "cee426474c8afeb7607ccf691fe7a02993dac59b4176c3ab0424689dbcf2e535",
+ "bytes": 1196567,
+ "city": "porto",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Vodafone Ready 55 GB €10 /4 semanas",
+   "matchedIn": "visible-text",
+   "excerpt": " endereço introduzido. Por favor, repita o processo de recuperação de palavra-passe e tente novamente. Recuperar palavra-passe Continuar para área de Login Breadcrumbs Início Tarifários Móveis Tarifários Tarifário Pré-pago Ready Tarifários Red Pós-pagos Red All in Pós-pagos Ready Pré-pagos EasyGo Pré-pagos Yorn < 35 anos Pré-pagos Vodafone Ready O tarifário pré-pago pronto a usar com dados móveis Vodafone Ready 55 GB €10 /4 semanas Inclui 55 GB de internet 1000 Min./SMS para todas as redes eSIM Cartão SIM 1 Comprar cartão Vodafone Ready 95 GB €15 /4 semanas Inclui 95 GB de internet 1000 Min./SMS para todas as redes eSIM Cartão SIM 1 Comprar cartão Se já és cliente, podes aderir diretamente na App My Vodafone. Clica aqui para fazer o download da App. Sem fidelização Podes aderir ou mudar de tarifário a qualquer momento. Flex"
+  }
+ ]
+}

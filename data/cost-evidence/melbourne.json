@@ -11,7 +11,7 @@
     "diningOut": {"usd": 350,  "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "med", "note": "Melbourne cafe culture; excellent coffee scene; lunch ~AUD 15-20, dinner AUD 30-55"},
     "transit":   {"usd": 120,  "party": "perPerson",           "source": "citycost.org", "asOf": "2026-06", "confidence": "high", "note": "Myki monthly ~AUD 160 (~$105); good tram network in inner city"},
     "coworking": {"usd": 200,  "party": "perPersonDiscounted", "source": "digitalnomads.world", "asOf": "2026-06", "confidence": "med", "note": "hot-desk monthly from AUD 75 (budget) to AUD $667 (premium); mid estimate ~AUD 280 (~$190)"},
-    "simData":   {"usd": 28,   "party": "perPerson",           "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "SIM-only plan (Belong/Amaysim/Boost); unlimited data ~AUD 35-45/mo; competitive market"},
+    "simData":   {"usd": 20,   "party": "perPerson",           "source": "amaysim.com.au", "asOf": "2026-12", "confidence": "high", "note": "amaysim Unlimited 15GB plan AUD 30 per 28 days, no lock-in (Optus network); 80GB plan AUD 40. AUD 30 / 1.507515 = USD 20 (open.er-api.com 2026-12-03). Replaces stored AUD 35-45 unlimited-data guess", "previous": {"usd": 28, "source": "nomads.com", "asOf": "2026-06", "confidence": "high", "note": "SIM-only plan (Belong/Amaysim/Boost); unlimited data ~AUD 35-45/mo; competitive market"}},
     "misc":      {"usd": 250,  "party": "perPersonDiscounted", "source": "enoughmoney.ai", "asOf": "2026-06", "confidence": "med", "note": "gym (~AUD 50), toiletries, entertainment, arts/culture scene, beach trips buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
   },
   "evidence": [
+    {"claim": "amaysim Unlimited 15GB AUD 30 per 28 days, ongoing price", "quote": "UNLIMITED 15GB | $30.0 | 28 days | 15GB", "source": "amaysim.com.au", "url": "https://www.amaysim.com.au/products/catalogue/plans", "date": "2026-12-03", "confidence": "high", "snapshot": "melbourne/simData-6aaa71503306.json"},
     {"claim": "Melbourne digital nomad monthly budget range", "quote": "Living in Melbourne as a digital nomad means budgeting between $2,500 and $3,500 per month for rent, food, leisure, transport and internet access", "source": "holafly.com", "url": "https://esim.holafly.com/finance/cost-living-melbourne/", "date": "2026-06", "confidence": "med"},
     {"claim": "Melbourne center 1BR rent avg", "quote": "Rent for a 1-bedroom in the center averages $2,500/month", "source": "citycost.org", "url": "https://citycost.org/melbourne/", "date": "2026-05", "confidence": "med"},
     {"claim": "Melbourne monthly grocery spend", "quote": "Expect to spend about $356 monthly on groceries", "source": "worldcostofliving.com", "url": "https://www.worldcostofliving.com/city/melbourne-australia", "date": "2026-06", "confidence": "high"},
