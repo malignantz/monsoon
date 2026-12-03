@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.htm.nl/reisproducten/producten-tarieven/",
+ "finalUrl": "https://www.htm.nl/reisproducten/producten-tarieven/",
+ "fetchedAt": "2026-12-03T19:51:42Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "4b5da4a870485952afc43e329bbb0c1b3d68e2f433d48242d9cb407a5fc7cc82",
+ "bytes": 143971,
+ "city": "the-hague",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "DH74 Den Haag Centrum / Den Haag Zuidwest / Scheveningen / Rijswijk € 103,- € 68,-",
+   "matchedIn": "visible-text",
+   "excerpt": "R12 Rotterdam Centrum en Noordelijk en Westelijk gebied € 153,- € 101,- R13 Rotterdam Centrum en Oostelijk gebied € 103,- € 68,- R14 Rotterdam Centrum en Zuidelijk gebied € 84,- € 55,- R15 Rotterdam Centrum en Zuidelijk gebied Groot € 153,- € 101,- DH70 Den Haag Centrum € 63,- € 42,- DH71 Den Haag Zuidwest € 63,- € 42,- DH73 Den Haag Centrum / Delft / Rijswijk / Nootdorp / Ypenburg € 103,- € 68,- DH74 Den Haag Centrum / Den Haag Zuidwest / Scheveningen / Rijswijk € 103,- € 68,- DH75 Den Haag Centrum / Leidschendam / Voorburg / Leidschenveen / Zoetermeer € 128,- € 84,- HL60 Zoetermeer € 63,- € 42,- HL61 Delft Stad € 63 ,- € 42,- HL62 Westland, Delft, Den Haag en Schiedam € 153,- € 101,- HL63 Leiden - Den Haag € 153,- € 101,- HL64 Delft, Zoetermeer en Den Haag e.o. € 153,- € 101,- HL65 Haaglanden (incl. Rotterdam, Leiden en Spijkenisse) € 203,- € 134,- VP80 Spijkenisse "
+  }
+ ]
+}

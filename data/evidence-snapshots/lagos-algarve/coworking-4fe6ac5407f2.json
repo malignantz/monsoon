@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://lifestylevilamos.com/",
+ "finalUrl": "https://lifestylevilamos.com/",
+ "fetchedAt": "2026-12-03T19:56:04Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "4fe6ac5407f2387cfcfa0d0b4b684758da613fd14db9b0a0f714543c06f4e3c4",
+ "bytes": 53324,
+ "city": "lagos-algarve",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Best Value Monthly Membership €200 / month Your Algarve base",
+   "matchedIn": "visible-text",
+   "excerpt": ":00–18:00 — with 24/7 access on special conditions for members. Day Pass €20 / day Perfect for visitors A productive day at a dedicated desk Refreshments & free parking Desk, monitor & high-speed WiFi Book Today Flexible €80 / 5 days Or €150 for 10 days — ideal for regular travellers Use your days whenever suits you Same workspace access as a day pass Save up to 25% vs. day passes Choose a Bundle Best Value Monthly Membership €200 / month Your Algarve base — about €10 a working day Dedicated workspace 24/7 member access Pool, gym & free parking Costs less than a private office, pool included Become a Member Monthly membership works out at roughly €10 a working day — a dedicated desk, 24/7 access, meeting-room priority and every facility included, without the deposit, utilities, cleaning and lease that come with a small private office. No booking is"
+  }
+ ]
+}

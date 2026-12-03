@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.telkomsel.com/en/paket/combo-sakti-mroi",
+ "finalUrl": "https://www.telkomsel.com/en/paket/combo-sakti-mroi",
+ "fetchedAt": "2026-12-03T19:53:00Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "d2df618ea17e4a0deed4c6f6ec54305dfff81ee78eda334f79813e74a0ef4a1c",
+ "bytes": 299819,
+ "city": "bali-canggu-ubud",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Combo Sakti Unlimited 23GB Rp 57.000 Rp 59.000 Validity 30 days",
+   "matchedIn": "visible-text",
+   "excerpt": "s much as you want and stay updated on social media, with only one package. https://www.youtube.com/embed/Egk7tdhDXwY https://www.youtube.com/embed/Egk7tdhDXwY Telkomsel PraBayar Combo SAKTI only for you! Revel in the excitement of internet, talk, and SMS in one package especially for you . Find special packages with the best offers on MyTelkomsel App or call *363# . Find a package that suits you Combo Sakti Unlimited 23GB Rp 57.000 Rp 59.000 Validity 30 days Internet 13 GB Sosmed 10 GB Internet Unlimited Nelpon / SMS 75 Min / 400 SMS Purchase Combo Sakti Unlimited 32GB Rp 74.000 Rp 76.000 Validity 30 days Internet 17 GB Sosmed 15 GB Internet Unlimited Nelpon / SMS 150 Min / 400 SMS Purchase Combo Sakti Unlimited 45GB Rp 100.000 Rp 102.000 Validity 30 days Internet 25 GB Sosmed 20 GB Internet Unlimited Nelpon / SMS 150 Min / 400 SMS Purchase Combo Sak"
+  }
+ ]
+}

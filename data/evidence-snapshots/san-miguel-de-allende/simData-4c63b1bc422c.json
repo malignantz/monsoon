@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.att.com.mx/planes/prepago/att-go/",
+ "finalUrl": "https://www.att.com.mx/planes/prepago/att-go/",
+ "fetchedAt": "2026-12-03T19:54:55Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "4c63b1bc422c732a28b54956cad527a71f2c1b7fcd3ee9378ca0a266da316d4b",
+ "bytes": 104269,
+ "city": "san-miguel-de-allende",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "10 GB de internet $ 200 | Vigencia de 30 días",
+   "matchedIn": "visible-text",
+   "excerpt": "lamadas y SMS ilimitados en México y Estados Unidos por 30 días. Tecnología para ti: Compatibilidad 5G, VoLTE, Cobertura extendida y GB sin reducción de velocidad. ¿Cómo lo compro? 1 Escanea el QR o haz click aquí 2 Elige el paquete que mejor vaya contigo 3 Completa tus datos 4 Instala tu eSIM y vincula tu línea 3 paquetes disponibles 6.5 GB de internet $ 150 | Vigencia de 30 días Más información 10 GB de internet $ 200 | Vigencia de 30 días Más información 20 GB de internet $ 300 | Vigencia de 30 días Más información Compra desde la app: Google Play App Store Te enseñamos paso a paso como obtener AT&T GO Ver tutorial ¿Cómo contratar? 1 / 7 Escanea el código QR o da click aquí. Saltar Legales y preguntas frecuentes AT&T Go “AT&T Go”, es una oferta de prepago disponible únicamente mediante tecnología eSIM en equipos smartphone compati"
+  },
+  {
+   "quote": "20 GB de internet $ 300 | Vigencia de 30 días",
+   "matchedIn": "visible-text",
+   "excerpt": "s. Tecnología para ti: Compatibilidad 5G, VoLTE, Cobertura extendida y GB sin reducción de velocidad. ¿Cómo lo compro? 1 Escanea el QR o haz click aquí 2 Elige el paquete que mejor vaya contigo 3 Completa tus datos 4 Instala tu eSIM y vincula tu línea 3 paquetes disponibles 6.5 GB de internet $ 150 | Vigencia de 30 días Más información 10 GB de internet $ 200 | Vigencia de 30 días Más información 20 GB de internet $ 300 | Vigencia de 30 días Más información Compra desde la app: Google Play App Store Te enseñamos paso a paso como obtener AT&T GO Ver tutorial ¿Cómo contratar? 1 / 7 Escanea el código QR o da click aquí. Saltar Legales y preguntas frecuentes AT&T Go “AT&T Go”, es una oferta de prepago disponible únicamente mediante tecnología eSIM en equipos smartphone compatibles y que ofrece a sus suscriptores llamadas y mensajes nacio"
+  }
+ ]
+}

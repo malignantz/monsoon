@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://commonground.work/malaysia/penang/",
+ "finalUrl": "https://commonground.work/malaysia/penang/",
+ "fetchedAt": "2026-12-03T19:52:44Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "af24cd15b4e23c6bf7fc379f807922da922afc1a8bb2967efdbd5af530a2a639",
+ "bytes": 183063,
+ "city": "george-town-penang",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Hot Desk From MYR 499 / person / month Work anywhere, achieve everywhere",
+   "matchedIn": "visible-text",
+   "excerpt": "nang’s premier boutique business centre. OUR MEMBERS Elevate Your Business Address in Georgetown – Visit Common Ground Penang Today! Find your Fit Work Here, Your Way. Office without Lease Private Office From MYR 999 / person / month A private space for your team to thrive in Book a Tour Remote-First Fixed Desk From MYR 699 / person / month Your own dedicated office desk Book a Tour Growing Teams Hot Desk From MYR 499 / person / month Work anywhere, achieve everywhere: your flexible desk awaits. Book a Tour Most Popular Virtual Office From MYR 120 / person / month Your personal concierge service. Enquire Now Most Flexible Day Pass MYR 50 / person / day Drop in, plug in, upgrade your remote workday! Book a Day Pass EVENT SPACE & MEETING ROOMS Get Together, Host Events and Discussions Indoor Space Up to 40 pax Designed for Product Launches, Seminars, Business Ta"
+  }
+ ]
+}

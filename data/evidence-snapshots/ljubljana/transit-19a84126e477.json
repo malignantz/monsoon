@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.lpp.si/wp-content/uploads/2026/08/CENIK-VOZOVNIC-V-MESTNEM-IN-INTEGRIRANEM-POTNISKEM-PROMETU-1.-9.-2026_SLO.pdf",
+ "finalUrl": "https://www.lpp.si/wp-content/uploads/2026/08/CENIK-VOZOVNIC-V-MESTNEM-IN-INTEGRIRANEM-POTNISKEM-PROMETU-1.-9.-2026_SLO.pdf",
+ "fetchedAt": "2026-12-03T19:52:07Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "application/pdf",
+ "sha256": "19a84126e477db11dd2aea34713e0a8bedce05147dbe30ab73ded6e43b2528ac",
+ "bytes": 424717,
+ "city": "ljubljana",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Šolska 20,00 25,00 25,00 Splošna 37,00 54,60 70,00 S popustom za brezposelne",
+   "matchedIn": "visible-text",
+   "excerpt": "Cenik vozovnic v mestnem in integriranem potniškem prometu Cene v EUR Vrsta plačila Vrsta vozovnice in drugi produkti Dobroimetje z uporabo kartice Urbana* Plačilna kartica (Visa in Mastercard) Mesečna vozovnica Letna vozovnica 1 območje 2 območji 3 območja Enkratna vožnja z brezplačnim prestopanjem znotraj 90 min 1,50 2,50 3,50 Enkratna vožnja 1,50 2,50 3,50 Šolska 20,00 25,00 25,00 Splošna 37,00 54,60 70,00 S popustom za brezposelne (velja znotraj MOL) 17,00 — — — — Prenosna (velja znotraj MOL) 42,50 Prenosna (velja znotraj MOL) 420,00 — — Splošna 365,00 436,80 560,00 Šolska dijaki in študenti - 12 mesecev 200,00 250,00 250,00 10,00 10,00 10,00 100,00 100,00 100,00 Mesečna vozovnica dijaki in študenti Doplačilo za subvencionirane vozovnice za mestni promet ob veljavni medkrajevni vozovnici Letna vozovnica dijaki in študenti "
+  }
+ ]
+}

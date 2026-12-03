@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://masco.my/",
+ "finalUrl": "https://masco.my/",
+ "fetchedAt": "2026-12-03T19:52:46Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "d524f1a6ec1be53ad87a16cad8f0c053d0585baa0acaf1123952c86e0dd1350f",
+ "bytes": 407907,
+ "city": "george-town-penang",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "10 Days Pass RM250 Read More Hot Desk RM400 / MONTH Read More Fixed Desk RM599 / MONTH",
+   "matchedIn": "visible-text",
+   "excerpt": "her you need a workspace, office, meeting room, function room, event hall or photo studio, we have you covered. Take A Full Video Tour Game Room Space Location Event Hall Worried About Rental Daily Working Routine Find Your Perfect Office & Flexible Workspaces Has everything you need, designed to help you get things done. Function Room RM750 / 4 HRS Read More Event Space RM2,000 / 4 HRS Read More 10 Days Pass RM250 Read More Hot Desk RM400 / MONTH Read More Fixed Desk RM599 / MONTH Read More Private Offfice Suite Contact us to get a better price. Read More Meeting Room (Half day) & (full day) RM50 / PAX / 5 HRS RM80 / PAX / 10 HRS Read More Make Our Space Your Space With Co-working Membership We offer convenience and additional services to help you make the most of your co-working experience. Hot Desk & Fixed Desk Area Game Room Private Room Suite Common Area Sharing Space "
+  }
+ ]
+}

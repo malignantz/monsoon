@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.bob.si/ponudba-bob/predplacniski-paketi",
+ "finalUrl": "https://www.bob.si/ponudba-bob/predplacniski-paketi",
+ "fetchedAt": "2026-12-03T19:52:30Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "1012e0247a9cfb0354faf970037825810085318d87e5666cae11b6382a9edae9",
+ "bytes": 74322,
+ "city": "ljubljana",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "drzni bob 9,99 €/m 70 GB prenos podatkov v SLO in EU/EEA",
+   "matchedIn": "visible-text",
+   "excerpt": " do 50/10 Mb/s i 6,6 centa/min v SLO in EU/EEA 6,6 centa/SMS v SLO in EU/EEA brez prenosa podatkov v EU/EEA Izberi paket ali pošlji »enotni« na 0680 bob 5ka 5,00 €/m 500 MB prenos podatkov v SLO in EU/EEA hitrost prenosa podatkov do 50/10 Mb/s i 500 min v SLO in EU/EEA 500 SMS v SLO in EU/EEA 500 MB prenosa podatkov v EU/EEA brez dodatnih stroškov Izberi paket ali pošlji »5ka« na 0680 Priporočamo drzni bob 9,99 €/m 70 GB prenos podatkov v SLO in EU/EEA hitrost prenosa podatkov do 50/10 Mb/s i 3000 min v SLO in EU/EEA 3000 SMS v SLO in EU/EEA 6,6 centa za MMS v SLO in EU/EEA 14,8 GB** prenosa podatkov v EU/EEA brez dodatnih stroškov Izberi paket ali pošlji »drznibob« na 0680 hit bob 7,99 €/m 7 GB prenos podatkov v SLO in EU/EEA hitrost prenosa podatkov do 50/10 Mb/s i 2000 min v SLO in EU/EEA 2000 SMS v SLO in EU/EEA 7 GB* prenosa podatkov v EU/"
+  },
+  {
+   "quote": "hit bob 7,99 €/m 7 GB prenos podatkov v SLO in EU/EEA",
+   "matchedIn": "visible-text",
+   "excerpt": " in EU/EEA 500 MB prenosa podatkov v EU/EEA brez dodatnih stroškov Izberi paket ali pošlji »5ka« na 0680 Priporočamo drzni bob 9,99 €/m 70 GB prenos podatkov v SLO in EU/EEA hitrost prenosa podatkov do 50/10 Mb/s i 3000 min v SLO in EU/EEA 3000 SMS v SLO in EU/EEA 6,6 centa za MMS v SLO in EU/EEA 14,8 GB** prenosa podatkov v EU/EEA brez dodatnih stroškov Izberi paket ali pošlji »drznibob« na 0680 hit bob 7,99 €/m 7 GB prenos podatkov v SLO in EU/EEA hitrost prenosa podatkov do 50/10 Mb/s i 2000 min v SLO in EU/EEA 2000 SMS v SLO in EU/EEA 7 GB* prenosa podatkov v EU/EEA brez dodatnih stroškov Izberi paket ali pošlji »hitbob« na 0680 * Preostala količina zakupljenega prenosa podatkov na paketu drzni bob in hit bob se obračunava po ceni 1,342 eur za GB (gigabajt). cene vključujejo DDV. ** Za nemoteno uporabo prenosa podatkov v tujini poskrbi z"
+  }
+ ]
+}

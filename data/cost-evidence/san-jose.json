@@ -11,7 +11,7 @@
     "diningOut": {"usd": 200, "party": "perPerson",           "source": "alittleadrift.com", "asOf": "2026-06", "confidence": "med", "note": "sodas (local diners) affordable; restaurants mid-range"},
     "transit":   {"usd": 30,  "party": "perPerson",           "source": "worldcostofliving.com", "asOf": "2026-06", "confidence": "high", "note": "public transport $13–$30/month; very affordable by global standards"},
     "coworking": {"usd": 150, "party": "perPersonDiscounted", "source": "digitalnomadlifestyle.com", "asOf": "2026-06", "confidence": "med", "note": "hot-desk monthly; strong coworking scene in Escazú/San Pedro"},
-    "simData":   {"usd": 15,  "party": "perPerson",           "source": "senderos-cr.com", "asOf": "2026-06", "confidence": "high", "note": "Kolbi/Claro 30-day plan"},
+    "simData":   {"usd": 11, "party": "perPerson", "source": "kolbi.cr", "asOf": "2026-12", "confidence": "high", "note": "kolbi prepaid Paquete Full 30: CRC 5,000 incl. taxes for 10 GB + 6 GB YouTube, 30 days; CRC 5,000 / 443.07 (open.er-api.com 2026-12-03) = USD 11. Changed from 15 because the operator page states the price for the 10 GB class.", "previous": {"usd": 15, "source": "senderos-cr.com", "asOf": "2026-06", "confidence": "high", "note": "Kolbi/Claro 30-day plan"}},
     "misc":      {"usd": 150, "party": "perPersonDiscounted", "source": "alittleadrift.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, weekend beach/nature trips, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.03]
   },
   "evidence": [
+    {"claim": "simData: kolbi Full 30 prepaid, CRC 5,000, 10 GB, 30 days", "quote": "Full 30 ₡5.000* 10 GB 6 GB YouTube Acumula GIGAS 70 minutos 70 SMS Vigencia: 30 días", "source": "kolbi (ICE)", "url": "https://www.kolbi.cr/wps/portal/kolbi/personas/servicios/prepago/paquetes-prepago/paquetes-full", "date": "2026-12-03", "confidence": "high", "snapshot": "san-jose/simData-b56dc627a14a.json"},
     {"claim": "comfortable nomad budget $1,500–$2,000/month; San José at $1,565 overall", "quote": "San Jose sits at $1,565 for overall monthly costs, making it one of the pricier cities in Costa Rica", "source": "worldcostofliving.com", "url": "https://www.worldcostofliving.com/city/san-jose-costa-rica", "date": "2026-06", "confidence": "high"},
     {"claim": "avg 1BR $683/month; city center $500–$1,000", "quote": "The average 1-bedroom apartment in San José costs $683.00/month, while apartment prices near the city center range from $500 to $1000 per month", "source": "worldcostofliving.com", "url": "https://www.worldcostofliving.com/city/san-jose-costa-rica", "date": "2026-06", "confidence": "high"},
     {"claim": "broadband internet $65/month avg", "quote": "Broadband internet in San José averages $65 monthly", "source": "citycost.org", "url": "https://citycost.org/costa-rica/", "date": "2026-06", "confidence": "high"},

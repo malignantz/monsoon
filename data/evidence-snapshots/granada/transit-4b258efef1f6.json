@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.transportesrober.com/pdf/tarifas_01jul.pdf",
+ "finalUrl": "https://www.transportesrober.com/pdf/tarifas_01jul.pdf",
+ "fetchedAt": "2026-12-03T19:50:34Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "application/pdf",
+ "sha256": "4b258efef1f6bc382dca623ef8fa8139e599733ebb7bece71f75ce15cec25664",
+ "bytes": 277313,
+ "city": "granada",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Tarifas en Vigor a partir del 1 de Julio de 2025 para transporte urbano de Granada",
+   "matchedIn": "visible-text",
+   "excerpt": "Títulos de transporte financiados por el Gobierno de España. Más y mejor transporte público Tarifas en Vigor a partir del 1 de Julio de 2025 para transporte urbano de Granada. TÍTULO VIAJE PRECIO PRECIO PRECIO BILLETE ACTUAL BILLETE CON RECARGA (€) (€) DTO (€) Billete ORDINARIO 1,60 € 1,60 € Billete BUHO 1,70 € 1,70 € Billete servicio FERIA 2,00 € 2,00 € Credibús 5 0,90 € 0,54 € 5,00 € Credibús 10 (*) 0,89 € 0,53 € 10,00 € Credibús 20 (*) 0,88 € 0,53 € 20,00 € Bono Joven 0,65 € 0,33 € 5,00 € Bono Universitario 0,65 € 0,33 € 5,00 € Bono Infantil (6 a 14 años, ambos inc"
+  },
+  {
+   "quote": "Bono P.M.R 0,60 € 0,36 € Bono Mensual 41,00 € 5,00 € 24,60 €",
+   "matchedIn": "visible-text",
+   "excerpt": "PRECIO PRECIO BILLETE ACTUAL BILLETE CON RECARGA (€) (€) DTO (€) Billete ORDINARIO 1,60 € 1,60 € Billete BUHO 1,70 € 1,70 € Billete servicio FERIA 2,00 € 2,00 € Credibús 5 0,90 € 0,54 € 5,00 € Credibús 10 (*) 0,89 € 0,53 € 10,00 € Credibús 20 (*) 0,88 € 0,53 € 20,00 € Bono Joven 0,65 € 0,33 € 5,00 € Bono Universitario 0,65 € 0,33 € 5,00 € Bono Infantil (6 a 14 años, ambos inclusive) 0,65 € 0,00 € Bono P.M.R 0,60 € 0,36 € Bono Mensual 41,00 € 5,00 € 24,60 € (*) Las cancelaciones del Credibús 10 y del Credibús 20 se harán por 0,54 €. La diferencia con la tarifa aprobada se compensará en la recarga del bono (10,19 € en la recarga del bono de 10,00 € y 20,77 € en la recarga de 20,00 €). Los descuentos implantados tienen financiación del Ministerio de Transportes y Movilidad Sostenible y el Excmo. Ayuntamiento de Granada."
+  }
+ ]
+}

@@ -11,7 +11,7 @@
     "diningOut": {"usd": 125, "party": "perPerson", "source": "danroundtheworld.com/ohrid / nomadlio.com/ohrid", "asOf": "2026-06", "confidence": "med", "note": "local restaurants cheap; waterfront/tourist areas carry summer premium"},
     "transit": {"usd": 25, "party": "perPerson", "source": "danroundtheworld.com/ohrid / local taxi-minibus guidance", "asOf": "2026-06", "confidence": "med", "note": "mostly walking plus occasional taxis/minibuses; no full metro-style pass"},
     "coworking": {"usd": 45, "party": "perPersonDiscounted", "source": "danroundtheworld.com/ohrid / nomadlio.com/ohrid", "asOf": "2026-06", "confidence": "med", "note": "sparse formal coworking; budget assumes cafe working plus occasional paid workspace/day access"},
-    "simData": {"usd": 10, "party": "perPerson", "source": "Telekom.mk / A1 Macedonia prepaid plans", "asOf": "2026-06", "confidence": "med", "note": "local prepaid data plan; coverage around Ohrid is reasonable"},
+    "simData": {"usd": 10, "party": "perPerson", "source": "telekom.mk", "asOf": "2026-12", "confidence": "high", "note": "Makedonski Telekom prepaid monthly internet L 8 GB (30 days) MKD 549 / 56.64 (open.er-api.com 2026-12-03) = USD 10. Figure kept.", "previous": {"usd": 10, "source": "Telekom.mk / A1 Macedonia prepaid plans", "asOf": "2026-06", "confidence": "med", "note": "local prepaid data plan; coverage around Ohrid is reasonable"}},
     "misc": {"usd": 85, "party": "perPersonDiscounted", "source": "danroundtheworld.com/ohrid / expatlife.ai North Macedonia", "asOf": "2026-06", "confidence": "med", "note": "gym if available, toiletries, lake activities, entertainment, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [0.65,0.65,0.7,0.8,1,1.3,2,2,1.4,0.9,0.7,0.65]
   },
   "evidence": [
+    {"claim": "simData: Telekom MK prepaid monthly internet L 8 GB, 549 MKD / 30 days", "quote": "Месечен интернет L 8GB + 8GB Двојно повеќе интернет само доколку активираш преку Telekom MK апликацијата 549 денари Пакетите траат 30 дена", "source": "Makedonski Telekom", "url": "https://www.telekom.mk/dopolnitelni-paketi-internet", "date": "2026-12-03", "confidence": "high", "snapshot": "ohrid/simData-c1110e52e12a.json"},
     {"claim": "1BR centre can be low, but lakeside/nomad-ready rentals start near €300 and peak-season pricing is much higher", "quote": "In Ohrid's center, a one-bedroom apartment runs about $234 per month, with prices dropping to around $168 further out. Ohrid offers lakeside living from €300 per month", "source": "nomadlio.com / citycost.org", "url": "https://nomadlio.com/ohrid/cost-of-living/", "date": "2026-05", "confidence": "med"},
     {"claim": "digital nomad monthly budget can sit below €1,000 when cooking; Ohrid is cheaper than western European lake towns", "quote": "It would be very easy to live for under €1000 per month if cooking for yourself most nights", "source": "danroundtheworld.com", "url": "https://danroundtheworld.com/ohrid-digital-nomad-guide/", "date": "2026-06", "confidence": "med"},
     {"claim": "North Macedonia supports a low all-in single-person budget, but Ohrid has a tourist-season premium", "quote": "a comfortable single-person budget starts at just €600–800 per month across North Macedonia", "source": "expatlife.ai", "url": "https://expatlife.ai/north-macedonia", "date": "2026-06", "confidence": "med"},

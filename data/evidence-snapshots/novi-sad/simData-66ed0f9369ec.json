@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.yettel.rs/en/consumer/services/tariff-addons/prepaid/monthly-internet/",
+ "finalUrl": "https://www.yettel.rs/en/consumer/services/tariff-addons/prepaid/monthly-internet/",
+ "fetchedAt": "2026-12-03T19:54:20Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "66ed0f9369ec3cb942484744cc31c8878a69d9f6eb918014940a35c481c992ac",
+ "bytes": 191544,
+ "city": "novi-sad",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Serbia 10 GB 12 GB If you activate via the Yettel application 3,5GB in the Western Balkans region Duration: 30 days 1.249 RSD",
+   "matchedIn": "visible-text",
+   "excerpt": "*6*2*2# or send 500 to 9000 Serbia 1 GB 1,2 GB If you activate via the Yettel application 1GB in the Western Balkans region Duration: 30 days 479 RSD Activate via application Or call *111*6*2*3# or send 1 to 9000 Serbia 3 GB 3,6 GB If you activate via the Yettel application 1,5GB in the Western Balkans region Duration: 30 days 719 RSD Activate via application Or call *111*6*2*4# or send 3 to 9000 Serbia 10 GB 12 GB If you activate via the Yettel application 3,5GB in the Western Balkans region Duration: 30 days 1.249 RSD Activate via application Or call *111*6*2*5# or send 10 to 9000 *The service is active for 30 days from the date of activation. Additional information The megabyte status is checked: Toll free dialing *131*2# Through application or Yettel portal If the SIM card was activated after February 9, 2025, starting from February 10, 2025, monthly internet supplements can only be activated if a prepaid nu"
+  }
+ ]
+}

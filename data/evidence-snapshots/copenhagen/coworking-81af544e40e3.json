@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://talentgarden.org/en/coworking/denmark/copenhagen/",
+ "finalUrl": "https://talentgarden.com/en/coworking/copenhagen",
+ "fetchedAt": "2026-12-03T19:52:59Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "81af544e40e3a71c5214c37c7aa1e7828ea34db9f02b5316fe78c3e09500c598",
+ "bytes": 436978,
+ "city": "copenhagen",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "TAG Flex Unlimited access 1,850 kr /month + VAT Contact us ACCESS TO THE SELECTED CAMPUS 24 hours a day OFFICE / DESK Hot desk in the open Flex Areas",
+   "matchedIn": "visible-text",
+   "excerpt": "guration (don't remove this module) Our membership options at Talent Garden Copenhagen TAG Day One-day access 150 kr /day + VAT Contact us ACCESS TO THE SELECTED CAMPUS Only during reception hours OFFICE / DESK Seat of choice in the common area based on campus availability MEETING ROOMS Can be booked with an extra charge TEAM HOSPITALITY / COMMUNITY / EVENTS / ACCESS TO OTHER CAMPUSES IN EUROPE / TAG Flex Unlimited access 1,850 kr /month + VAT Contact us ACCESS TO THE SELECTED CAMPUS 24 hours a day OFFICE / DESK Hot desk in the open Flex Areas MEETING ROOMS Unlimited TEAM HOSPITALITY To assist you in managing guests, mail, and packages COMMUNITY Dedicated Community Manager for building opportunities and connections EVENTS Access to all community-exclusive events ACCESS TO OTHER CAMPUSES IN EUROPE / TAG Full Unlimited access 3,600 kr /month + VAT Contact us ACCESS TO THE SELECTED CAMPUS 24 hours a day OFFICE Shared office DESK Private d"
+  }
+ ]
+}

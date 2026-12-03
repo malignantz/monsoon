@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://dinoffentligetransport.dk/find-billetter/maanedskort/pendlerkort",
+ "finalUrl": "https://dinoffentligetransport.dk/find-billetter/maanedskort/pendlerkort",
+ "fetchedAt": "2026-12-03T19:54:02Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "537a20c5d528febd6f83681db3086a2c4687f0b5c97e97b1c4b6744177d8074b",
+ "bytes": 438813,
+ "city": "copenhagen",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Tillæg til metroen for Pendlerkort koster 70 kr. pr. 30 dage (halv pris for børn). Priser for Pendlerkort til 2-8 zoner Zoner Pris 2 zoner 530 kr. 3 zoner 710 kr. 4 zoner 865 kr.",
+   "matchedIn": "visible-text",
+   "excerpt": " de zoner, du ønsker at rejse igennem (klik på zonerne enkeltvis, så de bliver røde). Se pris for dit 30-dages Pendlerkort. Åbn Pendlerzonekortet i nyt stort vindue Priser for Pendlerkort til 2-8 zoner Når du rejser på et pendlerkort til korte rejser (2-8 zoner), betaler du for det antal zoner, du kører i. Dog skal et pendlerkort som minimum være til to zoner. Børn (0-15 år) rejser til halv pris. Tillæg til metroen for Pendlerkort koster 70 kr. pr. 30 dage (halv pris for børn). Priser for Pendlerkort til 2-8 zoner Zoner Pris 2 zoner 530 kr. 3 zoner 710 kr. 4 zoner 865 kr. 5 zoner 1.020 kr. 6 zoner 1.140 kr. 7 zoner 1.260 kr. 8 zoner 1.410 kr. Priser for Pendlerkort til 9+ zoner Du kan få ekstra zoner med i prisen, hvis du kan komme fra A til B på flere måder. Her gælder reglerne om naturlige rejseveje. Børn (0-15 år) rejser til halv pris. Tillæg til metroen for Pendlerkort koster 70 kr. pr. 30 dage (halv pris for børn). Priser for pendlerkort til 9+ zoner Zoner P"
+  }
+ ]
+}

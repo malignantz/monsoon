@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.digi.ro/oferta-prepaid-optiuni",
+ "finalUrl": "https://www.digi.ro/oferta-prepaid-optiuni",
+ "fetchedAt": "2026-12-03T19:49:35Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "7b00383a1dc6f9064b12ac7cfc72463bb8769dd144c17984d828fa461769dab5",
+ "bytes": 221479,
+ "city": "cluj-napoca",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "DIGI Național 2,5 2,5 euro/lună fără TVA Național nelimitat minute și sms-uri în rețea 300 minute naționale 100 GB",
+   "matchedIn": "visible-text",
+   "excerpt": "e Digital Analogic Satelit Extraopțiuni Grilă TV DIGI TV Telefoane Alte Servicii Servicii online Telefonie Fixă DIGI Energy Suport Contact Asistență Personal Business Tot de la DIGI Prima pagina Oferta prepaid optiuni Alege oferta care ți se potrivește Vezi toate opțiunile disponibile și reîncarcă simplu și rapid ceea ce preferi. Reîncarcă Opțiuni naționale Opțiuni cu roaming Opțiuni eSIM Prepaid DIGI Național 2,5 2,5 euro/lună fără TVA Național nelimitat minute și sms-uri în rețea 300 minute naționale 100 GB Detalii În 4G ai viteze de până la 150 Mbps download și 50 Mbps upload. În 5G ai viteze de până la 600 Mbps download și 50 Mbps upload. Viteza promovată este egală cu viteza maximă estimată. Internațional 100 minute internaționale în SEE 5G valabilitate 1 lună Plata contravalorii se va face în Lei, la cursul BNR, valabil în ziua reîncărcării. Prepaid DIGI Național 4 4 euro/lună fără TVA Național "
+  }
+ ]
+}

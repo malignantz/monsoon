@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://nestcoworking.eu/memberships/",
+ "finalUrl": "https://nestcoworking.eu/memberships/",
+ "fetchedAt": "2026-12-03T19:56:04Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "dacbd6adbff4162c7caf41afa3e0c35d33f1f467a7e76379a42526c095b29da2",
+ "bytes": 159350,
+ "city": "lagos-algarve",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Monthly memberships give you unlimited use of the Nest Coworking space in Lagos within working hours. €250 /month",
+   "matchedIn": "visible-text",
+   "excerpt": " Whether you’re looking for a day pass, or longer term desk space in the Algarve, Nest has you covered. Become a Nest Member Membership Plans Check out all of the flexible Nest membership plans below, or head directly to our booking portal to get started. Flex 10 Day Membership Enjoy 10 flexible days within a month, giving you the freedom to work when you need. €150 Get Started Monthly Membership Monthly memberships give you unlimited use of the Nest Coworking space in Lagos within working hours. €250 /month Get Started Day Pass Access the Nest coworking space for a day, perfect for getting work done on the go. €20 Get Started Designed for Remote Work in Lagos, Portugal At Nest Coworking, we’ve designed our space with productivity, comfort, and convenience in mind. Whether you need fast WiFi for video calls, a quiet meeting room for important discussions, or unlimited coffee to keep you going , we’ve"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+ "finalUrl": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+ "fetchedAt": "2026-12-03T19:48:42Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=UTF-8",
+ "sha256": "f9aabe4a92c30b27f94a56fa7cbfe9bbf6dc50d85ab2aecf8540333263668207",
+ "bytes": 332058,
+ "city": "barcelona",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "a 50% discount has been applied to the price of these tickets as a measure to promote the use of public transport. Ticket 1 zone 2 zones 3 zones 4 zones 5 zones 6 zones 7 zones T-usual 22,80 €",
+   "matchedIn": "visible-text",
+   "excerpt": "re 2,35 € 4,60 € 6,25 € 8,05 € 9,25 € 9,80 € 10,65 € The Airport ticket is sold exclusively for the Barcelona Metro, and its price for 2026 is €5.90. *The single tickets available from TMB are valid only for the Barcelona Metro and TMB bus services. They cover one zone and are priced accordingly. Fares for frequent‑use public transport tickets and T-4 In accordance with Royal Decree-Law 17/2025 , a 50% discount has been applied to the price of these tickets as a measure to promote the use of public transport. Ticket 1 zone 2 zones 3 zones 4 zones 5 zones 6 zones 7 zones T-usual 22,80 € 30,55 € 42,70 € 52,15 € 59,60 € 63,85 € 67,65 € T-usual FM/FN general 18,20 € 24,40 € 34,15 € 41,70 € 47,65 € 51,05 € 54,10 € T-usual FM/FN especial 11,40 € 15,25 € 21,35 € 26,05 € 29,80 € 31,90 € 33,80 € T-70/90 FM/FN general 36,40 € 71,40 € 97,15 € 125,00 € 143,35 € 152,45 € 161,25 € T-70/90 FM/FN especial 22,75 € 44,60 € 60,70 € 78,10 € 89,60 € 95,25 € 100,80 € Single-price tickets regardles"
+  }
+ ]
+}

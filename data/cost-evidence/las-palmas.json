@@ -11,7 +11,7 @@
     "diningOut": {"usd": 245,  "party": "perPerson",           "source": "nomads.com",                   "asOf": "2026-03", "confidence": "med",  "note": "dining out $425/mo avg; cafes, fish restaurants, local bars"},
     "transit":   {"usd": 38,   "party": "perPerson",           "source": "andysto.com",                  "asOf": "2026-03", "confidence": "high", "note": "monthly bus pass ~€30; walkable nomad areas"},
     "coworking": {"usd": 155,  "party": "perPersonDiscounted", "source": "outofofficegal.com",           "asOf": "2026-03", "confidence": "med",  "note": "hot-desk monthly; several established nomad spaces"},
-    "simData":   {"usd": 18,   "party": "perPerson",           "source": "casabasilico.com",             "asOf": "2026-06", "confidence": "high", "note": "Spanish SIM ~€15–20/mo (Canaries use Spanish carriers)"},
+    "simData":   {"usd": 5, "party": "perPerson", "source": "digimobil.es", "asOf": "2026-12", "confidence": "high", "note": "DIGI Spain prepaid Movil 25 GB (accumulating), EUR 5/month final price; EUR 5 / 0.9219 (open.er-api.com 2026-12-03) = USD 5. Changed from 18: the cheapest mainstream operator; Movistar/Orange/Vodafone prepaid cost more, so this is the low end.", "previous": {"usd": 18, "source": "casabasilico.com", "asOf": "2026-06", "confidence": "high", "note": "Spanish SIM ~€15–20/mo (Canaries use Spanish carriers)"}},
     "misc":      {"usd": 160,  "party": "perPersonDiscounted", "source": "estimated",                    "asOf": "2026-06", "confidence": "med",  "note": "gym, beach activities, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [1.1, 1.1, 1.05, 1.0, 0.95, 0.95, 1.05, 1.1, 1.0, 0.95, 1.0, 1.1]
   },
   "evidence": [
+    {"claim": "simData: DIGI Spain prepaid 25 GB, EUR 5/month", "quote": "Contrato Prepago 5 €/mes Precio final Móvil 25 GB Gigas acumulables 100 minutos nacionales e internacionales", "source": "DIGI Spain", "url": "https://www.digimobil.es/movil/prepago", "date": "2026-12-03", "confidence": "high", "snapshot": "las-palmas/simData-a494b8847296.json"},
     {"claim": "Las Palmas solo total incl rent ~$1,766/mo (Jan 2026)", "quote": "For a solo digital nomad, estimated monthly costs are $840 (excluding rent), and $1,766 including rent", "source": "citycost.org", "url": "https://citycost.org/las-palmas-de-gran-canaria/", "date": "2026-01", "confidence": "med"},
     {"claim": "Las Palmas avg rent ~€13.8/m²; 80m² ~€1,100/mo", "quote": "Rent in Las Palmas de Gran Canaria averaged €13.8 per m² in the same month, so an 80 m² apartment comes in at about €1,100 per month", "source": "idealista.com", "url": "https://www.idealista.com/en/news/lifestyle-in-spain/2025/10/31/870228-living-in-las-palmas-de-gran-canaria-a-tropical-nomad-lifestyle", "date": "2025-10", "confidence": "med"},
     {"claim": "Monthly groceries $229; dining out $425", "quote": "Monthly groceries cost $229, while dining out averages $425", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/gran-canaria", "date": "2026-03", "confidence": "med"},

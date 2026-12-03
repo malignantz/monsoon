@@ -11,7 +11,7 @@
     "diningOut": {"usd": 160, "party": "perPerson", "source": "numbeo.com Novi Sad", "asOf": "2026-06", "confidence": "high", "note": "~$233 avg dining out; Novi Sad cafe culture"},
     "transit": {"usd": 22, "party": "perPerson", "source": "wise.com/Serbia/novi-sad", "asOf": "2026-06", "confidence": "high", "note": "monthly bus pass ~£19; city walkable"},
     "coworking": {"usd": 100, "party": "perPersonDiscounted", "source": "relocationserbia.com / local coworking listings", "asOf": "2026-06", "confidence": "med", "note": "smaller scene than Belgrade; ~25-35% cheaper"},
-    "simData": {"usd": 8, "party": "perPerson", "source": "relocationserbia.com", "asOf": "2026-06", "confidence": "high", "note": "Serbian SIM; mt:s or Telenor; cheap plans"},
+    "simData": {"usd": 12, "party": "perPerson", "source": "yettel.rs", "asOf": "2026-12", "confidence": "med", "note": "Yettel Serbia prepaid monthly internet add-on: 10 GB (12 GB via app), 30 days, RSD 1,249 / 108.4589 (open.er-api.com, 2026-12-03) = USD 12. Smaller 3 GB add-on is RSD 719 (USD 7); a separate Yettel page may list larger bundles for less (not confirmed), so med confidence; stored 8 was an unsourced 'cheap plans' guess", "previous": {"usd": 8, "source": "relocationserbia.com", "asOf": "2026-06", "confidence": "high", "note": "Serbian SIM; mt:s or Telenor; cheap plans"}},
     "misc": {"usd": 100, "party": "perPersonDiscounted", "source": "eurovistatrips.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
@@ -19,6 +19,7 @@
     "values": [0.9,0.9,0.95,1,1.05,1.05,1.15,1.1,1,1,0.9,0.9]
   },
   "evidence": [
+    {"claim": "simData: Yettel prepaid 10 GB monthly internet add-on RSD 1,249 for 30 days", "quote": "Serbia 10 GB 12 GB If you activate via the Yettel application 3,5GB in the Western Balkans region Duration: 30 days 1.249 RSD", "source": "Yettel Serbia (mobile operator)", "url": "https://www.yettel.rs/en/consumer/services/tariff-addons/prepaid/monthly-internet/", "date": "2026-12-03", "confidence": "med", "snapshot": "novi-sad/simData-66ed0f9369ec.json"},
     {"claim": "1BR city centre avg £410 (~$515); single person cost ~$1,339/mo for nomads", "quote": "The average monthly rent for a 1-bedroom apartment in the city centre is £410. The cost of living in Novi Sad is $1,339 per month for digital nomads", "source": "wise.com / nomadlio.com", "url": "https://wise.com/gb/cost-of-living/serbia/novi-sad", "date": "2026-06", "confidence": "high"},
     {"claim": "Novi Sad 25-35% cheaper than Belgrade across housing, food, daily expenses", "quote": "Novi Sad is roughly 25% cheaper than Belgrade. Novi Sad is 25 to 35% cheaper across housing, food, and daily expenses compared to Belgrade", "source": "relocationserbia.com", "url": "https://www.relocationserbia.com/best-cities-for-expats-relocating-to-serbia", "date": "2026-06", "confidence": "high"},
     {"claim": "groceries avg $216; dining out $233; transit pass ~£19", "quote": "Monthly groceries cost $216, while dining out averages $233. A monthly pass is typically priced at £19", "source": "numbeo.com", "url": "https://www.numbeo.com/cost-of-living/in/Novi-Sad", "date": "2026-06", "confidence": "high"},

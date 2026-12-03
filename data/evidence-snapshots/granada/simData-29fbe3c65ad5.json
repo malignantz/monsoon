@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.digimobil.es/movil/prepago",
+ "finalUrl": "https://www.digimobil.es/movil/prepago",
+ "fetchedAt": "2026-12-03T19:49:40Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "29fbe3c65ad5c04055850e5c47c141d2221713b426d28b2d229a91be16c1567c",
+ "bytes": 387467,
+ "city": "granada",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Móvil prepago 25 GB - 5 €/mes\",\"url\":\"https://www.digimobil.es/movil/prepago\",\"price\":5,\"priceCurrency\":\"EUR\"",
+   "matchedIn": "embedded-json",
+   "excerpt": ",\"@id\":\"https://www.digimobil.es/movil/prepago#tarifa-5gb\",\"name\":\"Tarifa móvil prepago DIGI 5 GB\",\"serviceType\":\"Telefonía móvil de prepago 5G\",\"description\":\"Gigas acumulables y 100 minutos nacionales.\",\"provider\":{\"@id\":\"https://www.digimobil.es/#organization\"},\"areaServed\":{\"@type\":\"Country\",\"name\":\"España\"}}},{\"@type\":\"Offer\",\"@id\":\"https://www.digimobil.es/movil/prepago#oferta-25gb\",\"name\":\"Móvil prepago 25 GB - 5 €/mes\",\"url\":\"https://www.digimobil.es/movil/prepago\",\"price\":5,\"priceCurrency\":\"EUR\",\"priceSpecification\":{\"@type\":\"UnitPriceSpecification\",\"price\":5,\"priceCurrency\":\"EUR\",\"referenceQuantity\":{\"@type\":\"QuantitativeValue\",\"value\":1,\"unitCode\":\"MON\"}},\"availability\":\"https://schema.org/InStock\",\"seller\":{\"@id\":\"https://www.digimobil.es/#organization\"},\"itemOffered\":{\"@type\":\"Service\",\"@id\":\"https://www.digimobil.es/movil/prepago#tarifa-25gb\",\"name\":\"Tarifa móvil prepago DIGI 25 GB"
+  },
+  {
+   "quote": "Tarifas móviles de prepago DIGI desde 3 € hasta 15 € al mes, con gigas acumulables",
+   "matchedIn": "embedded-json",
+   "excerpt": "\"https://www.digimobil.es/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Móvil\",\"item\":\"https://www.digimobil.es/movil/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Prepago\",\"item\":\"https://www.digimobil.es/movil/prepago\"}]},{\"@type\":\"Service\",\"@id\":\"https://www.digimobil.es/movil/prepago#servicio-prepago\",\"name\":\"Tarifas móvil prepago DIGI 5G\",\"serviceType\":\"Telefonía móvil de prepago\",\"description\":\"Tarifas móviles de prepago DIGI desde 3 € hasta 15 € al mes, con gigas acumulables. Los nuevos clientes deben solicitar su DIGI SIM en un punto de venta; los clientes existentes pueden activar tarifas desde Mi DIGI, puntos de venta o marcando *100#.\",\"provider\":{\"@id\":\"https://www.digimobil.es/#organization\"},\"areaServed\":{\"@type\":\"Country\",\"name\":\"España\"},\"hasOfferCatalog\":{\"@id\":\"https://www.digimobil.es/movil/prepago#catalogo-prepago\"}},{\"@type\":\"OfferCatalog\",\"@id\":\"https:"
+  }
+ ]
+}

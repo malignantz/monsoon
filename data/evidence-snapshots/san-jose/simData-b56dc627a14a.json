@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.kolbi.cr/wps/portal/kolbi/personas/servicios/prepago/paquetes-prepago/paquetes-full",
+ "finalUrl": "https://www.kolbi.cr/wps/portal/kolbi/personas/servicios/prepago/paquetes-prepago/paquetes-full",
+ "fetchedAt": "2026-12-03T19:51:48Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "b56dc627a14a6bab41b514924c18db35df0f011c6c7bfd7b0924f45669549eeb",
+ "bytes": 313226,
+ "city": "san-jose",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Full 30 ₡5.000* 10 GB 6 GB YouTube Acumula GIGAS 70 minutos 70 SMS Vigencia: 30 días",
+   "matchedIn": "visible-text",
+   "excerpt": "nocé la evolución de los paquetes Full de kölbi prepago Componente tarjetas secundario Full 7 ₡2.000* 4 GB 1 GB YouTube Acumula GIGAS 30 minutos 30 SMS Vigencia: 7 días Apps ilimitadas en Activación por SMS: Enviá Full7 al 8888 Activar RECOMENDADO Full 15 ₡3.000* 6 GB 4 GB YouTube Acumula GIGAS 50 minutos 50 SMS Vigencia: 15 días Apps ilimitadas en Activación por SMS: Enviá Full15 al 8888 Activar Full 30 ₡5.000* 10 GB 6 GB YouTube Acumula GIGAS 70 minutos 70 SMS Vigencia: 30 días Apps ilimitadas en Activación por SMS: Enviá Full30 al 8888 Activar *El precio final incluye los impuestos y tasas de ley: IVA (13%), 911 (0,75%) y Cruz Roja (1,0%). Estos paquetes son de renovación automática Contenido informativo v2_3-SO Paquetes de Internet Prepago Full kölbi ¡Evolucionamos la oferta prepago! Los paquetes Full de kölbi ofrecen una solución integral con gigas para navegar, minu"
+  }
+ ]
+}
