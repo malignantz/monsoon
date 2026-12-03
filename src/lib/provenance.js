@@ -280,8 +280,8 @@ export function fmtMonthYear(d) {
   return m ? `${MONTH_LONG[Number(m[2]) - 1]} ${m[1]}` : '';
 }
 
-// [2, 3] -> "February–March".
-export const fmtStayMonths = (months) => (months ?? []).map((m) => MONTH_LONG[m - 1]).filter(Boolean).join('–');
+// [2, 3] -> "February–March" (or "February or March" with sep ' or ').
+export const fmtStayMonths = (months, sep = '–') => (months ?? []).map((m) => MONTH_LONG[m - 1]).filter(Boolean).join(sep);
 
 // One plain line for city.rentSrc (scripts/split-data.mjs): the Airbnb pass, or an
 // older estimate when the city's rent is not from the newest pass.
@@ -289,11 +289,11 @@ export function rentLine(city) {
   const r = city.rentSrc;
   if (!r) return null;
   if (r.n) {
-    return { older: false, text: `Month-long Airbnb, studio or one-bedroom, 40th percentile of ${r.n} listings, checked ${fmtMonthYear(r.on)}.` };
+    return { older: false, text: `month-long Airbnb, studio or one-bedroom, 40th percentile of ${r.n} listings, checked ${fmtMonthYear(r.on)}.` };
   }
   const when = fmtMonthYear(r.asOf);
   const few = r.few != null ? ` Airbnb had too few month-long listings here (${r.few}) to measure it like the other cities.` : '';
-  return { older: true, text: `From a cost-of-living source${when ? `, ${when}` : ''}.${few}` };
+  return { older: true, text: `from a cost-of-living source${when ? `, ${when}` : ''}.${few}` };
 }
 
 // ---- Cost group: the city's itemized components ----

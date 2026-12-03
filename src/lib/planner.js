@@ -21,7 +21,7 @@ export const defaultFilters = () => structuredClone(DEFAULT_FILTERS);
 // The discrete choices offered by the My Year filter dropdowns — the single
 // source of truth shared by the UI and the saved-value migration below. Budget
 // caps scale with party size (the displayed cost figure is solo or couple).
-// Raised by $500 with the month-long Airbnb rent (December 2026) so the steps
+// Raised with the month-long Airbnb rent (December 2026) so the steps
 // still split the list: in February they keep 40 to 109 of 121 cities solo.
 export const COST_OPTIONS = {
   solo: [2000, 2500, 3000, 3500, 4000],

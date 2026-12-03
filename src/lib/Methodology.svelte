@@ -258,12 +258,11 @@
         comparing cities.</p>
       {#if rentPass}
         <p class="qhint"><strong>Rent</strong> is what a month in an entire studio or one-bedroom
-          costs on Airbnb: a flexible one-month stay in {fmtStayMonths(rentPass.months)}, within 15 km
+          costs on Airbnb: a flexible one-month stay in {fmtStayMonths(rentPass.months, ' or ')}, within 15 km
           of the city centre, price before taxes. The city figure is the 40th percentile of the
           listings found, a little below the typical one. It is higher than a local lease, because it
           is what anyone can book from abroad for a month. Other months follow a hand-set seasonal
-          curve.{#if olderRent.length}
-            {listNames(olderRent)} had too few listings and {olderRent.length === 1 ? 'keeps its' : 'keep their'}
+          curve.{#if olderRent.length}{' '}{listNames(olderRent)} had too few listings and {olderRent.length === 1 ? 'keeps its' : 'keep their'}
             older estimate, labelled as such on the city sheet.{/if}</p>
       {/if}
     </section>
