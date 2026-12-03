@@ -1,28 +1,30 @@
 diff --git a/index.ts b/index.ts
-index 9827ebb..7383374 100644
+index 9827ebb..85af5b9 100644
 --- a/index.ts
 +++ b/index.ts
-@@ -83,6 +83,9 @@ const AIRBNB_SEARCH_TOOL: Tool = {
+@@ -83,6 +83,10 @@ const AIRBNB_SEARCH_TOOL: Tool = {
          type: "string",
          description: "Base64-encoded string used for Pagination"
        },
 +      roomTypes: { type: "array", items: { type: "string" }, description: "Airbnb room_types[] values, e.g. 'Entire home/apt'" },
 +      minBedrooms: { type: "number", description: "Minimum bedrooms" },
 +      bounds: { type: "object", description: "Map box: ne_lat, ne_lng, sw_lat, sw_lng" },
++      extraParams: { type: "object", description: "Extra Airbnb search URL parameters; array values are appended one by one" },
        propertyType: {
          type: "string",
          enum: ["entire_home", "private_room", "shared_room", "hotel_room"],
-@@ -413,6 +416,9 @@ async function handleAirbnbSearch(params: any) {
+@@ -413,6 +417,10 @@ async function handleAirbnbSearch(params: any) {
      maxPrice,
      cursor,
      propertyType,
 +    roomTypes,
 +    minBedrooms,
 +    bounds,
++    extraParams,
      ignoreRobotsText = false,
    } = params;
  
-@@ -463,6 +469,13 @@ async function handleAirbnbSearch(params: any) {
+@@ -463,6 +471,14 @@ async function handleAirbnbSearch(params: any) {
    if (minPrice != null) searchUrl.searchParams.append("price_min", minPrice.toString());
    if (maxPrice != null) searchUrl.searchParams.append("price_max", maxPrice.toString());
    
@@ -33,6 +35,7 @@ index 9827ebb..7383374 100644
 +  }
 +  if (minBedrooms != null) searchUrl.searchParams.append("min_bedrooms", minBedrooms.toString());
 +  searchUrl.searchParams.set("currency", "USD");
++  if (extraParams) for (const [k, v] of Object.entries(extraParams)) for (const x of Array.isArray(v) ? v : [v]) searchUrl.searchParams.append(k, String(x));
    // Add property type filter
    if (propertyType && PROPERTY_TYPE_IDS[propertyType]) {
      searchUrl.searchParams.append("l2_property_type_ids[]", PROPERTY_TYPE_IDS[propertyType]);

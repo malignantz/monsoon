@@ -96,3 +96,27 @@ The first pass is `2026-12-feb` in `data/airbnb-search.json`, run with `node scr
 - Stability inside the method: for five cities pages 3 and 4 were fetched too. Their median was within 10% of pages 1 and 2 in every case (Lisbon 2,530 against 2,340; Sarandë 777 against 808).
 - Not stable across settings: the hosted test the same day, without the bedroom filter, gave Lisbon about $1,700 and Sarandë about $620 for the same dates. Only half of the Lisbon listings were the same. Airbnb's default ordering changes with the filters, so the level of the number depends on the exact search. The cause is not established. Every pass must use identical settings, and numbers from different settings must never be mixed.
 - Málaga needs a map box (the name returns Ronda). Phuket needs a 30 km radius. Both are recorded in `data/airbnb-search.json`.
+
+## Stay-length and flexible-date test (run 2026-12-02)
+
+Twelve searches, page one only (18 listings each), same filters as the pass. Raw files:
+`~/monsoon-evidence-archive/airbnb-monthly/flex-test/`. Median of kept listings, US dollars:
+
+| City | 30 nights fixed (the pass) | Flexible, one month in Feb or Mar | Monthly-stay mode, 1 Feb, 1 month | 35 nights fixed (1 Feb to 8 Mar) |
+|---|---|---|---|---|
+| Barcelona | 5,337 | 3,249 | 4,746 | 3,279 |
+| Lisbon | 2,496 | 2,172 | 2,105 | 2,731 |
+| Sarandë | 763 | 680 | 724 | 691 |
+| Bangkok | 1,303 | 1,286 | 1,388 | 1,254 |
+
+- Barcelona: the 30-night and 35-night searches share no listings at all. The 30-night search
+  returns short-let flats priced by the night with a discount; the 35-night search returns a
+  different, cheaper set. This fits Catalonia's rule that stays under 32 days need a tourist
+  licence, but the cause was not checked against the listings themselves.
+- Elsewhere flexible dates moved the median by 1% to 13%, on samples of 14 to 18.
+- The server patch now takes `extraParams`, passed straight onto the search address
+  (`date_picker_type=flexible_dates`, `flexible_trip_lengths[]=one_month`,
+  `flexible_trip_dates[]=<month>`; `date_picker_type=monthly_stay`, `monthly_start_date`,
+  `monthly_length`).
+- Not settled: whether the monthly-stay mode price covers 28 or 30 nights, and how many nights
+  Airbnb picks in flexible mode.
