@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.iliad.it/offerta-iliad-giga150-799.html",
+ "finalUrl": "https://www.iliad.it/offerta-iliad-giga150-799.html",
+ "fetchedAt": "2026-12-03T20:36:04Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html",
+ "sha256": "1e9990047a2bb478351e61cd23bde1640934c6e7259037a0da1a8388c38244b9",
+ "bytes": 61070,
+ "city": "catania-sicily",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "GIGA 150: minuti, SMS, Internet – Offerta Mobile 7,99€ | iliad",
+   "matchedIn": "visible-text",
+   "excerpt": "GIGA 150: minuti, SMS, Internet – Offerta Mobile 7,99€ | iliad 150 GB in 4G/4G+ e 12 GB in UE. Minuti e SMS illimitati in Italia e UE, minuti verso fissi di vari paesi esteri e verso fissi e mobili di USA e Canada. Privati Aziende e P.IVA Perché iliad? 5G iliad Mobile Internet Casa iliadclub Smartphone Smartphone nuovi Smartphone rigenerati Punti vendita Assistenza App iliad Perché iliad? 5G iliad Privati Aziende e P.IVA Area Personale Mobile Internet Casa i"
+  }
+ ]
+}

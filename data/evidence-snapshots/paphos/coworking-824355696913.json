@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://hugge.space/",
+ "finalUrl": "https://hugge.space/",
+ "fetchedAt": "2026-12-03T20:38:45Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "8243556969130a33f05dba26257806860a4924daa3debdee1c50a2a92fff6505",
+ "bytes": 69156,
+ "city": "paphos",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Monthly hot €150 You are moving in!",
+   "matchedIn": "visible-text",
+   "excerpt": " to all activities like sunset yoga, workshops and other events. Membership prices are including VAT . Daily €15 Welcome, Traveler! If you just need awesome WiFi for a single day to get some heavy work done or just really need to get out of the house. Weekly €60 Testing the waters Excellent for digital nomads enjoying Paphos for only a week or two. But still needing to work and network of course. Monthly hot €150 You are moving in! Its like Saturday night candy - you just can't stop yourself once you've had a taste of that awesome co-working life. Monthly fixed €195 That's my seat! For the longtermers who don't like sharing we got the fixed membership with a name tag at your desk. It's all yours. Monthly community €95 I love to hang out... You are mostly in it for the community and the occasional work visit ( max. 2 days p"
+  },
+  {
+   "quote": "Monthly fixed €195 That's my seat!",
+   "matchedIn": "visible-text",
+   "excerpt": "me WiFi for a single day to get some heavy work done or just really need to get out of the house. Weekly €60 Testing the waters Excellent for digital nomads enjoying Paphos for only a week or two. But still needing to work and network of course. Monthly hot €150 You are moving in! Its like Saturday night candy - you just can't stop yourself once you've had a taste of that awesome co-working life. Monthly fixed €195 That's my seat! For the longtermers who don't like sharing we got the fixed membership with a name tag at your desk. It's all yours. Monthly community €95 I love to hang out... You are mostly in it for the community and the occasional work visit ( max. 2 days per week ) but sadly you can't do full time. We are open 24/7 but for your first visit please contact us in advance or come by in reception hours Mon-Fri "
+  }
+ ]
+}

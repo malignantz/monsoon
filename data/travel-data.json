@@ -6978,9 +6978,9 @@
       },
       "rent": 1089,
       "util": 100,
-      "var": 768,
-      "solo": 1957,
-      "couple": 2737,
+      "var": 760,
+      "solo": 1949,
+      "couple": 2721,
       "months": [
         {
           "mo": "Jan",
@@ -7002,9 +7002,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 73.4,
-          "cost1": 1922,
-          "cost2": 2697,
-          "value": 66.47,
+          "cost1": 1914,
+          "cost2": 2681,
+          "value": 66.51,
           "qolBase": 73.4
         },
         {
@@ -7027,9 +7027,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 74.8,
-          "cost1": 1922,
-          "cost2": 2697,
-          "value": 67.74,
+          "cost1": 1914,
+          "cost2": 2681,
+          "value": 67.78,
           "qolBase": 74.8
         },
         {
@@ -7052,9 +7052,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 76.4,
-          "cost1": 1992,
-          "cost2": 2777,
-          "value": 68.98,
+          "cost1": 1984,
+          "cost2": 2761,
+          "value": 69.02,
           "qolBase": 76.4
         },
         {
@@ -7077,9 +7077,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 79.5,
-          "cost1": 2133,
-          "cost2": 2939,
-          "value": 71.38,
+          "cost1": 2125,
+          "cost2": 2923,
+          "value": 71.41,
           "qolBase": 79.5
         },
         {
@@ -7102,9 +7102,9 @@
           "seasonScore": 70,
           "eventScore": 83.3,
           "qol": 88.0,
-          "cost1": 2273,
-          "cost2": 3101,
-          "value": 78.58,
+          "cost1": 2265,
+          "cost2": 3085,
+          "value": 78.62,
           "qolBase": 88.0
         },
         {
@@ -7127,9 +7127,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 90.5,
-          "cost1": 2624,
-          "cost2": 3505,
-          "value": 79.83,
+          "cost1": 2616,
+          "cost2": 3489,
+          "value": 79.87,
           "qolBase": 90.5
         },
         {
@@ -7152,9 +7152,9 @@
           "seasonScore": 100,
           "eventScore": 100.0,
           "qol": 88.6,
-          "cost1": 2976,
-          "cost2": 3909,
-          "value": 77.31,
+          "cost1": 2968,
+          "cost2": 3893,
+          "value": 77.34,
           "qolBase": 88.6
         },
         {
@@ -7177,9 +7177,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 82.9,
-          "cost1": 2976,
-          "cost2": 3909,
-          "value": 72.33,
+          "cost1": 2968,
+          "cost2": 3893,
+          "value": 72.36,
           "qolBase": 82.9
         },
         {
@@ -7202,9 +7202,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 90.3,
-          "cost1": 2554,
-          "cost2": 3424,
-          "value": 79.84,
+          "cost1": 2546,
+          "cost2": 3408,
+          "value": 79.88,
           "qolBase": 90.3
         },
         {
@@ -7227,9 +7227,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 84.3,
-          "cost1": 2133,
-          "cost2": 2939,
-          "value": 75.68,
+          "cost1": 2125,
+          "cost2": 2923,
+          "value": 75.73,
           "qolBase": 84.3
         },
         {
@@ -7252,9 +7252,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 75.5,
-          "cost1": 1992,
-          "cost2": 2777,
-          "value": 68.17,
+          "cost1": 1984,
+          "cost2": 2761,
+          "value": 68.21,
           "qolBase": 75.5
         },
         {
@@ -7277,9 +7277,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 74.1,
-          "cost1": 1922,
-          "cost2": 2697,
-          "value": 67.1,
+          "cost1": 1914,
+          "cost2": 2681,
+          "value": 67.14,
           "qolBase": 74.1
         }
       ],
@@ -10346,9 +10346,9 @@
       },
       "rent": 1726,
       "util": 145,
-      "var": 796,
-      "solo": 2667,
-      "couple": 3571,
+      "var": 808,
+      "solo": 2679,
+      "couple": 3594,
       "months": [
         {
           "mo": "Jan",
@@ -10370,9 +10370,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 80.3,
-          "cost1": 2618,
-          "cost2": 3514,
-          "value": 70.82,
+          "cost1": 2630,
+          "cost2": 3537,
+          "value": 70.77,
           "qolBase": 80.3
         },
         {
@@ -10395,9 +10395,9 @@
           "seasonScore": 90,
           "eventScore": 100.0,
           "qol": 85.2,
-          "cost1": 2618,
-          "cost2": 3514,
-          "value": 75.14,
+          "cost1": 2630,
+          "cost2": 3537,
+          "value": 75.09,
           "qolBase": 85.2
         },
         {
@@ -10420,9 +10420,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 81.8,
-          "cost1": 2716,
-          "cost2": 3628,
-          "value": 71.91,
+          "cost1": 2728,
+          "cost2": 3651,
+          "value": 71.86,
           "qolBase": 81.8
         },
         {
@@ -10445,9 +10445,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 84.0,
-          "cost1": 2815,
-          "cost2": 3741,
-          "value": 73.62,
+          "cost1": 2827,
+          "cost2": 3764,
+          "value": 73.57,
           "qolBase": 84.0
         },
         {
@@ -10470,9 +10470,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 85.5,
-          "cost1": 2914,
-          "cost2": 3855,
-          "value": 74.71,
+          "cost1": 2926,
+          "cost2": 3878,
+          "value": 74.66,
           "qolBase": 85.5
         },
         {
@@ -10495,9 +10495,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 83.7,
-          "cost1": 3111,
-          "cost2": 4081,
-          "value": 72.72,
+          "cost1": 3123,
+          "cost2": 4104,
+          "value": 72.68,
           "qolBase": 83.7
         },
         {
@@ -10520,9 +10520,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 76.5,
-          "cost1": 3703,
-          "cost2": 4762,
-          "value": 65.45,
+          "cost1": 3715,
+          "cost2": 4785,
+          "value": 65.41,
           "qolBase": 76.5
         },
         {
@@ -10545,9 +10545,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 75.6,
-          "cost1": 3801,
-          "cost2": 4875,
-          "value": 64.52,
+          "cost1": 3813,
+          "cost2": 4898,
+          "value": 64.49,
           "qolBase": 75.6
         },
         {
@@ -10570,9 +10570,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 83.1,
-          "cost1": 3308,
-          "cost2": 4308,
-          "value": 71.81,
+          "cost1": 3320,
+          "cost2": 4331,
+          "value": 71.77,
           "qolBase": 83.1
         },
         {
@@ -10595,9 +10595,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 84.5,
-          "cost1": 2914,
-          "cost2": 3855,
-          "value": 73.83,
+          "cost1": 2926,
+          "cost2": 3878,
+          "value": 73.79,
           "qolBase": 84.5
         },
         {
@@ -10620,9 +10620,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 83.5,
-          "cost1": 2716,
-          "cost2": 3628,
-          "value": 73.4,
+          "cost1": 2728,
+          "cost2": 3651,
+          "value": 73.36,
           "qolBase": 83.5
         },
         {
@@ -10645,9 +10645,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 80.0,
-          "cost1": 2559,
-          "cost2": 3446,
-          "value": 70.69,
+          "cost1": 2571,
+          "cost2": 3469,
+          "value": 70.64,
           "qolBase": 80.0
         }
       ],
@@ -24024,9 +24024,9 @@
       },
       "rent": 1882,
       "util": 120,
-      "var": 860,
-      "solo": 2862,
-      "couple": 3840,
+      "var": 848,
+      "solo": 2850,
+      "couple": 3817,
       "months": [
         {
           "mo": "Jan",
@@ -24048,9 +24048,9 @@
           "seasonScore": 70,
           "eventScore": 100.0,
           "qol": 84.9,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 74.21,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 74.26,
           "qolBase": 84.9
         },
         {
@@ -24073,9 +24073,9 @@
           "seasonScore": 90,
           "eventScore": 100.0,
           "qol": 88.2,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 77.1,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 77.14,
           "qolBase": 88.2
         },
         {
@@ -24098,9 +24098,9 @@
           "seasonScore": 100,
           "eventScore": 83.3,
           "qol": 87.5,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 76.48,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 76.53,
           "qolBase": 87.5
         },
         {
@@ -24123,9 +24123,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 82.9,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 72.46,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 72.51,
           "qolBase": 82.9
         },
         {
@@ -24148,9 +24148,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 78.0,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 68.18,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 68.22,
           "qolBase": 78.0
         },
         {
@@ -24173,9 +24173,9 @@
           "seasonScore": 70,
           "eventScore": 83.3,
           "qol": 71.0,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 62.06,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 62.1,
           "qolBase": 71.0
         },
         {
@@ -24198,9 +24198,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 65.5,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 57.25,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 57.29,
           "qolBase": 65.5
         },
         {
@@ -24223,9 +24223,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 64.1,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 56.03,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 56.06,
           "qolBase": 64.1
         },
         {
@@ -24248,9 +24248,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 71.9,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 62.85,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 62.89,
           "qolBase": 71.9
         },
         {
@@ -24273,9 +24273,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 82.1,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 71.76,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 71.81,
           "qolBase": 82.1
         },
         {
@@ -24298,9 +24298,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 83.6,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 73.08,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 73.12,
           "qolBase": 83.6
         },
         {
@@ -24323,9 +24323,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 78.5,
-          "cost1": 2862,
-          "cost2": 3840,
-          "value": 68.62,
+          "cost1": 2850,
+          "cost2": 3817,
+          "value": 68.66,
           "qolBase": 78.5
         }
       ],
@@ -26951,9 +26951,9 @@
       },
       "rent": 2028,
       "util": 125,
-      "var": 870,
-      "solo": 3023,
-      "couple": 4027,
+      "var": 854,
+      "solo": 3007,
+      "couple": 3997,
       "months": [
         {
           "mo": "Jan",
@@ -26975,9 +26975,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 85.3,
-          "cost1": 2943,
-          "cost2": 3935,
-          "value": 74.38,
+          "cost1": 2927,
+          "cost2": 3905,
+          "value": 74.44,
           "qolBase": 85.3
         },
         {
@@ -27000,9 +27000,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 86.0,
-          "cost1": 2943,
-          "cost2": 3935,
-          "value": 74.99,
+          "cost1": 2927,
+          "cost2": 3905,
+          "value": 75.05,
           "qolBase": 86.0
         },
         {
@@ -27025,9 +27025,9 @@
           "seasonScore": 90,
           "eventScore": 83.3,
           "qol": 90.5,
-          "cost1": 3103,
-          "cost2": 4119,
-          "value": 78.55,
+          "cost1": 3087,
+          "cost2": 4089,
+          "value": 78.61,
           "qolBase": 90.5
         },
         {
@@ -27050,9 +27050,9 @@
           "seasonScore": 90,
           "eventScore": 83.3,
           "qol": 91.8,
-          "cost1": 3287,
-          "cost2": 4330,
-          "value": 79.29,
+          "cost1": 3271,
+          "cost2": 4300,
+          "value": 79.34,
           "qolBase": 91.8
         },
         {
@@ -27075,9 +27075,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 89.4,
-          "cost1": 3470,
-          "cost2": 4541,
-          "value": 76.85,
+          "cost1": 3454,
+          "cost2": 4511,
+          "value": 76.9,
           "qolBase": 89.4
         },
         {
@@ -27100,9 +27100,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 90.2,
-          "cost1": 3745,
-          "cost2": 4857,
-          "value": 77.01,
+          "cost1": 3729,
+          "cost2": 4827,
+          "value": 77.06,
           "qolBase": 90.2
         },
         {
@@ -27125,9 +27125,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 88.5,
-          "cost1": 4203,
-          "cost2": 5384,
-          "value": 74.79,
+          "cost1": 4187,
+          "cost2": 5354,
+          "value": 74.83,
           "qolBase": 88.5
         },
         {
@@ -27150,9 +27150,9 @@
           "seasonScore": 100,
           "eventScore": 100.0,
           "qol": 93.0,
-          "cost1": 4203,
-          "cost2": 5384,
-          "value": 78.59,
+          "cost1": 4187,
+          "cost2": 5354,
+          "value": 78.63,
           "qolBase": 93.0
         },
         {
@@ -27175,9 +27175,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 88.1,
-          "cost1": 3630,
-          "cost2": 4725,
-          "value": 75.43,
+          "cost1": 3614,
+          "cost2": 4695,
+          "value": 75.48,
           "qolBase": 88.1
         },
         {
@@ -27200,9 +27200,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 87.8,
-          "cost1": 3287,
-          "cost2": 4330,
-          "value": 75.83,
+          "cost1": 3271,
+          "cost2": 4300,
+          "value": 75.88,
           "qolBase": 87.8
         },
         {
@@ -27225,9 +27225,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 87.0,
-          "cost1": 3057,
-          "cost2": 4067,
-          "value": 75.61,
+          "cost1": 3041,
+          "cost2": 4037,
+          "value": 75.67,
           "qolBase": 87.0
         },
         {
@@ -27250,9 +27250,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 85.0,
-          "cost1": 2943,
-          "cost2": 3935,
-          "value": 74.12,
+          "cost1": 2927,
+          "cost2": 3905,
+          "value": 74.17,
           "qolBase": 85.0
         }
       ],
@@ -28410,9 +28410,9 @@
       },
       "rent": 2378,
       "util": 200,
-      "var": 907,
-      "solo": 3485,
-      "couple": 4582,
+      "var": 918,
+      "solo": 3496,
+      "couple": 4602,
       "months": [
         {
           "mo": "Jan",
@@ -28434,9 +28434,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 73.7,
-          "cost1": 3447,
-          "cost2": 4538,
-          "value": 63.36,
+          "cost1": 3458,
+          "cost2": 4558,
+          "value": 63.33,
           "qolBase": 73.7
         },
         {
@@ -28459,9 +28459,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 75.0,
-          "cost1": 3447,
-          "cost2": 4538,
-          "value": 64.47,
+          "cost1": 3458,
+          "cost2": 4558,
+          "value": 64.44,
           "qolBase": 75.0
         },
         {
@@ -28484,9 +28484,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 80.3,
-          "cost1": 3523,
-          "cost2": 4626,
-          "value": 68.9,
+          "cost1": 3534,
+          "cost2": 4646,
+          "value": 68.87,
           "qolBase": 80.3
         },
         {
@@ -28509,9 +28509,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 84.1,
-          "cost1": 3650,
-          "cost2": 4772,
-          "value": 71.93,
+          "cost1": 3661,
+          "cost2": 4792,
+          "value": 71.9,
           "qolBase": 84.1
         },
         {
@@ -28534,9 +28534,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 83.6,
-          "cost1": 3701,
-          "cost2": 4831,
-          "value": 71.42,
+          "cost1": 3712,
+          "cost2": 4851,
+          "value": 71.39,
           "qolBase": 83.6
         },
         {
@@ -28559,9 +28559,9 @@
           "seasonScore": 100,
           "eventScore": 66.7,
           "qol": 87.9,
-          "cost1": 3854,
-          "cost2": 5006,
-          "value": 74.82,
+          "cost1": 3865,
+          "cost2": 5026,
+          "value": 74.79,
           "qolBase": 87.9
         },
         {
@@ -28584,9 +28584,9 @@
           "seasonScore": 100,
           "eventScore": 66.7,
           "qol": 87.6,
-          "cost1": 4108,
-          "cost2": 5299,
-          "value": 74.15,
+          "cost1": 4119,
+          "cost2": 5319,
+          "value": 74.12,
           "qolBase": 87.6
         },
         {
@@ -28609,9 +28609,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 85.9,
-          "cost1": 4108,
-          "cost2": 5299,
-          "value": 72.71,
+          "cost1": 4119,
+          "cost2": 5319,
+          "value": 72.68,
           "qolBase": 85.9
         },
         {
@@ -28634,9 +28634,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 86.0,
-          "cost1": 3777,
-          "cost2": 4918,
-          "value": 73.34,
+          "cost1": 3788,
+          "cost2": 4938,
+          "value": 73.31,
           "qolBase": 86.0
         },
         {
@@ -28659,9 +28659,9 @@
           "seasonScore": 90,
           "eventScore": 83.3,
           "qol": 86.0,
-          "cost1": 3650,
-          "cost2": 4772,
-          "value": 73.56,
+          "cost1": 3661,
+          "cost2": 4792,
+          "value": 73.53,
           "qolBase": 86.0
         },
         {
@@ -28684,9 +28684,9 @@
           "seasonScore": 90,
           "eventScore": 66.7,
           "qol": 79.7,
-          "cost1": 3523,
-          "cost2": 4626,
-          "value": 68.38,
+          "cost1": 3534,
+          "cost2": 4646,
+          "value": 68.35,
           "qolBase": 79.7
         },
         {
@@ -28709,9 +28709,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 72.8,
-          "cost1": 3396,
-          "cost2": 4480,
-          "value": 62.66,
+          "cost1": 3407,
+          "cost2": 4500,
+          "value": 62.63,
           "qolBase": 72.8
         }
       ],
@@ -34754,9 +34754,9 @@
       },
       "rent": 1104,
       "util": 130,
-      "var": 623,
-      "solo": 1857,
-      "couple": 2525,
+      "var": 628,
+      "solo": 1862,
+      "couple": 2534,
       "months": [
         {
           "mo": "Jan",
@@ -34778,9 +34778,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 69.9,
-          "cost1": 1857,
-          "cost2": 2525,
-          "value": 63.72,
+          "cost1": 1862,
+          "cost2": 2534,
+          "value": 63.69,
           "qolBase": 69.9
         },
         {
@@ -34803,9 +34803,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 72.4,
-          "cost1": 1857,
-          "cost2": 2525,
-          "value": 66.0,
+          "cost1": 1862,
+          "cost2": 2534,
+          "value": 65.97,
           "qolBase": 72.4
         },
         {
@@ -34828,9 +34828,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 78.0,
-          "cost1": 1857,
-          "cost2": 2525,
-          "value": 71.1,
+          "cost1": 1862,
+          "cost2": 2534,
+          "value": 71.07,
           "qolBase": 78.0
         },
         {
@@ -34853,9 +34853,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 82.7,
-          "cost1": 1857,
-          "cost2": 2525,
-          "value": 75.38,
+          "cost1": 1862,
+          "cost2": 2534,
+          "value": 75.36,
           "qolBase": 82.7
         },
         {
@@ -34878,9 +34878,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 83.5,
-          "cost1": 1912,
-          "cost2": 2588,
-          "value": 75.93,
+          "cost1": 1917,
+          "cost2": 2597,
+          "value": 75.9,
           "qolBase": 83.5
         },
         {
@@ -34903,9 +34903,9 @@
           "seasonScore": 90,
           "eventScore": 83.3,
           "qol": 87.0,
-          "cost1": 1912,
-          "cost2": 2588,
-          "value": 79.11,
+          "cost1": 1917,
+          "cost2": 2597,
+          "value": 79.08,
           "qolBase": 87.0
         },
         {
@@ -34928,9 +34928,9 @@
           "seasonScore": 100,
           "eventScore": 100.0,
           "qol": 91.3,
-          "cost1": 1802,
-          "cost2": 2462,
-          "value": 83.43,
+          "cost1": 1807,
+          "cost2": 2471,
+          "value": 83.4,
           "qolBase": 91.3
         },
         {
@@ -34953,9 +34953,9 @@
           "seasonScore": 100,
           "eventScore": 100.0,
           "qol": 92.4,
-          "cost1": 1802,
-          "cost2": 2462,
-          "value": 84.44,
+          "cost1": 1807,
+          "cost2": 2471,
+          "value": 84.41,
           "qolBase": 92.4
         },
         {
@@ -34978,9 +34978,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 84.6,
-          "cost1": 1857,
-          "cost2": 2525,
-          "value": 77.12,
+          "cost1": 1862,
+          "cost2": 2534,
+          "value": 77.09,
           "qolBase": 84.6
         },
         {
@@ -35003,9 +35003,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 80.5,
-          "cost1": 1857,
-          "cost2": 2525,
-          "value": 73.38,
+          "cost1": 1862,
+          "cost2": 2534,
+          "value": 73.35,
           "qolBase": 80.5
         },
         {
@@ -35028,9 +35028,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 75.5,
-          "cost1": 1857,
-          "cost2": 2525,
-          "value": 68.82,
+          "cost1": 1862,
+          "cost2": 2534,
+          "value": 68.8,
           "qolBase": 75.5
         },
         {
@@ -35053,9 +35053,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 70.6,
-          "cost1": 1857,
-          "cost2": 2525,
-          "value": 64.35,
+          "cost1": 1862,
+          "cost2": 2534,
+          "value": 64.33,
           "qolBase": 70.6
         }
       ],
@@ -43118,9 +43118,9 @@
       },
       "rent": 3248,
       "util": 130,
-      "var": 1190,
-      "solo": 4568,
-      "couple": 6002,
+      "var": 1105,
+      "solo": 4483,
+      "couple": 5866,
       "months": [
         {
           "mo": "Jan",
@@ -43142,9 +43142,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 66.6,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 55.67,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 55.8,
           "qolBase": 66.6
         },
         {
@@ -43167,9 +43167,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 68.3,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 57.09,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 57.23,
           "qolBase": 68.3
         },
         {
@@ -43192,9 +43192,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 74.9,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 62.61,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 62.75,
           "qolBase": 74.9
         },
         {
@@ -43217,9 +43217,9 @@
           "seasonScore": 90,
           "eventScore": 83.3,
           "qol": 85.3,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 71.3,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 71.47,
           "qolBase": 85.3
         },
         {
@@ -43242,9 +43242,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 83.6,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 69.88,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 70.04,
           "qolBase": 83.6
         },
         {
@@ -43267,9 +43267,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 85.8,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 71.72,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 71.89,
           "qolBase": 85.8
         },
         {
@@ -43292,9 +43292,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 85.7,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 71.64,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 71.8,
           "qolBase": 85.7
         },
         {
@@ -43317,9 +43317,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 85.2,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 71.22,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 71.38,
           "qolBase": 85.2
         },
         {
@@ -43342,9 +43342,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 82.5,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 68.96,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 69.12,
           "qolBase": 82.5
         },
         {
@@ -43367,9 +43367,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 76.0,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 63.53,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 63.68,
           "qolBase": 76.0
         },
         {
@@ -43392,9 +43392,9 @@
           "seasonScore": 40,
           "eventScore": 83.3,
           "qol": 71.7,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 59.94,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 60.07,
           "qolBase": 71.7
         },
         {
@@ -43417,9 +43417,9 @@
           "seasonScore": 40,
           "eventScore": 66.7,
           "qol": 67.7,
-          "cost1": 4568,
-          "cost2": 6002,
-          "value": 56.59,
+          "cost1": 4483,
+          "cost2": 5866,
+          "value": 56.72,
           "qolBase": 67.7
         }
       ],
@@ -51300,9 +51300,9 @@
       },
       "rent": 1151,
       "util": 200,
-      "var": 707,
-      "solo": 2058,
-      "couple": 2807,
+      "var": 713,
+      "solo": 2064,
+      "couple": 2818,
       "months": [
         {
           "mo": "Jan",
@@ -51324,9 +51324,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 66.6,
-          "cost1": 2025,
-          "cost2": 2769,
-          "value": 60.15,
+          "cost1": 2031,
+          "cost2": 2780,
+          "value": 60.13,
           "qolBase": 66.6
         },
         {
@@ -51349,9 +51349,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 67.4,
-          "cost1": 2025,
-          "cost2": 2769,
-          "value": 60.87,
+          "cost1": 2031,
+          "cost2": 2780,
+          "value": 60.85,
           "qolBase": 67.4
         },
         {
@@ -51374,9 +51374,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 73.5,
-          "cost1": 2091,
-          "cost2": 2845,
-          "value": 66.2,
+          "cost1": 2097,
+          "cost2": 2856,
+          "value": 66.18,
           "qolBase": 73.5
         },
         {
@@ -51399,9 +51399,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 77.6,
-          "cost1": 2157,
-          "cost2": 2920,
-          "value": 69.71,
+          "cost1": 2163,
+          "cost2": 2931,
+          "value": 69.69,
           "qolBase": 77.6
         },
         {
@@ -51424,9 +51424,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 83.8,
-          "cost1": 2288,
-          "cost2": 3072,
-          "value": 74.9,
+          "cost1": 2294,
+          "cost2": 3083,
+          "value": 74.88,
           "qolBase": 83.8
         },
         {
@@ -51449,9 +51449,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 85.9,
-          "cost1": 2420,
-          "cost2": 3223,
-          "value": 76.41,
+          "cost1": 2426,
+          "cost2": 3234,
+          "value": 76.39,
           "qolBase": 85.9
         },
         {
@@ -51474,9 +51474,9 @@
           "seasonScore": 100,
           "eventScore": 100.0,
           "qol": 90.7,
-          "cost1": 2617,
-          "cost2": 3450,
-          "value": 80.14,
+          "cost1": 2623,
+          "cost2": 3461,
+          "value": 80.11,
           "qolBase": 90.7
         },
         {
@@ -51499,9 +51499,9 @@
           "seasonScore": 100,
           "eventScore": 100.0,
           "qol": 90.5,
-          "cost1": 2617,
-          "cost2": 3450,
-          "value": 79.96,
+          "cost1": 2623,
+          "cost2": 3461,
+          "value": 79.93,
           "qolBase": 90.5
         },
         {
@@ -51524,9 +51524,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 82.9,
-          "cost1": 2354,
-          "cost2": 3147,
-          "value": 73.92,
+          "cost1": 2360,
+          "cost2": 3158,
+          "value": 73.89,
           "qolBase": 82.9
         },
         {
@@ -51549,9 +51549,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 77.3,
-          "cost1": 2222,
-          "cost2": 2996,
-          "value": 69.27,
+          "cost1": 2228,
+          "cost2": 3007,
+          "value": 69.24,
           "qolBase": 77.3
         },
         {
@@ -51574,9 +51574,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 68.7,
-          "cost1": 2091,
-          "cost2": 2845,
-          "value": 61.88,
+          "cost1": 2097,
+          "cost2": 2856,
+          "value": 61.86,
           "qolBase": 68.7
         },
         {
@@ -51599,9 +51599,9 @@
           "seasonScore": 40,
           "eventScore": 66.7,
           "qol": 68.1,
-          "cost1": 2025,
-          "cost2": 2769,
-          "value": 61.51,
+          "cost1": 2031,
+          "cost2": 2780,
+          "value": 61.48,
           "qolBase": 68.1
         }
       ],
@@ -55621,9 +55621,9 @@
       },
       "rent": 1276,
       "util": 60,
-      "var": 975,
-      "solo": 2311,
-      "couple": 3282,
+      "var": 950,
+      "solo": 2286,
+      "couple": 3235,
       "months": [
         {
           "mo": "Jan",
@@ -55645,9 +55645,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 73.5,
-          "cost1": 2213,
-          "cost2": 3169,
-          "value": 65.49,
+          "cost1": 2188,
+          "cost2": 3122,
+          "value": 65.59,
           "qolBase": 73.5
         },
         {
@@ -55670,9 +55670,9 @@
           "seasonScore": 40,
           "eventScore": 66.7,
           "qol": 76.2,
-          "cost1": 2278,
-          "cost2": 3244,
-          "value": 67.74,
+          "cost1": 2253,
+          "cost2": 3197,
+          "value": 67.84,
           "qolBase": 76.2
         },
         {
@@ -55695,9 +55695,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 78.6,
-          "cost1": 2344,
-          "cost2": 3320,
-          "value": 69.71,
+          "cost1": 2319,
+          "cost2": 3273,
+          "value": 69.81,
           "qolBase": 78.6
         },
         {
@@ -55720,9 +55720,9 @@
           "seasonScore": 90,
           "eventScore": 50.0,
           "qol": 83.6,
-          "cost1": 2409,
-          "cost2": 3395,
-          "value": 73.98,
+          "cost1": 2384,
+          "cost2": 3348,
+          "value": 74.08,
           "qolBase": 83.6
         },
         {
@@ -55745,9 +55745,9 @@
           "seasonScore": 90,
           "eventScore": 66.7,
           "qol": 87.1,
-          "cost1": 2409,
-          "cost2": 3395,
-          "value": 77.08,
+          "cost1": 2384,
+          "cost2": 3348,
+          "value": 77.19,
           "qolBase": 87.1
         },
         {
@@ -55770,9 +55770,9 @@
           "seasonScore": 70,
           "eventScore": 50.0,
           "qol": 80.8,
-          "cost1": 2344,
-          "cost2": 3320,
-          "value": 71.66,
+          "cost1": 2319,
+          "cost2": 3273,
+          "value": 71.77,
           "qolBase": 80.8
         },
         {
@@ -55795,9 +55795,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 78.0,
-          "cost1": 2671,
-          "cost2": 3696,
-          "value": 68.44,
+          "cost1": 2646,
+          "cost2": 3649,
+          "value": 68.53,
           "qolBase": 78.0
         },
         {
@@ -55820,9 +55820,9 @@
           "seasonScore": 100,
           "eventScore": 50.0,
           "qol": 77.0,
-          "cost1": 2736,
-          "cost2": 3771,
-          "value": 67.43,
+          "cost1": 2711,
+          "cost2": 3724,
+          "value": 67.51,
           "qolBase": 77.0
         },
         {
@@ -55845,9 +55845,9 @@
           "seasonScore": 90,
           "eventScore": 66.7,
           "qol": 82.2,
-          "cost1": 2409,
-          "cost2": 3395,
-          "value": 72.74,
+          "cost1": 2384,
+          "cost2": 3348,
+          "value": 72.84,
           "qolBase": 82.2
         },
         {
@@ -55870,9 +55870,9 @@
           "seasonScore": 90,
           "eventScore": 100.0,
           "qol": 93.8,
-          "cost1": 2409,
-          "cost2": 3395,
-          "value": 83.01,
+          "cost1": 2384,
+          "cost2": 3348,
+          "value": 83.12,
           "qolBase": 93.8
         },
         {
@@ -55895,9 +55895,9 @@
           "seasonScore": 70,
           "eventScore": 83.3,
           "qol": 86.6,
-          "cost1": 2344,
-          "cost2": 3320,
-          "value": 76.81,
+          "cost1": 2319,
+          "cost2": 3273,
+          "value": 76.92,
           "qolBase": 86.6
         },
         {
@@ -55920,9 +55920,9 @@
           "seasonScore": 40,
           "eventScore": 50.0,
           "qol": 76.0,
-          "cost1": 2213,
-          "cost2": 3169,
-          "value": 67.72,
+          "cost1": 2188,
+          "cost2": 3122,
+          "value": 67.82,
           "qolBase": 76.0
         }
       ],

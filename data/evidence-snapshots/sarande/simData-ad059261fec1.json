@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://vodafone.al/en/per-median/lajmerime/paketat-e-reja-me-parapagese-dhe-paspagese/",
+ "finalUrl": "https://vodafone.al/en/per-median/lajmerime/paketat-e-reja-me-parapagese-dhe-paspagese/",
+ "fetchedAt": "2026-12-03T20:40:37Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "ad059261fec145751e896e096041e788c450f722af7a4abf759f069b0269945f",
+ "bytes": 182444,
+ "city": "sarande",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Internet 3GB 15GB 30 GB Activate in store 1200 ALL 1700 ALL 2200 ALL",
+   "matchedIn": "visible-text",
+   "excerpt": "tional Minutes We would like to inform you that starting from 19.05.2026, Vodafone Albania is launching a new portfolio of prepaid and postpaid packages. The details of the new packages are as follows: 30-Day Prepaid Package Components Vodafone Giga Go Vodafone Giga Run Vodafone Giga Fly National Minutes 300 Min 2000 Min 3000 Min International Minutes 10 Min National SMS 300 SMS 2000 SMS 3000 SMS Internet 3GB 15GB 30 GB Activate in store 1200 ALL 1700 ALL 2200 ALL Activate in My Vodafone App 1100 ALL 1600 ALL 2100 ALL Hybrid Plans Components Vodafone Next Enter Vodafone Next Lift Vodafone Next Pro National Minutes 300 Min 2000 Min 3000 Min International Minutes 10 Min National SMS 300 SMS 2000 SMS 3000 SMS Internet 6 GB 20 GB 40 GB Internet Roaming 1 GB 3 GB 5 GB Pay in store 1200 ALL/month 1700 ALL/month 2200 ALL/month Digital payment -100 ALL -100 ALL -1"
+  }
+ ]
+}

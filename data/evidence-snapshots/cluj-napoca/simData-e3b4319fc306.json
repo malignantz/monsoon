@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.orange.ro/prepay/",
+ "finalUrl": "https://www.orange.ro/prepay/",
+ "fetchedAt": "2026-12-03T20:36:55Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "e3b4319fc306ec6e08579b65a68ad4a1df6a409cc41d279a60a37e09ce434304",
+ "bytes": 210581,
+ "city": "cluj-napoca",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "5 € credit Internet național 250 GB Nelimitat / 5G",
+   "matchedIn": "visible-text",
+   "excerpt": "t Harta de acoperire Newsroom Profită de reducerile de weekend Vezi detalii Home Prepay PrePay Avantaje câte vrei cu noile opțiuni PrePay Net nelimitat cu opțiunea de 6€ credit Reîncărcare cu opțiuni Cumpără cartela PrePay Portare la PrePay Internet național Minute și SMS în reţea** Minute naţionale și internationale* Valabilitate beneficii Limita în roaming SEE Extra PrePay Opțiunea de 5€ credit 5 € credit Internet național 250 GB Nelimitat / 5G Minute și SMS în reţea Nelimitate Minute naţionale și internaționale* 2000 Valabilitate beneficii 28 zile fără acces roaming Reîncarcă fără cont Detalii opțiune PrePay Opțiunea de 6€ credit 6 € credit Internet național la viteze 5G+ Nelimitat / 5G+ Minute și SMS în reţea Nelimitate Minute naţionale și internaționale* 4000 Valabilitate beneficii 30 zile fără acces roaming - Reîncarcă fără cont Det"
+  }
+ ]
+}

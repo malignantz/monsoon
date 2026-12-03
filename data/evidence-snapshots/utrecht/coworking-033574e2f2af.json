@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.hubbzoffices.com/locatie/utrecht/",
+ "finalUrl": "https://www.hubbzoffices.com/locatie/utrecht/",
+ "fetchedAt": "2026-12-03T20:38:00Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "033574e2f2af84ee4042aedf3d37deb023b6b8a19f7c4a5a9b4da7ccc7d868d9",
+ "bytes": 261300,
+ "city": "utrecht",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Voor €139,- per maand krijg jij onbeperkte toegang tot een productieve flex-werkplek",
+   "matchedIn": "visible-text",
+   "excerpt": "bbz coworking space Utrecht - Hubbz Coworking space Utrecht nodig? ✓ Vind rust, inspiratie & productiviteit bij Hubbz ➜ Ervaar het verschil. Kom langs Services Office for a day Business abonnement Virtual offices Prijzen Locaties Over Ons 085-0805377 Services Office for a day Business abonnement Virtual offices Prijzen Locaties Over Ons 085-0805377 Bel 085-0805377 Hubbz Utrecht - Euclideslaan 151 Voor €139,- per maand krijg jij onbeperkte toegang tot een productieve flex-werkplek op al onze locaties. Flexwerkplek of vaste werkplek aan de Euclideslaan 151 Zit-sta bureaus en een rustgevende, productieve werkomgeving Gratis gebruik van professionele vergaderruimtes Phone booths voor extreme stilte en privacy Flexibel huren – maandelijks opzegbaar Neem contact op Probeer Hubbz een week gratis – zonder verplichtingen Om onze locaties te introduceren, bieden wij een gratis week"
+  }
+ ]
+}

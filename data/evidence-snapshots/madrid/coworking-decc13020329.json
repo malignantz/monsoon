@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.areamadrid.es/es/precios",
+ "finalUrl": "https://www.areamadrid.es/es/precios",
+ "fetchedAt": "2026-12-03T20:38:38Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=utf-8",
+ "sha256": "decc13020329c2b56e8310362d48fd9786338934f3b509c88c85fb28f366c743",
+ "bytes": 112866,
+ "city": "madrid",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "PUESTO DE TRABAJO FLEXIBLE MENSUAL: 195€+iva / MES",
+   "matchedIn": "visible-text",
+   "excerpt": "//////////// ENGLISH FOOTER NAV /////////////////// House Rules Privacy & Cookies Website Ts&Cs ///////////////// SPANISH FOOTER NAV /////////////////// Normas Internas Privacy & Cookies Website Ts&Cs AREA Coworking Madrid Puesto Flexible / Hot Desk PASE DE MEDIO DÍA (9h a 14h): 12€+iva PASE DE MEDIO DÍA (14h a 19h): 10€+iva PASE DE 1 DÍA: 22€+iva BONO DE 5 DÍAS: 90€+iva BONO DE 10 DÍAS: 145€+iva PUESTO DE TRABAJO FLEXIBLE MENSUAL: 195€+iva / MES PUESTO FLEXIBLE MAÑANAS (9h a 14h): 115€+iva/ MES PUESTO FLEXIBLE TARDES (14h a 19h): 105€+iva/ MES Puesto Fijo PUESTO DE TRABAJO FIJO MENSUAL: 260€+iva/MES Oficina OFICINA PARA 4 PERSONAS: 1100€+iva/MES OFICINA PARA 8 PERSONAS: 2200€+iva/MES OFICINA PARA 10 PERSONAS: 2750€+iva/MES Oficina Virtual 50€+iva/MES 0034 644 628 410 • contact@areamadrid.es CALLE TOMÁS BRETÓN 50-52, DELICIAS, MADRID 2804"
+  }
+ ]
+}

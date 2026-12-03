@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://pafosbuses.com/tickets",
+ "finalUrl": "https://www.pafosbuses.com/tickets",
+ "fetchedAt": "2026-12-03T20:35:52Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "d70115c3505d43bd35b289205e32120436b7a8df1877237552595ac05523c40d",
+ "bytes": 936450,
+ "city": "paphos",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Monthly personalised €50.00 Monthly non-personalised €60.00",
+   "matchedIn": "visible-text",
+   "excerpt": "f Pafos School Routes Polis Chrysochous Main Bus Stations Contact Us More Use tab to navigate through the menu items. Journey Planner Tickets Routes News Bus Advertising Ticket Prices for Pafos District Routes: City, Suburbs & Villages Ticket type / Τύπος εισιτηρίου Prices / Τιμές One way €2.00 One way night (after 21:00) €3.00 Daily €6.50 Weekly personalised €25.00 Weekly non-personalised €35.00 Monthly personalised €50.00 Monthly non-personalised €60.00 Yearly €500.00 Intercity Ticket Prices Ticket type / Τύπος εισιτηρίου Prices / Τιμές Daily €20.00 Weekly €100.00 Monthly €300.00 One way (€2.00), daily (€6.50), night (€3.00) and their respective 50% tickets are available only on the buses. All other types of ticket are only available in our information offices ( click here to find our information offices located in the main bus stations ). Click"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.cyta.com.cy/faq-soeasy/en",
+ "finalUrl": "https://www.cyta.com.cy/faq-soeasy/en",
+ "fetchedAt": "2026-12-03T20:38:19Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "c0ab39a0f7390871e8169462dc26156667d326602f4d94372635aee5fa65e58d",
+ "bytes": 309025,
+ "city": "paphos",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Weekly €4,90 Unlimited GB 7 Monthly €5,00 5GB 30",
+   "matchedIn": "visible-text",
+   "excerpt": " soeasy Connection Pack, you are automatically enrolled in the soeasy Classic plan. Service usage charges apply according to the soeasy price list. soeasy Combo You can link your soeasy account with a Red/FREEDOM contract plan to automatically receive the COMBO top-up you choose every month. What are the soeasy Mobile Internet Packs offered? Data Packs Price Mobile Internet Validity Period (days) Weekly €4,90 Unlimited GB 7 Monthly €5,00 5GB 30 What is the validity period of the content provided with soeasy packs? The content allowance (voice, sms, data or pocket money) provided with Combo 10, Combo 15, Combo 20 and International packs is valid for 31 days. Can I get a smartphone with a soeasy Plan? You can choose the soeasy Combo package that best suits your needs and link it with a contract plan to get the device you desire. You may t"
+  }
+ ]
+}

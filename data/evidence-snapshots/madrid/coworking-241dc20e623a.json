@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://utopicus.es/en/rates",
+ "finalUrl": "https://utopicus.es/en/rates",
+ "fetchedAt": "2026-12-03T20:38:39Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "241dc20e623a374d8b0a1f240a258bbd4820af99060d657c09f18adb6133818c",
+ "bytes": 100128,
+ "city": "madrid",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Working Pass 24/7 Hot desk with comfortable furniture within limited areas.",
+   "matchedIn": "visible-text",
+   "excerpt": "equest* Ask Us Private Office Private offices of all sizes, fully equipped, with ergonomic furniture and access to all common areas and meeting rooms of the space. 24/7 Access All-inclusive Meeting Rooms From 385€/pax Ask Us Shared Workplaces Click para copiar el mail The best complement to your office. The first rate created for corporate employees: flexibility, quality, security and well-being. Working Pass 24/7 Hot desk with comfortable furniture within limited areas. Comfortable workstation 24/7 Access Utopicus Passport 259€/mes View details Working Pass 10 Days Work from Utopicus Workspaces, with Working Pass 10 days To be used in 3 months Confortable workstation 24/7 Access 290€ View details Meeting Rooms Click para copiar el mail Hold your meetings in an inspiring space, renting our rooms by the hour in the city center. Hours in Basic Meeting Rooms Meetin"
+  },
+  {
+   "quote": "Comfortable workstation 24/7 Access Utopicus Passport 259€/mes",
+   "matchedIn": "visible-text",
+   "excerpt": "with ergonomic furniture and access to all common areas and meeting rooms of the space. 24/7 Access All-inclusive Meeting Rooms From 385€/pax Ask Us Shared Workplaces Click para copiar el mail The best complement to your office. The first rate created for corporate employees: flexibility, quality, security and well-being. Working Pass 24/7 Hot desk with comfortable furniture within limited areas. Comfortable workstation 24/7 Access Utopicus Passport 259€/mes View details Working Pass 10 Days Work from Utopicus Workspaces, with Working Pass 10 days To be used in 3 months Confortable workstation 24/7 Access 290€ View details Meeting Rooms Click para copiar el mail Hold your meetings in an inspiring space, renting our rooms by the hour in the city center. Hours in Basic Meeting Rooms Meeting rooms up to 8 pax. Our rooms have a unique design and everythi"
+  }
+ ]
+}

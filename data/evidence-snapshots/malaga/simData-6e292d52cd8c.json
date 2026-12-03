@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.orange.es/tarifas/movil/prepago",
+ "finalUrl": "https://www.orange.es/tarifas/movil/prepago",
+ "fetchedAt": "2026-12-03T20:37:02Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html;charset=UTF-8",
+ "sha256": "6e292d52cd8c8c0a6f4d8f177c760262e5d0a253d14d906985b5d777c1a44493",
+ "bytes": 315242,
+ "city": "malaga",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Orange Prepago 10 Disfruta de la velocidad 5G Más info Lo quiero 80 GB Llamadas ilimitadas nacionales",
+   "matchedIn": "visible-text",
+   "excerpt": "iles nacionales Llamadas ilimitadas a Rumanía 3.000 minutos desde España a fijos y móviles de Rumanía 2.000 minutos internacionales 2.000 minutos a 74 destinos internacionales, 150 minutos a móviles de Marruecos y Venezuela Roaming en la Unión Europea 22,5 GB Tu recarga tiene premio, ¡gana una Cesta Tecnológica! ¡GB extra, Suscripción gratuita al Club Orange o gana una Cesta Tecnológica Motorola! Orange Prepago 10 Disfruta de la velocidad 5G Más info Lo quiero 80 GB Llamadas ilimitadas nacionales 5.000 min a fijos y móviles nacionales 1.000 minutos a Rumanía 1.000 minutos desde España a fijos y móviles de Rumanía 500 minutos internacionales 500 minutos a 65 destinos internacionales, 150 minutos a móviles de Marruecos y Venezuela Roaming en la Unión Europea 15 GB Tu recarga tiene premio, ¡gana una Cesta Tecnológica! ¡GB extra, Suscripción gratuita al Club Orange o gana una Cesta Tecnológic"
+  }
+ ]
+}

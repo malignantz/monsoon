@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://en.yettel.hu/data-tickets",
+ "finalUrl": "https://en.yettel.hu/data-tickets",
+ "fetchedAt": "2026-12-03T20:35:16Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "32a2c7f9f2c90ffcd0cadde9059971da7981697e4cc1be6ac712d1f85f75b1e9",
+ "bytes": 71468,
+ "city": "budapest",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "10 GB mobilnet Valid in Hungary and the EU 5 000 HUF",
+   "matchedIn": "visible-text",
+   "excerpt": "Valid in Hungary and the EU 1 500 HUF Get 20% off on the Yettel app Teljes ár: 1 875 HUF Buy within the app To activate at full price, text the activation code 1GBMNET to 1744 30-day recurring 5 GB mobilnet Valid in Hungary and the EU 3 000 HUF Get 20% off on the Yettel app Teljes ár: 3 750 HUF Buy within the app To activate at full price, text the activation code 5GBMNET to 1744 30-day recurring 10 GB mobilnet Valid in Hungary and the EU 5 000 HUF Get 20% off on the Yettel app Teljes ár: 6 250 HUF Buy within the app To activate at full price, text the activation code 10GBMNET to 1744 30-day recurring Korlátlan mobilnet in Hungary and 54 GB in the EU 9 000 HUF Get 20% off on the Yettel app Teljes ár: 11 250 HUF Buy within the app To activate at full price, text the activation code ULMNET to 1744 Don't pay more than you have to! With Yettel’"
+  }
+ ]
+}

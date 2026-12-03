@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/178760/COMUNICADO.pdf",
+ "finalUrl": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/178760/COMUNICADO.pdf",
+ "fetchedAt": "2026-12-03T20:38:24Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "application/pdf",
+ "sha256": "ad9a29d3439001dd570af3ae7bd9c6339fa65c076ef79043e21a78f87e1a29cd",
+ "bytes": 337656,
+ "city": "malaga",
+ "component": "transit",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "La tarjeta mensual también conserva ese descuento del 40%, costando 23,95 euros/mes",
+   "matchedIn": "visible-text",
+   "excerpt": "ro colectivo que se beneficia de la rebaja es el de los jubilados, si bien hay que recordar que la gran mayoría de las tarjetas de jubilados son gratuitas, y solo los que tienen una mayor pensión realizan algún tipo de pago. Así, para los jubilados acogidos a la Tarjeta Oro 10, se ve reducida en ese 40%, quedando el precio en 5,95 €/mes (viajes ilimitados), y la Tarjeta Oro 27 en 16,20 euros/mes. La tarjeta mensual también conserva ese descuento del 40%, costando 23,95 euros/mes (viajes ilimitados), al igual que el abono anual, que ofrece viajes ilimitados durante un año por un precio de 174 euros en lugar de los 290 establecidos en la tarifa vigente. Además, todos los precios se han redondeado a la baja, por lo que el descuento en algunos casos es incluso ligeramente superior al 50%."
+  }
+ ]
+}

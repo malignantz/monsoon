@@ -19,6 +19,8 @@
     "values": [0.88, 0.88, 0.92, 1.0, 1.05, 1.15, 1.3, 1.3, 1.1, 1.0, 0.92, 0.88]
   },
   "evidence": [
+    {"claim": "simData: GO monthly plan EUR 14.99 with unlimited local data (monthly agreement), second-carrier check", "quote": "What's included €14.99 per month €14.99 /mo Unlimited local data", "source": "GO Malta (mobile operator)", "url": "https://www.go.com.mt/moving-to-malta-mobile-plan", "date": "2026-12-03", "confidence": "med", "snapshot": "valletta/simData-37b189347f0d.json"},
+    {"claim": "simData: Melita prepaid Pass L 25 GB 28 days, EUR 12 per bundle (EUR 5 for first 6)", "quote": "your next 6 Pass L bundles are €5/bundle then €12/bundle", "source": "Melita (mobile operator)", "url": "https://www.melita.com/mobile/top-up-plans", "date": "2026-12-03", "confidence": "high", "snapshot": "valletta/simData-bf18d9a26b42.json"},
     {"claim": "Valletta/Malta nomad budget ~$2,242/mo", "quote": "For a digital nomad in Valletta, expect about $2,242 per month", "source": "nomadlio.com", "url": "https://nomadlio.com/valletta/cost-of-living/", "date": "2026-05", "confidence": "med"},
     {"claim": "Malta premium areas Sliema/St. Julian's/Valletta €1,100–1,600", "quote": "In premium coastal areas such as Sliema, St. Julian's, and Valletta, prices range from €1,100 to €1,600", "source": "immigrantinvest.com", "url": "https://immigrantinvest.com/blog/cost-of-living-in-malta/", "date": "2026-05", "confidence": "high"},
     {"claim": "Malta living expenses excl rent ~€760/mo", "quote": "Monthly living expenses are estimated at approximately €760 per person", "source": "globalcitizensolutions.com", "url": "https://www.globalcitizensolutions.com/cost-of-living-in-malta/", "date": "2026-04", "confidence": "med"},

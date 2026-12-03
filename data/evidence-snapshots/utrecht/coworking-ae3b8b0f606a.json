@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.my-office.nl/utrecht/werkplek-huren/",
+ "finalUrl": "https://www.my-office.nl/utrecht/werkplek-huren/",
+ "fetchedAt": "2026-12-03T20:38:11Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "ae3b8b0f606a8f6976d231d2310aed41b84588ca23f508262705696de63aeca7",
+ "bytes": 226280,
+ "city": "utrecht",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Onbeperkt koffie & thee Razendsnelle WiFi Overal flexwerken € 98 p.m.",
+   "matchedIn": "visible-text",
+   "excerpt": "e uren tot een voordelig maandabonnement. MyFlex Dagdeel Tot 4 uurtjes flexwerken bij één van onze MyOffice vestigingen. Werkplek in werkcafé Onbeperkt Koffie & Thee Razendsnelle WiFi € 9,95 MyFlex Dag Tot 8 uur flexwerken bij één van onze MyOffice vestigingen. Werkplek in werkcafé Onbeperkt Koffie & Thee Razendsnelle WiFi € 15 MyFlex Maand Een hele maand flexwerken bij alle MyOffice vestigingen. Onbeperkt koffie & thee Razendsnelle WiFi Overal flexwerken € 98 p.m. MyFlex Plus inclusief een post- & vestigingsadres Post- & vestigingsadres Onbeperkt koffie & thee Overal flexwerken vanaf € 138 p.m. Alle tarieven zijn exclusief btw. En ben je al huurder bij MyOffice? Dan flexwerk je op elke locatie helemaal gratis! Coworking en netwerken met andere ondernemers Een werkplek huren draait om meer dan alleen een stoel en snelle WiFi. In onze coworking space werk j"
+  }
+ ]
+}

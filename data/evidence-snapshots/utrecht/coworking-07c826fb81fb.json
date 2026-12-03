@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.frameoffices.com/en/flexible-workspace/utrecht-atoomweg-flexible-workspace/",
+ "finalUrl": "https://www.frameoffices.com/en/flexible-workspace/utrecht-atoomweg-flexible-workspace/",
+ "fetchedAt": "2026-12-03T20:38:01Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "07c826fb81fb3031cb7e68a639d9c7daa5236992c814751909d05066e24b110a",
+ "bytes": 463052,
+ "city": "utrecht",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "with an annual contract, you can work starting from just €150 per month",
+   "matchedIn": "visible-text",
+   "excerpt": "nt visits, or who are looking for a permanent professional workspace outside the Utrechtcity centre. Inside, you will find ergonomic work desks, fast Wi-Fi, informal meeting areas, and a reception that warmly welcomes you and your visitors. During opening hours (08:00–17:30), you are guaranteed a spot without a reservation. Meeting rooms can be rented by the hour at an attractive member rate, and with an annual contract, you can work starting from just €150 per month. With your flex workspace membership, you work not only at Utrecht Atoomweg, but at all Frame Offices locations in the Netherlands. Do you have an appointment elsewhere? Then you will also work at no extra cost at: Haarlem Kennemerplein, Rotterdam Coolsingel, Leiden Kanaalpark, Alphen aan den Rijn Flemingweg, Rotterdam Blaak 16, Hoofddorp Mercuriusplein, Amersfoort Van Asch van Wijckstraat, Leeuw"
+  }
+ ]
+}

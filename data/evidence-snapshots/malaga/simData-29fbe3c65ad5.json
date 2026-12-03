@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.digimobil.es/movil/prepago",
+ "finalUrl": "https://www.digimobil.es/movil/prepago",
+ "fetchedAt": "2026-12-03T20:37:01Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "29fbe3c65ad5c04055850e5c47c141d2221713b426d28b2d229a91be16c1567c",
+ "bytes": 387467,
+ "city": "malaga",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "5 €/mes Precio final Móvil 25 GB Gigas acumulables 100 minutos nacionales e internacionales",
+   "matchedIn": "visible-text",
+   "excerpt": "iene ir por libre. Ayuda | Atención al cliente | Trabaja con nosotros | WhatsApp | Puntos de venta | Mi DIGI Fibra y Móvil Fibra Móvil TV Soy cliente Mi DIGI Recargar Pagar factura Seguimiento de pedido Plan DIGI&Friends Chat ¿Te llamamos? × Seguimos sin subir nuestros precios en 2026 Tarifas móvil 5G Mejoramos nuestras tarifas de móvil con más gigas y mejor precio Tipo de tarifa Contrato Prepago 5 €/mes Precio final Móvil 25 GB Gigas acumulables 100 minutos nacionales e internacionales Cómo contratar 7 €/mes Precio final Móvil 50 GB Gigas acumulables Llamadas ilimitadas nacionales 100 minutos internacionales Cómo contratar 10 €/mes Precio final Móvil 100 GB Gigas acumulables Llamadas ilimitadas nacionales 400 minutos internacionales Cómo contratar 12 €/mes Precio final Móvil 150 GB Gigas acumulables Llamadas ilimitadas nacionales 800 minutos internacionales Cómo contratar 15 €/"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.huckletree.com/memberships",
+ "finalUrl": "https://www.huckletree.com/coworking-space",
+ "fetchedAt": "2026-12-03T20:36:02Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "708e2050b1c5244443bea72d0e0089f0409772139375292514142e50ddbc8321",
+ "bytes": 184619,
+ "city": "london",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Unlimited Membership £225–£350/mo (ex VAT)* Daily access to shared workspace.",
+   "matchedIn": "visible-text",
+   "excerpt": "editation & Wellness Rooms Coworking Memberships Our open-plan membership options designed for people looking for more flexibility. Special Offer 10% off with 6 month sign-up 15% off with 12 month sign-up Get Flex Flex Membership £175–£250/mo (ex VAT)* 10 days/mo in shared workspace. *2 month minimum commitment Special Offer 10% off with 6 month sign-up 15% off with 12 month sign-up Get Unlimited Unlimited Membership £225–£350/mo (ex VAT)* Daily access to shared workspace. *2 month minimum commitment Special Offer 10% off with 6 month sign-up 15% off with 12 month sign-up Get a Desk Dedicated Desk From £325/mo (ex VAT)* Your own permanent workspace. *4 month minimum commitment Huckletree Coworking Locations Kensington Kensington Coworking Bishopsgate Bishopsgate Coworking Liverpool Street Liverpool Street Coworking Manchester Manchester Coworking Oxford Circus Oxf"
+  }
+ ]
+}

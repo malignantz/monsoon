@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://english.taiwanmobile.com/product/5GPrepaidCard.html",
+ "finalUrl": "https://english.taiwanmobile.com/product/5GPrepaidCard.html",
+ "fetchedAt": "2026-12-03T20:38:35Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html",
+ "sha256": "64a1df0d8768f508da90b91eab5baefa41e7f1c33c2910a28b16e1e94b62ee5e",
+ "bytes": 62666,
+ "city": "taipei",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "30 days unlimited data usage with speed reduced to < 10Mbps after exceeding included data (24GB)",
+   "matchedIn": "visible-text",
+   "excerpt": " Migrant Worker Services Internet Top Up How to Top Up eSIM Service International Call Introduction & Rate Plan How to Dial International Roaming Day Pass Data Roam Volume Pack Pay-per-use rate Roaming Prepaid Card Gaming 5G Rate Plans for Prepaid Card Price NT$300 NT$399 NT$599 NT$599 NT$799 NT$999 NT$999 Internet Included Data 6GB(within 60 days) 3 Days Unlimited Data Usage 24GB(within 60 days) 30 days unlimited data usage with speed reduced to < 10Mbps after exceeding included data (24GB) 30 days unlimited data usage with speed reduced to < 10Mbps after exceeding included data (36GB) 60GB(within 60 days) 30 days unlimited data usage with speed reduced to < 10Mbps after exceeding included data (60GB) Voice Call Domestic Free Airtime NT$50(within 60 days) NT$50(within 60 days) NT$50(within 60 days) NT$50(within 30 days) NT$50(within 30 days) NT$100(within 60 days) NT$100(within 30 "
+  }
+ ]
+}

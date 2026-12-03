@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.xl.co.id/produk/kartu-perdana-xl",
+ "finalUrl": "https://www.xl.co.id/produk/kartu-perdana-xl",
+ "fetchedAt": "2026-12-03T20:37:43Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "377e28117e2b58b5befc5188dba76d28c2db0f052d59eb1b08ee9fbc64ce35f8",
+ "bytes": 296294,
+ "city": "bali-canggu-ubud",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "eSIM FlexMax 22GB 28 Hari Rp62.000 Beli Sekarang",
+   "matchedIn": "visible-text",
+   "excerpt": "Tarif Dasar Kartu Perdana XL Kartu Perdana 3GB 30 Hari Rp35.000 eSIM Kartu SIM Previous Paling Dicari! Gratis Roaming 9 Negara eSIM FlexMax 65GB 28 Hari Rp102.000 Beli Sekarang Masa Aktif 14 Hari eSIM FlexMini 10GB 14 Hari Rp32.000 Beli Sekarang Rollover Quota eSIM FlexMax 7GB 28 Hari Rp39.000 Beli Sekarang Rollover Quota eSIM FlexMax 10GB 28 Hari Rp47.000 Beli Sekarang Rekomendasi Rollover Quota eSIM FlexMax 22GB 28 Hari Rp62.000 Beli Sekarang Rollover Quota eSIM FlexMax 36GB 28 Hari Rp82.000 Beli Sekarang Paling Lengkap Gratis Roaming 9 Negara eSIM FlexMax 100GB 28 Hari Rp127.000 Beli Sekarang Next Tarif Dasar Kartu Perdana XL Untuk pelanggan yang melakukan aktivasi Kartu Perdana XL mulai tanggal 09 Oct 2025 berlaku tarif dasar sebagai berikut: Nelpon Ke XL, AXIS & Smartfren: Gratis Tanpa Batas Ke Operator Lain: Rp1/detik* SMS Ke XL, "
+  }
+ ]
+}

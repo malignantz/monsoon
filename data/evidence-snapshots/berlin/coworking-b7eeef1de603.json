@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://sanktoberholz.de/coworking",
+ "finalUrl": "https://sanktoberholz.de/coworking",
+ "fetchedAt": "2026-12-03T20:39:45Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=UTF-8",
+ "sha256": "b7eeef1de603ecf7940f995f2750d6b09215e9aa2bb80d3635af17b89d0b72c3",
+ "bytes": 228668,
+ "city": "berlin",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "COWORKING Monthly Memberships 24/7 Zugang inklusive Phone Booth, Meetingräume, Members-Küche und Kaffee Flex oder Fix Desk Optionen ab 209 € pro Monat",
+   "matchedIn": "visible-text",
+   "excerpt": " Preise. Du profitierst von den Vorteilen unserer Mitgliedschaften wie einem 24/7-Zugang zum Büro, Highspeed-WLAN. Darüber hinaus bieten wir flexible Laufzeiten sowie zahlreichen weiteren Services an. Ergänzend zu unseren Flex Office Angeboten kannst du unser Café auch für Events mieten. Topics overview Angebote Kosten Berlin Alle Standorte Weitere Services Unsere Angebote für Coworking in Berlin COWORKING Monthly Memberships 24/7 Zugang inklusive Phone Booth, Meetingräume, Members-Küche und Kaffee Flex oder Fix Desk Optionen ab 209 € pro Monat Jetzt Buchen ST.DROPSCAN St.Dropscan – für die Geschäftsadresse in Berlin Eine postalische Adresse in Berlin Annahme Deiner Geschäftspost Abrufung der Post komplett digital ab 69 € pro Monat Jetzt buchen Kosten und Mitgliedschaften Mit einer Mitgliedschaft bei St. Oberholz profitierst du von zahlreichen Coworking-Benefits. Dazu gehören u.a. ein Zugang zu Deinem Büro zu wirklich jeder Tageszeit, e"
+  }
+ ]
+}

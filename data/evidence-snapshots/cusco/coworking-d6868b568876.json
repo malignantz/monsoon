@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://gathercusco.com/en/",
+ "finalUrl": "https://gathercusco.com/en/",
+ "fetchedAt": "2026-12-03T20:41:58Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html",
+ "sha256": "d6868b56887617cb2fadb78db721ce6cf10120a900fa81316b0d3b63f37f3529",
+ "bytes": 17846,
+ "city": "cusco",
+ "component": "coworking",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "Coworking S/300 /month Full access to the coworking space; a comfortable place to work and focus. Mon-Fri access, 8am-8pm Coffee and tea included",
+   "matchedIn": "visible-text",
+   "excerpt": " available. See plans Book a visit Our Space Spaces to work, focus, and recharge. Shared Space A bright, relaxed coworking space for your everyday work. A comfortable space to work, focus, and move at your own pace. Private Offices Well-lit private offices with windows, privacy, and secure access. Unfurnished so you can make the space your own. Membership Flexible plans for coworking and offices. Coworking S/300 /month Full access to the coworking space; a comfortable place to work and focus. Mon-Fri access, 8am-8pm Coffee and tea included Private Office S/600-750 /month A quiet office for one or two people. Mon-Sun access, 8am-8pm Private and secure space Amenities Everything you need for a productive workday. We've designed the space with simple, thoughtful amenities that support focus and comfort, from reliable high-speed Wi-Fi and good coffee to a stocked kitchen and comfortable work areas. Cleaning Services Coffee and Beverage"
+  }
+ ]
+}

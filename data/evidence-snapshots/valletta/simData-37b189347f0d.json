@@ -1,0 +1,21 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.go.com.mt/moving-to-malta-mobile-plan",
+ "finalUrl": "https://www.go.com.mt/moving-to-malta-mobile-plan/",
+ "fetchedAt": "2026-12-03T20:45:03Z",
+ "httpStatus": 200,
+ "fetchMode": "http",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "37b189347f0d5589ac334fb7a07fc2352e13269803260d57058dd191f18964b0",
+ "bytes": 218393,
+ "city": "valletta",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "What's included €14.99 per month €14.99 /mo Unlimited local data",
+   "matchedIn": "visible-text",
+   "excerpt": " SMS to Malta and the rest of Europe No contracts, no penalties With no 2-year agreement to sign, you can stop the plan whenever you want at no extra cost Mobile phone with 0% interest Get one of our smartphones and pay in monthly instalments. Optional and subject to certain criteria Get an eSIM with your plan Your local SIM & our eSIM can work simultaneously, transforming your device to dual-sim What's included €14.99 per month €14.99 /mo Unlimited local data Plus 50GB when roaming in Zone 1 60 Mins & SMS Worldwide eSIM compatible See more details Add-ons Unlimited Calls & SMS to Malta & rest of Europe €5.00 Monthly Get my plan Monthly agreement Take a look at the list of countries in Zone 1 . How does it work? Fill in the form below with all your details We’ll call you back to explain everything We’ll finalise your order & set up your plan Invite a f"
+  }
+ ]
+}

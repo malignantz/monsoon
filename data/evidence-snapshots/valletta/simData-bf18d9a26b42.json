@@ -1,0 +1,26 @@
+{
+ "_doc": "Snapshot record written by scripts/collect_evidence.py. The raw body is kept outside git as <archive>/<sha256>.html.gz.",
+ "url": "https://www.melita.com/mobile/top-up-plans",
+ "finalUrl": "https://www.melita.com/mobile/top-up-plans",
+ "fetchedAt": "2026-12-03T20:44:57Z",
+ "httpStatus": 200,
+ "fetchMode": "browser",
+ "contentType": "text/html; charset=utf-8",
+ "sha256": "bf18d9a26b42b53a75f2ee58ac07bb173f738f440444cc330fc913ceafbe1697",
+ "bytes": 1927840,
+ "city": "valletta",
+ "component": "simData",
+ "archiveUrl": null,
+ "matches": [
+  {
+   "quote": "your next 6 Pass L bundles are €5/bundle then €12/bundle",
+   "matchedIn": "visible-text",
+   "excerpt": "les? Check that you have enough credit, dial *121# to check, and then just send an SMS to 16860 and write Pass L – we’ll send you two SMS to confirm your bundle is available, then you’re good to go! How long does my bundle last? Your bundle benefits will last for 28 days. What happens after 28 days? Your bundle will automatically renew, as long as you have enough credit. If you are a new customer your next 6 Pass L bundles are €5/bundle then €12/bundle. All your benefits will start again when your plan renews any leftover calls, SMS or data will be lost. How can I top up my SIM? To top up you can either buy one of our top up vouchers from any of our shops or any of our resellers or top up online via MyMelita . Anyone who has a MyMelita account can top up for you by entering your mobile number so don’t worry if you don’t have a MyMelita account "
+  },
+  {
+   "quote": "Starter Pack 25 GB Mobile Data Free local Melita calls",
+   "matchedIn": "visible-text",
+   "excerpt": "V App Watch your favorite TV programs from any device. wm WebMail Access your Melita email from anywhere. Favorite Topics Data bundle StellarWiFi MyMelita account Help Topics How to improve Wi-Fi Mobile Settings How to register to MyMelita Need More Help? Top Up Now Load it. Love it. Own it. Top Up plans with no contract and no surprises with the first 6 bundles at just €5! 50 GB with Auto Top Up Starter Pack 25 GB Mobile Data Free local Melita calls 200 Minutes & SMS €5 in credit to use as you like SIM Type mobile eSIM SIM Card €10 .00 Chat Buy Online We're sorry but there seems to be something wrong from our end. Please try again later until we fix it. We don't just promise great service, we prove it. See how we perform on installation, repairs, billing & support in our twice-yearly Quality of Service Results . Call Me - I'm Interested X/Tw"
+  }
+ ]
+}
