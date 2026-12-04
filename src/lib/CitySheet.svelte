@@ -299,7 +299,7 @@
             Couple scales from the solo budget: rent and utilities ×1.15; groceries, eating out,
             transport and SIM ×1.9; coworking and everything else ×1.6.
           {/if}
-          {#if rentSrc?.seasons}
+          {#if city.rentSrc?.seasons}
             Rent is measured from month-long Airbnb searches in four parts of the year; the months
             between are estimated, and December and January are estimates. Other costs are held flat
             across the year.
