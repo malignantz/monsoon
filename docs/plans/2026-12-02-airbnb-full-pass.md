@@ -195,3 +195,11 @@ listings, and sent three of them:
 
 The site moves to the Airbnb flexible-month figure now, without waiting for local figures.
 Local figures are worked out separately and added later as a second labelled number.
+
+## What the search price includes (checked 2026-12-03)
+
+Garrett opened one listing from the pass at checkout (1 February to 1 March 2027, one adult).
+The search price was USD 2,023.67; the total at checkout was USD 2,050, which is 1.3% more.
+So the price collected already holds the cleaning and service fees, and only taxes come on
+top. This is one listing in one city. Local tourist taxes differ, so the site says "before
+taxes" and does not claim a fixed tax share.
