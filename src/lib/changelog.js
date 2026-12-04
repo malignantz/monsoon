@@ -5,6 +5,17 @@ export const METHOD_VERSION = 'v6';
 
 export const CHANGELOG = [
   {
+    date: '2026-12-04',
+    title: 'Rent by month now comes from Airbnb searches',
+    body:
+      'Rent by month comes from Airbnb searches for four two-month windows: February–March, ' +
+      'May–June, August–September and October–November. April and July are the midpoint of their ' +
+      'neighbours. December and January could not be measured, so they are estimated. Where a city ' +
+      'had too few listings in a window, those months keep the earlier hand-set pattern. The ' +
+      'February–March rent was refreshed from a deeper sample (four result pages per city instead ' +
+      'of two), so some cities moved a little. Monthly costs and Best Value rankings changed with it.'
+  },
+  {
     date: '2026-12-02',
     title: 'Rent is now a month-long Airbnb price',
     body:

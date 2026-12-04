@@ -263,11 +263,16 @@
           costs on Airbnb: a flexible one-month stay in {fmtStayMonths(rentPass.months, ' or ')}, within 15 km
           of the city centre, price before taxes. The city figure is the 40th percentile of the
           listings found, a little below the typical one. It is higher than a local lease, because it
-          is what anyone can book from abroad for a month. Other months follow a hand-set seasonal
-          curve.{#if handRent.length}{' '}{listNames(handRent)} had too few listings to measure this
+          is what anyone can book from abroad for a month.{#if handRent.length}{' '}{listNames(handRent)} had too few listings to measure this
             way, so {handRent.length === 1 ? 'its rent is' : 'their rent is'} set by hand from the
             listings that were found and labelled as an estimate on the city sheet.{/if}{#if olderRent.length}{' '}{listNames(olderRent)}
             {olderRent.length === 1 ? 'keeps its' : 'keep their'} older estimate, labelled as such.{/if}</p>
+        <p class="qhint"><strong>Rent by month</strong> comes from Airbnb searches for four two-month
+          windows: February–March, May–June, August–September and October–November. Each window's
+          rent is set against the February–March rent. April and July are the midpoint of the
+          months on either side. December and January could not be measured, so they are estimated.
+          Where a city had too few listings in a window, those months keep the earlier hand-set
+          pattern.</p>
       {/if}
     </section>
 

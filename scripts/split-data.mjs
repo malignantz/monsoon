@@ -130,6 +130,7 @@ function loadCostProv() {
       if (conf) item.confidence = conf;
       if (c.note) item.note = c.note;
       if (c.pass) item.n = c.pass.kept;
+      if (c.estimate?.kept != null) item.est = c.estimate.kept;
       return item;
     });
     byCity.set(ev.city, { asOf, lowest, items, rentPass: ev.components.rent?.pass ?? null, rentEst: ev.components.rent?.estimate ?? null });

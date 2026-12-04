@@ -146,7 +146,7 @@ function costView(p) {
     usd: i.usd,
     source: i.source ?? null,
     url: i.url ?? null,
-    sourceText: i.n ? `Airbnb search results, ${i.n} listings` : i.source ? (/estimat/i.test(i.source) ? 'Estimated (no source named)' : `${i.source} (no page link stored)`) : 'No source named',
+    sourceText: i.n ? `Airbnb search results, ${i.n} listings` : i.est != null ? `Hand estimate from the ${i.est} month-long Airbnb listings found` : i.source ? (/estimat/i.test(i.source) ? 'Estimated (no source named)' : `${i.source} (no page link stored)`) : 'No source named',
     asOf: i.asOf ? fmtDate(i.asOf) : null,
     confidence: normConfidence(i.confidence) ? CHIP_LABEL[normConfidence(i.confidence)] : null
   }));

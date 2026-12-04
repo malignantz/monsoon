@@ -11,7 +11,7 @@
     "diningOut": {"usd": 225,  "party": "perPerson",           "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~€200/mo: menú del día, tapas in El Barrio, cafés (€1.94 cappuccino)"},
     "transit":   {"usd": 34,   "party": "perPerson",           "source": "alicante.es", "asOf": "2026-10", "confidence": "med", "note": "TAM Bono 30 días €24 with the 40% subsidy (bus + TRAM) through Dec 2026, ~€40 if it lapses; blended ~€30"},
     "coworking": {"usd": 191,  "party": "perPersonDiscounted", "source": "workin.space (Skyblue / Sotelo Space)", "asOf": "2026-10", "confidence": "med", "note": "central open desks €140–150/mo + 21% IVA ≈ €170"},
-    "simData":   {"usd": 11,   "party": "perPerson",           "source": "digimobil.es", "asOf": "2026-12", "confidence": "high", "note": "Digi (digimobil.es/movil) lists 50 GB, unlimited national calls, EUR 7/mo final price (page shows Contrato and Prepago tabs; prepaid tab not separately quoted). EUR 7 / 0.921906 = USD 8; stored USD 11 adds a ~EUR 3 buffer (EUR 10 / 0.921906 = USD 11), kept. Rate open.er-api.com 2026-12-03"},
+    "simData":   {"usd": 11,   "party": "perPerson",           "source": "digimobil.es", "asOf": "2026-10", "confidence": "high", "note": "Digi prepago 50 GB €7/mo; ~€10 with buffer"},
     "misc":      {"usd": 158,  "party": "perPersonDiscounted", "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~€140: gym ~€37 + toiletries, outings, buffer"}
   },
   "accomSeasonality": {
@@ -29,7 +29,6 @@
     "previous": {"values": [0.95, 0.95, 0.95, 1.0, 1.0, 1.1, 1.3, 1.3, 1.05, 0.95, 0.9, 0.9]}
   },
   "evidence": [
-    {"claim": "Digi mobile 50 GB tariff EUR 7/month final price", "quote": "50 GB Gigas acumulables Llamadas ilimitadas nacionales 100 minutos internacionales", "source": "digimobil.es", "url": "https://www.digimobil.es/movil/", "date": "2026-12-03", "confidence": "high", "snapshot": "alicante/simData-bef3d566a735.json"},
     {"claim": "Alicante city rent index €13.9/m² (Sep 2026, +5.9% y/y); Centro €14.3, Playa de San Juan-El Cabo €15.9", "quote": "Centro 14,3 €/m2 - 1,5 % + 1,1 % + 6,8 %", "source": "idealista.com price report", "url": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/comunitat-valenciana/alicante/alicante-alacant/", "date": "2026-09", "confidence": "high"},
     {"claim": "Centro 1BR listings (3 Oct 2026, 30 visible): €850–1,600, median ~€1,150; most furnished", "quote": "Piso en C. Segura, 22, Mercado, Alicante / Alacant | 1.100€/mes | 1 hab. 52 m²", "source": "idealista.com listings", "url": "https://www.idealista.com/alquiler-viviendas/alicante-alacant/centro/con-de-un-dormitorio/", "date": "2026-10", "confidence": "high"},
     {"claim": "Comparison: Valencia €16.3/m² and Málaga €16.5/m² (Sep 2026) vs Alicante €13.9 (~15% cheaper)", "quote": "16,3 €/m2 Precio del m2 en València en septiembre 2026", "source": "idealista.com price report", "url": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/comunitat-valenciana/valencia-provincia/valencia/", "date": "2026-09", "confidence": "high"},

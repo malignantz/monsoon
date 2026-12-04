@@ -11,7 +11,7 @@
     "diningOut": {"usd": 236,  "party": "perPerson",           "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~€210/mo: ~8 casual meals at ~€15, cafés (€2.80 cappuccino), one mid-range dinner"},
     "transit":   {"usd": 45,   "party": "perPerson",           "source": "titsa.com", "asOf": "2026-10", "confidence": "low", "note": "~€40/mo pay-per-trip on a ten+ wallet card; the €19 Bono Residente is residents-only and the tourist card is €50/week, so non-residents pay per km"},
     "coworking": {"usd": 225,  "party": "perPersonDiscounted", "source": "workin.space (Deskhub Tenerife)", "asOf": "2026-10", "confidence": "med", "note": "Deskhub Los Cristianos open desk €190/mo + tax ≈ €200"},
-    "simData":   {"usd": 11,   "party": "perPerson",           "source": "digimobil.es", "asOf": "2026-12", "confidence": "high", "note": "Digi 50 GB EUR 7/mo (25 GB EUR 5), ~EUR 10 with top-up buffer; EUR 10 / 0.921906 = USD 11 (open.er-api.com, 2026-12-03). Snapshotted 2026-12-03."},
+    "simData":   {"usd": 11,   "party": "perPerson",           "source": "digimobil.es", "asOf": "2026-10", "confidence": "high", "note": "Digi prepago 50 GB €7/mo; ~€10 with top-up buffer"},
     "misc":      {"usd": 163,  "party": "perPersonDiscounted", "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~€145: gym ~€47 + toiletries, outings, buffer"}
   },
   "accomSeasonality": {
@@ -29,7 +29,6 @@
     "previous": {"values": [1.15, 1.15, 1.1, 1.0, 0.9, 0.9, 0.95, 1.0, 0.9, 0.95, 1.05, 1.15]}
   },
   "evidence": [
-    {"claim": "simData: Digi mobile 50 GB EUR 7/month (25 GB EUR 5)", "quote": "7 €/mes Precio final 5 €/mes con fibra Móvil 50 GB Gigas acumulables", "source": "digimobil.es", "url": "https://www.digimobil.es/movil/", "date": "2026-12-03", "confidence": "high", "snapshot": "costa-adeje-tenerife/simData-bef3d566a735.json"},
     {"claim": "Costa Adeje district rent index €20.8/m²/mo (Sep 2026), Adeje municipality €19.0/m²; ~55 m² 1BR ≈ €1,140 long-term", "quote": "Costa Adeje 20,8 €/m2 + 0,8 % - 1,0 % - 0,4 % 22,9 €/m2 abr 2025", "source": "idealista.com price report", "url": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/canarias/santa-cruz-de-tenerife-provincia/adeje/", "date": "2026-09", "confidence": "high"},
     {"claim": "Costa Adeje 1BR listings (3 Oct 2026, ~19 visible): long-term furnished mostly €1,150–1,600; seasonal lets €1,500–2,950; median ~€1,400", "quote": "Piso en Calle Italia, 2, San Eugenio Alto, Adeje 1.300€/mes 1 hab. 54 m²", "source": "idealista.com listings", "url": "https://www.idealista.com/alquiler-viviendas/adeje/costa-adeje/con-de-un-dormitorio/", "date": "2026-10", "confidence": "high"},
     {"claim": "Winter seasonal premium: same flat €3,400 late Dec–early Feb vs €2,500 Jul–Sep", "quote": "14 de julio – 21 de septiembre (precio 2.500 € mensuales = 30 días) 23 de diciembre – 5 de febrero (precio 3.400 €", "source": "idealista.com listings", "url": "https://www.idealista.com/alquiler-viviendas/adeje/costa-adeje/con-de-un-dormitorio/", "date": "2026-10", "confidence": "med"},

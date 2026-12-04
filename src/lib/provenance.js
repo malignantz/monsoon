@@ -312,7 +312,7 @@ export function costRows(city, fmt = (usd) => formatMoney(usd, 'USD')) {
     value: fmt(i.usd),
     input: i.note || '',
     sources: i.url ? [{ name: i.source ?? i.url, url: i.url }] : [],
-    sourceText: i.url ? null : i.n ? `Airbnb search results, ${i.n} listings` : i.source ? (/estimat/i.test(i.source) ? 'Estimated (no source named)' : `${i.source} (no page link stored)`) : 'No source named',
+    sourceText: i.url ? null : i.n ? `Airbnb search results, ${i.n} listings` : i.est != null ? `Hand estimate from the ${i.est} month-long Airbnb listings found` : i.source ? (/estimat/i.test(i.source) ? 'Estimated (no source named)' : `${i.source} (no page link stored)`) : 'No source named',
     when: fmtDate(i.asOf ?? cp.asOf),
     chip: normConfidence(i.confidence)
   }));
