@@ -16,14 +16,14 @@
   },
   "accomSeasonality": {
     "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
-    "values": [0.97, 1.0, 1.0, 1.03, 1.05, 1.05, 1.06, 1.08, 1.08, 1.0, 1.0, 0.97],
+    "values": [0.9, 1.0, 1.0, 1.01, 1.03, 1.03, 1.0, 0.97, 0.97, 0.78, 0.78, 0.83],
     "method": "airbnb-windows",
     "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
     "base": {"months": [2, 3], "p40Usd": 862, "kept": 22},
     "windows": {
-      "may": {"months": [5, 6], "ratio": 1.051, "measured": false, "source": "hand curve", "state": "too-few", "kept": 4},
-      "aug": {"months": [8, 9], "ratio": 1.077, "measured": false, "source": "hand curve", "state": "too-few", "kept": 4},
-      "oct": {"months": [10, 11], "ratio": 1.0, "measured": false, "source": "hand curve", "state": "too-few", "kept": 6},
+      "may": {"months": [5, 6], "ratio": 1.029, "measured": true, "p40Usd": 887, "kept": 12},
+      "aug": {"months": [8, 9], "ratio": 0.971, "measured": true, "p40Usd": 837, "kept": 12},
+      "oct": {"months": [10, 11], "ratio": 0.781, "measured": true, "p40Usd": 673, "kept": 15},
       "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.974, "bumpJan": 0.974}
     },
     "previous": {"values": [0.95, 0.95, 1, 1, 1, 1.05, 1.1, 1.1, 1, 1, 0.95, 0.95]}

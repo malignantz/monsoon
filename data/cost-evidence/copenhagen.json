@@ -22,7 +22,7 @@
     "base": {"months": [2, 3], "p40Usd": 3777, "kept": 39},
     "windows": {
       "may": {"months": [5, 6], "ratio": 1.207, "measured": true, "p40Usd": 4559, "kept": 21},
-      "aug": {"months": [8, 9], "ratio": 1.336, "measured": true, "p40Usd": 5046, "kept": 21},
+      "aug": {"months": [8, 9], "ratio": 1.34, "measured": true, "p40Usd": 5062, "kept": 36},
       "oct": {"months": [10, 11], "ratio": 1.133, "measured": true, "p40Usd": 4279, "kept": 20},
       "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
     },

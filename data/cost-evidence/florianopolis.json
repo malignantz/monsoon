@@ -5,7 +5,7 @@
   "asOf": "2026-06",
   "provenance": "researched",
   "components": {
-    "rent":      {"usd": 1807, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 37 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-04", "stayMonths": [2, 3], "kept": 37, "p25Usd": 1421, "p40Usd": 1807, "medianUsd": 1887, "p75Usd": 2658, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 850, "party": "shared", "source": "vibelobby.com / riotimesonline.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad beach neighborhoods (Lagoa, Ingleses, Barra); R$4,200–7,000/mo (~$750–$1,250)"}},
+    "rent":      {"usd": 1871, "party": "shared", "source": "airbnb.com", "asOf": "2026-12", "confidence": "med", "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 48 listings, price before taxes", "pass": {"id": "2026-12-flex", "fetched": "2026-12-04", "stayMonths": [2, 3], "kept": 48, "p25Usd": 1512, "p40Usd": 1871, "medianUsd": 1984, "p75Usd": 2735, "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"}, "previous": {"usd": 850, "party": "shared", "source": "vibelobby.com / riotimesonline.com", "asOf": "2026-06", "confidence": "high", "note": "furnished 1BR in nomad beach neighborhoods (Lagoa, Ingleses, Barra); R$4,200–7,000/mo (~$750–$1,250)"}},
     "utilities": {"usd": 100, "party": "shared",              "source": "riotimesonline.com", "asOf": "2026-06", "confidence": "med", "note": "electric + water + internet; beach areas can spike electric in summer"},
     "groceries": {"usd": 200, "party": "perPerson",           "source": "nomads.com", "asOf": "2026-03", "confidence": "med", "note": "home cooking; Brazilian supermarkets well-stocked; BRL favorable to USD"},
     "diningOut": {"usd": 200, "party": "perPerson",           "source": "vibelobby.com", "asOf": "2026-06", "confidence": "med", "note": "mix of prato feito (cheap) and beach restaurants (mid-range)"},
@@ -16,14 +16,14 @@
   },
   "accomSeasonality": {
     "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
-    "values": [1.1, 1.0, 1.0, 0.87, 0.73, 0.73, 0.77, 0.8, 0.8, 0.84, 0.84, 1.06],
+    "values": [1.0, 1.0, 1.0, 0.83, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.86],
     "method": "airbnb-windows",
     "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
-    "base": {"months": [2, 3], "p40Usd": 1807, "kept": 37},
+    "base": {"months": [2, 3], "p40Usd": 1871, "kept": 48},
     "windows": {
-      "may": {"months": [5, 6], "ratio": 0.734, "measured": true, "p40Usd": 1327, "kept": 18},
-      "aug": {"months": [8, 9], "ratio": 0.8, "measured": false, "source": "hand curve", "state": "wrong-place", "kept": 11},
-      "oct": {"months": [10, 11], "ratio": 0.837, "measured": false, "source": "hand curve", "state": "too-few", "kept": 10},
+      "may": {"months": [5, 6], "ratio": 0.655, "measured": true, "p40Usd": 1226, "kept": 39},
+      "aug": {"months": [8, 9], "ratio": 0.64, "measured": true, "p40Usd": 1198, "kept": 30},
+      "oct": {"months": [10, 11], "ratio": 0.58, "measured": true, "p40Usd": 1085, "kept": 29},
       "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.191, "bumpJan": 1.165}
     },
     "previous": {"values": [1.35, 1.35, 1.1, 1.0, 0.92, 0.9, 0.9, 0.9, 0.95, 1.0, 1.05, 1.3]}

@@ -108,9 +108,9 @@
    1.0,
    1.0,
    1.0,
-   1.02,
-   1.05,
-   1.05,
+   1.0,
+   1.01,
+   1.01,
    1.24,
    1.24,
    1.26
@@ -146,11 +146,10 @@
      8,
      9
     ],
-    "ratio": 1.051,
-    "measured": false,
-    "source": "hand curve",
-    "state": "too-few",
-    "kept": 9
+    "ratio": 1.008,
+    "measured": true,
+    "p40Usd": 671,
+    "kept": 17
    },
    "oct": {
     "months": [

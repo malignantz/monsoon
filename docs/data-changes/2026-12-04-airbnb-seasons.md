@@ -40,3 +40,16 @@ When the seasonal summaries are refreshed:
 Both scripts are safe to repeat: a second run with unchanged summaries changes nothing, and the
 original hand curve under `previous` is never overwritten. Without `--write` they print what would
 change.
+
+## Addendum — 2026-12-04, deeper seasonal sample
+
+- The seasonal summaries (`2026-12-flex-may`, `-aug`, `-oct`) were refreshed with a deeper sample: result
+  pages 3–4 were added for 107 weak city-windows (those with too few listings after two pages), and
+  Florianópolis' base was re-run at 30 km. Merged from `plan/airbnb-full-pass` (0875104).
+- Re-run order followed: base Feb–Mar apply (changed Florianópolis only, p40 1807 → 1871), then
+  `apply_airbnb_seasons.py --write`, `build_costs.py build`, `rebake_scores.py --write`.
+- Windows measured (12 or more listings in the window and in Feb–Mar), out of 121 cities: May 119,
+  August 118, October 120. This replaces "32 city-windows in 18 cities fell back" above.
+- Still on the hand curve: Bali (Canggu/Ubud) May and August, Mérida August. Ipoh is a hand estimate
+  throughout and keeps its old curve.
+- 53 cities' rent curves changed; 331 city-months changed their solo total.
