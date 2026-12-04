@@ -133,7 +133,7 @@ function loadCostProv() {
       if (c.estimate?.kept != null) item.est = c.estimate.kept;
       return item;
     });
-    byCity.set(ev.city, { asOf, lowest, items, rentPass: ev.components.rent?.pass ?? null, rentEst: ev.components.rent?.estimate ?? null });
+    byCity.set(ev.city, { asOf, lowest, items, rentPass: ev.components.rent?.pass ?? null, rentEst: ev.components.rent?.estimate ?? null, seasonMethod: ev.accomSeasonality?.method ?? null });
   }
   return byCity;
 }
@@ -164,7 +164,7 @@ function rentSrc(name, costProv, pass) {
   const cp = costProv.get(name);
   if (!cp) return {};
   const p = cp.rentPass;
-  if (p && p.id === pass.id) return { rentSrc: { n: p.kept, on: p.fetched } };
+  if (p && p.id === pass.id) return { rentSrc: { n: p.kept, on: p.fetched, ...(cp.seasonMethod === 'airbnb-windows' ? { seasons: true } : {}) } };
   const est = cp.rentEst;
   if (est) return { rentSrc: { est: true, few: est.kept, on: est.date } };
   const rent = cp.items.find((i) => i.label === COST_LABELS.rent);
