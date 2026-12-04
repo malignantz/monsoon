@@ -8,7 +8,7 @@ See docs/plans/2026-12-02-airbnb-full-pass.md for the method and the owner's dec
 Reads data/rent-samples/airbnb-monthly/<pass-id>.json. For every city whose state is "ok",
 components.rent becomes the pass's 40th percentile (p40Usd), with the pass summary under
 rent.pass and the component it replaced under rent.previous (kept for audit and revert;
-a rerun of the same pass changes nothing). Cities that are not "ok" keep their rent as it
+a rerun of the same unchanged summary changes nothing; a re-summarised pass with the same id updates the figure and keeps the original previous). Cities that are not "ok" keep their rent as it
 is; the site labels any rent not from the newest pass as an older estimate. A rent set
 by hand (rent.estimate, e.g. Ipoh 2026-12) is never overwritten: edit or remove it by hand.
 
@@ -60,10 +60,12 @@ def main():
             kept += 1
             print(f"  keep {s:28} {old['usd']:>6}  ({e.get('state') if e else 'not in pass'}, {e.get('kept', 0) if e else 0} listings)")
             continue
-        if (old.get("pass") or {}).get("id") == pid:
+        op = old.get("pass") or {}
+        if op.get("id") == pid and op.get("p40Usd") == e["p40Usd"] and op.get("kept") == e["kept"]:
             same += 1
             continue
-        prev = {k: v for k, v in old.items() if k != "previous"}
+        # A pass re-summarised with more pages keeps its id: the first previous (the pre-pass rent) stays.
+        prev = old["previous"] if op.get("id") == pid and old.get("previous") else {k: v for k, v in old.items() if k != "previous"}
         ev["components"]["rent"] = {
             "usd": e["p40Usd"],
             "party": old.get("party", "shared"),
