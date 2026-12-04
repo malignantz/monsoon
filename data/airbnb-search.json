@@ -212,7 +212,9 @@
   "florianopolis": {
    "search": "Florianopolis, Brazil",
    "lat": -27.5954,
-   "lng": -48.548
+   "lng": -48.548,
+   "radiusKm": 30,
+   "note": "Island: listings sit at beaches up to 30 km from the stored centre; in two passes fewer than 12 fell inside 15 km."
   },
   "montevideo": {
    "search": "Montevideo, Uruguay",
