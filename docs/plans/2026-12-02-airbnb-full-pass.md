@@ -203,3 +203,37 @@ The search price was USD 2,023.67; the total at checkout was USD 2,050, which is
 So the price collected already holds the cleaning and service fees, and only taxes come on
 top. This is one listing in one city. Local tourist taxes differ, so the site says "before
 taxes" and does not claim a fixed tax share.
+
+## Results so far (2026-12-04)
+
+February to March, four pages per city (`2026-12-flex`):
+
+- 120 of 121 cities had enough listings (12 or more kept). Ipoh found 7. It uses a hand estimate of $1,000 (Garrett's decision).
+- Going from two pages to four moved the typical city's figure by 3%. 16 cities moved more than 10%: Seville +25%, Ohrid +17%, Copenhagen, Medellín and Phuket +16%, Puebla −15%. Two pages alone carry about ±15% noise.
+
+Seasonal windows, two pages each:
+
+- May to June: 115 cities ok. August to September: 106 ok. October to November: 107 ok.
+- Florianópolis returned the wrong place in the August window at 15 km. It now uses a 30 km radius, like Phuket.
+- The measured swing between a city's cheapest and dearest window has a median of 1.23. 19 cities are above 1.5.
+- The old hand-set curves were often far off. Ohrid August: 2.52 by hand, 1.54 measured. Split August: 1.74 by hand, 3.18 measured (capped at 2.5 on the site). Seville August: 1.34 against 0.73. Berlin May: 1.0 against 1.69. Lake Atitlán October: 0.96 against 1.86.
+
+December and January:
+
+- These cannot be measured in December. A flexible "december/january" search returns only next January's leftover dates.
+- Both months are estimated: a straight line from the October figure back to February, times the old curve's holiday bump, clamped to 0.9 to 1.4.
+- They should be measured in a pass run before October next year.
+
+Thin samples:
+
+- 32 city-windows in 18 cities had too few listings and keep the hand curve for that window. Kuching, Bali, Mérida and Agadir are short in all three windows.
+- A deeper sample (pages 3 and 4 for the 107 weakest city-windows) was run on 2026-12-04. Its results will be added when summarized.
+
+How the figures reach the site:
+
+- Branch `feat/airbnb-seasons`, script `scripts/rent/apply_airbnb_seasons.py`, note `docs/data-changes/2026-12-04-airbnb-seasons.md`.
+
+Open questions:
+
+- Is the 40th percentile the right point? Garrett has not confirmed it.
+- When should a second, labelled local-lease figure be added? A scout of sources is on branch `research/local-rent-sources`.

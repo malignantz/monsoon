@@ -669,20 +669,20 @@
    "pages": 4,
    "fetched": "2026-12-04",
    "seen": 64,
-   "withinRadius": 48,
-   "kept": 37,
+   "withinRadius": 64,
+   "kept": 48,
    "kinds": {
-    "1br": 37,
+    "1br": 48,
     "studio": 0,
-    "big": 11,
+    "big": 16,
     "block": 0,
     "unknown": 0
    },
    "medianKm": 10.4,
-   "medianUsd": 1887,
-   "p25Usd": 1421,
-   "p75Usd": 2658,
-   "p40Usd": 1807,
+   "medianUsd": 1984,
+   "p25Usd": 1512,
+   "p75Usd": 2735,
+   "p40Usd": 1871,
    "state": "ok"
   },
   "montevideo": {
