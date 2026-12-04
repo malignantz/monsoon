@@ -15,8 +15,18 @@
     "misc":      {"usd": 240,  "party": "perPersonDiscounted", "source": "worldcostofliving.com", "asOf": "2026-06", "confidence": "med", "note": "gym (~JPY 6,000), toiletries, entertainment, temples/shrines/culture, konbini runs, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Tokyo furnished lets are fairly stable; slight spring premium (cherry blossom) for short stays, not affecting monthly rentals.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.11, 1.0, 1.0, 1.21, 1.41, 1.41, 1.26, 1.11, 1.11, 1.32, 1.32, 1.22],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1388, "kept": 32},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.412, "measured": true, "p40Usd": 1960, "kept": 18},
+      "aug": {"months": [8, 9], "ratio": 1.111, "measured": true, "p40Usd": 1542, "kept": 14},
+      "oct": {"months": [10, 11], "ratio": 1.323, "measured": true, "p40Usd": 1836, "kept": 13},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "Tokyo remote worker monthly budget range", "quote": "For remote workers wanting comfort with a furnished apartment, regular eating out and occasional coworking, expect JPY 320,000 to JPY 450,000 per month", "source": "rentremote.com", "url": "https://rentremote.com/travel-guide/tokyo/activities/tokyo-for-remote-workers-in-2026-cost-comfort-and-daily-life", "date": "2026-06", "confidence": "med"},

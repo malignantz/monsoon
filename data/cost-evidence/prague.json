@@ -15,8 +15,18 @@
     "misc":      {"usd": 140, "party": "perPersonDiscounted", "source": "enoughmoney.ai/prague", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, Czech beer budget, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. CEE capital peaks May–Sep.",
-    "values": [0.90, 0.90, 0.95, 1.00, 1.10, 1.15, 1.20, 1.20, 1.10, 1.00, 0.90, 0.90]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.01, 1.0, 1.0, 1.24, 1.48, 1.48, 1.36, 1.24, 1.24, 1.15, 1.15, 1.05],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1679, "kept": 61},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.481, "measured": true, "p40Usd": 2487, "kept": 26},
+      "aug": {"months": [8, 9], "ratio": 1.244, "measured": true, "p40Usd": 2088, "kept": 27},
+      "oct": {"months": [10, 11], "ratio": 1.151, "measured": true, "p40Usd": 1933, "kept": 23},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.956, "bumpJan": 0.964}
+    },
+    "previous": {"values": [0.9, 0.9, 0.95, 1.0, 1.1, 1.15, 1.2, 1.2, 1.1, 1.0, 0.9, 0.9]}
   },
   "evidence": [
     {"claim": "simData: O2 GO 10 GB prepaid CZK 299 / 30 days", "quote": "GO 10 GB 100 minut v ČR do všech sítí 10 GB dat na 30 dní 1,90 Kč za SMS EU Roaming 299 Kč Na 30 dní", "source": "O2 Czech Republic", "url": "https://www.o2.cz/osobni/predplacena-karta", "date": "2026-12-03", "confidence": "high", "snapshot": "prague/simData-d218c170ccaf.json"},

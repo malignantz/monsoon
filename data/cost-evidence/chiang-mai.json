@@ -15,8 +15,18 @@
     "misc": {"usd": 100, "party": "perPersonDiscounted", "source": "asiapicks worked budget; casabasilico example budget", "asOf": "2026-05", "confidence": "med", "note": "gym, entertainment, toiletries, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "Rent-only multipliers. CM peak = cool/dry Nov-Feb; troughs = burning season Mar-Apr (low demand) and green/rainy Jun-Sep.",
-    "values": [1.15,1.15,0.9,0.9,1,0.92,0.92,0.92,0.92,1,1.1,1.15]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.12, 1.0, 1.0, 0.96, 0.92, 0.92, 0.95, 0.99, 0.99, 1.03, 1.03, 1.12],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 850, "kept": 65},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.92, "measured": true, "p40Usd": 782, "kept": 34},
+      "aug": {"months": [8, 9], "ratio": 0.987, "measured": true, "p40Usd": 839, "kept": 32},
+      "oct": {"months": [10, 11], "ratio": 1.027, "measured": true, "p40Usd": 873, "kept": 32},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.104, "bumpJan": 1.113}
+    },
+    "previous": {"values": [1.15, 1.15, 0.9, 0.9, 1, 0.92, 0.92, 0.92, 0.92, 1, 1.1, 1.15]}
   },
   "evidence": [
     {"claim": "Furnished 1BR Nimman with pool/gym ~12k THB ($335); nomad-ready range $350-600", "quote": "a sleek one-bedroom with a pool, gym, and 24-hour security costs 12,000 baht ($335) per month", "source": "iamkohchang.com", "url": "https://iamkohchang.com/blog/how-much-does-it-cost-to-live-in-chiang-mai.html", "date": "2026-05", "confidence": "med"},

@@ -15,8 +15,18 @@
     "misc":      {"usd": 80,  "party": "perPersonDiscounted", "source": "visittocambodia.com Siem Reap cost 2026", "asOf": "2026-06", "confidence": "med", "note": "gym, Angkor temple passes, entertainment, personal care, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers applied to RENT ONLY (Jan..Dec). 1.0 = base. Raise for peak tourist/weather months, lower for off-peak.",
-    "values": [1.2, 1.2, 1.1, 1.0, 0.85, 0.75, 0.75, 0.75, 0.85, 1.0, 1.1, 1.2]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.04, 1.0, 1.0, 1.01, 1.02, 1.02, 0.96, 0.9, 0.9, 0.9, 0.9, 1.03],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 696, "kept": 33},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.023, "measured": true, "p40Usd": 712, "kept": 16},
+      "aug": {"months": [8, 9], "ratio": 0.901, "measured": true, "p40Usd": 627, "kept": 14},
+      "oct": {"months": [10, 11], "ratio": 0.901, "measured": true, "p40Usd": 627, "kept": 16},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.108, "bumpJan": 1.075}
+    },
+    "previous": {"values": [1.2, 1.2, 1.1, 1.0, 0.85, 0.75, 0.75, 0.75, 0.85, 1.0, 1.1, 1.2]}
   },
   "evidence": [
     {"claim": "Smart Traveller SIM 60 GB, 30 days, USD 10", "quote": "60 GB Data Calls 600 on-net minutes Calls 40 off-net & International minutes SMS 600 on-net SMS Validity 30 days Plan fee 10 USD", "source": "smart.com.kh", "url": "https://www.smart.com.kh/plans/traveller-sim", "date": "2026-12-03", "confidence": "high", "snapshot": "siem-reap/simData-358e258e2812.json"},

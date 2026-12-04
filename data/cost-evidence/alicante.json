@@ -15,8 +15,18 @@
     "misc":      {"usd": 158,  "party": "perPersonDiscounted", "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~€140: gym ~€37 + toiletries, outings, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "Editorial: July–August beach peak dominates; mild uplift in June (Hogueras); winter has steady northern-European demand but long-term listings dominate, so only slight softening Oct–Mar.",
-    "values": [0.95, 0.95, 0.95, 1.00, 1.00, 1.10, 1.30, 1.30, 1.05, 0.95, 0.90, 0.90]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.0, 1.0, 1.0, 0.98, 0.97, 0.97, 1.1, 1.24, 1.24, 0.97, 0.97, 0.95],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2188, "kept": 21},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.968, "measured": true, "p40Usd": 2118, "kept": 13},
+      "aug": {"months": [8, 9], "ratio": 1.237, "measured": false, "source": "hand curve", "state": "too-few", "kept": 8},
+      "oct": {"months": [10, 11], "ratio": 0.974, "measured": false, "source": "hand curve", "state": "too-few", "kept": 11},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.964, "bumpJan": 1.009}
+    },
+    "previous": {"values": [0.95, 0.95, 0.95, 1.0, 1.0, 1.1, 1.3, 1.3, 1.05, 0.95, 0.9, 0.9]}
   },
   "evidence": [
     {"claim": "Digi mobile 50 GB tariff EUR 7/month final price", "quote": "50 GB Gigas acumulables Llamadas ilimitadas nacionales 100 minutos internacionales", "source": "digimobil.es", "url": "https://www.digimobil.es/movil/", "date": "2026-12-03", "confidence": "high", "snapshot": "alicante/simData-bef3d566a735.json"},

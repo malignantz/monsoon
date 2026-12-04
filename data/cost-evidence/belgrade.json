@@ -15,8 +15,18 @@
     "misc":      {"usd": 120, "party": "perPersonDiscounted", "source": "relocationserbia.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Peak tourist months get higher multipliers.",
-    "values": [0.90, 0.90, 0.95, 1.00, 1.05, 1.10, 1.10, 1.10, 1.05, 1.00, 0.90, 0.90]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.93, 1.0, 1.0, 0.97, 0.94, 0.94, 0.92, 0.9, 0.9, 0.89, 0.89, 0.88],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1423, "kept": 47},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.935, "measured": true, "p40Usd": 1331, "kept": 21},
+      "aug": {"months": [8, 9], "ratio": 0.902, "measured": true, "p40Usd": 1283, "kept": 22},
+      "oct": {"months": [10, 11], "ratio": 0.886, "measured": true, "p40Usd": 1261, "kept": 26},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.956, "bumpJan": 0.964}
+    },
+    "previous": {"values": [0.9, 0.9, 0.95, 1.0, 1.05, 1.1, 1.1, 1.1, 1.05, 1.0, 0.9, 0.9]}
   },
   "evidence": [
     {"claim": "simData: Yettel prepaid 50 GB / 30 days for RSD 999", "quote": "po ceni od 999 RSD, uz rok važenja 30 dana", "source": "Yettel Srbija (mobile operator)", "url": "https://www.yettel.rs/sr/privatni/ponuda/mobilni-internet/prepaid", "date": "2026-12-03", "confidence": "high", "snapshot": "belgrade/simData-fa35b0c4a7c5.json"},

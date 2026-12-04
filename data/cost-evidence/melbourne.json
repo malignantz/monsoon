@@ -15,8 +15,18 @@
     "misc":      {"usd": 250,  "party": "perPersonDiscounted", "source": "enoughmoney.ai", "asOf": "2026-06", "confidence": "med", "note": "gym (~AUD 50), toiletries, entertainment, arts/culture scene, beach trips buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Melbourne is Southern Hemisphere — summer Dec-Feb. Medium-term furnished lets fairly stable.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.95, 1.0, 1.0, 0.85, 0.7, 0.7, 0.72, 0.74, 0.74, 0.84, 0.84, 0.89],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 3312, "kept": 44},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.691, "measured": true, "p40Usd": 2290, "kept": 26},
+      "aug": {"months": [8, 9], "ratio": 0.744, "measured": true, "p40Usd": 2463, "kept": 23},
+      "oct": {"months": [10, 11], "ratio": 0.837, "measured": true, "p40Usd": 2772, "kept": 24},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "amaysim Unlimited 15GB AUD 30 per 28 days, ongoing price", "quote": "UNLIMITED 15GB | $30.0 | 28 days | 15GB", "source": "amaysim.com.au", "url": "https://www.amaysim.com.au/products/catalogue/plans", "date": "2026-12-03", "confidence": "high", "snapshot": "melbourne/simData-6aaa71503306.json"},

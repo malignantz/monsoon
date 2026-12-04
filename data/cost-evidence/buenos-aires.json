@@ -15,8 +15,18 @@
     "misc":      {"usd": 150, "party": "perPersonDiscounted", "source": "midlifenomads.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, tango lessons, dining culture; buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.02, 1.0, 1.0, 1.0, 1.01, 1.01, 1.01, 1.01, 1.01, 1.06, 1.06, 1.04],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1533, "kept": 55},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.009, "measured": true, "p40Usd": 1547, "kept": 31},
+      "aug": {"months": [8, 9], "ratio": 1.009, "measured": true, "p40Usd": 1547, "kept": 26},
+      "oct": {"months": [10, 11], "ratio": 1.057, "measured": true, "p40Usd": 1620, "kept": 25},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "solo nomad $900–$1,800/month depending on lifestyle; $1,412 comfortable average", "quote": "Monthly costs in Buenos Aires for a solo nomad currently run between $900 and $1,500, depending on lifestyle and neighborhood; most digital nomads can expect to spend $900 to $1,800 per month", "source": "citycost.org", "url": "https://citycost.org/buenos-aires/", "date": "2026-06", "confidence": "high"},

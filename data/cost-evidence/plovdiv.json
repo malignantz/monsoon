@@ -15,8 +15,18 @@
     "misc":      {"usd": 90,  "party": "perPersonDiscounted", "source": "wheretoemigrate.io/bulgaria", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Inland second city; mild seasonality.",
-    "values": [0.90, 0.90, 0.95, 1.00, 1.05, 1.05, 1.10, 1.10, 1.05, 1.00, 0.90, 0.90]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.01, 1.0, 1.0, 0.97, 0.95, 0.95, 0.96, 0.98, 0.98, 1.15, 1.15, 1.05],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1114, "kept": 51},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.946, "measured": true, "p40Usd": 1054, "kept": 25},
+      "aug": {"months": [8, 9], "ratio": 0.98, "measured": true, "p40Usd": 1092, "kept": 24},
+      "oct": {"months": [10, 11], "ratio": 1.154, "measured": true, "p40Usd": 1286, "kept": 21},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.956, "bumpJan": 0.964}
+    },
+    "previous": {"values": [0.9, 0.9, 0.95, 1.0, 1.05, 1.05, 1.1, 1.1, 1.05, 1.0, 0.9, 0.9]}
   },
   "evidence": [
     {"claim": "simData: A1 prepaid GIGA 5G 15 GB, 30 days, EUR 6.14", "quote": "10 000 МВ промо за първите 7 дни 30 дни валидност 6.14 €", "source": "A1 Bulgaria (mobile operator)", "url": "https://www.a1.bg/a1-prepaid-giga", "date": "2026-12-03", "confidence": "high", "snapshot": "plovdiv/simData-ab26cbd69f77.json"},

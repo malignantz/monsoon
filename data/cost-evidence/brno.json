@@ -15,8 +15,18 @@
     "misc":      {"usd": 120, "party": "perPersonDiscounted", "source": "digitalnomadexchange.com/Brno", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, cultural events, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. University city; slight summer dip when students leave.",
-    "values": [1.00, 1.00, 1.00, 1.00, 1.05, 1.05, 0.95, 0.95, 1.00, 1.00, 1.00, 1.00]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.03, 1.0, 1.0, 1.05, 1.1, 1.1, 1.1, 1.1, 1.1, 1.09, 1.09, 1.06],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1730, "kept": 50},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.098, "measured": true, "p40Usd": 1899, "kept": 27},
+      "aug": {"months": [8, 9], "ratio": 1.101, "measured": true, "p40Usd": 1905, "kept": 22},
+      "oct": {"months": [10, 11], "ratio": 1.086, "measured": true, "p40Usd": 1878, "kept": 26},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.05, 1.05, 0.95, 0.95, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "transit: Brno zones 100+101 portable 30-day pass CZK 750 (personal monthly pass CZK 550)", "quote": "14-Day (14 days) 100 + 101 420 Kč – Buy Monthly (30 days) 100 + 101 750 Kč", "source": "DPMB (Brno public transport operator)", "url": "https://www.dpmb.cz/en/travel-card", "date": "2026-12-03", "confidence": "high", "snapshot": "brno/transit-f4147f844589.json"},

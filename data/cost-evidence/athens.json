@@ -15,8 +15,18 @@
     "misc":      {"usd": 155,  "party": "perPersonDiscounted", "source": "estimated",                                "asOf": "2026-06", "confidence": "med",  "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [0.88, 0.88, 0.92, 1.0, 1.05, 1.12, 1.25, 1.25, 1.1, 1.0, 0.92, 0.88]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.16, 1.0, 1.0, 1.16, 1.32, 1.32, 1.2, 1.08, 1.08, 1.63, 1.63, 1.33],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1411, "kept": 47},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.317, "measured": true, "p40Usd": 1858, "kept": 27},
+      "aug": {"months": [8, 9], "ratio": 1.083, "measured": true, "p40Usd": 1528, "kept": 22},
+      "oct": {"months": [10, 11], "ratio": 1.627, "measured": true, "p40Usd": 2296, "kept": 19},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.936, "bumpJan": 0.957}
+    },
+    "previous": {"values": [0.88, 0.88, 0.92, 1.0, 1.05, 1.12, 1.25, 1.25, 1.1, 1.0, 0.92, 0.88]}
   },
   "evidence": [
     {"claim": "transit: OASA 30-day pass full price EUR 27", "quote": "30 DAY PASS Full price: 27 € Discounted: 13,50 €", "source": "OASA", "url": "https://www.oasa.gr/en/tickets/prices-of-products/", "date": "2026-12-03", "confidence": "high", "snapshot": "athens/transit-770493656085.json"},

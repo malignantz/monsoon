@@ -15,8 +15,18 @@
     "misc":      {"usd": 140, "party": "perPersonDiscounted", "source": "expatlife.ai/lithuania/vilnius", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Baltic capital; summer peak.",
-    "values": [0.90, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.15, 1.05, 1.00, 0.90, 0.90]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.04, 1.0, 1.0, 1.1, 1.21, 1.21, 1.25, 1.28, 1.28, 1.24, 1.24, 1.11],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1452, "kept": 56},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.209, "measured": true, "p40Usd": 1755, "kept": 31},
+      "aug": {"months": [8, 9], "ratio": 1.284, "measured": true, "p40Usd": 1864, "kept": 27},
+      "oct": {"months": [10, 11], "ratio": 1.242, "measured": true, "p40Usd": 1804, "kept": 29},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.956, "bumpJan": 0.964}
+    },
+    "previous": {"values": [0.9, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.15, 1.05, 1.0, 0.9, 0.9]}
   },
   "evidence": [
     {"claim": "transit: Vilnius standard 30-day ticket EUR 38 (weekdays only EUR 35)", "quote": "Standard price 30 days Full 38,00 € Weekdays only 35,00 €", "source": "Judu (Vilnius public transport)", "url": "https://judu.lt/en/for-public-transport-passengers/bilietu-rusys-ir-kainos", "date": "2026-12-03", "confidence": "high", "snapshot": "vilnius/transit-b23ccdb76fee.json"},

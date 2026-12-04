@@ -15,8 +15,18 @@
     "misc":      {"usd": 220,  "party": "perPersonDiscounted", "source": "enoughmoney.ai", "asOf": "2026-06", "confidence": "med", "note": "gym (~€30), toiletries, entertainment, cycling costs, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Utrecht medium-term furnished lets are stable year-round.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.01, 1.0, 1.0, 1.11, 1.22, 1.22, 1.11, 0.99, 0.99, 1.02, 1.02, 1.01],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 3468, "kept": 48},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.222, "measured": true, "p40Usd": 4237, "kept": 26},
+      "aug": {"months": [8, 9], "ratio": 0.993, "measured": true, "p40Usd": 3444, "kept": 23},
+      "oct": {"months": [10, 11], "ratio": 1.015, "measured": true, "p40Usd": 3521, "kept": 24},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "coworking: Hubbz Utrecht unlimited flex desk per month ex VAT", "quote": "Voor €139,- per maand krijg jij onbeperkte toegang tot een productieve flex-werkplek", "source": "hubbzoffices.com", "url": "https://www.hubbzoffices.com/locatie/utrecht/", "date": "2026-12-03", "confidence": "high", "snapshot": "utrecht/coworking-033574e2f2af.json"},

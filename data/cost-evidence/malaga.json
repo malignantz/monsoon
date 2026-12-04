@@ -15,8 +15,18 @@
     "misc":      {"usd": 165,  "party": "perPersonDiscounted", "source": "estimated",                        "asOf": "2026-06", "confidence": "med",  "note": "gym, toiletries, beach activities, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [0.85, 0.85, 0.92, 1.0, 1.08, 1.2, 1.4, 1.4, 1.15, 1.0, 0.9, 0.85]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.96, 1.0, 1.0, 1.17, 1.33, 1.33, 1.45, 1.57, 1.57, 1.07, 1.07, 0.96],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2172, "kept": 36},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.334, "measured": true, "p40Usd": 2898, "kept": 16},
+      "aug": {"months": [8, 9], "ratio": 1.575, "measured": true, "p40Usd": 3420, "kept": 12},
+      "oct": {"months": [10, 11], "ratio": 1.073, "measured": false, "source": "hand curve", "state": "too-few", "kept": 10},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.916, "bumpJan": 0.938}
+    },
+    "previous": {"values": [0.85, 0.85, 0.92, 1.0, 1.08, 1.2, 1.4, 1.4, 1.15, 1.0, 0.9, 0.85]}
   },
   "evidence": [
     {"claim": "transit: EMT Malaga monthly card EUR 23.95 in 2026 (40% discount, reference EUR 39.95)", "quote": "La tarjeta mensual también conserva ese descuento del 40%, costando 23,95 euros/mes", "source": "malaga.eu", "url": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/178760/COMUNICADO.pdf", "date": "2026-12-03", "confidence": "high", "snapshot": "malaga/transit-ad9a29d34390.json"},

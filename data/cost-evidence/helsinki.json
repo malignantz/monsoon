@@ -15,8 +15,18 @@
     "misc":      {"usd": 230,  "party": "perPersonDiscounted", "source": "citycost.org", "asOf": "2026-06", "confidence": "med", "note": "gym (~€35), toiletries, entertainment, sauna culture, seasonal clothing buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Helsinki medium-term furnished lets are stable year-round.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.05, 1.0, 1.0, 1.09, 1.18, 1.18, 1.21, 1.25, 1.25, 1.15, 1.15, 1.1],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1684, "kept": 52},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.175, "measured": true, "p40Usd": 1979, "kept": 27},
+      "aug": {"months": [8, 9], "ratio": 1.249, "measured": true, "p40Usd": 2104, "kept": 27},
+      "oct": {"months": [10, 11], "ratio": 1.152, "measured": true, "p40Usd": 1940, "kept": 24},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "simData: DNA prepaid Tehonetti 30 days EUR 19.99, unlimited data", "quote": "Tehonetti 30 vrk 100M Nopea nettipaketti puhelimeen, tablettiin tai läppäriin", "source": "DNA (mobile operator)", "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe/prepaid", "date": "2026-12-03", "confidence": "high", "snapshot": "helsinki/simData-84c6f0c3ae29.json"},

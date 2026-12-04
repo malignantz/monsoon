@@ -15,8 +15,18 @@
     "misc": {"usd": 90, "party": "perPersonDiscounted", "source": "liveandinvestoverseas.com Dumaguete 2026", "asOf": "2026-06", "confidence": "med", "note": "diving, island day trips, gym, personal care, entertainment; slow-paced city"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers applied to RENT ONLY (Jan..Dec). 1.0 = base. Raise for peak tourist/weather months, lower for off-peak.",
-    "values": [1.1,1.1,1.05,1,0.95,0.9,0.85,0.85,0.9,1,1.05,1.1]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.08, 1.0, 1.0, 1.09, 1.19, 1.19, 1.16, 1.14, 1.14, 1.13, 1.13, 1.15],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 653, "kept": 32},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.185, "measured": true, "p40Usd": 774, "kept": 16},
+      "aug": {"months": [8, 9], "ratio": 1.144, "measured": true, "p40Usd": 747, "kept": 15},
+      "oct": {"months": [10, 11], "ratio": 1.127, "measured": true, "p40Usd": 736, "kept": 17},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.056, "bumpJan": 1.039}
+    },
+    "previous": {"values": [1.1, 1.1, 1.05, 1, 0.95, 0.9, 0.85, 0.85, 0.9, 1, 1.05, 1.1]}
   },
   "evidence": [
     {"claim": "Dumaguete comfortable housing $400-500/month; total realistic $1,500-1,800/mo for comfort", "quote": "If you can manage a housing budget of $400 to $500, you will have no difficulty finding a modern and comfortable home. Dumaguete or provincial areas can cost $1,500 to $1,800 monthly", "source": "liveandinvestoverseas.com", "url": "https://www.liveandinvestoverseas.com/country-hub/philippines/dumaguete/", "date": "2026-06", "confidence": "med"},

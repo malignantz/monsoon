@@ -15,8 +15,18 @@
     "misc":      {"usd": 110, "party": "perPersonDiscounted", "source": "innovires.com Sofia", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Peak tourist months get higher multipliers.",
-    "values": [0.90, 0.90, 0.95, 1.00, 1.05, 1.10, 1.10, 1.10, 1.05, 1.00, 0.90, 0.90]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.99, 1.0, 1.0, 1.02, 1.04, 1.04, 1.05, 1.05, 1.05, 1.07, 1.07, 1.0],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1264, "kept": 42},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.043, "measured": true, "p40Usd": 1318, "kept": 22},
+      "aug": {"months": [8, 9], "ratio": 1.051, "measured": true, "p40Usd": 1329, "kept": 19},
+      "oct": {"months": [10, 11], "ratio": 1.066, "measured": true, "p40Usd": 1347, "kept": 20},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.956, "bumpJan": 0.964}
+    },
+    "previous": {"values": [0.9, 0.9, 0.95, 1.0, 1.05, 1.1, 1.1, 1.1, 1.05, 1.0, 0.9, 0.9]}
   },
   "evidence": [
     {"claim": "simData: A1 prepaid 30 GB data package EUR 12.78 for 30 days", "quote": "Предплатен мобилен интернет 30 GB ∞ МВ за първите 10 дни 30 GВ 30 дни валидност 12.78", "source": "A1 Bulgaria (mobile carrier)", "url": "https://www.a1.bg/prepaid-mobilen-internet-30gb", "date": "2026-12-03", "confidence": "high", "snapshot": "sofia/simData-269fd74160d0.json"},

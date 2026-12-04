@@ -15,8 +15,18 @@
     "misc":      {"usd": 220,  "party": "perPersonDiscounted", "source": "geronimo-ai.com", "asOf": "2026-06", "confidence": "med", "note": "gym (~NZD 45), toiletries, entertainment, vibrant arts scene, weather gear buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Wellington Southern Hemisphere; medium-term furnished lets fairly stable.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.96, 1.0, 1.0, 0.93, 0.87, 0.87, 0.86, 0.86, 0.86, 0.89, 0.89, 0.92],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2095, "kept": 45},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.867, "measured": true, "p40Usd": 1816, "kept": 22},
+      "aug": {"months": [8, 9], "ratio": 0.857, "measured": true, "p40Usd": 1795, "kept": 18},
+      "oct": {"months": [10, 11], "ratio": 0.887, "measured": true, "p40Usd": 1859, "kept": 22},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "transit: Metlink 30 Day Pass Wellington NZD 187.00", "quote": "Fare product Price 30 Day Pass – Wellington $187.00", "source": "Metlink (Greater Wellington)", "url": "https://www.metlink.org.nz/tickets-and-fares/tickets-and-fares", "date": "2026-12-03", "confidence": "high", "snapshot": "wellington/transit-19e3b3869596.json"},

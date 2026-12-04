@@ -15,8 +15,18 @@
     "misc":      {"usd": 260,  "party": "perPersonDiscounted", "source": "citycost.org", "asOf": "2026-06", "confidence": "med", "note": "gym (~€40), toiletries, entertainment, pub culture budget, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Dublin furnished lets are stable year-round.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.01, 1.0, 1.0, 1.04, 1.09, 1.09, 1.08, 1.07, 1.07, 1.04, 1.04, 1.03],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 3764, "kept": 48},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.088, "measured": true, "p40Usd": 4095, "kept": 25},
+      "aug": {"months": [8, 9], "ratio": 1.074, "measured": true, "p40Usd": 4043, "kept": 17},
+      "oct": {"months": [10, 11], "ratio": 1.041, "measured": true, "p40Usd": 3920, "kept": 18},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "coworking: Huckletree Dublin Flex from EUR 260 pp/month, Unlimited from EUR 350 pp/month", "quote": "Our flexible monthly membership from €260/Month Flex From €260 pp/month Keep it flexible and work 10 days per month from our shared workspaces", "source": "Huckletree (coworking operator)", "url": "https://www.huckletree.com/coworking-space/dublin", "date": "2026-12-03", "confidence": "med", "snapshot": "dublin/coworking-af4078228726.json"},

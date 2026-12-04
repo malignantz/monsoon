@@ -15,8 +15,18 @@
     "misc":      {"usd": 100, "party": "perPersonDiscounted", "source": "editorial (iamkohchang.com misc 2,000-4,000 THB)", "asOf": "2026-09", "confidence": "low", "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "Rent-only multipliers Jan..Dec. Snowbird high season Nov-Feb (peak Dec-Feb, into March); low season May-Oct is the time to negotiate long leases (iamkohchang.com). Milder swing than Phuket because of year-round Bangkok weekend demand.",
-    "values": [1.15, 1.15, 1.05, 1.0, 0.9, 0.9, 0.95, 0.95, 0.9, 0.9, 1.05, 1.2]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.03, 1.0, 1.0, 0.9, 0.8, 0.8, 0.81, 0.83, 0.83, 0.84, 0.84, 1.05],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 889, "kept": 39},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.796, "measured": true, "p40Usd": 708, "kept": 17},
+      "aug": {"months": [8, 9], "ratio": 0.83, "measured": true, "p40Usd": 738, "kept": 20},
+      "oct": {"months": [10, 11], "ratio": 0.837, "measured": true, "p40Usd": 744, "kept": 19},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.18, "bumpJan": 1.087}
+    },
+    "previous": {"values": [1.15, 1.15, 1.05, 1.0, 0.9, 0.9, 0.95, 0.95, 0.9, 0.9, 1.05, 1.2]}
   },
   "evidence": [
     {"claim": "FazWaz Hua Hin: 1BR average asking rent $630/mo (661 listings); studio $447; median for all rentals $655", "quote": "1 Bedroom (View 661 Condos) $630", "source": "fazwaz.com", "url": "https://www.fazwaz.com/condo-for-rent/thailand/prachuap-khiri-khan/hua-hin?bedrooms=1", "date": "2026-10", "confidence": "high"},

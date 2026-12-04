@@ -15,8 +15,18 @@
     "misc":      {"usd": 120, "party": "perPersonDiscounted", "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~₺5,900: gym $64.42 + toiletries, outings, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "Editorial: a long-lease city market with summer demand for furnished flats (Jul–Aug foreign-arrival peak, Bostanlı/Urla beach season) and a September student and Fair bump; winter is soft.",
-    "values": [0.92, 0.92, 0.95, 1.0, 1.05, 1.1, 1.15, 1.15, 1.05, 1.0, 0.95, 0.92]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.99, 1.0, 1.0, 1.04, 1.09, 1.09, 1.07, 1.06, 1.06, 1.05, 1.05, 0.99],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1549, "kept": 27},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.087, "measured": true, "p40Usd": 1683, "kept": 17},
+      "aug": {"months": [8, 9], "ratio": 1.059, "measured": true, "p40Usd": 1640, "kept": 16},
+      "oct": {"months": [10, 11], "ratio": 1.053, "measured": true, "p40Usd": 1631, "kept": 14},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.957, "bumpJan": 0.97}
+    },
+    "previous": {"values": [0.92, 0.92, 0.95, 1.0, 1.05, 1.1, 1.15, 1.15, 1.05, 1.0, 0.95, 0.92]}
   },
   "evidence": [
     {"claim": "Alsancak (Konak) rental index ₺376/m², average ₺37,572, +13.7% yoy; Konak district ₺360/m², average ₺35,969 (Sep 2026)", "quote": "Alsancak: 376 ₺/m², ₺37.572 average, +13.7% change", "source": "emlakjet.com (Endeksa)", "url": "https://www.emlakjet.com/emlak-piyasasi/kiralik-daire/izmir-konak", "date": "2026-09", "confidence": "high"},

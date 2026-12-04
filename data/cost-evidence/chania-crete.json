@@ -15,8 +15,18 @@
     "misc": {"usd": 145, "party": "perPersonDiscounted", "source": "expatlife.ai / getgreece.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, beach and day-trip buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [0.65,0.65,0.75,0.9,1,1.2,1.5,1.5,1.2,0.95,0.7,0.62]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.09, 1.0, 1.0, 1.38, 1.76, 1.76, 1.94, 2.13, 2.13, 1.63, 1.63, 1.28],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1353, "kept": 45},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.758, "measured": true, "p40Usd": 2378, "kept": 19},
+      "aug": {"months": [8, 9], "ratio": 2.13, "measured": true, "p40Usd": 2882, "kept": 21},
+      "oct": {"months": [10, 11], "ratio": 1.635, "measured": true, "p40Usd": 2212, "kept": 14},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.9, "bumpJan": 0.9}
+    },
+    "previous": {"values": [0.65, 0.65, 0.75, 0.9, 1, 1.2, 1.5, 1.5, 1.2, 0.95, 0.7, 0.62]}
   },
   "evidence": [
     {"claim": "Chania 1BR centre €600–900/mo", "quote": "For rent in the Chania center, you can expect €600–€900 per month for a one-bedroom apartment", "source": "nomads.com", "url": "https://nomads.com/chania", "date": "2026-05", "confidence": "high"},

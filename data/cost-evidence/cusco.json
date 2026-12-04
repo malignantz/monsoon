@@ -15,8 +15,18 @@
     "misc": {"usd": 120, "party": "perPersonDiscounted", "source": "digitalnomads.world", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, treks, excursions to ruins, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Dry season (May–Oct) is tourist high season; rainy season lower demand.",
-    "values": [0.97,0.97,1,1,1.05,1.08,1.08,1.05,1.02,1,0.97,0.97]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.98, 1.0, 1.0, 1.05, 1.09, 1.09, 1.04, 0.98, 0.98, 0.99, 0.99, 0.98],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1128, "kept": 39},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.091, "measured": true, "p40Usd": 1231, "kept": 22},
+      "aug": {"months": [8, 9], "ratio": 0.983, "measured": true, "p40Usd": 1109, "kept": 18},
+      "oct": {"months": [10, 11], "ratio": 0.986, "measured": true, "p40Usd": 1112, "kept": 18},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.985, "bumpJan": 0.985}
+    },
+    "previous": {"values": [0.97, 0.97, 1, 1, 1.05, 1.08, 1.08, 1.05, 1.02, 1, 0.97, 0.97]}
   },
   "evidence": [
     {"claim": "coworking: Gather Cusco coworking membership per month", "quote": "Coworking S/300 /month Full access to the coworking space; a comfortable place to work and focus. Mon-Fri access, 8am-8pm Coffee and tea included", "source": "gathercusco.com", "url": "https://gathercusco.com/en/", "date": "2026-12-03", "confidence": "med", "snapshot": "cusco/coworking-d6868b568876.json"},

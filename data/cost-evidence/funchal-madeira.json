@@ -15,8 +15,18 @@
     "misc":      {"usd": 160,  "party": "perPersonDiscounted", "source": "estimated",                           "asOf": "2026-06", "confidence": "med",  "note": "gym, toiletries, outdoor activities, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [1.0, 1.0, 1.05, 1.05, 1.05, 1.05, 1.1, 1.1, 1.05, 1.05, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.04, 1.0, 1.0, 1.07, 1.13, 1.13, 1.14, 1.14, 1.14, 1.21, 1.21, 1.11],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2711, "kept": 36},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.131, "measured": true, "p40Usd": 3067, "kept": 17},
+      "aug": {"months": [8, 9], "ratio": 1.139, "measured": true, "p40Usd": 3087, "kept": 17},
+      "oct": {"months": [10, 11], "ratio": 1.211, "measured": true, "p40Usd": 3282, "kept": 19},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.976, "bumpJan": 0.976}
+    },
+    "previous": {"values": [1.0, 1.0, 1.05, 1.05, 1.05, 1.05, 1.1, 1.1, 1.05, 1.05, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "transit: Horarios do Funchal 30-day pass EUR 41 municipal", "quote": "Passe 30 dias 41,00€ | 51,00€ Título de transporte com validade mensal, para 30 dias consecutivos", "source": "horariosdofunchal.pt", "url": "https://www.horariosdofunchal.pt/index.php/tarifario/passes", "date": "2026-12-03", "confidence": "high", "snapshot": "funchal-madeira/transit-6ac61067cd07.json"},

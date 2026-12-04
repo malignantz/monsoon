@@ -15,8 +15,18 @@
     "misc":      {"usd": 250,  "party": "perPersonDiscounted", "source": "expatriate.com / citycost.org", "asOf": "2026-06", "confidence": "med", "note": "gym (~SEK 350), toiletries, entertainment, fika culture, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Stockholm medium-term furnished lets are stable year-round.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.02, 1.0, 1.0, 1.15, 1.29, 1.29, 1.21, 1.12, 1.12, 1.06, 1.06, 1.04],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2473, "kept": 49},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.294, "measured": true, "p40Usd": 3199, "kept": 18},
+      "aug": {"months": [8, 9], "ratio": 1.121, "measured": true, "p40Usd": 2773, "kept": 25},
+      "oct": {"months": [10, 11], "ratio": 1.059, "measured": true, "p40Usd": 2618, "kept": 26},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "simData: Hallon 10 GB SEK 159/month, 25 GB SEK 259/month (no binding)", "quote": "10 GB 100 GB extra surfpott 19 kr/mån i 4 mån , därefter 159 kr/mån", "source": "hallon.se", "url": "https://www.hallon.se/", "date": "2026-12-03", "confidence": "high", "snapshot": "stockholm/simData-c00926cd0374.json"},

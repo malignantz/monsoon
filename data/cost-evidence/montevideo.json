@@ -15,8 +15,18 @@
     "misc":      {"usd": 130, "party": "perPersonDiscounted", "source": "enoughmoney.ai", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, buffer; stable political environment"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Southern hemisphere; slight summer peak (Dec-Feb) for coastal districts.",
-    "values": [1.08, 1.05, 1.0, 1.0, 0.97, 0.97, 0.97, 0.97, 1.0, 1.0, 1.0, 1.05]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.03, 1.0, 1.0, 0.93, 0.85, 0.85, 0.84, 0.82, 0.82, 0.9, 0.9, 0.97],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1606, "kept": 53},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.854, "measured": true, "p40Usd": 1371, "kept": 29},
+      "aug": {"months": [8, 9], "ratio": 0.824, "measured": true, "p40Usd": 1324, "kept": 26},
+      "oct": {"months": [10, 11], "ratio": 0.896, "measured": true, "p40Usd": 1439, "kept": 25},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.041, "bumpJan": 1.062}
+    },
+    "previous": {"values": [1.08, 1.05, 1.0, 1.0, 0.97, 0.97, 0.97, 0.97, 1.0, 1.0, 1.0, 1.05]}
   },
   "evidence": [
     {"claim": "comfortable nomad budget $1,500–$2,000/month", "quote": "Remote workers can comfortably cover living expenses on a monthly budget of around USD $1,500–$2,000. A comfortable lifestyle typically requires USD $1,500 to $2,000 per month", "source": "enoughmoney.ai", "url": "https://enoughmoney.ai/blog/montevideo", "date": "2026-06", "confidence": "high"},

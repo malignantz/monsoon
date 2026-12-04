@@ -15,8 +15,18 @@
     "misc":      {"usd": 130, "party": "perPersonDiscounted", "source": "bookiscout.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, beach activities, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Coastal city peaks strongly Jun–Aug.",
-    "values": [0.75, 0.75, 0.80, 0.90, 1.00, 1.25, 1.50, 1.50, 1.20, 0.90, 0.80, 0.75]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.16, 1.0, 1.0, 1.52, 2.03, 2.03, 2.5, 2.5, 2.5, 1.71, 1.71, 1.34],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1095, "kept": 37},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 2.032, "measured": true, "p40Usd": 2225, "kept": 25},
+      "aug": {"months": [8, 9], "ratio": 3.181, "measured": true, "p40Usd": 3483, "kept": 16},
+      "oct": {"months": [10, 11], "ratio": 1.706, "measured": true, "p40Usd": 1868, "kept": 23},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.909, "bumpJan": 0.937}
+    },
+    "previous": {"values": [0.75, 0.75, 0.8, 0.9, 1.0, 1.25, 1.5, 1.5, 1.2, 0.9, 0.8, 0.75]}
   },
   "evidence": [
     {"claim": "transit: Promet Split monthly coupon Split-Split EUR 35.00", "quote": "CIJENA (EUR) 35,00 Split 45,00 Solin, Split 70,00 Dugi Rat", "source": "Promet Split d.o.o.", "url": "https://www.promet-split.hr/Portals/0/adam/Documents/nxTsFBBAZEqNiue6f6kkVQ/Files/Cjenik%20personaliziranih%20mjese%C4%8Dnih%20karata%20s%20popisom%20JLS-ova%20na%20podru%C4%8Dju%20kojih%20se%20ostvaruje%20pravo%20prijevoza.pdf", "date": "2026-12-03", "confidence": "high", "snapshot": "split/transit-e280fcfd9908.json"},

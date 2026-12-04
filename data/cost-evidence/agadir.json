@@ -15,8 +15,18 @@
     "misc":      {"usd": 101, "party": "perPersonDiscounted", "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~1,000 MAD: gym ~250 MAD + hammam, toiletries, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "Editorial: European winter season (Dec–Mar) and the domestic July–August peak push furnished-let prices up; May–June and September–October are the soft months.",
-    "values": [1.10, 1.10, 1.05, 1.00, 0.90, 0.95, 1.10, 1.15, 0.95, 0.95, 1.00, 1.10]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.02, 1.0, 1.0, 0.93, 0.86, 0.86, 0.92, 0.98, 0.98, 0.91, 0.91, 1.02],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1021, "kept": 24},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.86, "measured": false, "source": "hand curve", "state": "too-few", "kept": 10},
+      "aug": {"months": [8, 9], "ratio": 0.977, "measured": false, "source": "hand curve", "state": "too-few", "kept": 10},
+      "oct": {"months": [10, 11], "ratio": 0.907, "measured": false, "source": "hand curve", "state": "too-few", "kept": 7},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.091, "bumpJan": 1.056}
+    },
+    "previous": {"values": [1.1, 1.1, 1.05, 1.0, 0.9, 0.95, 1.1, 1.15, 0.95, 0.95, 1.0, 1.1]}
   },
   "evidence": [
     {"claim": "simData: Yoxo 100 DHS/month, 60 GB", "quote": "Madayraaach !! 60G O 5H d'appels* SMS illimité* 100 DHS /mois", "source": "Yoxo / Orange Maroc (mobile carrier)", "url": "https://www.yoxo.ma/", "date": "2026-12-03", "confidence": "high", "snapshot": "agadir/simData-e23c48fb0b97.json"},

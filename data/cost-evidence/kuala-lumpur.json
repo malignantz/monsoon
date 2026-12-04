@@ -15,8 +15,18 @@
     "misc":      {"usd": 110, "party": "perPersonDiscounted", "source": "klnomad.com KL cost 2026", "asOf": "2026-06", "confidence": "med", "note": "gym (often free in condo), malls, entertainment, personal care, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers applied to RENT ONLY (Jan..Dec). 1.0 = base. Raise for peak tourist/weather months, lower for off-peak.",
-    "values": [1.05, 1.05, 1.0, 0.98, 0.98, 1.0, 1.02, 1.02, 1.0, 1.0, 0.98, 1.05]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.02, 1.0, 1.0, 0.99, 0.98, 0.98, 0.97, 0.96, 0.96, 0.96, 0.96, 1.02],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1041, "kept": 49},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.983, "measured": true, "p40Usd": 1023, "kept": 24},
+      "aug": {"months": [8, 9], "ratio": 0.96, "measured": true, "p40Usd": 999, "kept": 19},
+      "oct": {"months": [10, 11], "ratio": 0.956, "measured": true, "p40Usd": 995, "kept": 22},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.048, "bumpJan": 1.036}
+    },
+    "previous": {"values": [1.05, 1.05, 1.0, 0.98, 0.98, 1.0, 1.02, 1.02, 1.0, 1.0, 0.98, 1.05]}
   },
   "evidence": [
     {"claim": "coworking: Common Ground KLCC hot desk from RM499/person/month", "quote": "Hot Desk From RM 499 / person / month Work anywhere, achieve everywhere", "source": "commonground.work", "url": "https://commonground.work/malaysia/klcc/", "date": "2026-12-03", "confidence": "med", "snapshot": "kuala-lumpur/coworking-1fa36beb1f7f.json"},

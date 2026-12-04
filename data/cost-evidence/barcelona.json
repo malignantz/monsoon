@@ -15,8 +15,18 @@
     "misc":      {"usd": 200,  "party": "perPersonDiscounted", "source": "estimated",                      "asOf": "2026-06", "confidence": "med",  "note": "gym, toiletries, nightlife, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [0.9, 0.9, 0.95, 1.0, 1.05, 1.12, 1.2, 1.2, 1.08, 1.0, 0.92, 0.88]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.89, 1.0, 1.0, 0.98, 0.96, 0.96, 0.95, 0.93, 0.93, 0.78, 0.78, 0.79],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2746, "kept": 40},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.961, "measured": true, "p40Usd": 2639, "kept": 15},
+      "aug": {"months": [8, 9], "ratio": 0.933, "measured": true, "p40Usd": 2563, "kept": 15},
+      "oct": {"months": [10, 11], "ratio": 0.785, "measured": true, "p40Usd": 2155, "kept": 14},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.928, "bumpJan": 0.961}
+    },
+    "previous": {"values": [0.9, 0.9, 0.95, 1.0, 1.05, 1.12, 1.2, 1.2, 1.08, 1.0, 0.92, 0.88]}
   },
   "evidence": [
     {"claim": "transit: T-usual 30-day pass zone 1 EUR 22.80 (2026 fares)", "quote": "a 50% discount has been applied to the price of these tickets as a measure to promote the use of public transport. Ticket 1 zone 2 zones 3 zones 4 zones 5 zones 6 zones 7 zones T-usual 22,80 €", "source": "TMB (Barcelona transit operator)", "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares", "date": "2026-12-03", "confidence": "high", "snapshot": "barcelona/transit-f9aabe4a92c3.json"},

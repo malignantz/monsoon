@@ -15,8 +15,18 @@
     "misc":      {"usd": 185,  "party": "perPersonDiscounted", "source": "estimated",                             "asOf": "2026-06", "confidence": "med",  "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [0.92, 0.92, 0.95, 1.0, 1.02, 1.05, 1.12, 1.12, 1.02, 1.0, 0.95, 0.9]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.91, 1.0, 1.0, 1.0, 0.99, 0.99, 0.94, 0.89, 0.89, 0.83, 0.83, 0.83],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2939, "kept": 32},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.992, "measured": true, "p40Usd": 2915, "kept": 21},
+      "aug": {"months": [8, 9], "ratio": 0.894, "measured": true, "p40Usd": 2626, "kept": 16},
+      "oct": {"months": [10, 11], "ratio": 0.826, "measured": true, "p40Usd": 2429, "kept": 19},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.936, "bumpJan": 0.97}
+    },
+    "previous": {"values": [0.92, 0.92, 0.95, 1.0, 1.02, 1.05, 1.12, 1.12, 1.02, 1.0, 0.95, 0.9]}
   },
   "evidence": [
     {"claim": "coworking: Área Madrid flexible desk monthly, plus VAT", "quote": "PUESTO DE TRABAJO FLEXIBLE MENSUAL: 195€+iva / MES", "source": "areamadrid.es", "url": "https://www.areamadrid.es/es/precios", "date": "2026-12-03", "confidence": "med", "snapshot": "madrid/coworking-decc13020329.json"},

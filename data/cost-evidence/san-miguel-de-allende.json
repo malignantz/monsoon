@@ -15,8 +15,18 @@
     "misc":      {"usd": 150, "party": "perPersonDiscounted", "source": "bhhscolonialhomessanmiguel.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, art events, spa; upscale expat scene inflates misc"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [1.03, 1.0, 1.0, 1.0, 1.0, 0.97, 0.97, 0.97, 0.97, 1.0, 1.03, 1.05]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.08, 1.0, 1.0, 1.1, 1.21, 1.21, 1.12, 1.04, 1.04, 1.16, 1.16, 1.15],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1602, "kept": 42},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.21, "measured": true, "p40Usd": 1938, "kept": 16},
+      "aug": {"months": [8, 9], "ratio": 1.038, "measured": true, "p40Usd": 1663, "kept": 13},
+      "oct": {"months": [10, 11], "ratio": 1.158, "measured": true, "p40Usd": 1855, "kept": 13},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.04, "bumpJan": 1.025}
+    },
+    "previous": {"values": [1.03, 1.0, 1.0, 1.0, 1.0, 0.97, 0.97, 0.97, 0.97, 1.0, 1.03, 1.05]}
   },
   "evidence": [
     {"claim": "simData: AT&T Go prepaid 20 GB MXN 300 / 30 days, 10 GB MXN 200", "quote": "20 GB de internet $ 300 | Vigencia de 30 días", "source": "AT&T Mexico (mobile operator)", "url": "https://www.att.com.mx/planes/prepago/att-go/", "date": "2026-12-03", "confidence": "high", "snapshot": "san-miguel-de-allende/simData-4c63b1bc422c.json"},

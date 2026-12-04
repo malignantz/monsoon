@@ -15,8 +15,18 @@
     "misc":      {"usd": 90,  "party": "perPersonDiscounted", "source": "nomads.com Hanoi cost of living 2026", "asOf": "2026-06", "confidence": "med", "note": "gym, entertainment, personal care, cultural activities, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers applied to RENT ONLY (Jan..Dec). 1.0 = base. Raise for peak tourist/weather months, lower for off-peak.",
-    "values": [1.05, 1.05, 1.1, 1.05, 1.0, 0.95, 0.95, 0.95, 1.0, 1.05, 1.1, 1.1]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.97, 1.0, 1.0, 0.99, 0.99, 0.99, 0.93, 0.88, 0.88, 0.96, 0.96, 1.0],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 876, "kept": 53},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.986, "measured": true, "p40Usd": 864, "kept": 24},
+      "aug": {"months": [8, 9], "ratio": 0.882, "measured": true, "p40Usd": 773, "kept": 21},
+      "oct": {"months": [10, 11], "ratio": 0.965, "measured": true, "p40Usd": 845, "kept": 22},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.023, "bumpJan": 0.977}
+    },
+    "previous": {"values": [1.05, 1.05, 1.1, 1.05, 1.0, 0.95, 0.95, 0.95, 1.0, 1.05, 1.1, 1.1]}
   },
   "evidence": [
     {"claim": "Hanoi 1BR apartment average $399/month; modern serviced apt $440-525", "quote": "Average rent is $399.00/month for a 1-bedroom apartment. 10-12 million dong ($440–$525) will get you a spacious and modern serviced one-bedroom apartment in a prime location", "source": "worldcostofliving.com", "url": "https://www.worldcostofliving.com/city/hanoi-vietnam", "date": "2026-06", "confidence": "high"},

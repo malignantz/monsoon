@@ -15,8 +15,18 @@
     "misc": {"usd": 120, "party": "perPersonDiscounted", "source": "novad.app", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, winery visits, Andes hiking, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Southern hemisphere; harvest/wine season (Feb-Apr) can attract visitors.",
-    "values": [1,1.05,1.05,1,1,0.97,0.97,0.97,1,1,1,1]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.05, 1.0, 1.0, 1.07, 1.14, 1.14, 1.22, 1.3, 1.3, 1.25, 1.25, 1.15],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1048, "kept": 47},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.136, "measured": true, "p40Usd": 1191, "kept": 22},
+      "aug": {"months": [8, 9], "ratio": 1.303, "measured": true, "p40Usd": 1366, "kept": 20},
+      "oct": {"months": [10, 11], "ratio": 1.249, "measured": true, "p40Usd": 1309, "kept": 17},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.984, "bumpJan": 0.968}
+    },
+    "previous": {"values": [1, 1.05, 1.05, 1, 1, 0.97, 0.97, 0.97, 1, 1, 1, 1]}
   },
   "evidence": [
     {"claim": "avg monthly cost ~$1,111–$1,300 for nomad; short-term at $1,300", "quote": "For a short-term stay (1-3 months), digital nomads can expect average monthly living costs of around $1,300 USD; Monthly costs land around $1,111 depending on your setup", "source": "novad.app", "url": "https://novad.app/argentina/mendoza", "date": "2026-06", "confidence": "high"},

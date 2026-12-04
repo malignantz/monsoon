@@ -15,8 +15,18 @@
     "misc":      {"usd": 120, "party": "perPersonDiscounted", "source": "explorewithlora.com Istanbul digital nomad", "asOf": "2026-06", "confidence": "med", "note": "hammam, museums, Bosphorus ferries, gym, entertainment; rich cultural scene"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers applied to RENT ONLY (Jan..Dec). 1.0 = base. Raise for peak tourist/weather months, lower for off-peak.",
-    "values": [0.85, 0.85, 0.9, 1.0, 1.1, 1.15, 1.2, 1.2, 1.1, 1.0, 0.9, 0.9]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.97, 1.0, 1.0, 1.13, 1.26, 1.26, 1.17, 1.08, 1.08, 1.09, 1.09, 1.03],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1827, "kept": 47},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.261, "measured": true, "p40Usd": 2304, "kept": 23},
+      "aug": {"months": [8, 9], "ratio": 1.077, "measured": true, "p40Usd": 1968, "kept": 22},
+      "oct": {"months": [10, 11], "ratio": 1.089, "measured": true, "p40Usd": 1990, "kept": 21},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.973, "bumpJan": 0.944}
+    },
+    "previous": {"values": [0.85, 0.85, 0.9, 1.0, 1.1, 1.15, 1.2, 1.2, 1.1, 1.0, 0.9, 0.9]}
   },
   "evidence": [
     {"claim": "Istanbul 1+1 apt 30,000-55,000 TL/mo ($900-1,650); city center 1BR ~$900", "quote": "A 1+1 or small 2+1 apartment typically costs between 30,000 and 55,000 TL per month (approximately 900–1,650 USD). One-bedroom apartments in the city center rent for $900/month", "source": "istanbeautiful.com", "url": "https://istanbeautiful.com/cost-of-living-in-istanbul/", "date": "2026-06", "confidence": "high"},

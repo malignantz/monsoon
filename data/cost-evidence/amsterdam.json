@@ -15,8 +15,18 @@
     "misc":      {"usd": 250,  "party": "perPersonDiscounted", "source": "citycost.org", "asOf": "2026-06", "confidence": "med", "note": "gym (~€35), toiletries, entertainment, museum card, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Amsterdam medium-term furnished lets are fairly stable year-round.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.05, 1.0, 1.0, 1.12, 1.24, 1.24, 1.21, 1.18, 1.18, 1.14, 1.14, 1.09],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 4289, "kept": 42},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.241, "measured": true, "p40Usd": 5323, "kept": 27},
+      "aug": {"months": [8, 9], "ratio": 1.176, "measured": true, "p40Usd": 5042, "kept": 23},
+      "oct": {"months": [10, 11], "ratio": 1.138, "measured": true, "p40Usd": 4879, "kept": 23},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "Amsterdam solo monthly cost with rent", "quote": "a single person in Amsterdam should plan on about $3,516 per month with rent, or $1,254 without housing", "source": "citycost.org", "url": "https://citycost.org/amsterdam/", "date": "2026-06", "confidence": "med"},

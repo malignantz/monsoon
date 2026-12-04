@@ -15,8 +15,18 @@
     "misc":      {"usd": 185,  "party": "perPersonDiscounted", "source": "estimated",                 "asOf": "2026-06", "confidence": "med",  "note": "gym, toiletries, culture, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [0.88, 0.88, 0.92, 1.0, 1.05, 1.12, 1.25, 1.25, 1.1, 1.0, 0.9, 0.85]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.96, 1.0, 1.0, 1.1, 1.19, 1.19, 1.07, 0.95, 0.95, 1.01, 1.01, 0.92],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2484, "kept": 53},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.195, "measured": true, "p40Usd": 2968, "kept": 18},
+      "aug": {"months": [8, 9], "ratio": 0.946, "measured": true, "p40Usd": 2349, "kept": 19},
+      "oct": {"months": [10, 11], "ratio": 1.008, "measured": true, "p40Usd": 2504, "kept": 22},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.911, "bumpJan": 0.96}
+    },
+    "previous": {"values": [0.88, 0.88, 0.92, 1.0, 1.05, 1.12, 1.25, 1.25, 1.1, 1.0, 0.9, 0.85]}
   },
   "evidence": [
     {"claim": "Rome nomad monthly cost ~$2,993", "quote": "Digital nomads should plan for approximately $2,993/month in Rome, covering coworking, accommodation, food, and local transport", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/rome", "date": "2026-05", "confidence": "high"},

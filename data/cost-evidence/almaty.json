@@ -15,8 +15,18 @@
     "misc":      {"usd": 100, "party": "perPersonDiscounted", "source": "editorial estimate", "asOf": "2026-10", "confidence": "low", "note": "Gym, banya, toiletries, Medeu/Shymbulak tickets, buffer. Matches Tbilisi ($100)."}
   },
   "accomSeasonality": {
-    "_doc": "Editorial. The monthly rental market is mostly residents, so swings are mild. There is a small summer uplift (mountain season, regional visitors) and slightly softer rents in Nov–Mar.",
-    "values": [0.95, 0.95, 0.95, 1.0, 1.05, 1.1, 1.1, 1.1, 1.05, 1.0, 0.95, 0.95]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.99, 1.0, 1.0, 0.98, 0.95, 0.95, 0.92, 0.88, 0.88, 0.99, 0.99, 0.98],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1345, "kept": 57},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.952, "measured": true, "p40Usd": 1280, "kept": 27},
+      "aug": {"months": [8, 9], "ratio": 0.881, "measured": true, "p40Usd": 1185, "kept": 24},
+      "oct": {"months": [10, 11], "ratio": 0.989, "measured": true, "p40Usd": 1330, "kept": 25},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.983, "bumpJan": 0.991}
+    },
+    "previous": {"values": [0.95, 0.95, 0.95, 1.0, 1.05, 1.1, 1.1, 1.1, 1.05, 1.0, 0.95, 0.95]}
   },
   "evidence": [
     {"claim": "Medeu district furnished 1-room monthly asking rents, Oct 2026: 270k / 280k / 300k / 320k / 350k / 370k / 400k / 500k KZT", "quote": "1-комнатная квартира · 35 м² · 3/4 этаж | 370 000 ₸ за месяц | Медеуский р-н, Шашкина 27 | меблирована полностью", "source": "krisha.kz", "url": "https://krisha.kz/arenda/kvartiry/almaty-medeuskij/?das[live.rooms]=1", "date": "2026-10", "confidence": "med"},

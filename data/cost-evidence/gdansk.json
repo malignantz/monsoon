@@ -15,8 +15,18 @@
     "misc":      {"usd": 130, "party": "perPersonDiscounted", "source": "pacificprime.com/poland", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, Baltic beach activities, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Baltic coast city; summer tourist peak.",
-    "values": [0.85, 0.85, 0.90, 0.95, 1.05, 1.15, 1.30, 1.30, 1.10, 1.00, 0.90, 0.85]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.05, 1.0, 1.0, 1.2, 1.39, 1.39, 1.39, 1.39, 1.39, 1.32, 1.32, 1.12],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1178, "kept": 55},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.394, "measured": true, "p40Usd": 1642, "kept": 31},
+      "aug": {"months": [8, 9], "ratio": 1.389, "measured": true, "p40Usd": 1636, "kept": 20},
+      "oct": {"months": [10, 11], "ratio": 1.322, "measured": true, "p40Usd": 1557, "kept": 25},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.919, "bumpJan": 0.944}
+    },
+    "previous": {"values": [0.85, 0.85, 0.9, 0.95, 1.05, 1.15, 1.3, 1.3, 1.1, 1.0, 0.9, 0.85]}
   },
   "evidence": [
     {"claim": "simData: Orange prepaid PLN 31 per 31 days, 30 GB", "quote": "Orange na kartę, czyli 31 zł za 31 dni Nielimitowane połączenia, SMS-y i MMS-y 30 GB szybkiego internetu", "source": "orange.pl", "url": "https://www.orange.pl/lp/for-foreigners", "date": "2026-12-03", "confidence": "high", "snapshot": "gdansk/simData-cb6a01ef9c6d.json"},

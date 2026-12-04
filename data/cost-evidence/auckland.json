@@ -15,8 +15,18 @@
     "misc":      {"usd": 250,  "party": "perPersonDiscounted", "source": "enoughmoney.ai", "asOf": "2026-06", "confidence": "med", "note": "gym (~NZD 50), toiletries, entertainment, outdoor recreation, beach trips buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Auckland is Southern Hemisphere — summer Dec-Feb. Medium-term furnished lets fairly stable.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.0, 1.0, 1.0, 0.93, 0.86, 0.86, 0.86, 0.87, 0.87, 0.99, 0.99, 0.99],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2429, "kept": 49},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.858, "measured": true, "p40Usd": 2085, "kept": 29},
+      "aug": {"months": [8, 9], "ratio": 0.871, "measured": true, "p40Usd": 2115, "kept": 30},
+      "oct": {"months": [10, 11], "ratio": 0.989, "measured": true, "p40Usd": 2402, "kept": 23},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "Auckland nomad monthly cost", "quote": "digital nomads should plan for approximately $4,261/month in Auckland, covering coworking, accommodation, food, and local transport", "source": "citycost.org", "url": "https://citycost.org/auckland/", "date": "2026-05", "confidence": "low"},

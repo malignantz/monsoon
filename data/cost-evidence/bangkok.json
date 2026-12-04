@@ -15,8 +15,18 @@
     "misc":      {"usd": 100, "party": "perPersonDiscounted", "source": "curioussparrowtravel.com Bangkok budget 2026", "asOf": "2026-06", "confidence": "med", "note": "gym, massages (~$8-12), entertainment, personal care, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers applied to RENT ONLY (Jan..Dec). 1.0 = base. Raise for peak tourist/weather months, lower for off-peak.",
-    "values": [1.1, 1.05, 1.0, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 1.0, 1.05, 1.1]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.98, 1.0, 1.0, 0.9, 0.8, 0.8, 0.77, 0.73, 0.73, 0.74, 0.74, 0.88],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1292, "kept": 59},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.802, "measured": true, "p40Usd": 1036, "kept": 30},
+      "aug": {"months": [8, 9], "ratio": 0.731, "measured": true, "p40Usd": 944, "kept": 33},
+      "oct": {"months": [10, 11], "ratio": 0.736, "measured": true, "p40Usd": 951, "kept": 31},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.073, "bumpJan": 1.073}
+    },
+    "previous": {"values": [1.1, 1.05, 1.0, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 1.0, 1.05, 1.1]}
   },
   "evidence": [
     {"claim": "Average monthly rent for 1BR in Bangkok ~28,000 THB (~$800); Sukhumvit/Silom runs 30,000-70,000 THB", "quote": "the average monthly rent for a 1-bedroom apartment in Bangkok is around 28,000 baht, which translates to approximately $800", "source": "Bamboo Routes", "url": "https://bambooroutes.com/blogs/news/bangkok-rents", "date": "2026-06", "confidence": "high"},

@@ -15,8 +15,18 @@
     "misc":      {"usd": 100, "party": "perPersonDiscounted", "source": "outtathecomfortzone.com", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, mezcal tastings, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [1.05, 1.0, 1.0, 0.97, 0.97, 0.97, 1.0, 1.02, 1.02, 1.0, 1.0, 1.05]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.13, 1.0, 1.0, 1.0, 1.01, 1.01, 1.09, 1.17, 1.17, 1.24, 1.24, 1.22],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1271, "kept": 50},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.009, "measured": true, "p40Usd": 1282, "kept": 25},
+      "aug": {"months": [8, 9], "ratio": 1.173, "measured": true, "p40Usd": 1491, "kept": 20},
+      "oct": {"months": [10, 11], "ratio": 1.239, "measured": true, "p40Usd": 1575, "kept": 23},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.05, "bumpJan": 1.05}
+    },
+    "previous": {"values": [1.05, 1.0, 1.0, 0.97, 0.97, 0.97, 1.0, 1.02, 1.02, 1.0, 1.0, 1.05]}
   },
   "evidence": [
     {"claim": "overall nomad budget $950–$1,400/month all-in", "quote": "Digital nomads can enjoy an affordable cost of living around $950–$1,400/month all-in", "source": "outtathecomfortzone.com", "url": "https://www.outtathecomfortzone.com/oaxaca-cost-of-living-digital-nomads/", "date": "2026-06", "confidence": "high"},

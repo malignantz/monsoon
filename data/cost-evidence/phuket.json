@@ -15,8 +15,18 @@
     "misc":      {"usd": 120, "party": "perPersonDiscounted", "source": "editorial (iamkohchang.com misc 5,000 THB)", "asOf": "2026-09", "confidence": "low", "note": "gym/Muay Thai, toiletries, entertainment, buffer; set above Chiang Mai's $100 for resort pricing"}
   },
   "accomSeasonality": {
-    "_doc": "Rent-only multipliers Jan..Dec. Peak Dec-Feb (dry NE monsoon, European winter); low season May-Oct with up to 30% off (iamkohchang.com); June/September quietest.",
-    "values": [1.25, 1.25, 1.1, 1.0, 0.85, 0.8, 0.85, 0.85, 0.8, 0.85, 1.05, 1.3]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.06, 1.0, 1.0, 0.87, 0.75, 0.75, 0.75, 0.75, 0.75, 0.81, 0.81, 1.11],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1296, "kept": 44},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.748, "measured": true, "p40Usd": 969, "kept": 19},
+      "aug": {"months": [8, 9], "ratio": 0.747, "measured": true, "p40Usd": 968, "kept": 16},
+      "oct": {"months": [10, 11], "ratio": 0.809, "measured": false, "source": "hand curve", "state": "too-few", "kept": 11},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.268, "bumpJan": 1.136}
+    },
+    "previous": {"values": [1.25, 1.25, 1.1, 1.0, 0.85, 0.8, 0.85, 0.85, 0.8, 0.85, 1.05, 1.3]}
   },
   "evidence": [
     {"claim": "dtac prepaid 10 GB for 30 days at 200 baht", "quote": "offers 10 GB of internet data, for 30 days for a price of 200 baht per billing cycle", "source": "dtac.co.th", "url": "https://www.dtac.co.th/en/package/prepaid/UP2U/detail/21234150", "date": "2026-12-03", "confidence": "med", "snapshot": "phuket/simData-3d7ca43972b7.json"},

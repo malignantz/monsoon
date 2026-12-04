@@ -15,8 +15,18 @@
     "misc":      {"usd": 110, "party": "perPersonDiscounted", "source": "andysto.com Cluj nomad", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. University city; slight summer dip.",
-    "values": [1.00, 1.00, 1.00, 1.00, 1.05, 1.05, 0.95, 0.95, 1.00, 1.00, 1.00, 1.00]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.98, 1.0, 1.0, 1.02, 1.04, 1.04, 1.07, 1.09, 1.09, 0.95, 0.95, 0.96],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1116, "kept": 54},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.044, "measured": true, "p40Usd": 1165, "kept": 27},
+      "aug": {"months": [8, 9], "ratio": 1.089, "measured": true, "p40Usd": 1215, "kept": 25},
+      "oct": {"months": [10, 11], "ratio": 0.945, "measured": true, "p40Usd": 1055, "kept": 21},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.05, 1.05, 0.95, 0.95, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "Digi prepaid DIGI Național 2,5: EUR 2.50/month ex VAT, 100 GB, valid one month", "quote": "DIGI Național 2,5 2,5 euro/lună fără TVA Național nelimitat minute și sms-uri în rețea 300 minute naționale 100 GB", "source": "digi.ro", "url": "https://www.digi.ro/oferta-prepaid-optiuni", "date": "2026-12-03", "confidence": "high", "snapshot": "cluj-napoca/simData-7b00383a1dc6.json"},

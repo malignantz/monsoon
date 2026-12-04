@@ -15,8 +15,18 @@
     "misc":      {"usd": 140, "party": "perPersonDiscounted", "source": "expatlife.ai/latvia/riga", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Baltic capital peaks Jun–Aug.",
-    "values": [0.90, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.15, 1.05, 1.00, 0.90, 0.90]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.06, 1.0, 1.0, 1.25, 1.5, 1.5, 1.45, 1.4, 1.4, 1.29, 1.29, 1.14],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 1117, "kept": 53},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.5, "measured": true, "p40Usd": 1675, "kept": 32},
+      "aug": {"months": [8, 9], "ratio": 1.396, "measured": true, "p40Usd": 1559, "kept": 25},
+      "oct": {"months": [10, 11], "ratio": 1.288, "measured": true, "p40Usd": 1439, "kept": 24},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.956, "bumpJan": 0.964}
+    },
+    "previous": {"values": [0.9, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.15, 1.05, 1.0, 0.9, 0.9]}
   },
   "evidence": [
     {"claim": "1BR city centre €600–€800/mo; outside centre €400–€600", "quote": "Rent for a one-bedroom apartment in the city centre averages €600–€800 per month, while outside the city centre, rent ranges from €400–€600", "source": "expatlife.ai Latvia", "url": "https://expatlife.ai/latvia/cities/riga/cost-of-living", "date": "2026-06", "confidence": "high"},

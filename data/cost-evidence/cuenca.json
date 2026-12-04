@@ -15,8 +15,18 @@
     "misc":      {"usd": 100, "party": "perPersonDiscounted", "source": "cuencaexpat.com", "asOf": "2026-06", "confidence": "med", "note": "gym (~$25), toiletries, entertainment, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base. Cuenca is very flat seasonally.",
-    "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.01, 1.0, 1.0, 1.04, 1.09, 1.09, 1.08, 1.07, 1.07, 1.04, 1.04, 1.02],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 738, "kept": 43},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.087, "measured": true, "p40Usd": 802, "kept": 24},
+      "aug": {"months": [8, 9], "ratio": 1.07, "measured": true, "p40Usd": 790, "kept": 20},
+      "oct": {"months": [10, 11], "ratio": 1.037, "measured": true, "p40Usd": 765, "kept": 20},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.0, "bumpJan": 1.0}
+    },
+    "previous": {"values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
   },
   "evidence": [
     {"claim": "single nomad $1,000–$1,500/month; avg ~$1,060/month", "quote": "A single person costs $1,060 per month; for a single expat, Cuenca costs $1,000–1,500/month", "source": "nomads.com", "url": "https://nomads.com/cost-of-living/in/cuenca", "date": "2026-02", "confidence": "high"},

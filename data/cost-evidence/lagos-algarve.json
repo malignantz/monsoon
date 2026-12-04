@@ -15,8 +15,18 @@
     "misc": {"usd": 165, "party": "perPersonDiscounted", "source": "estimated", "asOf": "2026-06", "confidence": "med", "note": "gym, toiletries, day trips, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "12 monthly multipliers for RENT ONLY (Jan..Dec). 1.0 = base.",
-    "values": [0.72,0.72,0.85,0.95,1.05,1.3,1.5,1.5,1.25,1,0.8,0.72]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [0.93, 1.0, 1.0, 1.2, 1.4, 1.4, 1.63, 1.85, 1.85, 1.1, 1.1, 0.96],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 2033, "kept": 34},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 1.404, "measured": true, "p40Usd": 2855, "kept": 13},
+      "aug": {"months": [8, 9], "ratio": 1.85, "measured": true, "p40Usd": 3761, "kept": 14},
+      "oct": {"months": [10, 11], "ratio": 1.096, "measured": true, "p40Usd": 2229, "kept": 15},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 0.9, "bumpJan": 0.9}
+    },
+    "previous": {"values": [0.72, 0.72, 0.85, 0.95, 1.05, 1.3, 1.5, 1.5, 1.25, 1, 0.8, 0.72]}
   },
   "evidence": [
     {"claim": "coworking: NEST Coworking Lagos monthly membership EUR 250", "quote": "Monthly memberships give you unlimited use of the Nest Coworking space in Lagos within working hours. €250 /month", "source": "NEST Coworking (operator)", "url": "https://nestcoworking.eu/memberships/", "date": "2026-12-03", "confidence": "med", "snapshot": "lagos-algarve/coworking-dacbd6adbff4.json"},

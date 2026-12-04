@@ -15,8 +15,18 @@
     "misc":      {"usd": 163,  "party": "perPersonDiscounted", "source": "estimated", "asOf": "2026-10", "confidence": "low", "note": "~€145: gym ~€47 + toiletries, outings, buffer"}
   },
   "accomSeasonality": {
-    "_doc": "Editorial: winter-sun peak Dec–Mar (seasonal listings ask ~35% more for late Dec–early Feb than Jul–Sep), Jul–Aug Spanish family season, lulls May–Jun and Sep.",
-    "values": [1.15, 1.15, 1.10, 1.00, 0.90, 0.90, 0.95, 1.00, 0.90, 0.95, 1.05, 1.15]
+    "_doc": "Rent-only index, Jan..Dec, February and March = 1.0. May-Jun, Aug-Sep and Oct-Nov come from Airbnb searches for those months; Apr and Jul are the midpoint of their neighbours; Dec and Jan are estimated (not measured). A window that could not be measured uses the earlier hand curve's own ratio (see windows).",
+    "values": [1.03, 1.0, 1.0, 0.97, 0.94, 0.94, 0.95, 0.96, 0.96, 0.9, 0.9, 1.03],
+    "method": "airbnb-windows",
+    "passes": ["2026-12-flex", "2026-12-flex-may", "2026-12-flex-aug", "2026-12-flex-oct"],
+    "base": {"months": [2, 3], "p40Usd": 3207, "kept": 56},
+    "windows": {
+      "may": {"months": [5, 6], "ratio": 0.938, "measured": true, "p40Usd": 3007, "kept": 28},
+      "aug": {"months": [8, 9], "ratio": 0.958, "measured": true, "p40Usd": 3072, "kept": 25},
+      "oct": {"months": [10, 11], "ratio": 0.898, "measured": true, "p40Usd": 2880, "kept": 28},
+      "decJan": {"measured": false, "method": "straight line from the Oct-Nov index to 1.0 times the hand curve's holiday bump", "bumpDec": 1.104, "bumpJan": 1.062}
+    },
+    "previous": {"values": [1.15, 1.15, 1.1, 1.0, 0.9, 0.9, 0.95, 1.0, 0.9, 0.95, 1.05, 1.15]}
   },
   "evidence": [
     {"claim": "simData: Digi mobile 50 GB EUR 7/month (25 GB EUR 5)", "quote": "7 €/mes Precio final 5 €/mes con fibra Móvil 50 GB Gigas acumulables", "source": "digimobil.es", "url": "https://www.digimobil.es/movil/", "date": "2026-12-03", "confidence": "high", "snapshot": "costa-adeje-tenerife/simData-bef3d566a735.json"},
