@@ -6,24 +6,24 @@
  "provenance": "researched",
  "components": {
   "rent": {
-   "usd": 1758,
+   "usd": 1861,
    "party": "shared",
    "source": "airbnb.com",
    "asOf": "2026-12",
    "confidence": "med",
-   "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 26 listings, price before taxes",
+   "note": "Month-long Airbnb, entire studio or one-bedroom within 15 km of the centre, 40th percentile of 47 listings, price before taxes",
    "pass": {
     "id": "2026-12-flex",
-    "fetched": "2026-12-03",
+    "fetched": "2026-12-04",
     "stayMonths": [
      2,
      3
     ],
-    "kept": 26,
-    "p25Usd": 1545,
-    "p40Usd": 1758,
-    "medianUsd": 1837,
-    "p75Usd": 2650,
+    "kept": 47,
+    "p25Usd": 1667,
+    "p40Usd": 1861,
+    "medianUsd": 1941,
+    "p75Usd": 2511,
     "summary": "data/rent-samples/airbnb-monthly/2026-12-flex.json"
    },
    "previous": {

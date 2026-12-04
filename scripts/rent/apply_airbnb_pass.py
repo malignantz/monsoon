@@ -81,13 +81,21 @@ def main():
         applied += 1
         print(f"  set  {s:28} {old['usd']:>6} -> {e['p40Usd']:>6}  x{e['p40Usd'] / old['usd']:.2f}")
         if write:
-            # The store files are hand-aligned with one line per component: replace only the rent line.
+            # Most store files are hand-aligned with one line per component: replace only the rent line.
+            # Files re-serialised by a cost audit (indent 1) are rewritten whole, but only if that
+            # serialisation reproduces the file exactly.
             text = open(path).read()
             line = re.compile(r'^(    "rent":\s*)(\{.*\})(,?)$', re.M)
             m = line.search(text)
-            if not m or json.loads(m.group(2)) != old:
-                raise SystemExit(f"{f}: rent is not on one line as expected; edit by hand")
-            text = text[:m.start(2)] + json.dumps(ev["components"]["rent"], ensure_ascii=False) + text[m.end(2):]
+            if m and json.loads(m.group(2)) == old:
+                text = text[:m.start(2)] + json.dumps(ev["components"]["rent"], ensure_ascii=False) + text[m.end(2):]
+            else:
+                orig = json.loads(text)
+                trail = "\n" if text.endswith("\n") else ""
+                if json.dumps(orig, indent=1, ensure_ascii=False) + trail != text:
+                    raise SystemExit(f"{f}: rent is not on one line and the file is not indent-1 JSON; edit by hand")
+                orig["components"]["rent"] = ev["components"]["rent"]
+                text = json.dumps(orig, indent=1, ensure_ascii=False) + trail
             if json.loads(text) != ev:
                 raise SystemExit(f"{f}: rewrite check failed")
             with open(path, "w") as fh:
