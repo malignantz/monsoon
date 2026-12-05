@@ -1,0 +1,995 @@
+{
+ "note": "Eating-out anchor pilot, 2026-12-05. Prices read by hand-briefed research agents from operator pages; not used by the site.",
+ "habits": {
+  "MEAL_CHEAP": "4 per week, one main dish, no alcohol",
+  "MEAL_MID": "1 per week, main plus one drink",
+  "COFFEE": "5 per week, cappuccino or local equivalent",
+  "BEER": "2 per week, 0.5 L draft or local bottle"
+ },
+ "weeksPerMonth": 4.33,
+ "cities": {
+  "lisbon": {
+   "currency": "EUR",
+   "fx": {
+    "localPerUsd": 0.923803,
+    "source": "https://open.er-api.com/v6/latest/USD",
+    "date": "2026-12-05"
+   },
+   "minutesPass2": 7,
+   "items": {
+    "MEAL_CHEAP": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 5.99,
+     "medianUsd": 6.48,
+     "pass1MedianUsd": 10.82,
+     "prices": [
+      {
+       "place": "Pingo Doce Comida Fresca (chain canteen)",
+       "url": "https://comidafresca.pingodoce.pt/restaurantes/",
+       "dish": "Pernil Assado (prato do dia, 'Hoje')",
+       "local": 5.99,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Supermarket canteen chain; prato only (menu with drink 8.48); branch/neighbourhood not stated, national price list",
+       "caveat": "supermarket canteen chain, branch not stated"
+      },
+      {
+       "place": "Taberna da Esquina",
+       "url": "https://tabernadaesquina.com/ementa/",
+       "dish": "Prato do dia",
+       "local": 13.5,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Av. da República 47, Avenidas Novas; soup of the day 3.50 separate"
+      },
+      {
+       "place": "Taberna dos Bois",
+       "url": "https://irp.cdn-website.com/09d24570/files/uploaded/TabernaBois_Ementa.pdf",
+       "dish": "Bifana à moda do Tuga (+/- 160gr), sold under Sugestões with 2 imperiais and 2 pães included",
+       "local": 5.5,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Rua Jorge Barradas 33A, Benfica; operator PDF linked from tabernadosbois.pt; price includes 2 imperiais + 2 breads, so it is a petisco-size meal; other mains 14-25"
+      }
+     ]
+    },
+    "MEAL_MID": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 16.0,
+     "medianUsd": 17.32,
+     "pass1MedianUsd": 24.52,
+     "prices": [
+      {
+       "place": "Comobå",
+       "url": "https://comoba-lisboa-novo.squarespace.com/menu",
+       "dish": "Atlantic Fish Tacos + Musa Pilsner 33cl",
+       "local": 18.8,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Rua da Boavista 90 (Cais do Sodre side), brunch cafe; URL is the operator's squarespace site; drink = cheapest beer, no cola listed"
+      },
+      {
+       "place": "Taberna dos Bois",
+       "url": "https://irp.cdn-website.com/09d24570/files/uploaded/TabernaBois_Ementa.pdf",
+       "dish": "Bitoque de Novilho à moda dos Bois (menu 'tudo incluído')",
+       "local": 16.0,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Benfica; menu says the dish price already includes couvert, a drink (imperial/water/soft/house wine), dessert and coffee, so main+drink = 16.00; no separate drink price added"
+      },
+      {
+       "place": "Soul & Sip Liberdade",
+       "url": "https://cdn.website.dish.co/media/7c/6b/9693134/Menu-1.pdf",
+       "dish": "Black Benedict + Coca-Cola",
+       "local": 13.7,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Av. Duque de Loulé 22b (Avenidas Novas), brunch cafe, own site menu PDF dated Jan 2026; brunch not traditional local food; cheapest soft drink used (Coca-Cola 2.20; water 2.00 and espresso 1.50 are ch"
+      }
+     ]
+    },
+    "COFFEE": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 3.4,
+     "medianUsd": 3.68,
+     "pass1MedianUsd": 3.68,
+     "prices": [
+      {
+       "place": "Copenhagen Coffee Lab Campo de Ourique",
+       "url": "https://sites.google.com/cphcoffeelab.com/lisbon/english",
+       "dish": "Cappuccino",
+       "local": 4.2,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Campo de Ourique specialty cafe; operator's own Lisbon menu site"
+      },
+      {
+       "place": "Lisbon Breakfast (Glovo store page)",
+       "url": "https://glovoapp.com/en/pt/lisboa/stores/lisbon-breakfast-lis",
+       "dish": "Cappuccino",
+       "local": 3.4,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Delivery-platform page set by operator; delivery prices may carry a markup; address not shown"
+      },
+      {
+       "place": "Soul & Sip Liberdade",
+       "url": "https://cdn.website.dish.co/media/7c/6b/9693134/Menu-1.pdf",
+       "dish": "Cappuccino",
+       "local": 3.4,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Av. Duque de Loulé 22b, Avenidas Novas; small brunch cafe, own menu PDF"
+      }
+     ]
+    },
+    "BEER": {
+     "sourcedPrices": 2,
+     "counted": 2,
+     "medianLocal": 2.9,
+     "medianUsd": 3.14,
+     "pass1MedianUsd": 5.35,
+     "prices": [
+      {
+       "place": "I Love Beer City Bar",
+       "url": "https://www.ilovebeer.pt/pt/city/menu/cervejas-de-pressao",
+       "dish": "Sagres draft 50cl",
+       "local": 3.0,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Operator's own site; address not on page; same price on sister page https://www.ilovebeer.pt/pt/original/menu/cervejas-de-pressao (same operator, not counted twice)",
+       "caveat": "address not on page"
+      },
+      {
+       "place": "Taberna dos Bois",
+       "url": "https://irp.cdn-website.com/09d24570/files/uploaded/TabernaBois_Ementa.pdf",
+       "dish": "Sagres Original, caneca",
+       "local": 2.8,
+       "currency": "EUR",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Benfica; menu lists imperial 1.50 / tulipa 2.10 / caneca 2.80 with NO millilitre sizes; caneca conventionally ~0.4-0.5 L, so counted unscaled and size-unverified",
+       "caveat": "menu gives no millilitre size for caneca"
+      }
+     ]
+    }
+   },
+   "skipped": [
+    {
+     "site": "ubereats.com",
+     "reason": "captcha"
+    },
+    {
+     "site": "glovoapp.com Restaurante Jo-Jo / O Brasileiro",
+     "reason": "JS-only"
+    },
+    {
+     "site": "glovoapp.com Cafe do Largo And Bar",
+     "reason": "other"
+    },
+    {
+     "site": "copoemeio.pt",
+     "reason": "price not visible"
+    },
+    {
+     "site": "portugalia.pt",
+     "reason": "price not visible"
+    },
+    {
+     "site": "3anel.com",
+     "reason": "price not visible"
+    },
+    {
+     "site": "tabernadaesquina.com",
+     "reason": "price not visible"
+    },
+    {
+     "site": "images.mirai.com, cdn.website.dish.co PDFs",
+     "reason": "image-only menu"
+    },
+    {
+     "site": "thefork.pt, timeout.pt, cardapio.menu",
+     "reason": "other"
+    },
+    {
+     "site": "Mama Shelter Lisboa (first-pass prices)",
+     "reason": "other"
+    },
+    {
+     "site": "apadariaportuguesa.pt",
+     "reason": "JS-only"
+    },
+    {
+     "site": "honorato.pt",
+     "reason": "price not visible"
+    },
+    {
+     "site": "cervejariaribadouro.pt",
+     "reason": "other"
+    },
+    {
+     "site": "fornodalotta.pt, ultimaceia.pt",
+     "reason": "other"
+    },
+    {
+     "site": "cdn.website.dish.co LISTA-SALA.pdf, MENU-EN.pdf, irp.cdn-website.com Menu RAIZ",
+     "reason": "other"
+    }
+   ],
+   "hitsOutOf12": 11,
+   "pricesOnDeliveryPlatforms": 1,
+   "pricesTotal": 11,
+   "monthlyEatingOutUsd": 294,
+   "itemsMissingFromMonthly": [],
+   "itemsUnderThree": [
+    "BEER"
+   ]
+  },
+  "chiang-mai": {
+   "currency": "THB",
+   "fx": {
+    "localPerUsd": 33.988899,
+    "source": "https://open.er-api.com/v6/latest/USD",
+    "date": "2026-12-05"
+   },
+   "minutesPass2": 11,
+   "items": {
+    "MEAL_CHEAP": {
+     "sourcedPrices": 2,
+     "counted": 2,
+     "medianLocal": 77.0,
+     "medianUsd": 2.27,
+     "pass1MedianUsd": null,
+     "prices": [
+      {
+       "place": "ก๋วยเตี๋ยวอัญชัน (Anchan Noodle)",
+       "url": "https://www.wongnai.com/delivery/businesses/130254yK/order",
+       "dish": "Anchan noodle (ก๋วยเตี๋ยวแห้งเส้นสีดอกอัญชัน)",
+       "local": 69,
+       "currency": "THB",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Operator's own Wongnai x LINE MAN menu page (marked Official); shop is on Wongnai's Chiang Mai noodle-delivery list (map pin ~18.794,98.973, Chiang Mai). Delivery-platform price, may carry a platform "
+      },
+      {
+       "place": "ก๋วยเตี๋ยวหลุดโลก Crazy Noodle เจ็ดยอด",
+       "url": "https://www.wongnai.com/delivery/businesses/117954bU/order",
+       "dish": "ก๋วยเตี๋ยวหมู (pork noodle)",
+       "local": 85,
+       "currency": "THB",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Operator's own Wongnai x LINE MAN menu page; shop name says Chet Yot (Chiang Mai), also on Wongnai's Chiang Mai noodle-delivery list. Cheapest plain pork noodle bowl; page showed closed. Platform pric"
+      }
+     ]
+    },
+    "MEAL_MID": {
+     "sourcedPrices": 1,
+     "counted": 1,
+     "medianLocal": 204,
+     "medianUsd": 6.0,
+     "pass1MedianUsd": null,
+     "prices": [
+      {
+       "place": "Chicken Embassy",
+       "url": "https://www.chickenembassy.com/menu.html",
+       "dish": "Chicken with cashew nuts + Coke",
+       "local": 204,
+       "currency": "THB",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Own website menu, prices incl. VAT. Restaurant and bar at Moonmuang Soi 2, Old City, Chiang Mai (farang-run, Thai/Spanish menu). Cheaper drinks exist (water 20), Coke taken as the cheapest ordinary so"
+      }
+     ]
+    },
+    "COFFEE": {
+     "sourcedPrices": 1,
+     "counted": 1,
+     "medianLocal": 65,
+     "medianUsd": 1.91,
+     "pass1MedianUsd": null,
+     "prices": [
+      {
+       "place": "ก๋วยเตี๋ยวอัญชัน (Anchan Noodle)",
+       "url": "https://www.wongnai.com/delivery/businesses/130254yK/order",
+       "dish": "Anchan capucino",
+       "local": 65,
+       "currency": "THB",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Operator's Wongnai x LINE MAN menu page, drinks section; hot/iced and size not stated. Noodle shop with coffee list, not a specialty cafe. Platform price."
+      }
+     ]
+    },
+    "BEER": {
+     "sourcedPrices": 1,
+     "counted": 1,
+     "medianLocal": 99,
+     "medianUsd": 2.91,
+     "pass1MedianUsd": null,
+     "prices": [
+      {
+       "place": "Renegade Craft Beer & Ciders",
+       "url": "https://renegadecraftbeer.com/beer-menu/",
+       "dish": "CHANG Classic draft 500ml",
+       "local": 99,
+       "currency": "THB",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Own site beer menu, 47 Moon Muang Rd near Tha Phae Gate, Chiang Mai. Entry is tagged PROMOTION and the list says Updated Aug 29, so it may be a promo or stale price. 250ml draft is 50. Near the touris",
+       "caveat": "entry tagged PROMO; near Tha Phae Gate, so tourist-adjacent"
+      }
+     ]
+    }
+   },
+   "skipped": [
+    {
+     "site": "wongnai.com delivery pages",
+     "reason": "other"
+    },
+    {
+     "site": "wongnai delivery pages for shops with unverified location (e.g. 64893Kc, 874941dQ, 8205xZ, Inthanin/Cafe Amazon branches)",
+     "reason": "other"
+    },
+    {
+     "site": "riverside1984.com",
+     "reason": "robots bans AI crawlers"
+    },
+    {
+     "site": "blackcanyoncoffee.com",
+     "reason": "robots bans AI crawlers"
+    },
+    {
+     "site": "punthaicoffee.com",
+     "reason": "403"
+    },
+    {
+     "site": "food.grab.com",
+     "reason": "403"
+    },
+    {
+     "site": "ristr8to.com, akhaama.com, beerrepublicchiangmai.com, gajkitchen (hotel)",
+     "reason": "other"
+    },
+    {
+     "site": "mingmitr.com, cafe-amazon.com",
+     "reason": "price not visible"
+    },
+    {
+     "site": "theoldcityinn.anniesbar.com",
+     "reason": "other"
+    },
+    {
+     "site": "jasminehillslodge.com",
+     "reason": "other"
+    },
+    {
+     "site": "cnxmidpointhostel.com, graph.coffee, thebaristro.com",
+     "reason": "other"
+    }
+   ],
+   "hitsOutOf12": 5,
+   "pricesOnDeliveryPlatforms": 3,
+   "pricesTotal": 5,
+   "monthlyEatingOutUsd": 132,
+   "itemsMissingFromMonthly": [],
+   "itemsUnderThree": [
+    "MEAL_CHEAP",
+    "MEAL_MID",
+    "COFFEE",
+    "BEER"
+   ]
+  },
+  "medellin": {
+   "currency": "COP",
+   "fx": {
+    "localPerUsd": 3466.397837,
+    "source": "https://open.er-api.com/v6/latest/USD",
+    "date": "2026-12-05"
+   },
+   "minutesPass2": 5,
+   "items": {
+    "MEAL_CHEAP": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 18200,
+     "medianUsd": 5.25,
+     "pass1MedianUsd": 5.84,
+     "prices": [
+      {
+       "place": "Pane e Pomodoro",
+       "url": "https://paneepomodoro.com.co/almuerzo-ejecutivo-laureles/",
+       "dish": "Almuerzo ejecutivo - Pasta (pasta, salsa y pan, incluye jugo del día 12 oz)",
+       "local": 18000,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Laureles (Cra 73 Circular 5-6); weekday lunch special 12-3pm, Italian trattoria not Colombian; soup extra"
+      },
+      {
+       "place": "Almuerzos Caseros Donde La Tía (Bello)",
+       "url": "https://web.didiglobal.com/co/food/medellin/almuerzos-caseros-donde-la-tia/5764607575241524081/",
+       "dish": "Menú Ejecutivo Pechuga (pechuga 110 g, arroz, frijoles, ensalada, arepa, papas, sopa 12 oz y jugo 12 oz)",
+       "local": 18200,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Bello, CL 54 CR 57-35, metro area; operator's own DiDi Food page (delivery price, may be above in-person); full set lunch"
+      },
+      {
+       "place": "Almuerzos de la Casa (Laureles)",
+       "url": "https://web.didiglobal.com/co/food/medellin/almuerzos-de-la-casa-laureles/5764607622045763349/",
+       "dish": "Casero Paisa",
+       "local": 22500,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Laureles; operator's own DiDi Food page (delivery prices, possibly marked up vs in-person); a la carte main"
+      }
+     ]
+    },
+    "MEAL_MID": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 44500,
+     "medianUsd": 12.84,
+     "pass1MedianUsd": 13.41,
+     "prices": [
+      {
+       "place": "Pane e Pomodoro",
+       "url": "https://paneepomodoro.com.co/carta/",
+       "dish": "Margherita + Gaseosa 400 ml",
+       "local": 46500,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Laureles; cheapest pizza main 38,000 + cheapest drink (gaseosa 400 ml) 8,500; cheapest pizza is Marinara 35,000, Margherita chosen as ordinary one"
+      },
+      {
+       "place": "Bóreo Lounge",
+       "url": "https://web.didiglobal.com/co/food/medellin/boreo-lounge/5764607588235477865/",
+       "dish": "Pasta Bolognesa + Coca Cola",
+       "local": 36400,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Calle 49 #28-16 2nd floor, Medellín centre-east; operator's own DiDi Food page (delivery prices); cheapest pasta main 27,500 + cheapest soft drink 8,900 (Soda/Coca Cola)"
+      },
+      {
+       "place": "María Paella Restaurante (Bello)",
+       "url": "https://web.didiglobal.com/co/food/medellin/maria-paella-restaurante/5764607672796840809/",
+       "dish": "Pastas Carbonara + Gaseosa",
+       "local": 44500,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Bello, Cra 51 #26B-47, metro area; operator's own DiDi Food page (delivery prices); cheaper mains exist (Hamburguesa Clásica 32,000); cheapest drink is Botella de Agua 7,500, gaseosa 9,500 used as ord"
+      }
+     ]
+    },
+    "COFFEE": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 9500,
+     "medianUsd": 2.74,
+     "pass1MedianUsd": 2.45,
+     "prices": [
+      {
+       "place": "Pane e Pomodoro",
+       "url": "https://paneepomodoro.com.co/carta/",
+       "dish": "Cappuccino",
+       "local": 8500,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Laureles; size not stated"
+      },
+      {
+       "place": "Del Cafetal (Sabaneta)",
+       "url": "https://web.didiglobal.com/co/food/medellin/del-cafetal/5764610272510347117/",
+       "dish": "Café Cappuccino 7 OZ",
+       "local": 9500,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Sabaneta, Calle 71 Sur #45a-38, metro area; operator's own DiDi Food page (delivery price); 7 oz (~207 ml); 12 oz is 11,400"
+      },
+      {
+       "place": "Bacu Laureles",
+       "url": "https://web.didiglobal.com/co/food/medellin/bacu-laureles/5764611075623092245/",
+       "dish": "Cappuccino",
+       "local": 11900,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Laureles, Transversal 39A #70A-28; operator's own DiDi Food page (delivery price); size not stated"
+      }
+     ]
+    },
+    "BEER": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 10000,
+     "medianUsd": 2.88,
+     "pass1MedianUsd": 4.33,
+     "prices": [
+      {
+       "place": "Pane e Pomodoro",
+       "url": "https://paneepomodoro.com.co/carta/",
+       "dish": "Club Colombia, Águila o Pilsen",
+       "local": 15000,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Laureles; bottle norm, size not stated on menu, NOT scaled; no draft listed",
+       "caveat": "bottle, size not stated"
+      },
+      {
+       "place": "Bóreo Lounge",
+       "url": "https://web.didiglobal.com/co/food/medellin/boreo-lounge/5764607588235477865/",
+       "dish": "Club Colombia Dorada",
+       "local": 9900,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Calle 49 #28-16, Medellín centre-east; operator's own DiDi Food page (delivery price); bottle/can norm, size not stated, NOT scaled; Pilsen/Águila same price",
+       "caveat": "bottle, size not stated"
+      },
+      {
+       "place": "Jackwings (Laureles)",
+       "url": "https://web.didiglobal.com/co/food/medellin/jackwings/5764607711166333803/",
+       "dish": "Club Colombia.",
+       "local": 10000,
+       "currency": "COP",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Laureles, Cra 76 #33A-58 local 103; operator's own DiDi Food page (delivery price); wings bar; size not stated, NOT scaled",
+       "caveat": "bottle, size not stated"
+      }
+     ]
+    }
+   },
+   "skipped": [
+    {
+     "site": "elrancherito.com.co",
+     "reason": "image-only menu"
+    },
+    {
+     "site": "otraparte.org (Café de Otraparte, Envigado)",
+     "reason": "other"
+    },
+    {
+     "site": "menupp.co (Medellín Burger Company menu)",
+     "reason": "JS-only"
+    },
+    {
+     "site": "pergamino.co",
+     "reason": "price not visible"
+    },
+    {
+     "site": "tostao.com.co",
+     "reason": "other"
+    },
+    {
+     "site": "s3 takami.co Punto Baja PDF",
+     "reason": "other"
+    },
+    {
+     "site": "otraparte.org carta PDFs",
+     "reason": "other"
+    },
+    {
+     "site": "DiDi pages for Genzy Café, McCafé Laureles, Oma Café (several), Molido Café y Pan, Estación 295",
+     "reason": "other"
+    },
+    {
+     "site": "Juan Valdez (DiDi Laureles/Unicentro)",
+     "reason": "price not visible"
+    },
+    {
+     "site": "3cordilleras.com / Bluemoon / Apostol / Rancherito own sites",
+     "reason": "price not visible"
+    }
+   ],
+   "hitsOutOf12": 12,
+   "pricesOnDeliveryPlatforms": 8,
+   "pricesTotal": 12,
+   "monthlyEatingOutUsd": 231,
+   "itemsMissingFromMonthly": [],
+   "itemsUnderThree": []
+  },
+  "budapest": {
+   "currency": "HUF",
+   "fx": {
+    "localPerUsd": 341.205585,
+    "source": "https://open.er-api.com/v6/latest/USD",
+    "date": "2026-12-05"
+   },
+   "minutesPass2": 12,
+   "items": {
+    "MEAL_CHEAP": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 3850,
+     "medianUsd": 11.28,
+     "pass1MedianUsd": 11.28,
+     "prices": [
+      {
+       "place": "Fonó Kávézó (Wolt page)",
+       "url": "https://wolt.com/en/hun/budapest/restaurant/fono-kavezo",
+       "dish": "Kedd - Napi főétel",
+       "local": 2690,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "XI, Sztregova u. 3; Tuesday daily main (price from item data; page showed 'not available' on Saturday); Wolt delivery price, operator-set",
+       "caveat": "read on a weekend, page showed the item as not available"
+      },
+      {
+       "place": "Matula Bistro (Wolt page)",
+       "url": "https://wolt.com/en/hun/budapest/restaurant/matula-bistro/items/napi-menu-2",
+       "dish": "Napi Menü - Egy fogásos menü",
+       "local": 3850,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Nagy Ignác u. 16 (1055, V outer); one-course weekday menu; Wolt delivery price"
+      },
+      {
+       "place": "Léda Bistro (Wolt page)",
+       "url": "https://wolt.com/en/hun/budapest/restaurant/leda-bistro",
+       "dish": "Túrós csusza szalonnakockákkal",
+       "local": 4180,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Üllői út 119 (IX, Nagyvárad tér); a la carte main; Wolt delivery price"
+      }
+     ]
+    },
+    "MEAL_MID": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 6280,
+     "medianUsd": 18.41,
+     "pass1MedianUsd": 18.41,
+     "prices": [
+      {
+       "place": "Drum Cafe Langos & Gulyas (Wolt page)",
+       "url": "https://wolt.com/en/hun/budapest/restaurant/drum-cafe",
+       "dish": "Tejfeles gombapaprikás sajtos tésztával + Szentkirályi szénsav mentes 0,5L",
+       "local": 5180,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Dob u. 2 (VII); Wolt delivery prices, operator-set; Wolt lists 50 Ft deposit excl."
+      },
+      {
+       "place": "V51CAFE (Wolt page)",
+       "url": "https://wolt.com/en/hun/budapest/restaurant/v51cafe",
+       "dish": "V51 Breakfast + Americano",
+       "local": 6280,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Mester u. 9 (IX); brunch plate as the main, cheapest hot drink on page is 1290 (espresso/americano); cafe not classic restaurant; Wolt prices"
+      },
+      {
+       "place": "Renomé Café & Bistro (own menu PDF)",
+       "url": "https://cdn.website.dish.co/media/b0/bb/10071464/Etlap.pdf",
+       "dish": "Argentín marhaburger + Szentkirályi 0,33 l",
+       "local": 6280,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "District not stated in menu, unverified neighbourhood; operator menu PDF (dish.co hosted), themed tropical menu page",
+       "caveat": "district not stated on the menu"
+      }
+     ]
+    },
+    "COFFEE": {
+     "sourcedPrices": 4,
+     "counted": 3,
+     "medianLocal": 775.0,
+     "medianUsd": 2.27,
+     "pass1MedianUsd": 3.78,
+     "prices": [
+      {
+       "place": "V51CAFE (Wolt page)",
+       "url": "https://wolt.com/en/hun/budapest/restaurant/v51cafe",
+       "dish": "Cappuccino",
+       "local": 1690,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": true,
+       "note": "Mester u. 9 (IX); Wolt prices, operator-set"
+      },
+      {
+       "place": "Renomé Café & Bistro (own menu PDF)",
+       "url": "https://cdn.website.dish.co/media/b0/bb/10071464/Etlap.pdf",
+       "dish": "Cappuccino",
+       "local": 890,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "District not stated in menu, unverified neighbourhood; own PDF menu; 4 prices listed, median = mean of middle two"
+      },
+      {
+       "place": "Nádas Söröző (own site)",
+       "url": "http://www.nadas-sorozo.hu/itallap",
+       "dish": "Cappuccino",
+       "local": 660,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "XI Fehérvári út 192, Újbuda neighbourhood bar; own itallap"
+      },
+      {
+       "place": "Katakomba Drink & Darts (own site)",
+       "url": "https://katakombadartspub.hu/itallap/",
+       "dish": "Cappuccino",
+       "local": 610,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Szondi u. 5, VI; pub, own itallap"
+      }
+     ]
+    },
+    "BEER": {
+     "sourcedPrices": 3,
+     "counted": 3,
+     "medianLocal": 1250,
+     "medianUsd": 3.66,
+     "pass1MedianUsd": null,
+     "prices": [
+      {
+       "place": "Nádas Söröző (own site)",
+       "url": "http://www.nadas-sorozo.hu/itallap",
+       "dish": "Soproni csapolt 0,5 l",
+       "local": 790,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "XI Fehérvári út 192, Újbuda; draft 0.5 l, VAT incl"
+      },
+      {
+       "place": "Gyuru Pub (own site)",
+       "url": "https://www.gyurupub.hu/itallap",
+       "dish": "Dreher Classic (korsó-0,5 l)",
+       "local": 1250,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "V Balassi Bálint u. 27; draft 0.5 l; 12.5% service charge not included"
+      },
+      {
+       "place": "Katakomba Drink & Darts (own site)",
+       "url": "https://katakombadartspub.hu/itallap/",
+       "dish": "Dreher csapolt korsó 0,5l",
+       "local": 1390,
+       "currency": "HUF",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Szondi u. 5, VI; draft korsó 0.5 l"
+      }
+     ]
+    }
+   },
+   "skipped": [
+    {
+     "site": "gettogulyas.hu",
+     "reason": "robots bans AI crawlers"
+    },
+    {
+     "site": "wolt.com WebFetch tool",
+     "reason": "JS-only"
+    },
+    {
+     "site": "Drum Cafe Soproni 0,5L (HUF 1,190)",
+     "reason": "other"
+    },
+    {
+     "site": "Renomé Hungarian burger/beer Heineken draft 1,490",
+     "reason": "other"
+    },
+    {
+     "site": "menza.co.hu, kisharang.hu, szimpla.hu, karavanbudapest.com, kiosk-budapest.hu",
+     "reason": "price not visible"
+    },
+    {
+     "site": "Izsóp Étterem PDFs",
+     "reason": "other"
+    }
+   ],
+   "hitsOutOf12": 12,
+   "pricesOnDeliveryPlatforms": 6,
+   "pricesTotal": 13,
+   "monthlyEatingOutUsd": 356,
+   "itemsMissingFromMonthly": [],
+   "itemsUnderThree": []
+  },
+  "da-nang": {
+   "currency": "VND",
+   "fx": {
+    "localPerUsd": 26075.12,
+    "source": "https://open.er-api.com/v6/latest/USD",
+    "date": "2026-12-05"
+   },
+   "minutesPass2": 8,
+   "items": {
+    "MEAL_CHEAP": {
+     "sourcedPrices": 1,
+     "counted": 1,
+     "medianLocal": 50000,
+     "medianUsd": 1.92,
+     "pass1MedianUsd": null,
+     "prices": [
+      {
+       "place": "Mì Quảng Bà Mua (local Da Nang chain)",
+       "url": "https://myquangbamua.com.vn/thuc-don/",
+       "dish": "Mỳ Gà (mì Quảng gà)",
+       "local": 50000,
+       "currency": "VND",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Operator's own site; menu page lists the cart/order price Mỳ Gà 50,000 while the headline blocks show a 30,000-40,000 range and a disclaimer that branch prices differ by 5-10k; site footer (c) 2020, s"
+      }
+     ]
+    },
+    "MEAL_MID": {
+     "sourcedPrices": 1,
+     "counted": 1,
+     "medianLocal": 175000,
+     "medianUsd": 6.71,
+     "pass1MedianUsd": null,
+     "prices": [
+      {
+       "place": "Brewhaha Da Nang (local craft beer house, Trần Phú / Thái Phiên, Hải Châu)",
+       "url": "https://brewhaha.vn/menu-vietnamese/",
+       "dish": "Cơm chiên Hải sản/Gà/Bò + Sprite/Coke",
+       "local": 175000,
+       "currency": "VND",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Image menu (A4 Central Menu pages 14 and 16) read visually; main + cheapest ordinary drink; prices exclude 5% service charge; central beer-hall, mid-range. Menu images dated 2026/06.",
+       "caveat": "image menu read by eye"
+      },
+      {
+       "place": "Pizza 4P's (national chain, has Da Nang branch)",
+       "url": "https://pizza4ps.com/menu",
+       "dish": "Margherita Pizza + Coca Cola",
+       "local": 210000,
+       "currency": "VND",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Chain-wide menu page in text, NOT Da Nang-specific and page footer says (c) 2023, so branch prices may differ; whole pizza as one main; mid-range chain, tourist-leaning. Weak data point.",
+       "excluded": "chain-wide page, not Da Nang specific, footer dated 2023"
+      }
+     ]
+    },
+    "COFFEE": {
+     "sourcedPrices": 1,
+     "counted": 1,
+     "medianLocal": 45000,
+     "medianUsd": 1.73,
+     "pass1MedianUsd": 1.73,
+     "prices": [
+      {
+       "place": "Kite Coffee Da Nang (Kite Đà Nẵng, 35 Thái Phiên / 77 Yên Bái, Hai Chau)",
+       "url": "https://kitecoffee.vn/kite-menu/",
+       "dish": "Cappuccino (Da Nang menu section, Espresso group)",
+       "local": 45000,
+       "currency": "VND",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Hai Chau; operator's own menu, Da Nang section; small local chain (Hanoi/Da Nang); size not stated; same section lists Cà phê Sữa 30,000"
+      }
+     ]
+    },
+    "BEER": {
+     "sourcedPrices": 1,
+     "counted": 1,
+     "medianLocal": 70000,
+     "medianUsd": 2.68,
+     "pass1MedianUsd": null,
+     "prices": [
+      {
+       "place": "Brewhaha Da Nang (Five Elements 'Bia Ngũ Hành' craft house, Trần Phú / Thái Phiên, Hải Châu)",
+       "url": "https://brewhaha.vn/menu-vietnamese/",
+       "dish": "Bia Kim (German wheat lager) Ly 500 ml, draft glass",
+       "local": 70000,
+       "currency": "VND",
+       "dateSeen": "2026-12-05",
+       "deliveryPlatform": false,
+       "note": "Image menu (page 4) read visually; glass is exactly 500 ml; 4.6% ABV; excludes 5% service charge. Cheapest 500 ml glass on the menu (others 80-90k). Craft house, not a bia hơi street place.",
+       "caveat": "image menu read by eye"
+      }
+     ]
+    }
+   },
+   "skipped": [
+    {
+     "site": "food.grab.com (GrabFood)",
+     "reason": "403"
+    },
+    {
+     "site": "highlandscoffee.com.vn",
+     "reason": "403"
+    },
+    {
+     "site": "thecoffeehouse.com",
+     "reason": "JS-only"
+    },
+    {
+     "site": "phuclong.com.vn",
+     "reason": "JS-only"
+    },
+    {
+     "site": "congcaphe.com",
+     "reason": "JS-only"
+    },
+    {
+     "site": "madamelan.vn",
+     "reason": "price not visible"
+    },
+    {
+     "site": "kafela.vn",
+     "reason": "other"
+    },
+    {
+     "site": "thegrilldanang.com",
+     "reason": "other"
+    },
+    {
+     "site": "ShopeeFood / be / Foody / Facebook pages",
+     "reason": "login"
+    },
+    {
+     "site": "shopeefood.vn (Da Nang merchant pages)",
+     "reason": "JS-only"
+    },
+    {
+     "site": "food.be.com.vn",
+     "reason": "other"
+    },
+    {
+     "site": "food.grab.com",
+     "reason": "403"
+    },
+    {
+     "site": "katinat.vn / 43factory.coffee / dng.coffee / starbucks.vn / milanocoffee.vn / gongcha.com.vn",
+     "reason": "price not visible"
+    },
+    {
+     "site": "heartofdarknessbrewery.com",
+     "reason": "price not visible"
+    }
+   ],
+   "hitsOutOf12": 4,
+   "pricesOnDeliveryPlatforms": 0,
+   "pricesTotal": 4,
+   "monthlyEatingOutUsd": 123,
+   "itemsMissingFromMonthly": [],
+   "itemsUnderThree": [
+    "MEAL_CHEAP",
+    "MEAL_MID",
+    "COFFEE",
+    "BEER"
+   ]
+  }
+ }
+}
