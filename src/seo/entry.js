@@ -132,7 +132,7 @@ function sourceNotes(p, year) {
     notes.push({
       label: 'Cost',
       chip: low ? `${CHIP_LABEL[low]} (lowest item)` : null,
-      text: `${cp.items.length} line items, each with its own source, date and confidence${cp.asOf ? `, as of ${fmtDate(cp.asOf)}` : ''}. The couple figure shares rent and utilities and scales per-person items.`,
+      text: `${cp.items.filter((i) => !i.included).length} counted line items, each with its own source, date and confidence${cp.asOf ? `, as of ${fmtDate(cp.asOf)}` : ''}. Utilities are shown but not added, because the Airbnb rent normally covers them. The couple figure shares rent and scales per-person items.`,
       links: []
     });
   }
@@ -499,7 +499,7 @@ export function buildSite({ detail, now = new Date() }) {
       { '@type': 'PropertyValue', name: 'Events sub-score', description: 'Score for the biggest event on the city’s calendar in each month, 0–100.', minValue: 0, maxValue: 100 },
       { '@type': 'PropertyValue', name: 'PM2.5', description: 'Monthly mean fine particulate matter.', unitText: 'µg/m³' },
       { '@type': 'PropertyValue', name: 'Monthly cost, solo', description: 'Itemized cost of a month for one person, with rent adjusted by season.', unitText: 'USD per month' },
-      { '@type': 'PropertyValue', name: 'Monthly cost, couple', description: 'Itemized cost of a month for two people, sharing rent and utilities.', unitText: 'USD per month' },
+      { '@type': 'PropertyValue', name: 'Monthly cost, couple', description: 'Itemized cost of a month for two people, sharing rent.', unitText: 'USD per month' },
       { '@type': 'PropertyValue', name: 'Temperature, daily high and low', description: 'Monthly average daytime high and night-time low.', unitText: 'degrees Fahrenheit' },
       { '@type': 'PropertyValue', name: 'Rain days', description: 'Days with rain in the month.', unitText: 'days' }
     ],

@@ -133,12 +133,12 @@
       : []),
     {
       input: rentPass
-        ? 'Other cost line items (utilities, food, transport, coworking, SIM, other)'
+        ? 'Other cost line items (food, transport, coworking, SIM, other)'
         : 'Cost line items (rent, utilities, food, transport, coworking, SIM, other)',
       source: { name: 'Cited cost-of-living pages, linked per item on each city sheet' },
       type: 'Sourced estimate',
       refreshed: fmtDate(dataAsOf.cost) || '—',
-      note: 'Each item carries its own source, date and confidence.'
+      note: 'Each item carries its own source and date, and a confidence unless it is included in rent.'
     },
     { input: 'Swim months (display only)', source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.swim) || '—' },
     {
@@ -267,6 +267,10 @@
             way, so {handRent.length === 1 ? 'its rent is' : 'their rent is'} set by hand from the
             listings that were found and labelled as an estimate on the city sheet.{/if}{#if olderRent.length}{' '}{listNames(olderRent)}
             {olderRent.length === 1 ? 'keeps its' : 'keep their'} older estimate, labelled as such.{/if}</p>
+        <p class="qhint"><strong>Utilities</strong> are not added to the monthly total, because a
+          month-long Airbnb price normally covers electricity, water and internet. Some hosts, mostly in
+          hot climates, bill electricity by the meter on long stays, so a heavy air-conditioning user
+          may pay extra. The sheet still shows the researched local-lease figure for reference.</p>
         <p class="qhint"><strong>Rent by month</strong> comes from Airbnb searches for four two-month
           windows: February–March, May–June, August–September and October–November. Each window's
           rent is set against the February–March rent. April and July are the midpoint of the

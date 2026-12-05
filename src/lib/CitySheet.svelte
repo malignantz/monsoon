@@ -90,8 +90,9 @@
   // Cost breakdown for the displayed month + party. Reconstructed from the same
   // core fields the headline uses, so the three lines always sum to cityCost(m):
   // rent carries the month's accommodation seasonality (cost1/cost2 already bake
-  // it in), utilities + daily-life are held flat. Couple scales the two shared
-  // items by ×1.15 (the couple note in the cost panel below spells it out).
+  // it in), daily life is held flat. Utilities are 0 where the rent is a month-long
+  // Airbnb price (it covers them). Couple scales rent by ×1.15 (the couple note in
+  // the cost panel below spells it out).
   const costBd = $derived.by(() => {
     const total = cityCost(m);
     const isSolo = partyWord() === 'solo';
@@ -279,7 +280,7 @@
         <table class="costbd">
           <tbody>
             <tr><td>Rent · {MONTHS[month]}</td><td>{fmtMoney(costBd.rent)}</td></tr>
-            <tr><td>Utilities</td><td>{fmtMoney(costBd.util)}</td></tr>
+            <tr><td>Utilities</td><td>{costBd.util ? fmtMoney(costBd.util) : 'in rent'}</td></tr>
             <tr><td>Food, transit &amp; daily life</td><td>{fmtMoney(costBd.living)}</td></tr>
             <tr class="tot"><td>Total</td><td>{fmtMoney(costBd.total)}/mo</td></tr>
           </tbody>
@@ -296,7 +297,7 @@
             Anchored to one solo nomad living mid-range: a furnished studio or one-bedroom,
             some cooking and eating out, a coworking desk.
           {:else}
-            Couple scales from the solo budget: rent and utilities ×1.15; groceries, eating out,
+            Couple scales from the solo budget: rent ×1.15 (utilities are inside it); groceries, eating out,
             transport and SIM ×1.9; coworking and everything else ×1.6.
           {/if}
           {#if city.rentSrc?.seasons}

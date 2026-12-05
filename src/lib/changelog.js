@@ -6,6 +6,15 @@ export const METHOD_VERSION = 'v6';
 export const CHANGELOG = [
   {
     date: '2026-12-04',
+    title: 'Utilities are no longer added on top of rent',
+    body:
+      'Rent is a month-long Airbnb price, which normally includes electricity, water and ' +
+      'internet, so the monthly total no longer adds a separate utilities amount. Every city’s ' +
+      'monthly cost dropped by what utilities had added. The researched utilities figure is still ' +
+      'shown on each city sheet, marked as included. Best Value rankings shifted.'
+  },
+  {
+    date: '2026-12-04',
     title: 'Rent by month now comes from Airbnb searches',
     body:
       'Rent by month comes from Airbnb searches for four two-month windows: February–March, ' +

@@ -69,9 +69,19 @@ def load_store():
     return by_city
 
 
+def utilities_included(comps):
+    """A month-long Airbnb price (a search pass, or a hand estimate from its listings)
+    normally covers electricity, water and internet, so utilities add nothing on top.
+    The researched figure stays in the evidence file for a local-lease comparison."""
+    r = comps["rent"]
+    return bool(r.get("pass") or r.get("estimate"))
+
+
 def components_totals(comps):
-    solo = sum(c["usd"] for c in comps.values())
-    couple = sum(c["usd"] * PARTY_MULT[c["party"]] for c in comps.values())
+    counted = {k: c for k, c in comps.items()
+               if not (k == "utilities" and utilities_included(comps))}
+    solo = sum(c["usd"] for c in counted.values())
+    couple = sum(c["usd"] * PARTY_MULT[c["party"]] for c in counted.values())
     return round(solo), round(couple)
 
 
@@ -103,7 +113,7 @@ def derive(ev):
     if tot:  # legacy-seed: pin displayed solo/couple so migration is byte-identical
         solo, couple = tot["solo"], tot["couple"]
     rent = round(comps["rent"]["usd"])
-    util = round(comps["utilities"]["usd"])
+    util = 0 if utilities_included(comps) else round(comps["utilities"]["usd"])
     var = solo - rent - util
     ov = ev.get("monthlyOverride")
     if ov and ov.get("cost1") and ov.get("cost2"):

@@ -377,7 +377,7 @@ export function computeHub(attr, region, items) {
     ];
     blurb = `${A.p.name} is cheapest at ${money(first.v)}/mo solo.`;
     measure = [
-      'Cost is the average of the twelve monthly figures for one person, in US dollars, with the cheapest and priciest month shown as the range. Each city’s base cost is itemized line by line (rent, food, transport, utilities and so on), and only rent is adjusted by season. The couple figure shares rent and utilities and scales per-person items. Some line items are labelled estimates on the city page.'
+      'Cost is the average of the twelve monthly figures for one person, in US dollars, with the cheapest and priciest month shown as the range. Each city’s base cost is itemized line by line (rent, food, transport and so on), and only rent is adjusted by season. Rent is a month-long Airbnb price, which normally covers electricity, water and internet, so utilities are not added. The couple figure shares rent and scales per-person items. Some line items are labelled estimates on the city page.'
     ];
   } else if (attr === 'safest') {
     title = `Safest cities in ${R}: ${n} ranked by safety score`;

@@ -309,8 +309,10 @@ export function costRows(city, fmt = (usd) => formatMoney(usd, 'USD')) {
   if (!cp?.items?.length) return [];
   return cp.items.map((i) => ({
     label: i.label,
-    value: fmt(i.usd),
-    input: i.note || '',
+    value: i.included ? 'Included' : fmt(i.usd),
+    input: i.included
+      ? `Included in the Airbnb rent. On a local lease, about ${fmt(i.usd)} a month.${i.note ? ` Basis: ${i.note}.` : ''}`
+      : i.note || '',
     sources: i.url ? [{ name: i.source ?? i.url, url: i.url }] : [],
     sourceText: i.url ? null : i.n ? `Airbnb search results, ${i.n} listings` : i.est != null ? `Hand estimate from the ${i.est} month-long Airbnb listings found` : i.source ? (/estimat/i.test(i.source) ? 'Estimated (no source named)' : `${i.source} (no page link stored)`) : 'No source named',
     when: fmtDate(i.asOf ?? cp.asOf),

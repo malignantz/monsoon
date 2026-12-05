@@ -118,16 +118,21 @@ function loadCostProv() {
     let lowest = null;
     // Nulls and per-item dates equal to the file's asOf are left out to keep the
     // lazy bundle small; the sheet falls back to the city-level asOf.
+    // Utilities ride inside a month-long Airbnb price (see utilities_included in
+    // scripts/build_costs.py): shown as context, not counted, so no confidence chip.
+    const rentIsAirbnb = Boolean(ev.components.rent?.pass || ev.components.rent?.estimate);
     const items = comps.map(([k, c]) => {
       const { domain, url } = linkSource(c.source, evidence);
+      const incl = k === 'utilities' && rentIsAirbnb;
       const conf = c.confidence in CONF_RANK ? c.confidence : null;
-      if (conf && (lowest == null || CONF_RANK[conf] < CONF_RANK[lowest])) lowest = conf;
+      if (conf && !incl && (lowest == null || CONF_RANK[conf] < CONF_RANK[lowest])) lowest = conf;
       const item = { label: COST_LABELS[k] ?? k, usd: Math.round(c.usd ?? 0) };
       const source = domain ?? (String(c.source ?? '').trim() || null);
       if (source) item.source = source;
       if (url) item.url = url;
       if (c.asOf && c.asOf !== asOf) item.asOf = c.asOf;
-      if (conf) item.confidence = conf;
+      if (incl) item.included = true;
+      else if (conf) item.confidence = conf;
       if (c.note) item.note = c.note;
       if (c.pass) item.n = c.pass.kept;
       if (c.estimate?.kept != null) item.est = c.estimate.kept;
