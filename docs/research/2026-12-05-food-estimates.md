@@ -93,7 +93,7 @@ The habits are 5 restaurant meals, 5 coffees and 2 beers a week. The researchers
 What the numbers show:
 
 - In Chiang Mai the fixed-habit figure is $132 against $170 on the site and $210 to $250 from the researchers. In Da Nang it is $123 against $180 and $190 to $230. Both are below the site, not above it.
-- Part of that is the habit count. Residents who eat out nearly every meal will spend more than five meals' worth. The fixed count makes those cities look cheaper than residents' real spending. If we scaled Chiang Mai to 10 cheap meals a week at $2.27, that adds about $100 a month.
+- Part of that is the habit count. Residents who eat out nearly every meal will spend more than five meals' worth. The fixed count makes those cities look cheaper than residents' real spending. If we scaled Chiang Mai to 10 cheap meals a week at $2.27, that adds about $60 a month.
 - The other part is thin evidence. One price per item is not an anchor.
 - In Budapest the fixed-habit figure ($356) is double the site's ($180) and above all three researchers ($300 to $310). Most of it is a cheap meal of $11.28, drawn from Wolt delivery menus and cafés. A resident's lunch menu may cost less. Lisbon's cheap meal is $6.48, with a supermarket canteen and a $5.50 bifana pulling it down. So the Budapest-over-Lisbon order is probably an artefact of which venues we found, not a real ranking.
 - Medellín ($231) sits between the site ($160) and the researchers ($230 to $280), with 8 of 12 prices from delivery pages.
