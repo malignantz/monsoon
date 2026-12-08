@@ -192,50 +192,101 @@ export function monthRows(city, mIdx, { sources, settings, weights, presetLabel,
   return rows;
 }
 
-// ---- Safety group: violent, property, visitor lens, women's, advisory ----
+// ---- Safety group: violent, everyday crime, road, visitor adjustment, women's, advisory ----
+// "country figure", "state figure: Yucatán state", "city figure: Phuket".
+export function scopeText(v) {
+  const scope = v?.scope ?? 'country';
+  if (scope === 'country') return 'country figure';
+  const geo = v?.geography ? `: ${v.geography}` : '';
+  return `${scope} figure${geo}`;
+}
+
+// "+3", "-2" (true minus), "0".
+export function fmtAdj(n) {
+  const x = Number(n);
+  if (!Number.isFinite(x) || x === 0) return '0';
+  return x > 0 ? `+${x}` : `\u2212${Math.abs(x)}`;
+}
+
 export function safetyRows(city) {
   const saf = city.safety ?? {};
   const v = saf.violent ?? {};
+  const cr = saf.crime ?? {};
+  const rd = saf.road ?? {};
+  const vis = saf.visitor ?? {};
   const rows = [];
 
   const vsrc = String(v.source ?? '');
   const whoModel = /WHO GHO/i.test(vsrc);
-  const official = /World Bank|UNODC/i.test(vsrc) && !whoModel;
+  const official = /World Bank|UNODC|INEGI|official/i.test(vsrc) && !whoModel;
+  const local = v.scope && v.scope !== 'country';
   rows.push({
-    label: 'Violent',
+    label: 'Violent crime',
     value: v.sub != null ? Math.round(v.sub) : null,
-    input: v.homicideRate != null ? `Intentional homicides: ${v.homicideRate} per 100k (${v.scope ?? 'country'} figure)` : 'Intentional-homicide rate',
+    input: v.homicideRate != null
+      ? `Intentional homicides: ${v.homicideRate} per 100,000 (${scopeText(v)}${v.year ? `, ${v.year}` : ''})${local && v.countryRate != null ? `. The country figure is ${v.countryRate}.` : ''}`
+      : 'Intentional-homicide rate',
     sources: vsrc ? [{ name: vsrc, url: v.url ?? null }] : [],
-    when: saf.asOf ? `reviewed ${fmtDate(saf.asOf)}` : '',
+    when: v.year ? `${v.year}` : saf.asOf ? `reviewed ${fmtDate(saf.asOf)}` : '',
     chip: v.url && official ? 'high' : vsrc ? 'medium' : null,
     type: whoModel ? 'Modelled' : official ? 'Measured' : vsrc ? 'Secondary source' : null,
-    method: 'A piecewise curve: 1/100k → 100, 5 → 80, 10 → 65, 30 → 35, 60 → 10.'
+    method: '45% of the score. A fixed curve: 1 per 100,000 gives 100, 5 gives 80, 10 gives 65, 30 gives 35, 60 gives 10.'
   });
 
-  const p = saf.property ?? {};
-  rows.push({
-    label: 'Property',
-    value: p.sub != null ? Math.round(p.sub) : null,
-    input: 'Petty and property crime, as it affects visitors',
-    sources: p.url ? [{ name: p.url, url: p.url }] : [],
-    chip: 'editorial',
-    rationale: p.source || null,
-    when: saf.asOf ? `set ${fmtDate(saf.asOf)}` : '',
-    method: 'Hand-set 0–100. Weighted 45% (violent 55%) to make the local baseline.'
-  });
+  if (cr.sub != null) {
+    rows.push({
+      label: 'Everyday crime',
+      value: Math.round(cr.sub),
+      input: `${cr.harmed ?? '—'}% in ${city.country} say they or someone they know was seriously harmed by violent crime in the past two years; ${cr.veryWorried ?? '—'}% are very worried about it (country figures, 2025). Country level ${Math.round(cr.baseline ?? 0)}.`,
+      sources: [{ name: cr.dataSource || 'Lloyd\u2019s Register Foundation World Risk Poll 2025', url: cr.url ?? null }],
+      when: '2025',
+      chip: cr.url ? 'high' : 'medium',
+      type: 'Measured (survey, country level)',
+      method: '40% of the score. The poll asks about violent crime, not theft, so a hand-set city adjustment of at most 15 points covers pickpocketing, bag-snatching, scams and cities calmer or rougher than their country.'
+    });
+    rows.push({
+      label: 'City adjustment',
+      value: fmtAdj(cr.adj),
+      input: 'Moves the country level for this city, within 15 points either way',
+      sources: [],
+      chip: 'editorial',
+      rationale: cr.note || null
+    });
+  }
 
-  const t = saf.tourist ?? {};
-  const tagText = (t.tags ?? []).map((x) => String(x).replace(/-/g, ' ')).join(', ');
+  if (rd.sub != null) {
+    rows.push({
+      label: 'Road deaths',
+      value: Math.round(rd.sub),
+      input: `Road traffic deaths: ${rd.deathsPer100k ?? '—'} per 100,000 (${scopeText(rd)}${rd.year ? `, ${rd.year}` : ''})`,
+      sources: [{ name: rd.source || 'WHO estimate via World Bank', url: rd.url ?? null }],
+      when: rd.year ? `${rd.year}` : '',
+      chip: rd.url ? 'high' : 'medium',
+      type: 'Modelled (WHO estimate)',
+      method: '15% of the score. A fixed curve: 2 per 100,000 gives 100, 10 gives 72, 20 gives 42, 30 gives 20.'
+    });
+  }
+
+  const tagText = (vis.tags ?? []).map((x) => String(x).replace(/-/g, ' ')).join(', ');
+  const notApplied = vis.adj != null && vis.applied != null && vis.adj !== vis.applied;
   rows.push({
-    label: 'Visitor lens',
-    value: t.modifier != null ? `×${Number(t.modifier).toFixed(2)}` : null,
-    input: `Local baseline ${Math.round(saf.base ?? 0)} → visitor score ${saf.score ?? '—'}`,
+    label: 'Visitor adjustment',
+    value: fmtAdj(vis.applied),
+    input: `Base ${Math.round(saf.base ?? 0)} → safety ${saf.score ?? '—'}${notApplied ? `. Set at ${fmtAdj(vis.adj)}, not applied: the homicide figure is already a local one below the national rate, so it would count the same good news twice.` : ''}`,
     sources: [],
-    sourceText: t.source ? `Guidance consulted: ${t.source}` : null,
     chip: 'editorial',
-    rationale: [t.rationale, tagText ? `Tags: ${tagText}.` : ''].filter(Boolean).join(' ') || null,
-    method: 'Hand-set ×0.60–1.40 for whether visitors are more insulated (above 1) or more targeted (below 1) than locals.'
+    rationale: [vis.rationale, tagText ? `Tags: ${tagText}.` : ''].filter(Boolean).join(' ') || null,
+    method: 'Hand-set, between \u22128 and +5 points, for risks that fall differently on visitors than on residents.'
   });
+
+  if (saf.consulted?.length) {
+    rows.push({
+      label: 'Also consulted',
+      input: 'Read for context; they do not set the score',
+      sources: saf.consulted.map((c) => ({ name: c.title, url: c.url ?? null })),
+      chip: null
+    });
+  }
 
   const w = saf.womensSafety ?? {};
   if (w.sub != null) {
@@ -245,6 +296,7 @@ export function safetyRows(city) {
       input: `${w.cs ?? '—'}% of women in ${city.country} say they feel safe walking alone at night → baseline ${Math.round(w.baseline ?? 0)}`,
       sources: [{ name: w.dataSource || 'Gallup World Poll via the Georgetown WPS Index', url: w.url ?? null }],
       chip: w.url ? 'high' : 'medium',
+      when: '',
       type: 'Measured (survey, country level)',
       method: 'Shown beside safety, not in the score unless the setting is on (then blended 50/50).'
     });

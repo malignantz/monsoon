@@ -1,9 +1,24 @@
 // Methodology changelog, newest first. Real, shipped changes only — each entry
 // should point at something a reader could notice. The methodology page shows
 // the version, the newest date as "last updated", and these entries.
-export const METHOD_VERSION = 'v6';
+export const METHOD_VERSION = 'v7';
 
 export const CHANGELOG = [
+  {
+    date: '2026-12-07',
+    title: 'Safety now uses measured crime-survey and road-death figures',
+    body:
+      'Safety is 45% violent crime, 40% everyday crime and 15% road deaths, then a small visitor ' +
+      'adjustment. Everyday crime comes from the Lloyd’s Register Foundation World Risk Poll 2025 ' +
+      '(fielded by Gallup), which asks about violent crime, with a hand-set city adjustment of at ' +
+      'most 15 points for theft and scams. Road deaths are WHO estimates for the country. Where a ' +
+      'homicide figure exists for the city or its state, it is used and labelled, and every local ' +
+      'figure links to its source. Safety now shows as one of five levels: Very safe, Safe, Fairly ' +
+      'safe, Take care and Use caution. The old property score and the multiplier for visitors are ' +
+      'gone. Scores moved for many cities, for example Mérida 99 to 77, Cuenca 92 to 69, San Miguel ' +
+      'de Allende 62 to 46 and London 82 to 86. The Min safety filter and the trip planner use the ' +
+      'same levels.'
+  },
   {
     date: '2026-12-04',
     title: 'Utilities are no longer added on top of rent',

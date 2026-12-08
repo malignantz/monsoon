@@ -48,7 +48,7 @@
       </div>
       <div>
         <dt>Safety</dt>
-        <dd><span class="big num">{safety.score}</span>{safety.label}</dd>
+        <dd><span class="big">{safety.label}</span> <span class="num">{safety.score}</span> of 100</dd>
       </div>
       <div>
         <dt>Schengen Area</dt>
@@ -126,17 +126,31 @@
 
   <section aria-labelledby="safety">
     <h2 id="safety">Safety</h2>
-    <p>Safety is <b class="num">{safety.score}</b> of 100 ({safety.label}){safety.asOf ? `, reviewed ${safety.asOf}` : ''}.</p>
+    <p>Safety is <b>{safety.label}</b>, <b class="num">{safety.score}</b> of 100{safety.asOf ? `, reviewed ${safety.asOf}` : ''}. It is 45% violent crime, 40% everyday crime and 15% road deaths, then a small visitor adjustment.</p>
     <ul class="plain sources">
       {#if safety.violent}
         <li>
           <b>Violent crime</b>{safety.violent.sub != null ? ` ${r(safety.violent.sub)}` : ''}:
-          {#if safety.violent.homicideRate != null}intentional homicides {safety.violent.homicideRate} per 100,000 ({safety.violent.scope ?? 'country'} figure).{/if}
+          {#if safety.violent.homicideRate != null}intentional homicides {safety.violent.homicideRate} per 100,000 ({safety.violent.scope ?? 'country'} figure{safety.violent.scope && safety.violent.scope !== 'country' && safety.violent.geography ? `: ${safety.violent.geography}` : ''}{safety.violent.year ? `, ${safety.violent.year}` : ''}).{/if}
           {#if safety.violent.source}Source: {#if safety.violent.url}<a href={safety.violent.url}>{safety.violent.source}</a>{:else}{safety.violent.source}{/if}.{/if}
         </li>
       {/if}
-      {#if safety.property != null}<li><b>Property crime</b> {safety.property}<span class="chip editorial">Editorial estimate</span></li>{/if}
-      {#if safety.visitor != null}<li><b>Visitor modifier</b> <span class="num">×{safety.visitor}</span><span class="chip editorial">Editorial estimate</span></li>{/if}
+      {#if safety.crime}
+        <li>
+          <b>Everyday crime</b> {r(safety.crime.sub)}: in {c.country}, {safety.crime.harmed}% say they or someone they know was seriously harmed by violent crime in the past two years, and {safety.crime.veryWorried}% are very worried about it (country figures, 2025). The survey asks about violent crime, not theft.
+          City adjustment {safety.crime.adj > 0 ? `+${safety.crime.adj}` : safety.crime.adj < 0 ? `\u2212${Math.abs(safety.crime.adj)}` : '0'}<span class="chip editorial">Editorial estimate</span>
+          {#if safety.crime.url}Source: <a href={safety.crime.url}>{safety.crime.dataSource}</a>.{/if}
+        </li>
+      {/if}
+      {#if safety.road}
+        <li>
+          <b>Road deaths</b> {r(safety.road.sub)}: {safety.road.deathsPer100k} per 100,000 people (country figure{safety.road.year ? `, ${safety.road.year}` : ''}).
+          {#if safety.road.source}Source: {#if safety.road.url}<a href={safety.road.url}>{safety.road.source}</a>{:else}{safety.road.source}{/if}.{/if}
+        </li>
+      {/if}
+      {#if safety.visitor}
+        <li><b>Visitor adjustment</b> <span class="num">{safety.visitor.applied > 0 ? `+${safety.visitor.applied}` : safety.visitor.applied < 0 ? `\u2212${Math.abs(safety.visitor.applied)}` : '0'}</span><span class="chip editorial">Editorial estimate</span></li>
+      {/if}
       {#if safety.womens}
         <li>
           <b>Women's street-safety</b> {safety.womens.sub}{#if safety.womens.cs != null}: {safety.womens.cs}% of women in {c.country} say they feel safe walking alone at night{/if}.

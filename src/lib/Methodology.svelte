@@ -3,7 +3,7 @@
   // language, but a scrollable sources-and-methods write-up instead of controls.
   // Opened from the footer's "methodology" link and from the city sheet footer
   // ("How this is sourced"), so it stacks above the sheet.
-  import { sources, dataAsOf, cities, detailStatus, DEFAULT_COST_WEIGHT, rentPass } from './data.svelte.js';
+  import { sources, settings, dataAsOf, cities, detailStatus, DEFAULT_COST_WEIGHT, rentPass } from './data.svelte.js';
   import { provFor, fmtDate, fmtWindow, fmtStayMonths, FEEDBACK_REPO } from './provenance.js';
   import { METHOD_VERSION, CHANGELOG, LAST_UPDATED } from './changelog.js';
 
@@ -99,19 +99,33 @@
     measuredRow('PM2.5 (monthly mean)', airSrcs, 'pm25', 'Values were estimated without a citable source.'),
     { input: 'Hazard flags (typhoon, flood, heat, smoke months)', source: null, type: 'Editorial estimate', refreshed: '—' },
     {
-      input: 'Intentional-homicide rate',
+      input: 'Intentional-homicide rate (45% of safety)',
       source: { name: 'World Bank / UNODC', url: 'https://data.worldbank.org/indicator/VC.IHR.PSRC.P5' },
       type: 'Measured',
       refreshed: fmtDate(dataAsOf.safety) || '—',
-      note: 'WHO modelled estimates where the national figure is stale; a few city or state figures from local statistics. Each city sheet links its own.'
+      note: 'The country figure, or WHO modelled estimates where the national figure is stale. Where a figure is published for the city or its state, that is used instead and labelled as a city or state figure. Each city sheet links its own.'
     },
-    { input: 'Property-crime sub-score (45% of safety)', source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.safety) || '—' },
     {
-      input: 'Visitor-risk modifier (×0.60–1.40)',
+      input: 'Violent-crime survey answers (40% of safety, country)',
+      source: { name: 'Lloyd’s Register Foundation World Risk Poll 2025', url: 'https://www.lrfoundation.org.uk/world-risk-poll-data' },
+      type: 'Measured (survey)',
+      refreshed: fmtDate(dataAsOf.safety) || '—',
+      note: 'Fielded by Gallup. Two answers per country: the share harmed by violent crime, or knowing someone who was, in the past two years, and the share very worried about it. It asks about violent crime, not theft.'
+    },
+    { input: 'City adjustment to everyday crime (at most ±15 points)', source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.safety) || '—', note: 'Covers pickpocketing, bag-snatching, scams, and cities calmer or rougher than their country.' },
+    {
+      input: 'Road traffic deaths per 100,000 (15% of safety, country)',
+      source: { name: 'WHO estimate via World Bank', url: 'https://data.worldbank.org/indicator/SH.STA.TRAF.P5' },
+      type: 'Modelled (WHO estimate)',
+      refreshed: fmtDate(dataAsOf.safety) || '—',
+      note: '2019 for most countries.'
+    },
+    {
+      input: 'Visitor adjustment (−8 to +5 points)',
       source: null,
       type: 'Editorial estimate',
       refreshed: fmtDate(dataAsOf.safety) || '—',
-      note: 'Informed by OSAC crime and safety reports and U.S. State Department guidance.'
+      note: 'For risks that fall differently on visitors than residents. Where a city sheet lists other pages that were consulted, they are linked there.'
     },
     {
       input: "Women who feel safe walking alone at night (country)",
@@ -225,11 +239,25 @@
 
     <section class="q">
       <span class="qlabel">Safety</span>
-      <p class="qhint">A violent term anchored on the intentional-homicide rate (the only violent-crime
-        statistic comparable across countries), plus a property and petty-crime term, then a
-        visitor-risk multiplier for whether travelers are insulated from or targeted by local crime.
-        The property term and the multiplier are editorial estimates. Government travel advisories
-        never change the number.</p>
+      <p class="qhint">A score from 0 to 100, higher is safer: 45% violent crime, 40% everyday crime and
+        15% road deaths, then a small visitor adjustment. It is shown as a level first:
+        {settings.safety_bands.map((x) => `${x.label} (${x.min}+)`).join(', ')}.</p>
+      <p class="qhint">Violent crime is the intentional-homicide rate per 100,000 people, through a
+        fixed curve. The country figure comes from the World Bank and UNODC. Where a published figure
+        exists for the city or its state or province, that is used instead and labelled as a city or
+        state figure, with a link to the page that shows it.</p>
+      <p class="qhint">Everyday crime uses the Lloyd’s Register Foundation World Risk Poll 2025, fielded by
+        Gallup. It gives two answers per country: the share who say they or someone they know was
+        seriously harmed by violent crime in the past two years, and the share who are very worried about
+        it. These are country figures, and the survey asks about violent crime, not theft. A hand-set city
+        adjustment of at most 15 points covers what a national survey cannot see: pickpocketing,
+        bag-snatching, scams, and a city that is calmer or rougher than its country.</p>
+      <p class="qhint">Road deaths are road traffic deaths per 100,000 people for the country (WHO estimates
+        published by the World Bank, 2019 for most countries).</p>
+      <p class="qhint">The visitor adjustment is hand-set, between −8 and +5 points, for risks that fall
+        differently on visitors than on residents. A positive value is not applied when the homicide
+        figure is already a local one below the national rate, so the same good news is not counted twice.
+        Government travel advisories never change the number.</p>
     </section>
 
     <section class="q">
@@ -308,8 +336,8 @@
 
     <section class="q">
       <span class="qlabel">What is editorial</span>
-      <p class="qhint">These inputs are set by hand and are part of the score: the property-crime
-        sub-score (45% of the local safety baseline), the visitor-risk modifier, season phase, event
+      <p class="qhint">These inputs are set by hand and are part of the score: the city
+        adjustment to everyday crime, the visitor adjustment, season phase, event
         tiers and hazard flags. Also hand-set, but kept out of the score: swim months, and the per-city
         women's-safety adjustment (unless you turn on the women's-safety setting). On each city sheet
         these are labelled <em>Editorial estimate</em>, with the note stored for them where one exists.</p>

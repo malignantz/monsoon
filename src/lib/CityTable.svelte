@@ -21,7 +21,7 @@
     { k: 'value', label: 'Best Value', num: true, tip: 'Score relative to cost, weighted as you set it in ⓘ · unitless index, compare cities only' },
     { k: 'weather', label: 'Weather', num: true, tip: 'Temperature & sunshine comfort · 0–100' },
     { k: 'air',   label: 'Air',       num: true, tip: 'Air quality (PM2.5) · 100 = cleanest in dataset' },
-    { k: 'safety', label: 'Safety',   num: true, tip: 'Crime & personal safety index · 100 = safest' },
+    { k: 'safety', label: 'Safety',   num: true, tip: 'Violent crime, everyday crime and road deaths · 100 = safest · levels: Very safe 88+, Safe 80+, Fairly safe 68+, Take care 55+' },
     { k: 'cost',  label: `${partyWord() === 'solo' ? 'Solo' : 'Couple'} /mo`, num: true, tip: `Estimated monthly cost of living, ${partyWord()} (${prefs.currency === 'USD' ? 'USD' : prefs.currency + ', converted from USD; estimate'})` }
   ]);
 

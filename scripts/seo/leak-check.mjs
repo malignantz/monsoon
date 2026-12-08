@@ -86,8 +86,8 @@ const tdPath = join(root, 'data/travel-data.json');
 if (existsSync(tdPath)) {
   for (const c of readJson(tdPath).cities ?? []) {
     add(c.safety?.note, `travel-data ${c.name} safety.note`);
-    add(c.safety?.property?.source, `travel-data ${c.name} safety.property.source`);
-    add(c.safety?.tourist?.rationale, `travel-data ${c.name} safety.tourist.rationale`);
+    add(c.safety?.crime?.note, `travel-data ${c.name} safety.crime.note`);
+    add(c.safety?.visitor?.rationale, `travel-data ${c.name} safety.visitor.rationale`);
   }
 }
 

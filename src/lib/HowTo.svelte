@@ -91,7 +91,7 @@
 
     <section class="q">
       <span class="qlabel">Your settings shape the scores</span>
-      <p class="qhint">The ⚙ sets your party size and how much women’s street-safety counts, then
+      <p class="qhint">The ⚙ sets your party size and whether women’s street-safety is blended into the safety score, then
         switches what “best” means — <em>Balanced</em>, <em>Livability</em> or <em>High season</em>.
         ♡ saves cities. On This month, find a city by name or narrow by region, budget, minimum
         score, swimmable water and Schengen; My year’s picker adds safety, air, rain and English-friendly filters.</p>

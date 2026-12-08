@@ -31,6 +31,7 @@
 import { regions, cities, cityCost, qolFor, swimNow, favorites, prefs, fmtMoney, fmtTemp, MONTHS, slug } from './data.svelte.js';
 import { RATES, isCurrency } from './currency.js';
 import { COST_OPTIONS, RAIN_OPTIONS } from './planner.js';
+import { SAFETY_FILTER_OPTIONS, snapSafetyFloor, safetyLabel } from './safetyBands.js';
 
 export const GROUPS = [
   { id: 'show', label: 'Show' },
@@ -80,11 +81,9 @@ const SCORE_OPTIONS = [
   { v: 85, label: 'Great (85+)' }
 ];
 
-// The safety labels the city sheet shows (scripts/safety_v4.py label_for).
-const SAFETY_OPTIONS = [
-  { v: 58, label: 'Safe or better (58+)' },
-  { v: 70, label: 'Very safe (70+)' }
-];
+// Safety floors are the shared bands (safetyBands.js), so the menu, the chips,
+// the planner and the city sheet all use the same words.
+const SAFETY_OPTIONS = SAFETY_FILTER_OPTIONS;
 
 // The month's air category (CAMS PM2.5 bands as shown in the sheet and strip).
 const AIR_OK = { good: ['Good'], moderate: ['Good', 'Moderate'] };
@@ -254,11 +253,8 @@ export const FILTERS = [
     group: 'airsafety',
     options: () => SAFETY_OPTIONS,
     test: (c, _ctx, v) => (c.safety?.score ?? 0) >= v,
-    chipLabel: (v) => (v >= 70 ? 'Very safe' : 'Safe or better'),
-    fromUrl: (s) => {
-      const n = Number(s);
-      return SAFETY_OPTIONS.reduce((r, o) => (o.v <= n ? o.v : r), null);
-    }
+    chipLabel: (v) => (SAFETY_OPTIONS.find((o) => o.v === v)?.label.replace(/ \(\d+\+\)$/, '') ?? safetyLabel(v)),
+    fromUrl: (s) => snapSafetyFloor(s)
   }),
   toggle('nonSchengen', 'ns', 'Non-Schengen', 'stay', (c) => !c.schengen, 'Outside Schengen', '◆')
 ];

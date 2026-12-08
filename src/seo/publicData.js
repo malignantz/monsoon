@@ -9,8 +9,9 @@
 // Deliberately NOT public here (scripts/seo/leak-check.mjs fails the build if
 // any of their text shows up in a generated page):
 //   • cost-evidence component notes and evidence receipts (data/cost-evidence)
-//   • safety editorial notes: property/women's/visitor rationale, audit notes,
-//     the safety `note` bake string (data/safety-inputs.json)
+//   • safety editorial notes: crime-adjustment note, women's/visitor rationale,
+//     audit notes, the safety `note` bake string, the `consulted` page list
+//     (data/safety-inputs.json; the consulted links show in the app only)
 //   • media credits/paths (no photos on these pages yet)
 
 const pick = (obj, keys) =>
@@ -23,9 +24,12 @@ export const PUBLIC_FIELDS = {
   event: ['name', 'months', 'tier', 'blurb'],
   month: ['airCat', 'risk', 'riskNote', 'season', 'evtTier', 'cost1', 'cost2', 'rain', 'high', 'low', 'pm25'],
   safety: ['score', 'label', 'asOf', 'advisory', 'advisoryLevel', 'date', 'source', 'url'],
-  violent: ['sub', 'homicideRate', 'scope', 'source', 'url'],
-  subScore: ['sub'], // property / visitor: the number only, never the rationale text
-  tourist: ['modifier'],
+  violent: ['sub', 'homicideRate', 'scope', 'geography', 'year', 'source', 'url'],
+  // Everyday crime: the survey percentages, the hand-set adjustment as a number
+  // (never its note), and the poll's name and link.
+  crime: ['sub', 'baseline', 'adj', 'harmed', 'veryWorried', 'dataSource', 'url'],
+  road: ['sub', 'deathsPer100k', 'year', 'source', 'url'],
+  visitor: ['adj', 'applied'], // numbers only, never the rationale text
   womens: ['sub', 'cs', 'dataSource', 'url'],
   drawDetail: ['narrative'],
   // Cost line items: label, amount, where it came from, how sure. No notes.
@@ -48,8 +52,9 @@ export function publicCity(city, detail = {}) {
     safety: {
       ...pick(saf, F.safety),
       violent: pick(saf.violent, F.violent),
-      property: pick(saf.property, F.subScore),
-      tourist: pick(saf.tourist, F.tourist),
+      crime: pick(saf.crime, F.crime),
+      road: pick(saf.road, F.road),
+      visitor: pick(saf.visitor, F.visitor),
       womensSafety: pick(saf.womensSafety, F.womens)
     },
     narrative: detail.drawDetail?.narrative ?? null,

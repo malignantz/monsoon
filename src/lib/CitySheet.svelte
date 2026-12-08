@@ -6,7 +6,8 @@
   import { focusTrap, isTopLayer } from './focusTrap.js';
   import { cityShareUrl } from './urlState.js';
   import { stripCells, qolFor, fmtMoney, fmtUsd, moneyNote, fmtTemp, fmtMonthRange, swimNow, MONTHS, PRESETS, detailStatus, retryDetail, cityCost, partyWord, isFavorite, toggleFavorite, shareUrl, shareOrCopy, settings, sources, dataAsOf, rentPass } from './data.svelte.js';
-  import { monthRows, safetyRows, costRows, cityDataDates, reportUrl, fmtDate, CHIP_LABEL, normConfidence, rentLine, fmtStayMonths } from './provenance.js';
+  import { safetyLabel } from './safetyBands.js';
+  import { monthRows, safetyRows, scopeText, fmtAdj, costRows, cityDataDates, reportUrl, fmtDate, CHIP_LABEL, normConfidence, rentLine, fmtStayMonths } from './provenance.js';
 
   // oncompare is only passed where a comparison can be built (over This month,
   // and not when this sheet was opened from the comparison itself).
@@ -146,7 +147,7 @@
   const safetyReport = $derived(
     report(
       'Safety',
-      `Safety ${saf.score ?? '—'} · violent ${Math.round(saf.violent?.sub ?? 0)} · property ${Math.round(saf.property?.sub ?? 0)} · visitor ×${saf.tourist?.modifier ?? 1} · women's ${Math.round(saf.womensSafety?.sub ?? 0)}`
+      `Safety ${saf.score ?? '—'} (${safetyLabel(saf.score)}) · violent ${Math.round(saf.violent?.sub ?? 0)} · everyday crime ${Math.round(saf.crime?.sub ?? 0)} · road ${Math.round(saf.road?.sub ?? 0)} · visitor ${fmtAdj(saf.visitor?.applied)} · women's ${Math.round(saf.womensSafety?.sub ?? 0)}`
     )
   );
   const costReport = $derived(report('Cost', `${fmtUsd(cityCost(m))}/mo ${partyWord()}`));
@@ -248,8 +249,8 @@
           <span class="k">score · {MONTHS[month]}</span>
         </div>
         <div class="snapcell">
-          <span class="num v">{saf.score ?? '—'}</span>
-          <span class="k">{saf.label ?? 'safety'}</span>
+          <span class="v safelabel">{safetyLabel(saf.score) || 'Safety'}</span>
+          <span class="k">safety · <span class="num">{saf.score ?? '—'}</span></span>
         </div>
         <div class="snapcell">
           <span class="num v">{fmtMoney(cityCost(m))}</span>
@@ -369,14 +370,15 @@
       </section>
 
       <section class="block">
-        <h2 bind:this={safetyHeadEl} tabindex="-1">Safety, two ways
+        <h2 bind:this={safetyHeadEl} tabindex="-1">Safety
           <ScoreInfo title="Safety score">
-            <p>55% violent + 45% property, then a ×0.60–1.40 visitor lens for whether
-              travelers are more insulated or more targeted than locals.</p>
-            <p>Violent is anchored on the intentional-homicide rate — here
-              {saf.violent?.homicideRate ?? '—'}/100k ({saf.violent?.scope ?? 'country'}) — the only
-              crime statistic comparable across countries. Property and the visitor lens are
-              editorial estimates; government advisories never cap the score.</p>
+            <p>Safety (0 to 100, higher is safer) is 45% violent crime, 40% everyday crime
+              and 15% road deaths, then a small visitor adjustment. It is shown as a level:
+              {settings.safety_bands.map((x) => `${x.label} ${x.min}+`).join(', ')}.</p>
+            <p>Violent crime is the intentional-homicide rate: here
+              {saf.violent?.homicideRate ?? '—'} per 100,000 ({scopeText(saf.violent)}{saf.violent?.year ? `, ${saf.violent.year}` : ''}).
+              Everyday crime uses the World Risk Poll 2025 for the country, plus a hand-set city
+              adjustment. Road deaths are a country figure. The U.S. advisory never changes the score.</p>
             <p class="src">{saf.violent?.source ?? 'World Bank / UNODC'}</p>
           </ScoreInfo>
         </h2>
@@ -395,9 +397,14 @@
             <span class="num bar-num">{Math.round(saf.violent?.sub ?? 0)}</span>
           </div>
           <div class="bar-row">
-            <span class="bar-label">Property</span>
-            <div class="bar"><div class="fill" style="width:{saf.property?.sub ?? 0}%; background:{barColor(saf.property?.sub ?? 0)}"></div></div>
-            <span class="num bar-num">{Math.round(saf.property?.sub ?? 0)}</span>
+            <span class="bar-label">Everyday crime</span>
+            <div class="bar"><div class="fill" style="width:{saf.crime?.sub ?? 0}%; background:{barColor(saf.crime?.sub ?? 0)}"></div></div>
+            <span class="num bar-num">{Math.round(saf.crime?.sub ?? 0)}</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Road deaths</span>
+            <div class="bar"><div class="fill" style="width:{saf.road?.sub ?? 0}%; background:{barColor(saf.road?.sub ?? 0)}"></div></div>
+            <span class="num bar-num">{Math.round(saf.road?.sub ?? 0)}</span>
           </div>
           <div class="bar-row womens">
             <span class="bar-label">Women's street-safety
@@ -422,14 +429,19 @@
           </div>
         </div>
         <p class="lens">
-          Local baseline <strong class="num">{Math.round(saf.base ?? 0)}</strong>
-          <span class="arrow" class:up={(saf.tourist?.modifier ?? 1) > 1} class:down={(saf.tourist?.modifier ?? 1) < 1}>
-            → ×{saf.tourist?.modifier ?? 1} visitor lens →
+          Violent, everyday crime and road deaths combine to
+          <strong class="num">{Math.round(saf.base ?? 0)}</strong>
+          <span class="arrow" class:up={(saf.visitor?.applied ?? 0) > 0} class:down={(saf.visitor?.applied ?? 0) < 0}>
+            → visitor adjustment {fmtAdj(saf.visitor?.applied)} →
           </span>
-          visitor score <strong class="num">{saf.score ?? '—'}</strong>
+          safety <strong class="num">{saf.score ?? '—'}</strong>
         </p>
-        {#if saf.tourist?.tags?.length}
-          <p class="tags">{#each saf.tourist.tags as t}<span class="tag">{t}</span>{/each}</p>
+        {#if saf.visitor?.tags?.length}
+          <p class="tags">{#each saf.visitor.tags as t}<span class="tag">{String(t).replace(/-/g, ' ')}</span>{/each}</p>
+        {/if}
+        {#if saf.consulted?.length}
+          <p class="consulted">Also consulted:
+            {#each saf.consulted as c, i}{i ? '; ' : ' '}<a href={c.url} target="_blank" rel="noopener">{c.title}</a>{/each}.</p>
         {/if}
         <Sources id="src-safety" label="Where the safety numbers come from" bind:open={safetySrcOpen} rows={safetySrcRows} reportHref={safetyReport} />
         {/if}

@@ -391,7 +391,7 @@ export function computeHub(attr, region, items) {
     if (hrA != null && hrB != null) parts.push(` Intentional homicides per 100,000: ${hrA} in ${A.p.name}, ${hrB} in ${B.p.name}.`);
     blurb = `${A.p.name} leads at ${rnd(first.v)} of 100.`;
     measure = [
-      'The safety score is Monsoon’s own 0–100 index: homicide-anchored violent-crime safety, a hand-set property-crime sub-score and a visitor-risk modifier. Homicide rates come from World Bank/UNODC data with a WHO modelled fallback, and the scope (country or city) is shown on each city page. The property sub-score and visitor modifier are editorial estimates.',
+      'The safety score is Monsoon’s own 0–100 index, higher is safer: 45% violent crime, 40% everyday crime and 15% road deaths, then a small hand-set visitor adjustment. Homicide rates come from World Bank/UNODC data with a WHO modelled fallback, or from a published city or state figure where one exists; the scope (country, state or city) and year are shown on each city page. Everyday crime uses the World Risk Poll 2025 survey answers for the country plus a hand-set city adjustment. Road deaths are WHO estimates for the country.',
       'The U.S. State Department advisory appears on city pages for reference only and never changes a score. Women’s street-safety is shown separately on city pages and is not part of this ranking.'
     ];
   } else if (attr === 'air') {

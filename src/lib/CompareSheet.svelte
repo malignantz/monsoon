@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import MonthStrip from './MonthStrip.svelte';
   import { stripSummary } from './stripSummary.js';
+  import { safetyLabel } from './safetyBands.js';
   import { compareShareUrl } from './urlState.js';
   import { focusTrap, isTopLayer } from './focusTrap.js';
   import { cityByKey, stripCells, qolFor, valueFor, band, cityCost, partyWord, fmtMoney, fmtTemp, swimNow, fmtMonthRange, eventsInMonth, MONTHS, MONTH_LETTERS, PRESETS, normalizePresetKey, prefs, detailStatus, retryDetail, shareOrCopy, DEFAULT_COST_WEIGHT, costWeightStop } from './data.svelte.js';
@@ -155,8 +156,9 @@
         title: 'Safety',
         note: detailNote,
         rows: [
-          { label: 'Violent', kind: 'num', vals: cols.map((x) => (ready ? round(x.saf.violent?.sub) : null)), texts: cols.map((x) => (ready ? (round(x.saf.violent?.sub) ?? '—') + '' : pending)), best: 'high' },
-          { label: 'Property', kind: 'num', vals: cols.map((x) => (ready ? round(x.saf.property?.sub) : null)), texts: cols.map((x) => (ready ? (round(x.saf.property?.sub) ?? '—') + '' : pending)), best: 'high' },
+          { label: 'Violent crime', kind: 'num', vals: cols.map((x) => (ready ? round(x.saf.violent?.sub) : null)), texts: cols.map((x) => (ready ? (round(x.saf.violent?.sub) ?? '—') + '' : pending)), best: 'high' },
+          { label: 'Everyday crime', kind: 'num', vals: cols.map((x) => (ready ? round(x.saf.crime?.sub) : null)), texts: cols.map((x) => (ready ? (round(x.saf.crime?.sub) ?? '—') + '' : pending)), best: 'high' },
+          { label: 'Road deaths', kind: 'num', vals: cols.map((x) => (ready ? round(x.saf.road?.sub) : null)), texts: cols.map((x) => (ready ? (round(x.saf.road?.sub) ?? '—') + '' : pending)), best: 'high' },
           {
             label: 'Women’s street-safety',
             sub: prefs.womensSafety ? 'blended into Safety' : '',
@@ -165,7 +167,7 @@
             texts: cols.map((x) => (round(x.saf.womensSafety?.sub) ?? '—') + ''),
             best: 'high'
           },
-          { label: 'Overall', kind: 'text', texts: cols.map((x) => x.saf.label ?? '—') }
+          { label: 'Overall', kind: 'text', texts: cols.map((x) => safetyLabel(x.saf.score) || '—') }
         ]
       },
       {

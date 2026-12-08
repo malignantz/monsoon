@@ -123,7 +123,7 @@ function sourceNotes(p, year) {
   notes.push({
     label: 'Safety',
     chip: null,
-    text: `Homicide rate from ${v?.source ?? 'national statistics'}${p.safety.asOf ? `, reviewed ${fmtDate(p.safety.asOf)}` : ''}. The property sub-score and visitor modifier are editorial estimates informed by OSAC crime and safety reports and U.S. State Department guidance.`,
+    text: `Homicide rate from ${v?.source ?? 'national statistics'}${p.safety.asOf ? `, reviewed ${fmtDate(p.safety.asOf)}` : ''}. Everyday crime uses the World Risk Poll 2025 survey answers for the country, with a hand-set city adjustment. Road deaths are WHO estimates for the country. The visitor adjustment is hand-set.`,
     links: v?.url ? [{ name: 'homicide data', url: v.url }] : []
   });
   const cp = p.costProv;
@@ -161,8 +161,9 @@ function safetyView(p) {
     label: s.label,
     asOf: s.asOf ? fmtDate(s.asOf) : null,
     violent: s.violent,
-    property: s.property?.sub != null ? Math.round(s.property.sub) : null,
-    visitor: s.tourist?.modifier != null ? Number(s.tourist.modifier).toFixed(2) : null,
+    crime: s.crime?.sub != null ? s.crime : null,
+    road: s.road?.sub != null ? s.road : null,
+    visitor: s.visitor?.applied != null ? s.visitor : null,
     womens: s.womensSafety?.sub != null
       ? { sub: Math.round(s.womensSafety.sub), cs: s.womensSafety.cs ?? null, source: s.womensSafety.dataSource ?? 'Gallup World Poll via the Georgetown WPS Index', url: s.womensSafety.url ?? null }
       : null,
@@ -494,7 +495,7 @@ export function buildSite({ detail, now = new Date() }) {
       { '@type': 'PropertyValue', name: 'Score', description: 'Headline 0–100 score for a city in a month: the default Balanced blend of the five sub-scores below, scaled down when safety is low.', minValue: 0, maxValue: 100 },
       { '@type': 'PropertyValue', name: 'Weather sub-score', description: 'Month-level weather comfort, 0–100, from temperature, humidity and rain, reduced in hazard-flagged months.', minValue: 0, maxValue: 100 },
       { '@type': 'PropertyValue', name: 'Air quality sub-score', description: 'Month-level air score, 0–100, from monthly PM2.5.', minValue: 0, maxValue: 100 },
-      { '@type': 'PropertyValue', name: 'Safety sub-score', description: 'Annual 0–100 safety index per city: homicide-anchored violent-crime safety, hand-set property-crime safety and a visitor-risk modifier.', minValue: 0, maxValue: 100 },
+      { '@type': 'PropertyValue', name: 'Safety sub-score', description: 'Annual 0–100 safety index per city: 45% violent crime (homicide rate), 40% everyday crime (World Risk Poll survey answers plus a hand-set city adjustment), 15% road deaths, then a small hand-set visitor adjustment.', minValue: 0, maxValue: 100 },
       { '@type': 'PropertyValue', name: 'Season sub-score', description: 'Hand-set peak, shoulder or low season phase per month, scored 0–100.', minValue: 0, maxValue: 100 },
       { '@type': 'PropertyValue', name: 'Events sub-score', description: 'Score for the biggest event on the city’s calendar in each month, 0–100.', minValue: 0, maxValue: 100 },
       { '@type': 'PropertyValue', name: 'PM2.5', description: 'Monthly mean fine particulate matter.', unitText: 'µg/m³' },

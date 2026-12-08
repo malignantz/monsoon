@@ -3,6 +3,7 @@
 // months[].{cost1,cost2,air,rain}, safety.score, english.tier, swim, schengen —
 // never the lazy detail layer.
 import { regions, cityCost } from './data.svelte.js';
+import { SAFETY_FILTER_OPTIONS, snapSafetyFloor } from './safetyBands.js';
 
 export const DEFAULT_FILTERS = {
   regions: [...regions], // all selected by default; deselecting one excludes it
@@ -27,11 +28,7 @@ export const COST_OPTIONS = {
   solo: [2000, 2500, 3000, 3500, 4000],
   couple: [2500, 3000, 3500, 4000, 4500, 5000]
 };
-export const SAFETY_OPTIONS = [
-  { v: 70, label: 'Fair (70+)' },
-  { v: 80, label: 'Safe (80+)' },
-  { v: 90, label: 'Very safe (90+)' }
-];
+export const SAFETY_OPTIONS = SAFETY_FILTER_OPTIONS;
 export const AIR_OPTIONS = [
   { v: 70, label: 'Mediocre+ (70)' },
   { v: 82, label: 'Moderate+ (82)' },
@@ -89,7 +86,7 @@ export function normalizeFilters(f, party = 'solo') {
   const rain = num(f.maxRain);
   if (rain != null) out.maxRain = ceilTo(rain, rainOpts);
   const saf = num(f.minSafety);
-  if (saf != null) out.minSafety = floorTo(saf, safetyOpts);
+  if (saf != null) out.minSafety = snapSafetyFloor(saf) ?? floorTo(saf, safetyOpts);
   const air = num(f.minAir);
   if (air != null) out.minAir = floorTo(air, airOpts);
   return out;
