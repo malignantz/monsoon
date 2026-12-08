@@ -15,6 +15,67 @@ DATA = os.path.join(ROOT, "data", "travel-data.json")
 TOL = 0.06  # one rounding step of slack
 
 
+def check_safety_v4(d):
+    """Safety v4: shape, score identity, bounds, label, homicide scope and the no-double-count rule."""
+    s = d["settings"]
+    v4 = s["safety_v4"]
+    bands = sorted(s["safety_bands"], key=lambda b: -b["min"])
+    wv, wc, wr = v4["w_violent"], v4["w_crime"], v4["w_road"]
+    errors = 0
+
+    def bad(city, msg):
+        nonlocal errors
+        print(f"SAFETY {city}: {msg}")
+        errors += 1
+
+    for c in d["cities"]:
+        n, sf = c["name"], c["safety"]
+        if sf.get("method") != "v4":
+            bad(n, f"method {sf.get('method')!r} is not v4")
+            continue
+        missing = [k for k in ("violent", "crime", "road", "visitor") if not isinstance(sf.get(k), dict)]
+        if missing:
+            bad(n, f"missing block(s) {missing}")
+            continue
+        for k in ("property", "tourist"):
+            if k in sf:
+                bad(n, f"old v3 key '{k}' still present")
+        vi, cr, rd, vs = sf["violent"], sf["crime"], sf["road"], sf["visitor"]
+        # score identity; the stored subs are rounded to 0.1, so allow one point
+        base = wv * vi["sub"] + wc * cr["sub"] + wr * rd["sub"] + vs["applied"]
+        want = int(round(max(0, min(100, base))))
+        if abs(sf["score"] - want) > 1:
+            bad(n, f"score {sf['score']} != recomputed {want} from stored parts")
+        # bounds
+        if abs(cr["adj"]) > v4["crime_adj_max"]:
+            bad(n, f"crime.adj {cr['adj']} outside +/-{v4['crime_adj_max']}")
+        if not v4["visitor_adj_min"] <= vs["adj"] <= v4["visitor_adj_max"]:
+            bad(n, f"visitor.adj {vs['adj']} outside {v4['visitor_adj_min']}..{v4['visitor_adj_max']}")
+        if vs["applied"] not in (vs["adj"], 0):
+            bad(n, f"visitor.applied {vs['applied']} is neither adj {vs['adj']} nor 0")
+        # label
+        want_label = next(b["label"] for b in bands if sf["score"] >= b["min"])
+        if sf["label"] != want_label:
+            bad(n, f"label {sf['label']!r} != {want_label!r} for score {sf['score']}")
+        # homicide scope
+        scope = vi.get("scope")
+        if scope not in ("country", "city", "state"):
+            bad(n, f"violent.scope {scope!r}")
+        elif scope == "country":
+            if vi["homicideRate"] != vi["countryRate"]:
+                bad(n, f"country-scope homicideRate {vi['homicideRate']} != countryRate {vi['countryRate']}")
+        else:
+            if not vi.get("geography"):
+                bad(n, "local homicide figure has no geography")
+            if not str(vi.get("url", "")).startswith("http"):
+                bad(n, "local homicide figure has no http url")
+            if not vi.get("year"):
+                bad(n, "local homicide figure has no year")
+            if vs["applied"] > 0 and vi["homicideRate"] < vi["countryRate"]:
+                bad(n, "positive visitor adjustment applied on top of a local homicide figure below the national rate")
+    return errors
+
+
 def main():
     d = json.load(open(DATA))
     s = d["settings"]
@@ -46,6 +107,8 @@ def main():
                 if abs(m[k] - want) > (0.06 if k != "value" else 0.06):
                     print(f"DRIFT  {c['name']} {m['mo']} {k}: stored {m[k]} != {round(want,2)}")
                     errors += 1
+
+    errors += check_safety_v4(d)
 
     # Hand-traced anchor: Chiang Mai Jan under v5 settings, with the 2026-10-03
     # sourced inputs (WMO station normals, PM2.5 = CAMS shape x WHO annual).

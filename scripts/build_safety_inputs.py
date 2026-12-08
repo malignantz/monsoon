@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build data/safety-inputs-v3.json — the hand-set per-city inputs for Safety v3.
+"""Build the hand-set per-city inputs for Safety v3 (RETIRED; predates Safety v4).
 
 Each entry carries only the new hand-researched fields. The recompute script
-(scripts/safety_v3.py) merges these with the World Bank country homicide baseline
+(scripts/safety_v3.py, since replaced by scripts/safety_v4.py) merges these with the World Bank country homicide baseline
 (data/worldbank-homicide.json) and the existing advisory data in travel-data.json.
 
 Defaults when a field is omitted:
@@ -19,10 +19,12 @@ women's = gender-split anchor). No Numbeo numbers are used.
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "safety-inputs-v3.json")
+OUT = os.path.join(ROOT, "data", "safety-inputs.json")
 
 # RETIRED (2026-10). This generator predates the hand-reviewed womensAdj deltas and
-# _audit notes now in data/safety-inputs-v3.json (68 cities), so running it would
+# _audit notes, and it writes the v3 shape (propertySub, touristMod) that Safety v4
+# replaced on 2026-12-07 (crimeAdj, visitorAdj; see docs/data-changes/2026-12-07-safety-v4.md).
+# data/safety-inputs.json now holds the inputs, so running it would
 # silently overwrite the current safety inputs with older values. The JSON file is
 # the source of truth for the 111 legacy cities; edit it directly. New cities carry
 # their safety inputs in data/cities/<slug>.json (scripts/add_city.py).
@@ -30,15 +32,15 @@ OUT = os.path.join(ROOT, "data", "safety-inputs-v3.json")
 if __name__ == "__main__":
     if "--out" not in sys.argv:
         raise SystemExit(
-            "build_safety_inputs.py is retired: it would overwrite data/safety-inputs-v3.json with values that "
-            "predate womensAdj/_audit. Edit data/safety-inputs-v3.json directly for legacy cities; add new cities "
+            "build_safety_inputs.py is retired: it would overwrite data/safety-inputs.json with values that "
+            "predate womensAdj/_audit and Safety v4. Edit data/safety-inputs.json directly for legacy cities; add new cities "
             "with data/cities/<slug>.json + scripts/add_city.py (docs/adding-a-city.md). "
             "Use --out <path> to dump the historical table somewhere else.")
     OUT = os.path.abspath(sys.argv[sys.argv.index("--out") + 1])
-    if os.path.samefile(os.path.dirname(OUT), os.path.join(ROOT, "data")) and os.path.basename(OUT) == "safety-inputs-v3.json":
-        raise SystemExit("refusing to overwrite data/safety-inputs-v3.json")
+    if os.path.samefile(os.path.dirname(OUT), os.path.join(ROOT, "data")) and os.path.basename(OUT) == "safety-inputs.json":
+        raise SystemExit("refusing to overwrite data/safety-inputs.json")
 
-# Shorthand: P=propertySub, W=womensSafety, M=touristMod, T=tags,
+# Shorthand (v3 field names; v4 renamed them): P=propertySub, W=womensSafety, M=touristMod, T=tags,
 # H=(rate, scope, source, url) override, LL=localLevel, LA=localArea,
 # RN=touristRationale, PN=propertyNote, WN=womensSafetyNote
 SD = "OSAC Crime & Safety Reports / U.S. State Dept guidance"

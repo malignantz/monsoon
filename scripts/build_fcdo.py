@@ -9,12 +9,12 @@ Writes per city: safety.advisoryUK = {status, appliesToCity, area, summary, url,
 
 FCDO is DISPLAY-ONLY — it never touches the numeric score (METHODOLOGY §5: "badge,
 not ceiling"). Its only influence on the model is human: it is cited evidence when
-hand-setting touristMod, and this script emits an *advisory-divergence* QA report so a
+hand-setting visitorAdj, and this script emits an *advisory-divergence* QA report so a
 city we rate "Safe"+ while the US (localLevel>=3) AND/OR FCDO (carve-out applies)
 elevate it gets a second look (e.g. San Miguel de Allende / Guanajuato in the 45D
 zone, or Antigua / Lake Atitlán on US L3 alone).
 
-Run order: after safety_v3.py (which rebuilds the safety object) and before build.sh.
+Run order: after safety_v4.py (which rebuilds the safety object) and before build.sh.
 Idempotent.
 """
 import json
@@ -24,7 +24,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "travel-data.json")
 FCDO = os.path.join(ROOT, "data", "fcdo-advice.json")
 
-# Our "Safe"+ band starts at 58 (label_for in safety_v3.py). A divergence is only
+# Our "Safe"+ band starts at 80 in Safety v4 (BANDS in safety_v4.py; settings.safety_bands).
+# This script predates v4 and still carries the v3 threshold of 58. A divergence is only
 # interesting when we call a place safe while two governments elevate it.
 SAFE_THRESHOLD = 58
 

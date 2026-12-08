@@ -10,7 +10,8 @@ checks that by hash on every run.
    for the city itself, (b) usable climate data: a WMO 1991–2020 station within 35 km and
    200 m, or a lowland/coastal site where ERA5 is trustworthy (no station + highland =
    pending), and (c) a World Bank/UNODC homicide rate for the country (or a citable city
-   figure). Run the candidate check in step 3 below before researching.
+   or state figure), plus the country in the World Risk Poll file (`data/wrp-violent-crime.json`)
+   and the road-death file (`data/worldbank-road-deaths.json`). Run the candidate check in step 3 below before researching.
 2. **Write the two input files** (see section 2 for what each field needs):
    - `data/cities/<slug>.json` — contract in `data/cities/_schema.json`.
    - `data/cost-evidence/<slug>.json` — contract in `data/cost-evidence/_schema.json`
@@ -61,8 +62,8 @@ estimate and write the rationale. Never invent an event blurb or a citation.
 | Visa (new countries) | Fact | Official government page for US/UK/EU/AU passports (`visaSources`). |
 | English tier | Editorial | EF EPI country band, +1 for an expat hub; rationale. |
 | Cost components | Sourced | Rent: furnished 1BR in a nomad area from listing portals or their market reports; transit: official fares; coworking: the space's price page; SIM: operator page. Convert currency and state the rate. One evidence receipt per figure. |
-| Homicide | Sourced | Country World Bank/UNODC (or WHO GHO if stale). City override only with a citable city/state figure. |
-| Property sub-score, visitor modifier, women's adjustment | Editorial | 1–2 sentence rationale each, what you consulted (OSAC, US/UK/AU advisories, national statistics, credible news), and the comparable catalog cities you calibrated against (`calibratedAgainst`). Modifier 1.0 unless there is a reason. |
+| Homicide | Sourced | Country World Bank/UNODC (or WHO GHO if stale). `homicideOverride` only with a full-year figure for a named city or state that a page you opened shows: `{rate, scope: city or state, geography, year, source, url}`. A state figure applies to every catalog city in that state. |
+| City crime adjustment (`crimeAdj`, −15 to 15), visitor adjustment (`visitorAdj`, −8 to 5), women's adjustment | Editorial | 1–2 sentence rationale each, what you consulted (OSAC, US/UK/AU advisories, national statistics, credible news), and the comparable catalog cities you calibrated against (`calibratedAgainst`). `visitorAdj` is 0 unless there is a reason, and a positive value is dropped when the homicide figure is a local one already below the national rate. Field contract: `data/cities/_schema.json`. |
 | U.S. advisory | Fact | Level, exact text, date and URL from travel.state.gov; regional/local level if the city's area differs. Reference only, never scored. |
 | Season phase | Editorial | Rationale + tourism statistics or credible guides. |
 | Hazard flags | Editorial, sourced | Typhoon/hurricane/cyclone, monsoon, extreme heat, smoke/haze, dust; met-service or NOAA/JMA-type source per flag. Level 2 is rare. |
@@ -145,7 +146,7 @@ or look up the WMO composite files cached under `data/raw/wmo-normals/`.
 |---|---|---|---|
 | **Measured** (high) | WMO station ≤ 20 km and ≤ 100 m height difference; PM2.5 scaled to ≥ 2 recent WHO years within 10 km | A primary source states the figure (operator, fare table, listing-portal statistics) | Homicide from WB/UNODC or a cited city figure |
 | **Modelled** (medium) | Station ≤ 35 km / 200 m; ERA5 in lowland/coastal cells; PM2.5 scaled to older or fewer WHO years | Reputable secondary source, or derived from primary data with stated assumptions | WHO GHO modelled homicide |
-| **Editorial estimate** (low) | Raw CAMS; ERA5 rain days; anything held back | Aggregator sites, a single anecdote, or our own estimate | Property, visitor modifier, women's adjustment |
+| **Editorial estimate** (low) | Raw CAMS; ERA5 rain days; anything held back | Aggregator sites, a single anecdote, or our own estimate | `crimeAdj`, `visitorAdj`, women's adjustment |
 
 Rate cost items `low` when that is the honest answer.
 
@@ -167,6 +168,7 @@ Rate cost items `low` when that is the honest answer.
 The 111 original cities still bake through the older all-city scripts; those now skip any
 city that has a `data/cities/` file, so they cannot overwrite a new city.
 `scripts/build_safety_inputs.py` and `scripts/add-coords.js` are retired (they refuse to
-run): the first would overwrite `data/safety-inputs-v3.json` with values that predate
-`womensAdj`; the second re-serialised every float in `travel-data.json`. `safety_v3.py` no
-longer recomputes `value` with the pre-v5 formula and keeps `safety.narrative`.
+run): the first would overwrite `data/safety-inputs.json` with values that predate
+`womensAdj` and the v4 field names; the second re-serialised every float in `travel-data.json`. `safety_v4.py` (which replaced `safety_v3.py` on 2026-12-07; see
+`docs/data-changes/2026-12-07-safety-v4.md`) rebuilds the safety object of every legacy city from
+`data/safety-inputs.json`, recomputes the month scores and keeps `safety.narrative`.
