@@ -1,0 +1,22 @@
+{
+  "road": {
+    "rate": 12.6,
+    "year": 2024,
+    "count": 2950,
+    "population": null,
+    "source": "Taipei Times quoting MOTC (count); rate is DERIVED, not published on a page I saw",
+    "url": "https://www.taipeitimes.com/News/taiwan/archives/2025/03/06/2003832970",
+    "quote": "there were 2,950 deaths occurring within 30 days of a traffic accident",
+    "note": "UNVERIFIED rate: 2,950 / ~23.4M registered population (population figure not seen on any fetched page, my recollection) = ~12.6. Page gives count only (73 fewer than 2023, so 2023 = 3,023). Taipei Times 2026-03-13 (2003853741): 2025 = 2,858, down 3.1% vs 2024 and 5.5% vs 2023. Vision Zero Taiwan atlas (https://visionzerotaiwan.github.io/taiwan-mobility-atlas/international.html, third-party, no year/count) shows 11.84 per 100k, formula 30-day deaths / registered population. A forum post quoting MOTC gave 12.1/12.6/12.7 for 2019-2021 (unverified, not fetched). No official 2019 30-day rate or WHO-comparable estimate verified. 30-day definition runs higher than WHO modelled figures."
+  },
+  "homicide": {
+    "rate": null,
+    "year": null,
+    "count": null,
+    "population": null,
+    "source": "not found; 0.8 for 2023 NOT confirmed",
+    "url": null,
+    "quote": null,
+    "note": "Only found: Statista (citing Taiwan National Statistics) reports 254 homicide cases known to police in 2022 (page returned 403 to me, snippet from search only: https://statista.com/statistics/937681/taiwan-number-of-homicide-cases/). 254 / ~23.3M = ~1.1 per 100k (my arithmetic, unverified; police-recorded cases likely include attempts). Official sources to check: NPA police statistics yearbook, MOJ Crime Prevention Research Center report https://www.cprc.moj.gov.tw/1563/1590/1592/45180/post (Chinese, not read); English TPI summaries had no homicide figures."
+  }
+}

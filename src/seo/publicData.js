@@ -10,7 +10,7 @@
 // any of their text shows up in a generated page):
 //   • cost-evidence component notes and evidence receipts (data/cost-evidence)
 //   • safety editorial notes: property/women's/visitor rationale, audit notes,
-//     the safety `note` bake string (data/safety-inputs-v3.json)
+//     the safety `note` bake string (data/safety-inputs.json)
 //   • media credits/paths (no photos on these pages yet)
 
 const pick = (obj, keys) =>

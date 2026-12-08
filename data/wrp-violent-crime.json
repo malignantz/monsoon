@@ -1,0 +1,333 @@
+{
+ "_meta": {
+  "title": "Lloyd's Register Foundation World Risk Poll 2025 (fielded by Gallup): violent crime questions",
+  "url": "https://www.lrfoundation.org.uk/world-risk-poll-data",
+  "data": "https://github.com/lrfoundation/world_risk_poll_data/releases/tag/2025",
+  "licence": "\"All World Risk Poll data is freely available to download and use (with attribution).\" (lrfoundation.org.uk/world-risk-poll-data)",
+  "retrieved": "2026-12-07",
+  "measure": "Own weighted tabulation of the open microdata, about 1,000 adults per country, don't know / refused excluded. harmed = % who were, or personally know someone who was, seriously harmed by violent crime in the past two years (WP22444). veryWorried = % very worried that violent crime could seriously harm them (WP20722).",
+  "note": "Country-wide, whole population, violent crime only: there is no open, comparable theft survey that covers every country in the catalog. Sampling error is about +/-3 points per country."
+ },
+ "countries": {
+  "Albania": {
+   "harmed": 6.0,
+   "veryWorried": 32.0,
+   "n": 991
+  },
+  "Argentina": {
+   "harmed": 17.1,
+   "veryWorried": 48.2,
+   "n": 1000
+  },
+  "Armenia": {
+   "harmed": 6.7,
+   "veryWorried": 27.4,
+   "n": 998
+  },
+  "Australia": {
+   "harmed": 27.0,
+   "veryWorried": 26.3,
+   "n": 1000
+  },
+  "Austria": {
+   "harmed": 16.1,
+   "veryWorried": 18.6,
+   "n": 1009
+  },
+  "Bosnia and Herzegovina": {
+   "harmed": 19.2,
+   "veryWorried": 25.2,
+   "n": 976
+  },
+  "Brazil": {
+   "harmed": 33.6,
+   "veryWorried": 71.8,
+   "n": 994
+  },
+  "Bulgaria": {
+   "harmed": 15.2,
+   "veryWorried": 23.9,
+   "n": 1001
+  },
+  "Cambodia": {
+   "harmed": 11.9,
+   "veryWorried": 26.1,
+   "n": 1000
+  },
+  "Canada": {
+   "harmed": 20.8,
+   "veryWorried": 23.9,
+   "n": 1015
+  },
+  "Chile": {
+   "harmed": 21.7,
+   "veryWorried": 68.8,
+   "n": 995
+  },
+  "Colombia": {
+   "harmed": 23.3,
+   "veryWorried": 54.2,
+   "n": 1000
+  },
+  "Costa Rica": {
+   "harmed": 19.6,
+   "veryWorried": 51.9,
+   "n": 999
+  },
+  "Croatia": {
+   "harmed": 12.2,
+   "veryWorried": 8.9,
+   "n": 1001
+  },
+  "Cyprus": {
+   "harmed": 13.1,
+   "veryWorried": 35.2,
+   "n": 1002
+  },
+  "Czechia": {
+   "harmed": 14.3,
+   "veryWorried": 14.6,
+   "n": 997
+  },
+  "Denmark": {
+   "harmed": 17.2,
+   "veryWorried": 10.9,
+   "n": 1004
+  },
+  "Ecuador": {
+   "harmed": 30.9,
+   "veryWorried": 76.8,
+   "n": 993
+  },
+  "Estonia": {
+   "harmed": 16.2,
+   "veryWorried": 14.1,
+   "n": 1009
+  },
+  "Finland": {
+   "harmed": 22.1,
+   "veryWorried": 9.2,
+   "n": 1001
+  },
+  "France": {
+   "harmed": 12.4,
+   "veryWorried": 30.1,
+   "n": 1007
+  },
+  "Georgia": {
+   "harmed": 8.7,
+   "veryWorried": 25.2,
+   "n": 995
+  },
+  "Germany": {
+   "harmed": 16.1,
+   "veryWorried": 19.2,
+   "n": 1006
+  },
+  "Greece": {
+   "harmed": 17.5,
+   "veryWorried": 51.9,
+   "n": 1004
+  },
+  "Guatemala": {
+   "harmed": 19.6,
+   "veryWorried": 42.7,
+   "n": 991
+  },
+  "Hungary": {
+   "harmed": 14.0,
+   "veryWorried": 16.1,
+   "n": 1006
+  },
+  "Indonesia": {
+   "harmed": 14.4,
+   "veryWorried": 53.8,
+   "n": 1043
+  },
+  "Ireland": {
+   "harmed": 17.2,
+   "veryWorried": 23.1,
+   "n": 1009
+  },
+  "Italy": {
+   "harmed": 17.2,
+   "veryWorried": 46.1,
+   "n": 1008
+  },
+  "Japan": {
+   "harmed": 4.0,
+   "veryWorried": 28.6,
+   "n": 1003
+  },
+  "Kazakhstan": {
+   "harmed": 13.9,
+   "veryWorried": 30.9,
+   "n": 962
+  },
+  "Latvia": {
+   "harmed": 11.8,
+   "veryWorried": 23.2,
+   "n": 1008
+  },
+  "Lithuania": {
+   "harmed": 11.0,
+   "veryWorried": 18.6,
+   "n": 1018
+  },
+  "Malaysia": {
+   "harmed": 6.3,
+   "veryWorried": 66.5,
+   "n": 994
+  },
+  "Malta": {
+   "harmed": 15.4,
+   "veryWorried": 41.3,
+   "n": 1000
+  },
+  "Mexico": {
+   "harmed": 27.3,
+   "veryWorried": 54.7,
+   "n": 997
+  },
+  "Montenegro": {
+   "harmed": 23.2,
+   "veryWorried": 17.4,
+   "n": 985
+  },
+  "Morocco": {
+   "harmed": 14.3,
+   "veryWorried": 50.2,
+   "n": 994
+  },
+  "Netherlands": {
+   "harmed": 25.6,
+   "veryWorried": 29.7,
+   "n": 1001
+  },
+  "New Zealand": {
+   "harmed": 23.4,
+   "veryWorried": 20.6,
+   "n": 1000
+  },
+  "North Macedonia": {
+   "harmed": 19.6,
+   "veryWorried": 30.9,
+   "n": 974
+  },
+  "Norway": {
+   "harmed": 13.8,
+   "veryWorried": 6.6,
+   "n": 1001
+  },
+  "Panama": {
+   "harmed": 19.2,
+   "veryWorried": 44.9,
+   "n": 991
+  },
+  "Peru": {
+   "harmed": 27.1,
+   "veryWorried": 63.1,
+   "n": 992
+  },
+  "Philippines": {
+   "harmed": 31.1,
+   "veryWorried": 66.2,
+   "n": 996
+  },
+  "Poland": {
+   "harmed": 6.2,
+   "veryWorried": 17.5,
+   "n": 998
+  },
+  "Portugal": {
+   "harmed": 20.7,
+   "veryWorried": 55.0,
+   "n": 1001
+  },
+  "Romania": {
+   "harmed": 9.0,
+   "veryWorried": 28.4,
+   "n": 977
+  },
+  "Senegal": {
+   "harmed": 24.5,
+   "veryWorried": 60.8,
+   "n": 996
+  },
+  "Serbia": {
+   "harmed": 21.4,
+   "veryWorried": 20.3,
+   "n": 991
+  },
+  "Slovakia": {
+   "harmed": 23.8,
+   "veryWorried": 15.9,
+   "n": 989
+  },
+  "Slovenia": {
+   "harmed": 10.0,
+   "veryWorried": 22.2,
+   "n": 998
+  },
+  "South Africa": {
+   "harmed": 48.2,
+   "veryWorried": 69.2,
+   "n": 988
+  },
+  "South Korea": {
+   "harmed": 9.8,
+   "veryWorried": 31.9,
+   "n": 1000
+  },
+  "Spain": {
+   "harmed": 25.0,
+   "veryWorried": 36.5,
+   "n": 1012
+  },
+  "Sri Lanka": {
+   "harmed": 13.4,
+   "veryWorried": 34.6,
+   "n": 997
+  },
+  "Sweden": {
+   "harmed": 23.5,
+   "veryWorried": 6.6,
+   "n": 1002
+  },
+  "Switzerland": {
+   "harmed": 14.1,
+   "veryWorried": 16.8,
+   "n": 1011
+  },
+  "Taiwan": {
+   "harmed": 8.5,
+   "veryWorried": 21.5,
+   "n": 999
+  },
+  "Thailand": {
+   "harmed": 5.7,
+   "veryWorried": 22.0,
+   "n": 1000
+  },
+  "Türkiye": {
+   "harmed": 21.2,
+   "veryWorried": 43.2,
+   "n": 988
+  },
+  "United Kingdom": {
+   "harmed": 11.9,
+   "veryWorried": 16.3,
+   "n": 1004
+  },
+  "Uruguay": {
+   "harmed": 20.6,
+   "veryWorried": 50.3,
+   "n": 998
+  },
+  "Vietnam": {
+   "harmed": 13.5,
+   "veryWorried": 33.6,
+   "n": 1000
+  }
+ }
+}

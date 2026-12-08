@@ -241,11 +241,11 @@
     }
   ],
   "safety": {
-    "propertySub": 48,
+    "crimeAdj": -4,
     "propertyNote": "Street robbery (sometimes armed), bag-snatching from scooters, home burglary",
     "womensAdj": -5,
     "womensSafetyNote": "Sexual assault rarely prosecuted; women advised not to walk alone, incl. on beaches",
-    "touristMod": 0.95,
+    "visitorAdj": -3,
     "touristRationale": "Foreigners are specifically targeted at night and on the tourist Corniche; airport extortion and bogus-taxi scams are common.",
     "touristTags": [
       "petty-theft",
@@ -255,7 +255,7 @@
     ],
     "homicideOverride": null,
     "rationale": {
-      "property": "Editorial estimate: US, UK, AU and French advisories all describe robbery/assault (sometimes armed), motorbike bag-snatching and night-time burglary as common and rising in Dakar, a more violent profile than Marrakech's scams and pickpocketing (55) but far from Cape Town (40); set at 48, near Mexico City (45).",
+      "property": "Editorial estimate: US, UK, AU and French advisories all describe robbery/assault (sometimes armed), motorbike bag-snatching and night-time burglary as common and rising in Dakar, a more violent profile than Marrakech's scams and pickpocketing (55) but far from Cape Town (40); set at 48, near Mexico City (45). [v4, 2026-12-07: crimeAdj -4 back-solved from the v3 value 48 against the country survey baseline, clamped to +/-15.]",
       "tourist": "0.95 like Marrakech: the U.S. notes robberies on the Corniche d'Ouest, an area frequented by Westerners; Smartraveller says criminals target foreigners at night and flags airport extortion and unlicensed-taxi overcharging.",
       "womens": "-5 on the country baseline: no advisory singles out harassment of women the way Morocco's do, but Smartraveller says sexual assault is rarely prosecuted and advises against walking alone, including on beaches."
     },

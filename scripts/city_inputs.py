@@ -4,7 +4,7 @@
 The add-a-city pipeline (scripts/add_city.py) keeps everything a human/agent
 authors for a city in one file, validated against data/cities/_schema.json.
 Cities that have such a file are "managed": the legacy all-city scripts with
-in-script lookup tables (add_swim.py, safety_v3.py, build_city_content.py, ...)
+in-script lookup tables (add_swim.py, safety_v4.py, build_city_content.py, ...)
 skip them so they can never clobber a managed city's record.
 
 slug() is THE slug convention for the whole repo, identical to

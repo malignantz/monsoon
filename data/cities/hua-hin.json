@@ -136,11 +136,11 @@
     }
   ],
   "safety": {
-    "propertySub": 74,
+    "crimeAdj": -10,
     "propertyNote": "Low crime resort town; minor scams and opportunistic theft",
     "womensAdj": 5,
     "womensSafetyNote": "Generally safe; quiet family and retiree town",
-    "touristMod": 1.0,
+    "visitorAdj": 0,
     "touristRationale": "Resort town with a mostly older, long-stay visitor base; no sign of visitor-targeted crime beyond the petty theft already in the property score.",
     "touristTags": [
       "tourist-safe",
@@ -148,7 +148,7 @@
     ],
     "homicideOverride": null,
     "rationale": {
-      "property": "Small, family- and retiree-oriented royal resort town without Patong-style nightlife; the usual bag-snatching and overcharging guidance (FCDO, country-wide) applies. Set level with Chiang Mai (74), above Bangkok (62) and Phuket (66).",
+      "property": "Small, family- and retiree-oriented royal resort town without Patong-style nightlife; the usual bag-snatching and overcharging guidance (FCDO, country-wide) applies. Set level with Chiang Mai (74), above Bangkok (62) and Phuket (66). [v4, 2026-12-07: crimeAdj -10 back-solved from the v3 value 74 against the country survey baseline, clamped to +/-15.]",
       "tourist": "No evidence of a visitor-vs-local risk gap; 1.0 as for other Thai cities.",
       "womens": "FCDO's Thai warnings (drink spiking, assaults) centre on party areas; Hua Hin's bar scene is small and the town is family- and retiree-oriented. Modest +5 over the country Gallup baseline, below Chiang Mai's legacy +10."
     },

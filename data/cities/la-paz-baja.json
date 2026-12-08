@@ -163,25 +163,26 @@
     }
   ],
   "safety": {
-    "propertySub": 70,
+    "crimeAdj": 15,
     "propertyNote": "Calm malecón and Centro; modest petty theft",
     "womensAdj": 10,
     "womensSafetyNote": "Perceived insecurity well below the national average; women's perception nationally higher",
-    "touristMod": 1.08,
+    "visitorAdj": 3,
     "touristRationale": "State violence is largely intra-criminal and concentrated outside the waterfront and tourist areas; La Paz residents report markedly less insecurity than the national average.",
     "touristTags": [
       "tourist-zones-safer",
       "expat-haven"
     ],
     "homicideOverride": {
-      "rate": 10.0,
+      "rate": 10,
       "scope": "state",
-      "source": "INEGI 2024 death-registration homicides, Baja California Sur (85; rate 10/100k vs national 25.6), via Expansión Política",
-      "url": "https://politica.expansion.mx/mexico/2025/08/01/homicidios-en-mexico-2024-inegi",
-      "year": 2024
+      "geography": "Baja California Sur state",
+      "year": 2024,
+      "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf"
     },
     "rationale": {
-      "property": "Editorial estimate: no city property-crime series found; INEGI's ENSU urban survey puts La Paz's perceived insecurity at 46.6% vs 61.5% nationally (Mar 2026), and the walkable Centro/malecón is low-key. Set level with Oaxaca (70), below Mérida (80), well above Mexico City (45).",
+      "property": "Editorial estimate: no city property-crime series found; INEGI's ENSU urban survey puts La Paz's perceived insecurity at 46.6% vs 61.5% nationally (Mar 2026), and the walkable Centro/malecón is low-key. Set level with Oaxaca (70), below Mérida (80), well above Mexico City (45). [v4, 2026-12-07: crimeAdj +15 back-solved from the v3 value 70 against the country survey baseline, clamped to +/-15.]",
       "tourist": "1.08 like Mexico City: a moderate tourist-zones-safer adjustment. State homicide (10/100k INEGI 2024, double 2023's ~5) reflects drug-market disputes mostly away from the waterfront; Mérida/Oaxaca get 1.12 but their violence is either very low or clearly regional.",
       "womens": "+10 on the country Gallup baseline (Oaxaca +11, Mérida +25): La Paz's ENSU insecurity perception is ~15 points under the national figure; INEGI notes women nationally feel less safe than men, so the uplift is kept moderate."
     },

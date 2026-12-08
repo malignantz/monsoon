@@ -6,7 +6,7 @@ rain/risk/pm25/season/evtTier) and the parameters in settings:
 
     weather, air, seasonScore, eventScore, qolBase, qol, value(classic)
 
-Safety scores are NOT touched (run scripts/safety_v3.py for those); qol reuses
+Safety scores are NOT touched (run scripts/safety_v4.py for those); qol reuses
 each city's stored safety.score and safety.qolFloor.
 
 Usage:

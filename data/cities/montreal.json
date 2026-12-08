@@ -47,16 +47,16 @@
     {"name": "Igloofest", "months": [1, 2], "tier": 1, "blurb": "outdoor winter electronic-music weekends in the Old Port", "source": {"title": "Tourisme Montréal: winter festivals guide", "url": "https://www.mtl.org/en/experience/montreal-winter-festivals-shine-bright", "accessed": "2026-10-03", "quote": "from Jan 14 to Feb 6, 2027"}}
   ],
   "safety": {
-    "propertySub": 74,
+    "crimeAdj": 3,
     "propertyNote": "Safe overall; petty theft and car break-ins in busy areas",
     "womensAdj": 10,
     "womensSafetyNote": "Busy, walkable central neighbourhoods; ordinary night-time caution",
-    "touristMod": 1.0,
+    "visitorAdj": 0,
     "touristRationale": "Crimes against visitors are mostly opportunistic theft; no visitor-specific pattern beyond that.",
     "touristTags": ["petty-theft"],
     "homicideOverride": null,
     "rationale": {
-      "property": "The State Dept describes Canadian crime against foreigners as crimes of opportunity (pickpocketing, purse snatching, car break-ins), common in tourist areas. Set slightly above Vancouver (72), whose downtown has more visible open-air disorder; below Taipei/Tokyo-tier cities.",
+      "property": "The State Dept describes Canadian crime against foreigners as crimes of opportunity (pickpocketing, purse snatching, car break-ins), common in tourist areas. Set slightly above Vancouver (72), whose downtown has more visible open-air disorder; below Taipei/Tokyo-tier cities. [v4, 2026-12-07: crimeAdj +3 back-solved from the v3 value 74 against the country survey baseline, clamped to +/-15.]",
       "tourist": "No evidence that visitors are targeted beyond opportunistic theft; Level 1 advisory. 1.0, as for Vancouver.",
       "womens": "+10 on Canada's Gallup baseline, one point under Vancouver (+11): dense, busy central neighbourhoods with late-running metro; no Montréal-specific survey found, so kept close to the calibrated comparator."
     },

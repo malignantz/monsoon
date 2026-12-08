@@ -12,7 +12,7 @@ Writes per city (only when authored — everything degrades gracefully if absent
 
 The legacy top-level `draw` string and per-month `events` strings are left intact;
 the sheet falls back to them for any city not yet authored. Idempotent. Run after
-safety_v3.py / build_fcdo.py, before build.sh.
+safety_v4.py / build_fcdo.py, before build.sh.
 
   python3 scripts/build_city_content.py                # bake everything above
   python3 scripts/build_city_content.py --only events  # bake city.events only

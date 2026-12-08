@@ -80,7 +80,7 @@ const SCORE_OPTIONS = [
   { v: 85, label: 'Great (85+)' }
 ];
 
-// The safety labels the city sheet shows (scripts/safety_v3.py label_for).
+// The safety labels the city sheet shows (scripts/safety_v4.py label_for).
 const SAFETY_OPTIONS = [
   { v: 58, label: 'Safe or better (58+)' },
   { v: 70, label: 'Very safe (70+)' }

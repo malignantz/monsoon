@@ -11,6 +11,10 @@
     "rate": 2.21,
     "year": "2023"
   },
+  "AUS": {
+    "rate": 0.85,
+    "year": "2023"
+  },
   "AUT": {
     "rate": 0.88,
     "year": "2023"
@@ -73,6 +77,10 @@
   },
   "EST": {
     "rate": 1.54,
+    "year": "2023"
+  },
+  "FIN": {
+    "rate": 0.98,
     "year": "2023"
   },
   "FRA": {
@@ -154,6 +162,10 @@
     "rate": 24.86,
     "year": "2023"
   },
+  "MKD": {
+    "rate": 1.53,
+    "year": "2023"
+  },
   "MLT": {
     "rate": 0.56,
     "year": "2023"
@@ -170,13 +182,27 @@
     "rate": 0.69,
     "year": "2023"
   },
+  "NOR": {
+    "rate": 0.72,
+    "year": "2023"
+  },
+  "NZL": {
+    "rate": 1.46,
+    "year": "2022"
+  },
   "PAN": {
     "rate": 11.71,
     "year": "2023"
   },
   "PER": {
-    "rate": 8.6,
-    "year": "2021"
+    "rate": 10.1,
+    "year": "2024",
+    "source": "INEI official homicide rate 2024 (World Bank series stops at 2021: 8.6)",
+    "url": "https://canaln.pe/actualidad/jefe-inei-tasa-homicidios-peru-aumento-107-n489849"
+  },
+  "PHL": {
+    "rate": 4.35,
+    "year": "2023"
   },
   "POL": {
     "rate": 0.8,

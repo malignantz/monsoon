@@ -124,11 +124,11 @@
     }
   ],
   "safety": {
-    "propertySub": 45,
+    "crimeAdj": -3,
     "propertyNote": "Phone snatching, armed street robbery and taxi crime, incl. in Miraflores/Barranco",
     "womensAdj": 0,
     "womensSafetyNote": "Moderate; street harassment common, use app taxis at night",
-    "touristMod": 1.0,
+    "visitorAdj": 0,
     "touristRationale": "Miraflores and Barranco are the busiest, best-patrolled districts, but the UK FCDO notes attacks there; the extortion/contract-killing wave behind Lima's state of emergency targets transport and businesses, not visitors.",
     "touristTags": [
       "petty-theft",
@@ -138,7 +138,7 @@
     ],
     "homicideOverride": null,
     "rationale": {
-      "property": "The State Dept says petty theft, muggings and assaults happen even in daylight, and the UK FCDO names Miraflores and Barranco as places attacks occur, plus fake-taxi express kidnappings. Set at Mexico City's 45, below Cusco and Santiago (50), reflecting a large capital with active street crime even in its nomad districts.",
+      "property": "The State Dept says petty theft, muggings and assaults happen even in daylight, and the UK FCDO names Miraflores and Barranco as places attacks occur, plus fake-taxi express kidnappings. Set at Mexico City's 45, below Cusco and Santiago (50), reflecting a large capital with active street crime even in its nomad districts. [v4, 2026-12-07: crimeAdj -3 back-solved from the v3 value 45 against the country survey baseline, clamped to +/-15.]",
       "tourist": "Kept at 1.0: visitor-specific risks (fake taxis, express kidnapping, distraction theft) are real but are captured in the property score; the 2024-26 extortion and sicariato surge that keeps Lima and Callao under a rolling state of emergency is aimed at bus companies and businesses rather than foreigners. Unrest tag because national protests concentrate in central Lima.",
       "womens": "0 delta on Peru's Gallup baseline, as for Cusco: no Lima-specific survey found showing Miraflores/Barranco differ from the national picture in either direction."
     },

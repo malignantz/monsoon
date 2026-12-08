@@ -127,11 +127,11 @@
     }
   ],
   "safety": {
-    "propertySub": 52,
+    "crimeAdj": 1,
     "propertyNote": "Phone snatching, distraction theft and muggings; worse in Valparaíso",
     "womensAdj": 0,
     "womensSafetyNote": "Moderate",
-    "touristMod": 1.0,
+    "visitorAdj": 0,
     "touristRationale": "",
     "touristTags": [
       "petty-theft",
@@ -139,7 +139,7 @@
     ],
     "homicideOverride": null,
     "rationale": {
-      "property": "Editorial estimate. The State Department says street crime is common in Chile and violent crime is increasing; the FCDO names Valparaíso, next door, for frequent and increasingly armed muggings. The Viña Plan and beachfront are calmer than central Valparaíso, so set just above Santiago (50) and level with Buenos Aires (52), below Montevideo (55).",
+      "property": "Editorial estimate. The State Department says street crime is common in Chile and violent crime is increasing; the FCDO names Valparaíso, next door, for frequent and increasingly armed muggings. The Viña Plan and beachfront are calmer than central Valparaíso, so set just above Santiago (50) and level with Buenos Aires (52), below Montevideo (55). [v4, 2026-12-07: crimeAdj +1 back-solved from the v3 value 52 against the country survey baseline, clamped to +/-15.]",
       "tourist": "Visitors face the same distraction and phone theft as locals; no evidence of extra targeting beyond the beachfront crowds. 1.0 like Santiago.",
       "womens": "No Viña-specific evidence either way; kept at the Chile Gallup baseline like Santiago."
     },

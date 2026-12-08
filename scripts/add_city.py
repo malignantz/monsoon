@@ -26,7 +26,7 @@ Steps per city, in order (each idempotent; safe to re-run):
        metric has no fallback for a new city, so the city stays PENDING (exit 2) and
        is not added.
     4. compose the record with the existing bake functions (build_costs.derive,
-       safety_v3.compute_safety, reconcile_events.derived_month,
+       safety_v4.compute_safety, reconcile_events.derived_month,
        apply_climate_air.build, rebake_scores formulas) and write ONLY that record
        into data/travel-data.json (appended for a new city, replaced in place on a
        re-run). Legacy all-city scripts skip managed cities.
@@ -51,7 +51,7 @@ IDS = os.path.join(ROOT, "src", "lib", "cityIds.v1.js")
 
 import city_inputs as CI                                    # noqa: E402
 from build_costs import derive as derive_costs, load_store  # noqa: E402
-from safety_v3 import compute_safety                        # noqa: E402
+from safety_v4 import compute_safety, load_refs                        # noqa: E402
 from reconcile_events import derived_month, check_derived   # noqa: E402
 from rebake_scores import weather_score, air_score, season_score, event_score  # noqa: E402
 import apply_climate_air as AP                              # noqa: E402
@@ -126,12 +126,10 @@ def visa_for(inp):
 
 def safety_inputs(inp):
     sf = inp["safety"]
-    m = {k: sf[k] for k in ("propertySub", "propertyNote", "womensSafetyNote", "touristMod",
+    m = {k: sf[k] for k in ("crimeAdj", "propertyNote", "womensSafetyNote", "visitorAdj",
                             "touristRationale", "touristTags", "womensAdj")}
-    ho = sf.get("homicideOverride")
-    if ho:
-        m.update(homicideOverride=ho["rate"], homicideScope=ho["scope"],
-                 homicideSource=ho["source"], homicideUrl=ho.get("url"))
+    if sf.get("homicideOverride"):
+        m["homicideOverride"] = sf["homicideOverride"]
     a = sf["advisory"]
     regional = a.get("regionalLevel", a["level"])
     m["localLevel"] = a.get("localLevel", regional)
@@ -151,9 +149,8 @@ def compose(inp, d):
     rent, util, var, solo, couple, cost1, cost2 = derive_costs(store[inp["name"]])
 
     m, adv = safety_inputs(inp)
-    safety = compute_safety(inp["name"], inp["country"], m, adv, st, load(P("worldbank-homicide.json")),
-                            load(P("wps-community-safety.json"))["countries"], iso3=inp["iso3"],
-                            as_of=inp["asOf"])
+    safety = compute_safety(inp["name"], inp["country"], m, adv, st, load_refs(), iso3=inp["iso3"],
+                            as_of=inp["asOf"], consulted=inp["safety"]["consulted"])
 
     risk = {}
     for h in inp["hazards"]:

@@ -156,18 +156,18 @@
     }
   ],
   "safety": {
-    "propertySub": 62,
+    "crimeAdj": 0,
     "propertyNote": "Some pickpocketing in Kemeraltı and on transit; calmer than Istanbul",
     "womensAdj": 2,
     "womensSafetyNote": "Turkey's most socially liberal big city; usual harassment caution",
-    "touristMod": 1.0,
+    "visitorAdj": 0,
     "touristRationale": "",
     "touristTags": [
       "petty-theft"
     ],
     "homicideOverride": null,
     "rationale": {
-      "property": "Editorial estimate. FCDO's Turkey street-crime warning names Istanbul's tourist areas, and İzmir has far less of the tourist-targeted bait-and-switch and taxi-scam trade that pulls Istanbul down to 58. Set a little above Istanbul and Thessaloniki (58), below the calmest Mediterranean cities.",
+      "property": "Editorial estimate. FCDO's Turkey street-crime warning names Istanbul's tourist areas, and İzmir has far less of the tourist-targeted bait-and-switch and taxi-scam trade that pulls Istanbul down to 58. Set a little above Istanbul and Thessaloniki (58), below the calmest Mediterranean cities. [v4, 2026-12-07: crimeAdj +0 back-solved from the v3 value 62 against the country survey baseline, clamped to +/-15.]",
       "tourist": "No sign visitors are singled out beyond ordinary pickpocketing; 1.0 like Istanbul.",
       "womens": "Small positive delta on the Turkey Gallup baseline: İzmir is widely regarded as the country's most secular, liberal big city, and the FCDO's sexual-assault warning is about coastal resorts and hotel staff, not city life. Editorial; kept small."
     },

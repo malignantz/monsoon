@@ -1,322 +1,486 @@
 {
  "Mexico City": {
-  "propertySub": 45,
-  "womensAdj": -11,
+  "crimeAdj": -7,
   "propertyNote": "Central boroughs (Roma, Condesa, Polanco) low theft; metro-wide petty crime",
+  "womensAdj": -11,
   "womensSafetyNote": "Gallup MX women feel-safe low; central districts patrolled",
-  "touristMod": 1.08,
+  "visitorAdj": 3,
   "touristRationale": "Central tourist boroughs far safer than the citywide figure; main visitor risks are petty theft and express kidnapping via unregulated taxis.",
   "touristTags": [
    "tourist-zones-safer",
    "petty-theft",
    "express-kidnapping-taxi"
   ],
-  "homicideOverride": 10.0,
-  "homicideScope": "entity",
-  "homicideSource": "CDMX SESNSP (~13/100k 2020, declining)",
-  "homicideUrl": "https://en.wikipedia.org/wiki/List_of_Mexican_states_by_homicides",
+  "homicideOverride": {
+   "rate": 10,
+   "scope": "state",
+   "geography": "Ciudad de México (the whole entity)",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf"
+  },
   "localLevel": 2,
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -11 preserves pre-WPS hand-set womensSafety 42 vs country Gallup baseline 53 (CS 41%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 45,
+   "v3TouristMod": 1.08,
+   "crimeAdjUnclamped": -7,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Mérida": {
-  "propertySub": 80,
-  "womensAdj": 25,
+  "crimeAdj": 15,
   "propertyNote": "Safest state capital; very low street theft",
+  "womensAdj": 25,
   "womensSafetyNote": "Yucatán women report high safety",
-  "touristMod": 1.12,
+  "visitorAdj": 4,
   "touristRationale": "Safest state capital in Mexico; violent crime against residents and visitors is rare.",
   "touristTags": [
    "very-low-crime",
    "tourist-safe"
   ],
-  "homicideOverride": 1.8,
-  "homicideScope": "city",
-  "homicideSource": "Yucatán SESNSP 2024 (~1.8/100k)",
-  "homicideUrl": "https://yucatanmagazine.com/merida-has-lowest-crime-rate-mexico-safety/",
+  "homicideOverride": {
+   "rate": 3,
+   "scope": "state",
+   "geography": "Yucatán state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf"
+  },
   "localLevel": 1,
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 review: Yucatán lowest-crime state, women report high safety — delta kept"
+  },
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1.12,
+   "crimeAdjUnclamped": 28,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Oaxaca": {
-  "propertySub": 70,
-  "womensAdj": 11,
+  "crimeAdj": 15,
   "propertyNote": "Calm colonial tourist core; modest petty theft",
+  "womensAdj": 11,
   "womensSafetyNote": "Moderate; harassment less than border/coast",
-  "touristMod": 1.12,
+  "visitorAdj": 4,
   "touristRationale": "State violence is concentrated in the Isthmus and coast, not the capital; the tourist core is calm.",
   "touristTags": [
    "tourist-zones-safer",
    "violence-elsewhere-in-state"
   ],
-  "homicideOverride": 15.0,
-  "homicideScope": "state",
-  "homicideSource": "Oaxaca state SESNSP (19.5/100k 2020; capital lower)",
-  "homicideUrl": "https://en.wikipedia.org/wiki/List_of_Mexican_states_by_homicides",
+  "homicideOverride": {
+   "rate": 20,
+   "scope": "state",
+   "geography": "Oaxaca state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf"
+  },
   "localLevel": 2,
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +11 preserves pre-WPS hand-set womensSafety 64 vs country Gallup baseline 53 (CS 41%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.12,
+   "crimeAdjUnclamped": 18,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Puebla": {
-  "propertySub": 55,
+  "crimeAdj": 3,
   "propertyNote": "Well-policed historic center; petty theft + highway risk around",
   "womensSafetyNote": "Survey: many women report feeling unsafe citywide",
-  "touristMod": 1.08,
+  "visitorAdj": 3,
   "touristRationale": "Historic center is well-policed; risks are petty theft and intercity-highway crime, not tourist-targeted violence.",
   "touristTags": [
    "tourist-zones-safer",
    "petty-theft",
    "highway-caution"
   ],
-  "homicideOverride": 12.0,
-  "homicideScope": "state",
-  "homicideSource": "Puebla state SESNSP (~13.7/100k 2020)",
-  "homicideUrl": "https://en.wikipedia.org/wiki/List_of_Mexican_states_by_homicides",
-  "localLevel": 2
+  "homicideOverride": {
+   "rate": 16,
+   "scope": "state",
+   "geography": "Puebla state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf"
+  },
+  "localLevel": 2,
+  "_auditV4": {
+   "v3PropertySub": 55,
+   "v3TouristMod": 1.08,
+   "crimeAdjUnclamped": 3,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "San Miguel de Allende": {
-  "propertySub": 75,
-  "womensAdj": 15,
+  "crimeAdj": 15,
   "propertyNote": "Walkable expat core, very low street theft",
+  "womensAdj": 15,
   "womensSafetyNote": "Expat community reports feeling safe; statewide women's safety low",
-  "touristMod": 1.4,
+  "visitorAdj": 5,
   "touristRationale": "Guanajuato's Bajío cartel war is intra-criminal and concentrated in peripheral neighborhoods; the Centro Histórico and large expat community see little violent crime (Oct 2025: zero municipal homicides, calmest month in 20 years). Tourists are rarely targeted — but an Aug 2025 festival shooting (2 dead, 17 wounded) shows public-space exposure isn't zero, so the visitor modifier is generous (1.40, the model max) but not unbounded.",
   "touristTags": [
    "intra-cartel",
    "expat-haven",
    "tourist-rarely-targeted"
   ],
-  "homicideOverride": 49.3,
-  "homicideScope": "city",
-  "homicideSource": "SESNSP via Mexico News Daily, 50th most violent municipality, 12mo to Aug 2025",
-  "homicideUrl": "https://mexiconewsdaily.com/news/5-tourism-destinations-among-mexico-most-violent-municipalities/",
+  "homicideOverride": {
+   "rate": 63,
+   "scope": "state",
+   "geography": "Guanajuato state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf"
+  },
   "localLevel": 3,
   "localArea": "Guanajuato",
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +15 preserves pre-WPS hand-set womensSafety 68 vs country Gallup baseline 53 (CS 41%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 75,
+   "v3TouristMod": 1.4,
+   "crimeAdjUnclamped": 23,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Antigua": {
-  "propertySub": 55,
-  "womensAdj": -5,
+  "crimeAdj": -9,
   "propertyNote": "Tourist-friendly colonial town; petty theft and scams",
+  "womensAdj": -5,
   "womensSafetyNote": "Moderate; tour with awareness",
-  "touristMod": 1.15,
+  "visitorAdj": 4,
   "touristRationale": "Guatemala's violence is concentrated elsewhere; Antigua is a managed tourist town, though it sits under a national Level-3 advisory.",
   "touristTags": [
    "tourist-zones-safer",
    "violence-elsewhere-in-state",
    "scams-common"
   ],
-  "homicideOverride": 7.0,
-  "homicideScope": "region",
-  "homicideSource": "Sacatepéquez among Guatemala's safer departments (estimate)",
-  "homicideUrl": null,
+  "homicideOverride": {
+   "rate": 10.1,
+   "scope": "state",
+   "geography": "Sacatepéquez department",
+   "year": 2024,
+   "source": "Diálogos, Informe sobre la violencia homicida, December 2024 (police counts, 12 months to December)",
+   "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf"
+  },
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -5 preserves pre-WPS hand-set womensSafety 50 vs country Gallup baseline 55 (CS 46%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 55,
+   "v3TouristMod": 1.15,
+   "crimeAdjUnclamped": -9,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Lake Atitlán (Panajachel)": {
-  "propertySub": 55,
-  "womensAdj": -5,
+  "crimeAdj": -9,
   "propertyNote": "Lakeside tourist villages; petty theft, occasional robbery",
+  "womensAdj": -5,
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.15,
+  "visitorAdj": 4,
   "touristRationale": "Sololá highlands are calmer than Guatemala's violent corridors; national Level-3 advisory still applies.",
   "touristTags": [
    "tourist-zones-safer",
    "violence-elsewhere-in-state"
   ],
-  "homicideOverride": 6.0,
-  "homicideScope": "region",
-  "homicideSource": "Sololá among Guatemala's safer departments (estimate)",
-  "homicideUrl": null,
+  "homicideOverride": {
+   "rate": 1.8,
+   "scope": "state",
+   "geography": "Sololá department",
+   "year": 2024,
+   "source": "Diálogos, Informe sobre la violencia homicida, December 2024 (police counts, 12 months to December)",
+   "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf"
+  },
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -5 preserves pre-WPS hand-set womensSafety 50 vs country Gallup baseline 55 (CS 46%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 55,
+   "v3TouristMod": 1.15,
+   "crimeAdjUnclamped": -9,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "San José": {
-  "propertySub": 50,
-  "womensAdj": -6,
+  "crimeAdj": -10,
   "propertyNote": "Notable petty theft, bag-snatching, scams in the capital",
+  "womensAdj": -6,
   "womensSafetyNote": "Moderate; harassment reported",
-  "touristMod": 1.05,
+  "visitorAdj": 2,
   "touristRationale": "Costa Rica's tourism is well-managed; San José sees property crime more than tourist-targeted violence.",
   "touristTags": [
    "petty-theft",
    "scams-common"
   ],
-  "homicideOverride": 12.0,
-  "homicideScope": "city",
-  "homicideSource": "San José metro estimate (CR national 17.8/100k 2023)",
-  "homicideUrl": null,
+  "homicideOverride": {
+   "rate": 14.6,
+   "scope": "state",
+   "geography": "San José province (OIJ)",
+   "year": 2024,
+   "source": "CRHoy citing OIJ",
+   "url": "https://crhoy.com/nacionales/250-asesinatos-en-san-jose-oij-explica-por-que-se-volvio-la-provincia-mas-critica-del-2024/"
+  },
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -6 preserves pre-WPS hand-set womensSafety 48 vs country Gallup baseline 54 (CS 44%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 50,
+   "v3TouristMod": 1.05,
+   "crimeAdjUnclamped": -10,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Boquete": {
-  "propertySub": 65,
-  "womensAdj": 4,
+  "crimeAdj": 1,
   "propertyNote": "Quiet expat mountain town; little street crime",
+  "womensAdj": 4,
   "womensSafetyNote": "Calm; expats report feeling safe",
-  "touristMod": 1.05,
+  "visitorAdj": 2,
   "touristRationale": "Chiriquí highlands are among Panama's safest areas; established retiree community.",
   "touristTags": [
    "expat-haven",
    "very-low-crime"
   ],
-  "homicideOverride": 2.5,
-  "homicideScope": "region",
-  "homicideSource": "Chiriquí province well below Panama's 11.7/100k national (estimate)",
-  "homicideUrl": null,
+  "homicideOverride": {
+   "rate": 5,
+   "scope": "state",
+   "geography": "Chiriquí province, SIEC Ministerio de Seguridad",
+   "year": 2024,
+   "source": "SIEC Ejecutivo de Homicidios Ene-Dic 2023-2024",
+   "url": "https://siec.minseg.gob.pa/wp-content/uploads/2025/01/EJECUTIVO-DE-HOMICIDIOS-ENERO-A-DICIEMBRE-ANOS-2023-2024.pdf"
+  },
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +4 preserves pre-WPS hand-set womensSafety 64 vs country Gallup baseline 60 (CS 54%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 65,
+   "v3TouristMod": 1.05,
+   "crimeAdjUnclamped": 1,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Medellín": {
-  "propertySub": 50,
-  "womensAdj": -7,
+  "crimeAdj": -6,
   "propertyNote": "Petty theft and scams common in tourist zones (Poblado, Laureles)",
+  "womensAdj": -7,
   "womensSafetyNote": "Drugging/robbery risk via dating apps; women advised caution",
-  "touristMod": 0.95,
+  "visitorAdj": -3,
   "touristRationale": "Homicides at an 80-year low, but tourists face real targeted risk: scopolamine drugging, dating-app robbery and overdose deaths.",
   "touristTags": [
    "scams-common",
    "nightlife-risk",
    "women-safety-caution"
   ],
-  "homicideOverride": 11.0,
-  "homicideScope": "city",
-  "homicideSource": "Medellín 2024 ~11/100k, lowest since 1942",
-  "homicideUrl": "https://colombiaone.com/2024/12/16/medellin-homicide-rate/",
+  "homicideOverride": {
+   "rate": 14.24,
+   "scope": "city",
+   "geography": "Medellín municipality",
+   "year": 2023,
+   "source": "El Colombiano, city homicide figures",
+   "url": "https://www.elcolombiano.com/medellin/medellin-una-de-las-50-ciudades-menos-violentas-del-america-NM25929334"
+  },
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -7 preserves pre-WPS hand-set womensSafety 46 vs country Gallup baseline 53 (CS 42%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 50,
+   "v3TouristMod": 0.95,
+   "crimeAdjUnclamped": -6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Cuenca": {
-  "propertySub": 62,
-  "womensAdj": 14,
+  "crimeAdj": 15,
   "propertyNote": "Calm Andean expat city; modest petty theft",
+  "womensAdj": 14,
   "womensSafetyNote": "Highland city; women report feeling relatively safe",
-  "touristMod": 1.12,
+  "visitorAdj": 4,
   "touristRationale": "Ecuador's homicide crisis is a coastal trafficking crisis; Cuenca sits in the Andes off the routes (1.4/100k H1 2025) — far safer than the national figure.",
   "touristTags": [
    "expat-haven",
    "violence-elsewhere-in-state"
   ],
-  "homicideOverride": 1.4,
-  "homicideScope": "city",
-  "homicideSource": "Cuenca/Azuay H1 2025 ~1.4/100k",
-  "homicideUrl": "https://cuencahighlife.com/cuencas-murder-rate-drops-dramatically-while-most-other-crime-categories-show-reductions/",
+  "homicideOverride": {
+   "rate": 2.74,
+   "scope": "city",
+   "geography": "Cantón Cuenca",
+   "year": 2024,
+   "source": "OECO annual bulletin of intentional homicides 2024 (Ministerio del Interior/Policía data)",
+   "url": "https://oeco.padf.org/wp-content/uploads/2025/06/Boletin-anual-de-homicidios-intencionales-en-Ecuador-ajustado_compressed.pdf"
+  },
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +14 preserves pre-WPS hand-set womensSafety 58 vs country Gallup baseline 44 (CS 31%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 62,
+   "v3TouristMod": 1.12,
+   "crimeAdjUnclamped": 22,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Cusco": {
-  "propertySub": 50,
+  "crimeAdj": 2,
   "propertyNote": "Tourist hub; pickpocketing, scams, occasional strangle-robbery at night",
   "womensSafetyNote": "Moderate; harassment reported",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "Andean tourist center; property crime and scams are the main visitor risks.",
   "touristTags": [
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 50,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 2,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Arequipa": {
-  "propertySub": 52,
+  "crimeAdj": 4,
   "propertyNote": "Colonial tourist city; pickpocketing and taxi scams",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 52,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 4,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Buenos Aires": {
-  "propertySub": 52,
+  "crimeAdj": -12,
   "propertyNote": "Pickpocketing and bag-snatching common; violent crime low",
   "womensSafetyNote": "Generally comfortable in central barrios; petty crime aside",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "Homicide at a 31-year low; the visitor issue is property crime, not violence.",
   "touristTags": [
    "petty-theft",
    "bag-snatching"
   ],
-  "homicideOverride": 4.6,
-  "homicideScope": "city",
-  "homicideSource": "CABA 2023 ~4.6/100k, lowest in 31 years",
-  "homicideUrl": "https://buenosairesherald.com/society/buenos-aires-city-records-lowest-homicide-rate-in-31-years"
+  "homicideOverride": {
+   "rate": 2.5,
+   "scope": "city",
+   "geography": "Ciudad Autónoma de Buenos Aires",
+   "year": 2024,
+   "source": "La Nación, CABA crime data 2024",
+   "url": "https://www.lanacion.com.ar/seguridad/bajaron-los-asesinatos-en-la-ciudad-pero-subieron-los-robos-nid10062025/"
+  },
+  "_auditV4": {
+   "v3PropertySub": 52,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -12,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Montevideo": {
-  "propertySub": 55,
+  "crimeAdj": -5,
   "propertyNote": "Petty theft and phone-snatching; some armed robbery in outer areas",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
    "bag-snatching"
   ],
-  "homicideOverride": 13.0,
-  "homicideScope": "city",
-  "homicideSource": "Montevideo above Uruguay's 11.3/100k national (estimate)",
-  "homicideUrl": null
+  "homicideOverride": {
+   "rate": 15.8,
+   "scope": "state",
+   "geography": "Montevideo department, 2022-2024 average",
+   "year": "2022-2024",
+   "source": "Uruguay Plan Nacional de Seguridad Pública, 'Homicidios' slides",
+   "url": "https://www.gub.uy/sites/gubuy/files/2025-10/PPT%20-%20Homicidios.pdf"
+  },
+  "_auditV4": {
+   "v3PropertySub": 55,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -5,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Santiago": {
-  "propertySub": 50,
+  "crimeAdj": -1,
   "propertyNote": "Rising property crime, pickpocketing, smash-and-grab",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 50,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -1,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Florianópolis": {
-  "propertySub": 58,
+  "crimeAdj": 15,
   "propertyNote": "One of Brazil's safer capitals; beach-area petty theft",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.05,
+  "visitorAdj": 2,
   "touristRationale": "Santa Catarina is among Brazil's safest states; far below the national homicide figure.",
   "touristTags": [
    "tourist-zones-safer",
    "petty-theft"
   ],
-  "homicideOverride": 10.0,
-  "homicideScope": "city",
-  "homicideSource": "Santa Catarina among Brazil's safest states (estimate; national 19.3/100k)",
-  "homicideUrl": null
+  "homicideOverride": {
+   "rate": 5.9,
+   "scope": "city",
+   "geography": "Florianópolis municipality (capital)",
+   "year": 2024,
+   "source": "MJSP Dados Nacionais de Segurança Pública 2024, capitals table, as reproduced by Agora RN",
+   "url": "https://agorarn.com.br/ultimas/mjsp-compara-2023-com-2024-e-confirma-natal-e-a-capital-mais-segura-do-nordeste-e-uma-das-menos-violentas-do-pais/"
+  },
+  "_auditV4": {
+   "v3PropertySub": 58,
+   "v3TouristMod": 1.05,
+   "crimeAdjUnclamped": 19,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Vienna": {
-  "propertySub": 85,
+  "crimeAdj": 7,
   "propertyNote": "Very low street crime; isolated pickpocketing",
   "womensSafetyNote": "Women report high safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 85,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 7,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Berlin": {
-  "propertySub": 72,
-  "womensAdj": -7,
+  "crimeAdj": -6,
   "propertyNote": "Some pickpocketing and bike theft; districts vary",
+  "womensAdj": -7,
   "womensSafetyNote": "Generally safe; nightlife awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
@@ -324,14 +488,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -7 preserves pre-WPS hand-set womensSafety 70 vs country Gallup baseline 77 (CS 78%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 72,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Paris": {
-  "propertySub": 52,
-  "womensAdj": -14,
+  "crimeAdj": -15,
   "propertyNote": "Heavy pickpocketing and bag-snatching in tourist zones/metro",
+  "womensAdj": -14,
   "womensSafetyNote": "Metro harassment reported",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching",
@@ -340,14 +510,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -14 preserves pre-WPS hand-set womensSafety 56 vs country Gallup baseline 70 (CS 70%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 52,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -24,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Nice": {
-  "propertySub": 58,
-  "womensAdj": -5,
+  "crimeAdj": -15,
   "propertyNote": "Riviera petty theft, beach and station pickpocketing",
+  "womensAdj": -5,
   "womensSafetyNote": "Promenade/nightlife awareness; France street-harassment context",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
@@ -355,14 +531,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: France Gallup CS 70%. Eased from -10 (silent discount, note was just 'Moderate') to -5 for Riviera nightlife + the documented French street-harassment context (cf. Paris kept at -14 for metro harassment); smaller city so a smaller nudge."
+  },
+  "_auditV4": {
+   "v3PropertySub": 58,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -18,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "London": {
-  "propertySub": 60,
-  "womensAdj": -13,
+  "crimeAdj": -15,
   "propertyNote": "Phone-snatching and pickpocketing; violent crime localized",
+  "womensAdj": -13,
   "womensSafetyNote": "Generally safe; transport awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
@@ -370,14 +552,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -13 preserves pre-WPS hand-set womensSafety 60 vs country Gallup baseline 73 (CS 73%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 60,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -22,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Dublin": {
-  "propertySub": 60,
-  "womensAdj": -7,
+  "crimeAdj": -15,
   "propertyNote": "City-center pickpocketing, bike theft, some antisocial nighttime crime",
+  "womensAdj": -7,
   "womensSafetyNote": "Moderate; nightlife awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
@@ -385,32 +573,50 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -7 preserves pre-WPS hand-set womensSafety 62 vs country Gallup baseline 69 (CS 68%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 60,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -15,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Amsterdam": {
-  "propertySub": 74,
+  "crimeAdj": 9,
   "propertyNote": "Pickpocketing and bike theft in tourist core; otherwise calm",
   "womensSafetyNote": "Women report high safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 74,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 9,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Copenhagen": {
-  "propertySub": 82,
+  "crimeAdj": 2,
   "propertyNote": "Very safe; occasional pickpocketing at stations",
   "womensSafetyNote": "Women report high safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 82,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 2,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Stockholm": {
-  "propertySub": 68,
-  "womensAdj": 0,
+  "crimeAdj": -7,
   "propertyNote": "Pickpocketing in tourist zones; gang violence is localized and not tourist-facing",
+  "womensAdj": 0,
   "womensSafetyNote": "Women report high safety",
-  "touristMod": 1.05,
+  "visitorAdj": 2,
   "touristRationale": "Sweden's gang shootings are intra-criminal in specific suburbs, not in visitor areas.",
   "touristTags": [
    "petty-theft"
@@ -418,71 +624,107 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: the -7 contradicted the note ('Women report high safety'). Sweden's Gallup CS 74% is already well below Nordic peers (Norway 86, Denmark 85), so the baseline already encodes the lower feeling — a further penalty double-counted it. Set to 0 (baseline), in line with Oslo/Copenhagen sitting at/above their baselines."
+  },
+  "_auditV4": {
+   "v3PropertySub": 68,
+   "v3TouristMod": 1.05,
+   "crimeAdjUnclamped": -7,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Zurich": {
-  "propertySub": 88,
+  "crimeAdj": 8,
   "propertyNote": "Very low crime; rare pickpocketing",
   "womensSafetyNote": "Women report very high safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 88,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 8,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Lisbon": {
-  "propertySub": 70,
+  "crimeAdj": 12,
   "propertyNote": "Pickpocketing on trams and in tourist zones; violent crime low",
   "womensSafetyNote": "Women report relatively high safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 12,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Porto": {
-  "propertySub": 74,
-  "womensAdj": 4,
+  "crimeAdj": 15,
   "propertyNote": "Modest pickpocketing; calm overall",
+  "womensAdj": 4,
   "womensSafetyNote": "Relatively high safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +4 preserves pre-WPS hand-set womensSafety 73 vs country Gallup baseline 69 (CS 68%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 74,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 16,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Lagos (Algarve)": {
-  "propertySub": 80,
-  "womensAdj": 9,
+  "crimeAdj": 15,
   "propertyNote": "Quiet resort town; low crime off-season",
+  "womensAdj": 9,
   "womensSafetyNote": "High safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +9 preserves pre-WPS hand-set womensSafety 78 vs country Gallup baseline 69 (CS 68%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 22,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Funchal (Madeira)": {
-  "propertySub": 85,
-  "womensAdj": 14,
+  "crimeAdj": 15,
   "propertyNote": "Very safe island capital",
+  "womensAdj": 14,
   "womensSafetyNote": "Very high safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +14 preserves pre-WPS hand-set womensSafety 83 vs country Gallup baseline 69 (CS 68%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 85,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 27,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Madrid": {
-  "propertySub": 66,
-  "womensAdj": -3,
+  "crimeAdj": 4,
   "propertyNote": "Pickpocketing in center and metro; violent crime low",
+  "womensAdj": -3,
   "womensSafetyNote": "Big-city nightlife/metro awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
@@ -490,14 +732,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: Spain Gallup CS 75%; -8 with no women-specific reason left Madrid below peer Spanish cities (Valencia/Malaga at baseline). Eased to -3 for big-city nightlife/metro awareness; stays a touch above Barcelona (-8, higher pickpocketing/harassment)."
+  },
+  "_auditV4": {
+   "v3PropertySub": 66,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 4,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Barcelona": {
-  "propertySub": 48,
-  "womensAdj": -8,
+  "crimeAdj": -14,
   "propertyNote": "Among Europe's worst for pickpocketing and bag-snatching",
+  "womensAdj": -8,
   "womensSafetyNote": "Street harassment lower than most large capitals; theft is scored under Property",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching",
@@ -506,46 +754,76 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 review: street harassment less common than most large capitals; high theft is already in PropertySub. Old -19 mixed theft into the women's number; aligned with Madrid -8"
+  },
+  "_auditV4": {
+   "v3PropertySub": 48,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -14,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Seville": {
-  "propertySub": 70,
+  "crimeAdj": 8,
   "propertyNote": "Some pickpocketing at festivals/center; calm overall",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 8,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Valencia": {
-  "propertySub": 70,
+  "crimeAdj": 8,
   "propertyNote": "Beach and center petty theft; calm overall",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 8,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Málaga": {
-  "propertySub": 70,
+  "crimeAdj": 8,
   "propertyNote": "Tourist-zone pickpocketing; calm overall",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 8,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Granada": {
-  "propertySub": 70,
+  "crimeAdj": 8,
   "propertyNote": "Modest pickpocketing in tourist areas",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 8,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Las Palmas": {
-  "propertySub": 65,
-  "womensAdj": -3,
+  "crimeAdj": 3,
   "propertyNote": "Resort and port petty theft",
+  "womensAdj": -3,
   "womensSafetyNote": "Generally safe; resort nightlife-strip awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
@@ -553,25 +831,37 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: Spain Gallup CS 75%; -10 left it the lowest Spanish city with no women-specific reason while peer coastal cities (Malaga, Valencia) sit at baseline. Eased to -3 for resort nightlife-strip awareness only."
+  },
+  "_auditV4": {
+   "v3PropertySub": 65,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 3,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Rome": {
-  "propertySub": 52,
+  "crimeAdj": -13,
   "propertyNote": "Heavy pickpocketing/bag-snatching at sights and on transit",
   "womensSafetyNote": "Harassment reported near stations",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching",
    "petty-theft"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 52,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -13,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Florence": {
-  "propertySub": 62,
-  "womensAdj": 10,
+  "crimeAdj": -3,
   "propertyNote": "Tourist-zone pickpocketing",
+  "womensAdj": 10,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
@@ -579,14 +869,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +10 preserves pre-WPS hand-set womensSafety 64 vs country Gallup baseline 54 (CS 44%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 62,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -3,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Bologna": {
-  "propertySub": 60,
-  "womensAdj": 8,
+  "crimeAdj": -5,
   "propertyNote": "Station-area petty theft and some drug-market nuisance",
+  "womensAdj": 8,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
@@ -594,124 +890,184 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +8 preserves pre-WPS hand-set womensSafety 62 vs country Gallup baseline 54 (CS 44%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 60,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -5,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Catania (Sicily)": {
-  "propertySub": 50,
+  "crimeAdj": -15,
   "propertyNote": "Notable pickpocketing, scooter bag-snatching, scams",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching",
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 50,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -15,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Palermo": {
-  "propertySub": 50,
+  "crimeAdj": -15,
   "propertyNote": "Pickpocketing, scooter bag-snatching, scams in center/markets",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching",
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 50,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -15,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Athens": {
-  "propertySub": 55,
+  "crimeAdj": -7,
   "propertyNote": "Pickpocketing on metro/Monastiraki; periodic protests",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
    "protest-unrest"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 55,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -7,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Thessaloniki": {
-  "propertySub": 58,
+  "crimeAdj": -4,
   "propertyNote": "Some pickpocketing; calmer than Athens",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 58,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -4,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Chania (Crete)": {
-  "propertySub": 68,
-  "womensAdj": 10,
+  "crimeAdj": 6,
   "propertyNote": "Low-key resort town; minor theft",
+  "womensAdj": 10,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +10 preserves pre-WPS hand-set womensSafety 68 vs country Gallup baseline 58 (CS 51%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 68,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Valletta": {
-  "propertySub": 80,
-  "womensAdj": 17,
+  "crimeAdj": 11,
   "propertyNote": "Very safe small capital",
+  "womensAdj": 17,
   "womensSafetyNote": "High safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 review: ranked among safest European solo-female destinations (4.4/5); women report comfort walking late in Valletta core; pushiness/drink-spiking limited to Paceville nightlife — delta kept"
+  },
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 11,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Paphos": {
-  "propertySub": 78,
-  "womensAdj": 14,
+  "crimeAdj": 5,
   "propertyNote": "Quiet resort; low crime",
+  "womensAdj": 14,
   "womensSafetyNote": "High safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +14 preserves pre-WPS hand-set womensSafety 76 vs country Gallup baseline 62 (CS 59%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 78,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 5,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Ljubljana": {
-  "propertySub": 88,
-  "womensAdj": 8,
+  "crimeAdj": 7,
   "propertyNote": "Very low crime",
+  "womensAdj": 8,
   "womensSafetyNote": "Very high safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +8 preserves pre-WPS hand-set womensSafety 86 vs country Gallup baseline 78 (CS 79%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 88,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 7,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Split": {
-  "propertySub": 84,
-  "womensAdj": 12,
+  "crimeAdj": -1,
   "propertyNote": "Tourist-zone petty theft aside, very safe",
+  "womensAdj": 12,
   "womensSafetyNote": "High safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +12 preserves pre-WPS hand-set womensSafety 82 vs country Gallup baseline 70 (CS 69%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 84,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -1,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Prague": {
-  "propertySub": 62,
-  "womensAdj": -3,
+  "crimeAdj": -15,
   "propertyNote": "Tourist-area pickpocketing, taxi/currency scams",
+  "womensAdj": -3,
   "womensSafetyNote": "Old Town stag-party/drink-spiking scene awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
@@ -720,238 +1076,370 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: Czechia Gallup CS 70%. Kept a small -3 (was -4) but gave it a women-specific reason — the Old Town stag-party/drink-spiking scene — instead of the generic 'Generally safe'."
+  },
+  "_auditV4": {
+   "v3PropertySub": 62,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -19,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Kraków": {
-  "propertySub": 78,
-  "womensAdj": 15,
+  "crimeAdj": -8,
   "propertyNote": "Low crime; minor tourist-zone pickpocketing",
+  "womensAdj": 15,
   "womensSafetyNote": "High safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +15 preserves pre-WPS hand-set womensSafety 78 vs country Gallup baseline 63 (CS 60%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 78,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -8,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Warsaw": {
-  "propertySub": 74,
-  "womensAdj": 11,
+  "crimeAdj": -12,
   "propertyNote": "Low crime; some pickpocketing",
+  "womensAdj": 11,
   "womensSafetyNote": "High safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +11 preserves pre-WPS hand-set womensSafety 74 vs country Gallup baseline 63 (CS 60%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 74,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -12,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Budapest": {
-  "propertySub": 70,
+  "crimeAdj": -11,
   "propertyNote": "Pickpocketing and nightlife/taxi scams in center",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -11,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Bucharest": {
-  "propertySub": 68,
+  "crimeAdj": -11,
   "propertyNote": "Pickpocketing and ATM/taxi scams; calm overall",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 68,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -11,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Cluj-Napoca": {
-  "propertySub": 74,
-  "womensAdj": 10,
+  "crimeAdj": -5,
   "propertyNote": "Low crime university city",
+  "womensAdj": 10,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +10 preserves pre-WPS hand-set womensSafety 72 vs country Gallup baseline 62 (CS 59%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 74,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -5,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Sofia": {
-  "propertySub": 64,
+  "crimeAdj": -12,
   "propertyNote": "Pickpocketing and taxi scams; calm overall",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 64,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -12,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Plovdiv": {
-  "propertySub": 70,
+  "crimeAdj": -6,
   "propertyNote": "Low crime; minor petty theft",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Belgrade": {
-  "propertySub": 70,
+  "crimeAdj": -2,
   "propertyNote": "Low street crime; nightlife awareness",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -2,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Sarajevo": {
-  "propertySub": 72,
-  "womensAdj": 6,
+  "crimeAdj": 0,
   "propertyNote": "Low crime; some pickpocketing; legacy-mine warnings off-trail",
+  "womensAdj": 6,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +6 preserves pre-WPS hand-set womensSafety 70 vs country Gallup baseline 64 (CS 62%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 72,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 0,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Tirana": {
-  "propertySub": 66,
+  "crimeAdj": -14,
   "propertyNote": "Pickpocketing and traffic chaos; calm overall",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 66,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -14,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Sarandë": {
-  "propertySub": 66,
+  "crimeAdj": -14,
   "propertyNote": "Coastal resort petty theft",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 66,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -14,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Kotor": {
-  "propertySub": 78,
-  "womensAdj": -2,
+  "crimeAdj": 6,
   "propertyNote": "Very safe walled town; minor seasonal theft",
+  "womensAdj": -2,
   "womensSafetyNote": "Generally safe; cruise-season crowds",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: Montenegro Gallup CS 85% and Kotor is a small, very safe walled town. Eased from -9 (which silently discounted the poll, no women-specific reason) to a token -2 for cruise-season crowds."
+  },
+  "_auditV4": {
+   "v3PropertySub": 78,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Tbilisi": {
-  "propertySub": 80,
+  "crimeAdj": -1,
   "propertyNote": "Notably safe city; minor petty theft",
   "womensSafetyNote": "Generally safe; some harassment",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -1,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Yerevan": {
-  "propertySub": 80,
+  "crimeAdj": -1,
   "propertyNote": "Notably safe city; little street crime",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -1,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Tallinn": {
-  "propertySub": 80,
+  "crimeAdj": 0,
   "propertyNote": "Low crime; old-town pickpocketing",
   "womensSafetyNote": "High safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 0,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Riga": {
-  "propertySub": 70,
+  "crimeAdj": -9,
   "propertyNote": "Old-town pickpocketing and nightlife scams",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -9,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Vilnius": {
-  "propertySub": 70,
+  "crimeAdj": -12,
   "propertyNote": "Low crime; minor pickpocketing",
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
-  "touristTags": []
+  "touristTags": [],
+  "_auditV4": {
+   "v3PropertySub": 70,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -12,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Bratislava": {
-  "propertySub": 78,
-  "womensAdj": 14,
+  "crimeAdj": 6,
   "propertyNote": "Low crime; minor tourist-zone theft",
+  "womensAdj": 14,
   "womensSafetyNote": "High safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +14 preserves pre-WPS hand-set womensSafety 76 vs country Gallup baseline 62 (CS 58.0%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 78,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Istanbul": {
-  "propertySub": 58,
+  "crimeAdj": -4,
   "propertyNote": "Tourist-zone pickpocketing, bait-and-switch and taxi scams",
   "womensSafetyNote": "Harassment reported; dress/area awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
    "scams-common",
    "women-safety-caution"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 58,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -4,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Bangkok": {
-  "propertySub": 62,
+  "crimeAdj": -15,
   "propertyNote": "Scams (gem/tuk-tuk), pickpocketing; violent crime against tourists rare",
   "womensSafetyNote": "Generally safe; nightlife awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "scams-common",
    "petty-theft"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 62,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -22,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Chiang Mai": {
-  "propertySub": 74,
-  "womensAdj": 10,
+  "crimeAdj": -10,
   "propertyNote": "Low crime; minor scams",
+  "womensAdj": 10,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +10 preserves pre-WPS hand-set womensSafety 72 vs country Gallup baseline 62 (CS 59%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 74,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -10,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Bali (Canggu/Ubud)": {
-  "propertySub": 64,
-  "womensAdj": -5,
+  "crimeAdj": 0,
   "propertyNote": "Scooter bag-snatching, ATM skimming, theft from rentals",
+  "womensAdj": -5,
   "womensSafetyNote": "Generally safe; Canggu nightlife/party-scene awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching",
@@ -960,14 +1448,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: Indonesia Gallup CS 74% and Bali is a long-standing solo-female-traveler hub. Eased from -11 (which silently discounted the poll) to -5 for the Canggu nightlife/party scene only; scooter bag-snatching is already in property/tourist, not women-specific."
+  },
+  "_auditV4": {
+   "v3PropertySub": 64,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 0,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Siem Reap": {
-  "propertySub": 55,
-  "womensAdj": -8,
+  "crimeAdj": -15,
   "propertyNote": "Bag-snatching from motorbikes, pickpocketing, scams",
+  "womensAdj": -8,
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching",
@@ -977,26 +1471,38 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -8 preserves pre-WPS hand-set womensSafety 52 vs country Gallup baseline 60 (CS 54%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 55,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -23,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Kuala Lumpur": {
-  "propertySub": 55,
+  "crimeAdj": -9,
   "propertyNote": "Motorcycle bag-snatching, credit-card and ATM fraud",
   "womensSafetyNote": "Moderate",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching",
    "petty-theft",
    "scams-common"
-  ]
+  ],
+  "_auditV4": {
+   "v3PropertySub": 55,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -9,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "George Town (Penang)": {
-  "propertySub": 62,
-  "womensAdj": 11,
+  "crimeAdj": -2,
   "propertyNote": "Bag-snatching and petty theft; calmer than KL",
+  "womensAdj": 11,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching"
@@ -1004,14 +1510,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +11 preserves pre-WPS hand-set womensSafety 60 vs country Gallup baseline 49 (CS 36%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 62,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -2,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Hanoi": {
-  "propertySub": 66,
-  "womensAdj": -5,
+  "crimeAdj": -8,
   "propertyNote": "Pickpocketing and bag-snatching; taxi/scooter scams",
+  "womensAdj": -5,
   "womensSafetyNote": "Harassment rare; big-city taxi and nightlife awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "petty-theft",
@@ -1020,14 +1532,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: Gallup CS 86% + solo-female sources both rate VN very safe for women; harassment rare. Removed the survey-bias discount (was -16); keep a small -5 for big-city taxi/nightlife awareness only. Petty theft already in property/tourist."
+  },
+  "_auditV4": {
+   "v3PropertySub": 66,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -8,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Ho Chi Minh City": {
-  "propertySub": 50,
-  "womensAdj": -6,
+  "crimeAdj": -15,
   "propertyNote": "Notorious drive-by phone/bag-snatching by motorbike",
+  "womensAdj": -6,
   "womensSafetyNote": "Harassment rare; use ride-hailing apps and nightlife awareness",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [
    "bag-snatching",
@@ -1036,66 +1554,96 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: solo-female sources rate VN high (travelladies 4.4/5, #55 globally) and Gallup CS is 86%; harassment rare. Dropped the acquiescence-bias discount (was -20) — that overrode the data rather than measuring women's risk. Keep -6 for big-city nightlife/bar-scam & taxi awareness only."
+  },
+  "_auditV4": {
+   "v3PropertySub": 50,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -24,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Da Nang": {
-  "propertySub": 72,
-  "womensAdj": -2,
+  "crimeAdj": -2,
   "propertyNote": "Low crime beach city; minor theft",
+  "womensAdj": -2,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: women travelers rate Da Nang among Vietnam's easiest solo cities; harassment rare; Gallup CS 86%. Removed the survey-bias discount (was -12); only a token -2 for a calm beach city."
+  },
+  "_auditV4": {
+   "v3PropertySub": 72,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -2,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Da Lat": {
-  "propertySub": 74,
-  "womensAdj": 0,
+  "crimeAdj": 0,
   "propertyNote": "Quiet highland town; low crime",
+  "womensAdj": 0,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: calm highland town, harassment rare, Gallup CS 86%. Removed the survey-bias discount (was -10); sits at the country baseline."
+  },
+  "_auditV4": {
+   "v3PropertySub": 74,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 0,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Hoi An": {
-  "propertySub": 72,
-  "womensAdj": 0,
+  "crimeAdj": -2,
   "propertyNote": "Low crime tourist town; minor theft",
+  "womensAdj": 0,
   "womensSafetyNote": "Generally safe",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: small tourist town, women report high comfort, Gallup CS 86%. Removed the survey-bias discount (was -10); sits at the country baseline."
+  },
+  "_auditV4": {
+   "v3PropertySub": 72,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": -2,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Taipei": {
-  "propertySub": 88,
-  "womensAdj": 5,
+  "crimeAdj": 6,
   "propertyNote": "Very low crime; rare petty theft",
+  "womensAdj": 5,
   "womensSafetyNote": "Women report very high safety",
-  "touristMod": 1.0,
+  "visitorAdj": 0,
   "touristRationale": "",
   "touristTags": [],
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +5 preserves pre-WPS hand-set womensSafety 86 vs country Gallup baseline 81 (CS 82%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 88,
+   "v3TouristMod": 1.0,
+   "crimeAdjUnclamped": 6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Marrakech": {
-  "propertySub": 55,
-  "womensAdj": -23,
+  "crimeAdj": -10,
   "propertyNote": "Aggressive scams, souk pickpocketing, motorbike bag-snatching",
+  "womensAdj": -23,
   "womensSafetyNote": "Persistent harassment of women travelers",
-  "touristMod": 0.95,
+  "visitorAdj": -3,
   "touristRationale": "Tourists are actively worked by scams and aggressive touts; harassment of women is common.",
   "touristTags": [
    "scams-common",
@@ -1105,33 +1653,45 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 review: persistent harassment of foreign women extensively documented — delta kept"
+  },
+  "_auditV4": {
+   "v3PropertySub": 55,
+   "v3TouristMod": 0.95,
+   "crimeAdjUnclamped": -10,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Cape Town": {
-  "propertySub": 40,
+  "crimeAdj": 10,
   "propertyNote": "Muggings on hiking trails and after dark; tourist zones privately secured",
   "womensSafetyNote": "Real risk; women advised strong caution",
-  "touristMod": 1.2,
+  "visitorAdj": 5,
   "touristRationale": "One of the world's highest murder rates, but homicide is concentrated in the Cape Flats; V&A Waterfront, Atlantic Seaboard and Table Mountain are heavily secured — though trail muggings of tourists do occur.",
   "touristTags": [
    "tourist-zones-safer",
    "women-safety-caution"
   ],
-  "homicideOverride": 70.2,
-  "homicideScope": "city",
-  "homicideSource": "Cape Town 2024 70.2/100k (SAPS); SA national 42",
-  "homicideUrl": "https://africacheck.org/fact-checks/reports/cape-town-south-africas-second-most-dangerous-city-heres-what-numbers-show"
+  "homicideOverride": {
+   "rate": 68,
+   "scope": "city",
+   "geography": "Cape Town metropolitan municipality, SAPS fiscal year Apr 2022-Mar 2023",
+   "year": "2022/23",
+   "source": "Africa Check via The Citizen (South African Cities Network 2024 report, 2022/23 SAPS data)",
+   "url": "https://www.citizen.co.za/network-news/lnn/article/is-cape-town-south-africas-second-most-dangerous-city/"
+  },
+  "_auditV4": {
+   "v3PropertySub": 40,
+   "v3TouristMod": 1.2,
+   "crimeAdjUnclamped": 10,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Geneva": {
-  "homicideOverride": 0.6,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Switzerland)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 89,
-  "womensAdj": 5,
+  "crimeAdj": 9,
   "propertyNote": "Very low violent and property crime; lakefront/tourist theft is uncommon",
+  "womensAdj": 5,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Very low violent and property crime; lakefront/tourist theft is uncommon",
   "touristTags": [],
   "localLevel": 1,
@@ -1139,32 +1699,36 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +5 preserves pre-WPS hand-set womensSafety 87 vs country Gallup baseline 82 (CS 84%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 89,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 9,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Munich": {
-  "homicideOverride": 0.91,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Germany)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 80,
+  "crimeAdj": 2,
   "propertyNote": "Very safe overall; pickpocketing around major stations and festivals",
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Very safe overall; pickpocketing around major stations and festivals",
   "touristTags": [],
   "localLevel": 2,
-  "localArea": null
+  "localArea": null,
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 2,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Helsinki": {
-  "homicideOverride": 1.3,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Finland)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 86,
-  "womensAdj": 8,
+  "crimeAdj": 10,
   "propertyNote": "Very low crime; excellent public-space safety",
+  "womensAdj": 8,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Very low crime; excellent public-space safety",
   "touristTags": [
    "very-low-crime"
@@ -1174,34 +1738,38 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +8 preserves pre-WPS hand-set womensSafety 85 vs country Gallup baseline 77 (CS 78%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 86,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 10,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Oslo": {
-  "homicideOverride": 0.54,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Norway)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 84,
+  "crimeAdj": 1,
   "propertyNote": "Very low violent crime; ordinary city-center nightlife caution",
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Very low violent crime; ordinary city-center nightlife caution",
   "touristTags": [
    "very-low-crime"
   ],
   "localLevel": 1,
-  "localArea": null
+  "localArea": null,
+  "_auditV4": {
+   "v3PropertySub": 84,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 1,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Utrecht": {
-  "homicideOverride": 0.69,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Netherlands)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 78,
-  "womensAdj": 6,
+  "crimeAdj": 13,
   "propertyNote": "Safe overall; bike theft and petty theft around stations",
+  "womensAdj": 6,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Safe overall; bike theft and petty theft around stations",
   "touristTags": [
    "petty-theft"
@@ -1211,18 +1779,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +6 preserves pre-WPS hand-set womensSafety 76 vs country Gallup baseline 70 (CS 69%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 78,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 13,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "The Hague": {
-  "homicideOverride": 0.69,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Netherlands)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 80,
-  "womensAdj": 8,
+  "crimeAdj": 15,
   "propertyNote": "Very safe by large-city standards; petty theft in busy transit/beach areas",
+  "womensAdj": 8,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Very safe by large-city standards; petty theft in busy transit/beach areas",
   "touristTags": [
    "petty-theft"
@@ -1232,18 +1802,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +8 preserves pre-WPS hand-set womensSafety 78 vs country Gallup baseline 70 (CS 69%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 15,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Vancouver": {
-  "homicideOverride": 2.27,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Canada)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 72,
-  "womensAdj": 11,
+  "crimeAdj": 1,
   "propertyNote": "Safe overall; property theft and open-air disorder in specific downtown areas",
+  "womensAdj": 11,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Safe overall; property theft and open-air disorder in specific downtown areas",
   "touristTags": [
    "petty-theft"
@@ -1253,18 +1825,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +11 preserves pre-WPS hand-set womensSafety 76 vs country Gallup baseline 65 (CS 63%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 72,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 1,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Melbourne": {
-  "homicideOverride": 0.74,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Australia)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 76,
-  "womensAdj": 19,
+  "crimeAdj": 11,
   "propertyNote": "Safe overall; late-night entertainment districts need ordinary caution",
+  "womensAdj": 19,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Safe overall; late-night entertainment districts need ordinary caution",
   "touristTags": [
    "petty-theft"
@@ -1274,18 +1848,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 review: same AU fear-vs-victimization correction — delta kept"
+  },
+  "_auditV4": {
+   "v3PropertySub": 76,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 11,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Auckland": {
-  "homicideOverride": 1,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (New Zealand)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 74,
-  "womensAdj": 22,
+  "crimeAdj": 4,
   "propertyNote": "Safe overall; car break-ins and petty theft around tourist parking areas",
+  "womensAdj": 22,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Safe overall; car break-ins and petty theft around tourist parking areas",
   "touristTags": [
    "petty-theft"
@@ -1295,18 +1871,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 review: Gallup feel-safe runs ~20pts below victimization-implied risk in NZ/AU (fear-of-crime reporting culture) — delta kept"
+  },
+  "_auditV4": {
+   "v3PropertySub": 74,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 4,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Wellington": {
-  "homicideOverride": 1,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (New Zealand)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 76,
-  "womensAdj": 22,
+  "crimeAdj": 6,
   "propertyNote": "Safe overall; compact nightlife areas need ordinary late-night caution",
+  "womensAdj": 22,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Safe overall; compact nightlife areas need ordinary late-night caution",
   "touristTags": [
    "petty-theft"
@@ -1316,18 +1894,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 review: same NZ fear-vs-victimization correction — delta kept"
+  },
+  "_auditV4": {
+   "v3PropertySub": 76,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Tokyo": {
-  "homicideOverride": 0.23,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Japan)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 86,
-  "womensAdj": 13,
+  "crimeAdj": 4,
   "propertyNote": "Extremely low violent crime; lost-property culture, minor entertainment-district scams",
+  "womensAdj": 13,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Extremely low violent crime; lost-property culture, minor entertainment-district scams",
   "touristTags": [
    "very-low-crime"
@@ -1337,18 +1917,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +13 preserves pre-WPS hand-set womensSafety 84 vs country Gallup baseline 71 (CS 71%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 86,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 4,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Osaka": {
-  "homicideOverride": 0.23,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Japan)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 83,
-  "womensAdj": 11,
+  "crimeAdj": 1,
   "propertyNote": "Very low violent crime; entertainment-zone scams are the main visitor issue",
+  "womensAdj": 11,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Very low violent crime; entertainment-zone scams are the main visitor issue",
   "touristTags": [
    "very-low-crime"
@@ -1358,18 +1940,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +11 preserves pre-WPS hand-set womensSafety 82 vs country Gallup baseline 71 (CS 71%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 83,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 1,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Nha Trang": {
-  "homicideOverride": 1.52,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Vietnam)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 72,
-  "womensAdj": -4,
+  "crimeAdj": -2,
   "propertyNote": "Generally safe; beach/tourist-strip petty theft and traffic risk",
+  "womensAdj": -4,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Generally safe; beach/tourist-strip petty theft and traffic risk",
   "touristTags": [
    "petty-theft"
@@ -1379,18 +1963,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 re-pass: Gallup CS 86% + harassment rare across VN. Removed the survey-bias discount (was -14); keep -4 for the beach-nightlife strip only."
+  },
+  "_auditV4": {
+   "v3PropertySub": 72,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": -2,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Ipoh": {
-  "homicideOverride": 0.67,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Malaysia)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 76,
-  "womensAdj": 20,
+  "crimeAdj": 12,
   "propertyNote": "Safe, low-key city; ordinary petty-theft caution in crowded areas",
+  "womensAdj": 20,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Safe, low-key city; ordinary petty-theft caution in crowded areas",
   "touristTags": [
    "petty-theft"
@@ -1400,18 +1986,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 evidence review: calm small city but women-traveler ratings notably weaker than Kuching (Travel Ladies 3/5, #83 in MY vs Kuching 4/5, #14); streets deserted after ~21:00; eased from migration +25 — country baseline still discounted for KL-metro fear skew"
+  },
+  "_auditV4": {
+   "v3PropertySub": 76,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 12,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Kuching": {
-  "homicideOverride": 0.67,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Malaysia)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 78,
-  "womensAdj": 27,
+  "crimeAdj": 14,
   "propertyNote": "Relaxed and safe by regional standards; low violent crime",
+  "womensAdj": 27,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Relaxed and safe by regional standards; low violent crime",
   "touristTags": [
    "tourist-safe"
@@ -1421,83 +2009,93 @@
   "_audit": {
    "date": "2026-06",
    "note": "2026-06 evidence review: country CS 36% reflects the world's largest night-safety gender gap (Gallup 2024: men 79/women 36, KL-metro fear); Kuching among Malaysia's safest for women travelers (Travel Ladies 4/5, #14 in MY) — delta kept"
+  },
+  "_auditV4": {
+   "v3PropertySub": 78,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 14,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Dumaguete": {
-  "homicideOverride": 4.3,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Philippines)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 64,
+  "crimeAdj": 15,
   "propertyNote": "Tourist-friendly town, but national advisory risks and petty crime warrant caution",
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 0.98,
+  "visitorAdj": -1,
   "touristRationale": "Tourist-friendly town, but national advisory risks and petty crime warrant caution",
   "touristTags": [
    "petty-theft",
    "women-safety-caution"
   ],
   "localLevel": 2,
-  "localArea": null
+  "localArea": null,
+  "_auditV4": {
+   "v3PropertySub": 64,
+   "v3TouristMod": 0.98,
+   "crimeAdjUnclamped": 20,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Novi Sad": {
-  "homicideOverride": 1,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Serbia)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 72,
+  "crimeAdj": 0,
   "propertyNote": "Generally safe; petty theft around nightlife/festival crowds",
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Generally safe; petty theft around nightlife/festival crowds",
   "touristTags": [
    "petty-theft"
   ],
   "localLevel": 2,
-  "localArea": null
+  "localArea": null,
+  "_auditV4": {
+   "v3PropertySub": 72,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 0,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Skopje": {
-  "homicideOverride": 1.6,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (North Macedonia)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 69,
+  "crimeAdj": 0,
   "propertyNote": "Generally safe; petty theft and late-night caution in busy areas",
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Generally safe; petty theft and late-night caution in busy areas",
   "touristTags": [
    "petty-theft"
   ],
   "localLevel": 1,
-  "localArea": null
+  "localArea": null,
+  "_auditV4": {
+   "v3PropertySub": 69,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 0,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Ohrid": {
-  "homicideOverride": 1.6,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (North Macedonia)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 74,
+  "crimeAdj": 5,
   "propertyNote": "Safe lake-town profile; petty theft is the main visitor issue",
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Safe lake-town profile; petty theft is the main visitor issue",
   "touristTags": [
    "tourist-safe"
   ],
   "localLevel": 1,
-  "localArea": null
+  "localArea": null,
+  "_auditV4": {
+   "v3PropertySub": 74,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": 5,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
+  }
  },
  "Brno": {
-  "homicideOverride": 0.66,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Czechia)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 78,
-  "womensAdj": 8,
+  "crimeAdj": -3,
   "propertyNote": "Very safe overall; petty theft near transit and event crowds",
+  "womensAdj": 8,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Very safe overall; petty theft near transit and event crowds",
   "touristTags": [
    "petty-theft"
@@ -1507,18 +2105,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +8 preserves pre-WPS hand-set womensSafety 78 vs country Gallup baseline 70 (CS 70%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 78,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": -3,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Wrocław": {
-  "homicideOverride": 0.68,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Poland)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 80,
-  "womensAdj": 15,
+  "crimeAdj": -6,
   "propertyNote": "Very safe; petty theft mainly in crowded old-town/transit zones",
+  "womensAdj": 15,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Very safe; petty theft mainly in crowded old-town/transit zones",
   "touristTags": [
    "petty-theft"
@@ -1528,18 +2128,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +15 preserves pre-WPS hand-set womensSafety 78 vs country Gallup baseline 63 (CS 60%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": -6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Gdańsk": {
-  "homicideOverride": 0.68,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Poland)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 80,
-  "womensAdj": 15,
+  "crimeAdj": -6,
   "propertyNote": "Very safe; old-town and beach-season petty theft is the main issue",
+  "womensAdj": 15,
   "womensSafetyNote": "Women report high public-space safety",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Very safe; old-town and beach-season petty theft is the main issue",
   "touristTags": [
    "petty-theft"
@@ -1549,18 +2151,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +15 preserves pre-WPS hand-set womensSafety 78 vs country Gallup baseline 63 (CS 60%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 80,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": -6,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Mendoza": {
-  "homicideOverride": 4.49,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Argentina)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 62,
-  "womensAdj": 11,
+  "crimeAdj": -2,
   "propertyNote": "Generally comfortable for visitors; theft risk is higher after dark and in busier areas",
+  "womensAdj": 11,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Generally comfortable for visitors; theft risk is higher after dark and in busier areas",
   "touristTags": [
    "petty-theft"
@@ -1570,18 +2174,20 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +11 preserves pre-WPS hand-set womensSafety 64 vs country Gallup baseline 53 (CS 41%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 62,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": -2,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Salta": {
-  "homicideOverride": 4.49,
-  "homicideScope": "country",
-  "homicideSource": "World Bank / UNODC intentional homicide baseline (Argentina)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 60,
-  "womensAdj": 9,
+  "crimeAdj": -4,
   "propertyNote": "Generally manageable visitor profile; petty theft and isolated robberies require caution",
+  "womensAdj": 9,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1,
+  "visitorAdj": 0,
   "touristRationale": "Generally manageable visitor profile; petty theft and isolated robberies require caution",
   "touristTags": [
    "petty-theft"
@@ -1591,74 +2197,110 @@
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +9 preserves pre-WPS hand-set womensSafety 62 vs country Gallup baseline 53 (CS 41%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 60,
+   "v3TouristMod": 1,
+   "crimeAdjUnclamped": -4,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Querétaro": {
-  "homicideOverride": 6,
-  "homicideScope": "city",
-  "homicideSource": "City/regional homicide override (Mexico)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 68,
-  "womensAdj": 13,
+  "crimeAdj": 15,
   "propertyNote": "Lower-violence Bajio city by Mexico standards; highway and nightlife caution still apply",
+  "womensAdj": 13,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1.08,
+  "visitorAdj": 3,
   "touristRationale": "Lower-violence Bajio city by Mexico standards; highway and nightlife caution still apply",
   "touristTags": [
    "violence-elsewhere-in-state",
    "expat-haven"
   ],
+  "homicideOverride": {
+   "rate": 9,
+   "scope": "state",
+   "geography": "Querétaro state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf"
+  },
   "localLevel": 2,
   "localArea": null,
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +13 preserves pre-WPS hand-set womensSafety 66 vs country Gallup baseline 53 (CS 41%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 68,
+   "v3TouristMod": 1.08,
+   "crimeAdjUnclamped": 16,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "Guanajuato": {
-  "homicideOverride": 20,
-  "homicideScope": "state",
-  "homicideSource": "City/regional homicide override (Mexico)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 55,
-  "womensAdj": 5,
+  "crimeAdj": 3,
   "propertyNote": "Tourist core is calmer than the statewide picture, but Guanajuato state has elevated organized-crime risk",
+  "womensAdj": 5,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 1.12,
+  "visitorAdj": 4,
   "touristRationale": "Tourist core is calmer than the statewide picture, but Guanajuato state has elevated organized-crime risk",
   "touristTags": [
    "violence-elsewhere-in-state",
    "highway-caution",
    "women-safety-caution"
   ],
+  "homicideOverride": {
+   "rate": 63,
+   "scope": "state",
+   "geography": "Guanajuato state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf"
+  },
   "localLevel": 3,
   "localArea": "Guanajuato state",
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj +5 preserves pre-WPS hand-set womensSafety 58 vs country Gallup baseline 53 (CS 41%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 55,
+   "v3TouristMod": 1.12,
+   "crimeAdjUnclamped": 3,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  },
  "João Pessoa": {
-  "homicideOverride": 30,
-  "homicideScope": "regional",
-  "homicideSource": "City/regional homicide override (Brazil)",
-  "homicideUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-  "propertySub": 46,
-  "womensAdj": -8,
+  "crimeAdj": 7,
   "propertyNote": "Good beach lifestyle value, but robbery and neighborhood-by-neighborhood safety variance are meaningful",
+  "womensAdj": -8,
   "womensSafetyNote": "Displayed visitor-safety signal; use ordinary local caution",
-  "touristMod": 0.95,
+  "visitorAdj": -3,
   "touristRationale": "Good beach lifestyle value, but robbery and neighborhood-by-neighborhood safety variance are meaningful",
   "touristTags": [
    "petty-theft",
    "nightlife-risk",
    "women-safety-caution"
   ],
+  "homicideOverride": {
+   "rate": 21.94,
+   "scope": "city",
+   "geography": "João Pessoa municipality (capital)",
+   "year": 2024,
+   "source": "MJSP Dados Nacionais de Segurança Pública 2024, capitals table, as reproduced by Agora RN",
+   "url": "https://agorarn.com.br/ultimas/mjsp-compara-2023-com-2024-e-confirma-natal-e-a-capital-mais-segura-do-nordeste-e-uma-das-menos-violentas-do-pais/"
+  },
   "localLevel": 2,
   "localArea": null,
   "_audit": {
    "date": "2026-06",
    "note": "womensAdj -8 preserves pre-WPS hand-set womensSafety 44 vs country Gallup baseline 52 (CS 40%)"
+  },
+  "_auditV4": {
+   "v3PropertySub": 46,
+   "v3TouristMod": 0.95,
+   "crimeAdjUnclamped": 7,
+   "note": "crimeAdj back-solved 2026-12-07 from the v3 hand value against the World Risk Poll country baseline, then clamped to +/-15. Not yet re-researched per city."
   }
  }
 }

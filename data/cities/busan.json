@@ -246,18 +246,18 @@
     }
   ],
   "safety": {
-    "propertySub": 84,
+    "crimeAdj": 7,
     "propertyNote": "Very low crime; occasional theft in crowds and nightlife areas",
     "womensAdj": 5,
     "womensSafetyNote": "Women report high public-space safety; hidden-camera concerns",
-    "touristMod": 1.0,
+    "visitorAdj": 0,
     "touristRationale": "Very low street crime; visitor issues are mostly nightlife-area incidents",
     "touristTags": [
       "very-low-crime"
     ],
     "homicideOverride": null,
     "rationale": {
-      "property": "Editorial estimate. The FCDO says theft against foreigners is rare and limited to crowded tourist and nightlife zones. Busan is Korea's second city and port, with marginally more nightlife and port-area friction than Osaka, so it's set just above Osaka (83) and below Tokyo (86) and Taipei (88).",
+      "property": "Editorial estimate. The FCDO says theft against foreigners is rare and limited to crowded tourist and nightlife zones. Busan is Korea's second city and port, with marginally more nightlife and port-area friction than Osaka, so it's set just above Osaka (83) and below Tokyo (86) and Taipei (88). [v4, 2026-12-07: crimeAdj +7 back-solved from the v3 value 84 against the country survey baseline, clamped to +/-15.]",
       "tourist": "No visitor-specific risk pattern beyond the nightlife-area assaults the FCDO mentions, so the modifier stays at 1.0.",
       "womens": "+5 over the national Gallup baseline, the same delta as Taipei: well-lit, CCTV-dense, busy public spaces. Kept below Osaka (+11) because of Korea's documented hidden-camera ('molka') problem and the FCDO's note on assaults around bars."
     },

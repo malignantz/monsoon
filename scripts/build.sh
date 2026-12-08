@@ -25,11 +25,13 @@ node scripts/seo/build-seo.mjs
 
 # Guard: fail the deploy staging if anything private ends up in dist/.
 leaks=$(find dist -type f \( \
-  -name 'safety-inputs-v3.json' -o \
+  -name 'safety-inputs.json' -o \
   -name 'fcdo-advice.json' -o \
   -name 'city-content.json' -o \
   -name 'city-media.json' -o \
   -name 'worldbank-homicide.json' -o \
+  -name 'worldbank-road-deaths.json' -o \
+  -name 'wrp-violent-crime.json' -o \
   -name 'wps-community-safety.json' -o \
   -name 'climate-normals.json' -o \
   -name 'air-climatology.json' -o \

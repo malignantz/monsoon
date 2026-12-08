@@ -1,0 +1,323 @@
+{
+ "overrides": {
+  "Mexico City": {
+   "verdict": "keep",
+   "rate": 10,
+   "scope": "state",
+   "geography": "Ciudad de México (the whole entity)",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf",
+   "quote": "Ciudad de México: 978 homicide deaths, 10 per 100,000 (2024)",
+   "countryRate": 24.86,
+   "note": "SESNSP victims, not INEGI. The 'INEGI ~10' could not be seen on any readable page. Entity-wide, so scope state; replaces the Wikipedia citation."
+  },
+  "Oaxaca": {
+   "verdict": "keep",
+   "rate": 20,
+   "scope": "state",
+   "geography": "Oaxaca state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf",
+   "quote": "Oaxaca: 850 homicide deaths, 20 per 100,000 (2024)",
+   "countryRate": 24.86,
+   "note": "INEGI publishes whole-number rates. No municipality figure found."
+  },
+  "Puebla": {
+   "verdict": "keep",
+   "rate": 16,
+   "scope": "state",
+   "geography": "Puebla state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf",
+   "quote": "Puebla: 1,050 homicide deaths, 16 per 100,000 (2024)",
+   "countryRate": 24.86,
+   "note": "INEGI publishes whole-number rates. No municipality figure found."
+  },
+  "Guanajuato": {
+   "verdict": "keep",
+   "rate": 63,
+   "scope": "state",
+   "geography": "Guanajuato state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf",
+   "quote": "Guanajuato: 4,015 homicide deaths, 63 per 100,000 (2024)",
+   "countryRate": 24.86,
+   "note": "State scope only; no Guanajuato municipality figure found. The state is far more violent than the city proper (SESNSP-based tables show ~39-49 for the state), so the caller may prefer drop. Excélsior gives 63.7 definitive: https://www.excelsior.com.mx/nacional/mexico-vive-larga-decada-de-violencia-homicida-registran-mas-de-30-mil-casos-al-ano/1750929"
+  },
+  "Querétaro": {
+   "verdict": "keep",
+   "rate": 9,
+   "scope": "state",
+   "geography": "Querétaro state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf",
+   "quote": "Querétaro: 219 homicide deaths, 9 per 100,000 (2024)",
+   "countryRate": 24.86,
+   "note": "INEGI publishes whole-number rates. No municipality figure found."
+  },
+  "Mérida": {
+   "verdict": "keep",
+   "rate": 3,
+   "scope": "state",
+   "geography": "Yucatán state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf",
+   "quote": "Yucatán: 65 homicide deaths, 3 per 100,000 (2024)",
+   "countryRate": 24.86,
+   "note": "State figure; Mérida municipality likely lower (Posta quotes 1.3 'delitos' with no clear method, rejected). Alt: MPI 2.2 for Yucatán (visionofhumanity.org link above)."
+  },
+  "San Miguel de Allende": {
+   "verdict": "keep",
+   "rate": 63,
+   "scope": "state",
+   "geography": "Guanajuato state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf",
+   "quote": "Guanajuato: 4,015 homicide deaths, 63 per 100,000 (2024)",
+   "countryRate": 24.86,
+   "note": "Decision 2026-12-07: no full-year municipality figure exists, so the state figure applies, as it does for Guanajuato city (same state, same rule). The rolling 49.3 for the municipality (elcri.men, Sep 2024-Aug 2025) is not used but points the same way."
+  },
+  "La Paz (Baja)": {
+   "verdict": "keep",
+   "rate": 10,
+   "scope": "state",
+   "geography": "Baja California Sur state",
+   "year": 2024,
+   "source": "INEGI, Defunciones por homicidio 2024 (preliminary), rate by state",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/edr/DH2024_RR_Ene-dic.pdf",
+   "quote": "Baja California Sur: 85 homicide deaths, 10 per 100,000 (2024)",
+   "countryRate": 24.86,
+   "note": "Existing override verified on fetched page (state scope; preliminary). No La Paz municipality figure found."
+  },
+  "Medellín": {
+   "verdict": "keep",
+   "rate": 14.24,
+   "scope": "city",
+   "geography": "Medellín municipality",
+   "year": 2023,
+   "source": "El Colombiano, city homicide figures",
+   "url": "https://www.elcolombiano.com/medellin/medellin-una-de-las-50-ciudades-menos-violentas-del-america-NM25929334",
+   "quote": "2023: 378 homicides, rate 14,24",
+   "countryRate": 24.91,
+   "note": "2024 was only seen as a year-to-date 10.59 and a projection of 11.7, so the last full year shown on a fetched page (2023) is used."
+  },
+  "Buenos Aires": {
+   "verdict": "keep",
+   "rate": 2.5,
+   "scope": "city",
+   "geography": "Ciudad Autónoma de Buenos Aires",
+   "year": 2024,
+   "source": "La Nación, CABA crime data 2024",
+   "url": "https://www.lanacion.com.ar/seguridad/bajaron-los-asesinatos-en-la-ciudad-pero-subieron-los-robos-nid10062025/",
+   "quote": "Los 78 asesinatos notificados durante 2024 en territorio porteño ... un índice de 2,5 cada 100.000 habitantes",
+   "countryRate": 4.49,
+   "note": "Supersedes 4.6 (2023). 2023 had 91 homicides."
+  },
+  "Cape Town": {
+   "verdict": "keep",
+   "rate": 68,
+   "scope": "city",
+   "geography": "Cape Town metropolitan municipality, SAPS fiscal year Apr 2022-Mar 2023",
+   "year": "2022/23",
+   "source": "Africa Check via The Citizen (South African Cities Network 2024 report, 2022/23 SAPS data)",
+   "url": "https://www.citizen.co.za/network-news/lnn/article/is-cape-town-south-africas-second-most-dangerous-city/",
+   "quote": "Cape Town at 68 per 100,000 (South African Cities Network 2024 report, 2022/23 police statistics); national 45 per 100,000 in 2022/23",
+   "countryRate": 43.72,
+   "note": "Not 70.2/2024: that figure could not be verified (BusinessTech 403, Africa Check 403). 2023/24 and 2024/25 metro rates not found. Fiscal year, not calendar year. No count/population seen. Country baseline in file is 43.72 (2022)."
+  },
+  "Cuenca": {
+   "verdict": "keep",
+   "rate": 2.74,
+   "scope": "city",
+   "geography": "Cantón Cuenca",
+   "year": 2024,
+   "source": "OECO annual bulletin of intentional homicides 2024 (Ministerio del Interior/Policía data)",
+   "url": "https://oeco.padf.org/wp-content/uploads/2025/06/Boletin-anual-de-homicidios-intencionales-en-Ecuador-ajustado_compressed.pdf",
+   "quote": "Cuenca canton: 2024 rate 2.74, 17 homicides (2023: 3.9, 24); Azuay province 2024 rate 10.83, 90 homicides",
+   "countryRate": 45.72,
+   "note": "Univ. del Azuay gives 3.35/14 (search snippet only). Azuay province is 10.83."
+  },
+  "Florianópolis": {
+   "verdict": "keep",
+   "rate": 5.9,
+   "scope": "city",
+   "geography": "Florianópolis municipality (capital)",
+   "year": 2024,
+   "source": "MJSP Dados Nacionais de Segurança Pública 2024, capitals table, as reproduced by Agora RN",
+   "url": "https://agorarn.com.br/ultimas/mjsp-compara-2023-com-2024-e-confirma-natal-e-a-capital-mais-segura-do-nordeste-e-uma-das-menos-violentas-do-pais/",
+   "quote": "Taxa de Homicídios Capitais: Florianópolis/SC 5,90",
+   "countryRate": 19.28,
+   "note": "Press reproduction of the MJSP table, not the MJSP site. Atlas da Violência estimates run higher (~9). Replaces unsourced 10.0."
+  },
+  "João Pessoa": {
+   "verdict": "keep",
+   "rate": 21.94,
+   "scope": "city",
+   "geography": "João Pessoa municipality (capital)",
+   "year": 2024,
+   "source": "MJSP Dados Nacionais de Segurança Pública 2024, capitals table, as reproduced by Agora RN",
+   "url": "https://agorarn.com.br/ultimas/mjsp-compara-2023-com-2024-e-confirma-natal-e-a-capital-mais-segura-do-nordeste-e-uma-das-menos-violentas-do-pais/",
+   "quote": "João Pessoa/PB 21,94",
+   "countryRate": 19.28,
+   "note": "Press reproduction. Replaces unsourced 30. Paraíba state ~26 not verified."
+  },
+  "Montevideo": {
+   "verdict": "keep",
+   "rate": 15.8,
+   "scope": "state",
+   "geography": "Montevideo department, 2022-2024 average",
+   "year": "2022-2024",
+   "source": "Uruguay Plan Nacional de Seguridad Pública, 'Homicidios' slides",
+   "url": "https://www.gub.uy/sites/gubuy/files/2025-10/PPT%20-%20Homicidios.pdf",
+   "quote": "Distribución por departamento (Tasa de homicidios en Uruguay 2022/24): Montevideo 15.8, national 10.7",
+   "countryRate": 11.25,
+   "note": "Three-year average, not a single calendar year. National 2024: 382 homicides, 10.7/100k (Ministerio del Interior AECA annex). Montevideo 2024 count 231 seen only in a snippet."
+  },
+  "San José": {
+   "verdict": "keep",
+   "rate": 14.6,
+   "scope": "state",
+   "geography": "San José province (OIJ)",
+   "year": 2024,
+   "source": "CRHoy citing OIJ",
+   "url": "https://crhoy.com/nacionales/250-asesinatos-en-san-jose-oij-explica-por-que-se-volvio-la-provincia-mas-critica-del-2024/",
+   "quote": "San José province 250 homicides 2024 (219 in 2023); rate 14.6 per 100k (12.9 in 2023); Central canton 98 homicides",
+   "countryRate": 17.75,
+   "note": "Province, not the canton or metro; canton population not found so no canton rate computed. Current 12.0 appears to be a stale 2023 province figure."
+  },
+  "Antigua": {
+   "verdict": "keep",
+   "rate": 10.1,
+   "scope": "state",
+   "geography": "Sacatepéquez department",
+   "year": 2024,
+   "source": "Diálogos, Informe sobre la violencia homicida, December 2024 (police counts, 12 months to December)",
+   "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+   "quote": "Sacatepéquez: tasa interanual 10.1",
+   "countryRate": 23.37,
+   "note": "Same report gives 15.9 nationally for 2024; the World Bank country figure is higher."
+  },
+  "Lake Atitlán (Panajachel)": {
+   "verdict": "keep",
+   "rate": 1.8,
+   "scope": "state",
+   "geography": "Sololá department",
+   "year": 2024,
+   "source": "Diálogos, Informe sobre la violencia homicida, December 2024 (police counts, 12 months to December)",
+   "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+   "quote": "Sololá: tasa interanual 1.8",
+   "countryRate": 23.37,
+   "note": "Same report gives 15.9 nationally for 2024; the World Bank country figure is higher."
+  },
+  "Boquete": {
+   "verdict": "keep",
+   "rate": 5,
+   "scope": "state",
+   "geography": "Chiriquí province, SIEC Ministerio de Seguridad",
+   "year": 2024,
+   "source": "SIEC Ejecutivo de Homicidios Ene-Dic 2023-2024",
+   "url": "https://siec.minseg.gob.pa/wp-content/uploads/2025/01/EJECUTIVO-DE-HOMICIDIOS-ENERO-A-DICIEMBRE-ANOS-2023-2024.pdf",
+   "quote": "Chiriquí 21 (2023), 22 (2024), tasa 5 por 100 mil; Panamá 314, tasa 18; TOTAL 556 (2023), 584 (2024)",
+   "countryRate": 11.71,
+   "note": "Whole-number official rate; no Boquete district figure. Existing 2.5 was half the official value."
+  }
+ },
+ "newOverrides": {},
+ "checkedNoOverride": {
+  "Bangkok": "No credible 2024 city figure found.",
+  "Phuket": "No credible source found.",
+  "Chiang Mai": "No credible source found.",
+  "Kuala Lumpur": "Only national counts and a Selangor total seen; no KL 2024 figure.",
+  "Istanbul": "Not found (not meaningfully searched).",
+  "Marrakech": "Not found.",
+  "Dakar": "Not found.",
+  "Galle": "Not found.",
+  "Dumaguete": "Not found; baseline is PHL 4.35 (2023).",
+  "Bali (Canggu/Ubud)": "Not found.",
+  "Lima": "No 2024 Lima rate found; Callao 11.2 (Sinadef 2024, vs Sinadef national 6.1) seen on diariocorreo.pe but Lima itself not listed. Series mismatch with INEI 10.1.",
+  "Cusco": "No department rate found (INEI Q4-2024 bulletin has none).",
+  "Arequipa": "No department rate found.",
+  "Santiago": "Región Metropolitana 6.6 (2024, Fiscalía via Pauta https://www.pauta.cl/actualidad/2025/04/03/homicidios-en-chile-caen-levemente-en-2024-con-1-207-muertes-que-equivalen-a-33-por-dia.html) vs national 6.0: +10%, inside 40%.",
+  "Viña del Mar": "Región de Valparaíso 6.8 (BioBioChile, year presumed 2024) vs national ~6.0: inside 40%.",
+  "Catania (Sicily)": "Sicilia region near national 0.55 (ISTAT 2024 chart only); no city figure.",
+  "Palermo": "Same as Catania; no city figure.",
+  "Naples": "Not in catalog. ISTAT 2024 gives Campania male rate 1.74 vs male national 0.73 (https://www.istat.it/wp-content/uploads/2025/11/Report_Le-vittime-di-omicidio_Anno-2024.pdf), male-only and region-level, so not recorded.",
+  "Nice": "PACA region 2.5 vs France 1.5 (INSEE 2022-2024 average, https://www.insee.fr/fr/statistiques/fichier/8642563/lm_ind_28_16.pdf) but region/multi-year and Alpes-Maritimes likely lower; not attributed to Nice.",
+  "Marseille": "Not in catalog. Same PACA figure as Nice.",
+  "Montréal": "Montréal CMA 1.24 (2024) vs Canada 1.91, about -35%, inside 40% (https://www150.statcan.gc.ca/n1/daily-quotidien/251202/t003a-eng.htm).",
+  "Auckland": "Only national count (NZ Police); no Auckland rate.",
+  "Almaty": "Not found.",
+  "Riga": "Not found.",
+  "Tirana": "No Tirana breakdown found.",
+  "Belgrade": "Not found.",
+  "Glasgow/Edinburgh": "Not in catalog."
+ },
+ "countryBaselines": {
+  "PER": {
+   "rate": 10.1,
+   "year": 2024,
+   "source": "INEI official rate via Canal N",
+   "url": "https://canaln.pe/actualidad/jefe-inei-tasa-homicidios-peru-aumento-107-n489849",
+   "quote": "la tasa oficial correspondiente al año 2024 se fijó en 10.1",
+   "note": "INEI series (violent deaths from intentional criminal acts). World Bank API still serves 8.6 (2021): https://api.worldbank.org/v2/country/PER/indicator/VC.IHR.PSRC.P5?format=json&mrnev=1 . Sinadef/ComexPerú gives 6.1 for 2024, so series differ ~40%."
+  },
+  "PHL": {
+   "rate": 4.34759149828352,
+   "year": 2023,
+   "source": "World Bank VC.IHR.PSRC.P5",
+   "url": "https://api.worldbank.org/v2/country/PHL/indicator/VC.IHR.PSRC.P5?format=json&mrnev=1",
+   "quote": "countryiso3code PHL, date 2023, value 4.34759149828352"
+  },
+  "extraWorldBank": {
+   "NZL": {
+    "rate": 1.46149415952832,
+    "year": 2022,
+    "url": "https://api.worldbank.org/v2/country/NZL/indicator/VC.IHR.PSRC.P5?format=json&mrnev=1"
+   },
+   "AUS": {
+    "rate": 0.854406035826682,
+    "year": 2023,
+    "url": "https://api.worldbank.org/v2/country/AUS/indicator/VC.IHR.PSRC.P5?format=json&mrnev=1"
+   },
+   "FIN": {
+    "rate": 0.98193498501344,
+    "year": 2023,
+    "url": "https://api.worldbank.org/v2/country/FIN/indicator/VC.IHR.PSRC.P5?format=json&mrnev=1"
+   },
+   "NOR": {
+    "rate": 0.724747049690651,
+    "year": 2023,
+    "url": "https://api.worldbank.org/v2/country/NOR/indicator/VC.IHR.PSRC.P5?format=json&mrnev=1"
+   },
+   "MKD": {
+    "rate": 1.52854990019388,
+    "year": 2023,
+    "url": "https://api.worldbank.org/v2/country/MKD/indicator/VC.IHR.PSRC.P5?format=json&mrnev=1"
+   }
+  },
+  "missing": [
+   "AUS",
+   "FIN",
+   "MKD",
+   "NOR",
+   "NZL",
+   "PHL"
+  ],
+  "missingNote": "All other catalog-country ISO3 are present. Sicily (Palermo) maps to ITA. Note safety-inputs-v3.json country-scope entries (Finland 1.3, Norway 0.54, NZ 1, Australia 0.74, N. Macedonia 1.6, Philippines 4.3) differ from these API values (fetched 2026-12-07)."
+ },
+ "decisions": [
+  "An override stands only when a fetched page shows a full-year rate for a named geography. City figure first; otherwise the state/province/department figure, labelled as such, applied to every catalog city in that state. Otherwise the country figure.",
+  "Guanajuato state (63) applies to both Guanajuato city and San Miguel de Allende.",
+  "Montevideo keeps the official 2022-2024 department average, labelled as an average. Cape Town keeps the SAPS fiscal year 2022/23, labelled.",
+  "Peru country baseline moves to INEI 10.1 (2024), labelled, because the World Bank value was 2021.",
+  "Mexican state figures all come from one INEGI release (preliminary 2024).",
+  "Medellín uses 2023, the last full year seen on a fetched page; 2024 projections are not used."
+ ]
+}

@@ -87,21 +87,21 @@
     },
     "safety": {
       "type": "object",
-      "required": ["propertySub", "propertyNote", "womensAdj", "womensSafetyNote", "touristMod", "touristRationale", "touristTags", "homicideOverride", "rationale", "calibratedAgainst", "consulted", "advisory"],
+      "required": ["crimeAdj", "propertyNote", "womensAdj", "womensSafetyNote", "visitorAdj", "touristRationale", "touristTags", "homicideOverride", "rationale", "calibratedAgainst", "consulted", "advisory"],
       "additionalProperties": false,
-      "description": "Inputs to the Safety v3 index (scripts/safety_v3.py formula). Violent sub-score comes from the homicide rate: World Bank/UNODC country baseline (data/worldbank-homicide.json) unless homicideOverride cites a city/region figure. propertySub, touristMod and womensAdj are EDITORIAL ESTIMATES: each needs a 1-2 sentence rationale and the list of what was consulted, calibrated against named comparable cities already in the catalog.",
+      "description": "Inputs to the Safety v4 index (scripts/safety_v4.py formula). The measured parts come from country tables: homicides (data/worldbank-homicide.json, unless homicideOverride cites a city or state figure with a URL that shows it), the World Risk Poll crime survey (data/wrp-violent-crime.json) and road deaths (data/worldbank-road-deaths.json). crimeAdj, visitorAdj and womensAdj are EDITORIAL and bounded: each needs a 1-2 sentence rationale and the list of what was consulted, calibrated against named comparable cities already in the catalog. The consulted titles and links are shown on the site.",
       "properties": {
-        "propertySub": {"type": "integer", "minimum": 0, "maximum": 100, "description": "Property/petty-crime safety, higher = safer."},
-        "propertyNote": {"type": "string", "description": "Short phrase shown as the property source, e.g. 'Tourist-zone pickpocketing; calm overall'."},
+        "crimeAdj": {"type": "integer", "minimum": -15, "maximum": 15, "description": "City adjustment in points on the country crime-survey baseline; positive = safer than the country as a whole. Covers what a country-wide survey cannot see: pickpocketing, bag-snatching, scams, a calmer or rougher city than the national picture."},
+        "propertyNote": {"type": "string", "description": "Short phrase shown beside the city crime adjustment, e.g. 'Tourist-zone pickpocketing; calm overall'."},
         "womensAdj": {"type": "integer", "minimum": -30, "maximum": 30, "description": "City delta on the country Gallup women's feel-safe baseline (display only)."},
         "womensSafetyNote": {"type": "string"},
-        "touristMod": {"type": "number", "minimum": 0.6, "maximum": 1.4, "description": "Visitor-vs-local risk modifier; 1.0 = none."},
+        "visitorAdj": {"type": "integer", "minimum": -8, "maximum": 5, "description": "Points for the gap between what residents and visitors face; 0 = none. The engine ignores a positive value when homicideOverride is a local figure already below the national rate."},
         "touristRationale": {"type": "string"},
         "touristTags": {"type": "array", "items": {"type": "string"}, "description": "Reuse existing tags: petty-theft, bag-snatching, scams-common, tourist-zones-safer, women-safety-caution, very-low-crime, expat-haven, nightlife-risk, violence-elsewhere-in-state, protest-unrest, tourist-safe."},
         "homicideOverride": {"oneOf": [{"type": "null"}, {
-          "type": "object", "required": ["rate", "scope", "source", "url"], "additionalProperties": false,
-          "properties": {"rate": {"type": "number", "minimum": 0}, "scope": {"enum": ["city", "region", "state", "entity", "country"]},
-                         "source": {"type": "string"}, "url": {"type": ["string", "null"]}, "year": {"type": ["string", "integer"]}}
+          "type": "object", "required": ["rate", "scope", "geography", "year", "source", "url"], "additionalProperties": false,
+          "properties": {"rate": {"type": "number", "minimum": 0}, "scope": {"enum": ["city", "state"], "description": "city = municipality or metro; state = state, province or department."}, "geography": {"type": "string", "description": "The exact area the figure covers, e.g. 'Municipality of Medellín'."},
+                         "source": {"type": "string"}, "url": {"type": "string", "description": "A page that shows the number."}, "year": {"type": ["string", "integer"], "description": "Latest full year (calendar or official fiscal), or an official multi-year average labelled as one; no half-years, no projections."}}
         }]},
         "rationale": {
           "type": "object", "required": ["property", "tourist", "womens"], "additionalProperties": false,

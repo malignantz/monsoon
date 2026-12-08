@@ -188,18 +188,18 @@
     }
   ],
   "safety": {
-    "propertySub": 82,
+    "crimeAdj": 0,
     "propertyNote": "Very low crime; Nakasu bar-billing and drink-spiking caution",
     "womensAdj": 10,
     "womensSafetyNote": "Women report high public-space safety; usual nightlife-district caution",
-    "touristMod": 1.0,
+    "visitorAdj": 0,
     "touristRationale": "Japan-level very low crime; the visitor-specific risk is entertainment-district overbilling, not street crime.",
     "touristTags": [
       "very-low-crime"
     ],
     "homicideOverride": null,
     "rationale": {
-      "property": "Japan's property crime is very low and Fukuoka shares that profile; set just under Osaka (83) because Nakasu is a large late-night entertainment district where the bar-billing and drink-spiking problems the UK FCDO flags in Japanese nightlife areas can occur.",
+      "property": "Japan's property crime is very low and Fukuoka shares that profile; set just under Osaka (83) because Nakasu is a large late-night entertainment district where the bar-billing and drink-spiking problems the UK FCDO flags in Japanese nightlife areas can occur. [v4, 2026-12-07: crimeAdj +0 back-solved from the v3 value 82 against the country survey baseline, clamped to +/-15.]",
       "tourist": "No evidence that visitors face higher risk than residents outside entertainment-district bars; State Dept Level 1 with no risk indicators. Kept at 1.0 like Tokyo and Osaka.",
       "womens": "Applied a +10 city delta on Japan's Gallup baseline, in line with Osaka (+11) and Tokyo (+13), slightly lower to reflect Nakasu nightlife; no Fukuoka-specific survey found."
     },

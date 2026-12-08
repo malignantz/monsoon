@@ -199,11 +199,11 @@
     }
   ],
   "safety": {
-    "propertySub": 66,
+    "crimeAdj": -7,
     "propertyNote": "Opportunistic theft, motorbike bag-snatching, card fraud, tuk-tuk overcharging",
     "womensAdj": -5,
     "womensSafetyNote": "Sexual harassment of women travellers reported; caution on buses and in crowds",
-    "touristMod": 1.0,
+    "visitorAdj": 0,
     "touristRationale": "Visitor risks are petty theft, card fraud and overcharging, already in the property score; no evidence of a visitor-targeted violent risk.",
     "touristTags": [
       "petty-theft",
@@ -212,7 +212,7 @@
     ],
     "homicideOverride": null,
     "rationale": {
-      "property": "FCDO reports a rise in low-level opportunistic crime, motorbike bag-snatching and common card fraud; the south coast adds tuk-tuk overcharging. A small fort town and beach villages sit around Bali (64) and Dumaguete (64), below Hoi An (72).",
+      "property": "FCDO reports a rise in low-level opportunistic crime, motorbike bag-snatching and common card fraud; the south coast adds tuk-tuk overcharging. A small fort town and beach villages sit around Bali (64) and Dumaguete (64), below Hoi An (72). [v4, 2026-12-07: crimeAdj -7 back-solved from the v3 value 66 against the country survey baseline, clamped to +/-15.]",
       "tourist": "Crime against visitors is opportunistic rather than targeted; 1.0, like comparable beach towns.",
       "womens": "FCDO specifically warns of sexual harassment of women (most reports in crowded places like markets and bus stations) and suggests personal alarms for solo travellers. -5 on the country Gallup baseline, as for Bali's party-scene adjustment."
     },

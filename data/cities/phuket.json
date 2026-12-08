@@ -176,11 +176,11 @@
     }
   ],
   "safety": {
-    "propertySub": 66,
+    "crimeAdj": -15,
     "propertyNote": "Motorbike bag-snatching, taxi/jet-ski scams; long-stay south is calmer",
     "womensAdj": 0,
     "womensSafetyNote": "Generally safe; nightlife and drink-spiking awareness in Patong",
-    "touristMod": 1.0,
+    "visitorAdj": 0,
     "touristRationale": "Visitor risk is mainly scams and petty theft (already in the property score); long-stay districts are residential. No extra modifier.",
     "touristTags": [
       "scams-common",
@@ -189,7 +189,7 @@
     ],
     "homicideOverride": null,
     "rationale": {
-      "property": "A large resort economy brings the usual tourist-zone theft and well-known taxi and jet-ski rental scams, plus motorbike bag-snatching (FCDO). Set just above Bangkok (62) and Bali (64), below Chiang Mai (74), because the long-stay south (Rawai/Chalong) is residential but Patong pulls the island average down.",
+      "property": "A large resort economy brings the usual tourist-zone theft and well-known taxi and jet-ski rental scams, plus motorbike bag-snatching (FCDO). Set just above Bangkok (62) and Bali (64), below Chiang Mai (74), because the long-stay south (Rawai/Chalong) is residential but Patong pulls the island average down. [v4, 2026-12-07: crimeAdj -15 back-solved from the v3 value 66 against the country survey baseline, clamped to +/-15.]",
       "tourist": "Most crime against visitors is opportunistic and already captured in the property score; no evidence that visitors face higher violent risk than residents. Kept at 1.0 like the other Thai cities.",
       "womens": "FCDO flags drink spiking and assaults in Thai tourist and party areas; Patong has a big nightlife strip, but long-stay areas are quiet. Held at the country Gallup baseline (adj 0), same as Bangkok."
     },

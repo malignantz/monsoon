@@ -1,0 +1,466 @@
+{
+ "world_risk_poll_2025": {
+  "_meta": {
+   "title": "Lloyd's Register Foundation World Risk Poll 2025 (Gallup-fielded), violent crime items, own tabulation from open microdata",
+   "url": "https://github.com/lrfoundation/world_risk_poll_data/releases/tag/2025",
+   "retrieved": "2026-12-07",
+   "licence": "'All World Risk Poll data is freely available to download and use (with attribution).' (https://www.lrfoundation.org.uk/world-risk-poll-data). No formal licence named on GitHub (NOASSERTION); UK Data Service record for 2021 wave said CC BY 4.0 (not verified for 2025).",
+   "measure": "Weighted (WGT) % of adults, per country, n~1000. exp_personal = personally experienced serious harm from violent crime in past two years (WP22444 codes 1 or 3, DK/refused excluded); exp_self_or_known = personally or knows someone; worry_very / worry_any = very / at least somewhat worried violent crime could cause serious harm (WP20722). Covers violent crime only, not theft.",
+   "year": "2025"
+  },
+  "countries": {
+   "Albania": {
+    "n": 991,
+    "exp_personal": 0.9,
+    "exp_self_or_known": 6.0,
+    "worry_very": 32.0,
+    "worry_any": 63.1
+   },
+   "Argentina": {
+    "n": 1000,
+    "exp_personal": 1.4,
+    "exp_self_or_known": 17.1,
+    "worry_very": 48.2,
+    "worry_any": 72.8
+   },
+   "Armenia": {
+    "n": 998,
+    "exp_personal": 1.2,
+    "exp_self_or_known": 6.7,
+    "worry_very": 27.4,
+    "worry_any": 56.4
+   },
+   "Australia": {
+    "n": 1000,
+    "exp_personal": 6.1,
+    "exp_self_or_known": 27.0,
+    "worry_very": 26.3,
+    "worry_any": 66.6
+   },
+   "Austria": {
+    "n": 1009,
+    "exp_personal": 3.5,
+    "exp_self_or_known": 16.1,
+    "worry_very": 18.6,
+    "worry_any": 60.4
+   },
+   "Bosnia and Herzegovina": {
+    "n": 976,
+    "exp_personal": 5.8,
+    "exp_self_or_known": 19.2,
+    "worry_very": 25.2,
+    "worry_any": 57.6
+   },
+   "Brazil": {
+    "n": 994,
+    "exp_personal": 3.3,
+    "exp_self_or_known": 33.6,
+    "worry_very": 71.8,
+    "worry_any": 91.8
+   },
+   "Bulgaria": {
+    "n": 1001,
+    "exp_personal": 3.5,
+    "exp_self_or_known": 15.2,
+    "worry_very": 23.9,
+    "worry_any": 59.9
+   },
+   "Cambodia": {
+    "n": 1000,
+    "exp_personal": 1.9,
+    "exp_self_or_known": 11.9,
+    "worry_very": 26.1,
+    "worry_any": 63.6
+   },
+   "Canada": {
+    "n": 1015,
+    "exp_personal": 3.9,
+    "exp_self_or_known": 20.8,
+    "worry_very": 23.9,
+    "worry_any": 63.7
+   },
+   "Chile": {
+    "n": 995,
+    "exp_personal": 3.7,
+    "exp_self_or_known": 21.7,
+    "worry_very": 68.8,
+    "worry_any": 84.1
+   },
+   "Colombia": {
+    "n": 1000,
+    "exp_personal": 3.8,
+    "exp_self_or_known": 23.3,
+    "worry_very": 54.2,
+    "worry_any": 80.8
+   },
+   "Costa Rica": {
+    "n": 999,
+    "exp_personal": 2.0,
+    "exp_self_or_known": 19.6,
+    "worry_very": 51.9,
+    "worry_any": 79.8
+   },
+   "Croatia": {
+    "n": 1001,
+    "exp_personal": 2.6,
+    "exp_self_or_known": 12.2,
+    "worry_very": 8.9,
+    "worry_any": 57.0
+   },
+   "Cyprus": {
+    "n": 1002,
+    "exp_personal": 2.9,
+    "exp_self_or_known": 13.1,
+    "worry_very": 35.2,
+    "worry_any": 69.9
+   },
+   "Czechia": {
+    "n": 997,
+    "exp_personal": 3.6,
+    "exp_self_or_known": 14.3,
+    "worry_very": 14.6,
+    "worry_any": 45.0
+   },
+   "Denmark": {
+    "n": 1004,
+    "exp_personal": 3.9,
+    "exp_self_or_known": 17.2,
+    "worry_very": 10.9,
+    "worry_any": 43.5
+   },
+   "Ecuador": {
+    "n": 993,
+    "exp_personal": 5.9,
+    "exp_self_or_known": 30.9,
+    "worry_very": 76.8,
+    "worry_any": 93.5
+   },
+   "Estonia": {
+    "n": 1009,
+    "exp_personal": 2.2,
+    "exp_self_or_known": 16.2,
+    "worry_very": 14.1,
+    "worry_any": 48.1
+   },
+   "Finland": {
+    "n": 1001,
+    "exp_personal": 2.8,
+    "exp_self_or_known": 22.1,
+    "worry_very": 9.2,
+    "worry_any": 52.4
+   },
+   "France": {
+    "n": 1007,
+    "exp_personal": 3.1,
+    "exp_self_or_known": 12.4,
+    "worry_very": 30.1,
+    "worry_any": 66.4
+   },
+   "Georgia": {
+    "n": 995,
+    "exp_personal": 1.2,
+    "exp_self_or_known": 8.7,
+    "worry_very": 25.2,
+    "worry_any": 57.6
+   },
+   "Germany": {
+    "n": 1006,
+    "exp_personal": 4.0,
+    "exp_self_or_known": 16.1,
+    "worry_very": 19.2,
+    "worry_any": 65.3
+   },
+   "Greece": {
+    "n": 1004,
+    "exp_personal": 3.1,
+    "exp_self_or_known": 17.5,
+    "worry_very": 51.9,
+    "worry_any": 79.4
+   },
+   "Guatemala": {
+    "n": 991,
+    "exp_personal": 5.3,
+    "exp_self_or_known": 19.6,
+    "worry_very": 42.7,
+    "worry_any": 65.5
+   },
+   "Hungary": {
+    "n": 1006,
+    "exp_personal": 0.9,
+    "exp_self_or_known": 14.0,
+    "worry_very": 16.1,
+    "worry_any": 49.3
+   },
+   "Indonesia": {
+    "n": 1043,
+    "exp_personal": 4.1,
+    "exp_self_or_known": 14.4,
+    "worry_very": 53.8,
+    "worry_any": 80.0
+   },
+   "Ireland": {
+    "n": 1009,
+    "exp_personal": 3.7,
+    "exp_self_or_known": 17.2,
+    "worry_very": 23.1,
+    "worry_any": 60.8
+   },
+   "Italy": {
+    "n": 1008,
+    "exp_personal": 2.8,
+    "exp_self_or_known": 17.2,
+    "worry_very": 46.1,
+    "worry_any": 86.0
+   },
+   "Japan": {
+    "n": 1003,
+    "exp_personal": 0.6,
+    "exp_self_or_known": 4.0,
+    "worry_very": 28.6,
+    "worry_any": 79.0
+   },
+   "Kazakhstan": {
+    "n": 962,
+    "exp_personal": 3.3,
+    "exp_self_or_known": 13.9,
+    "worry_very": 30.9,
+    "worry_any": 70.3
+   },
+   "Latvia": {
+    "n": 1008,
+    "exp_personal": 1.8,
+    "exp_self_or_known": 11.8,
+    "worry_very": 23.2,
+    "worry_any": 60.6
+   },
+   "Lithuania": {
+    "n": 1018,
+    "exp_personal": 2.4,
+    "exp_self_or_known": 11.0,
+    "worry_very": 18.6,
+    "worry_any": 49.4
+   },
+   "Malaysia": {
+    "n": 994,
+    "exp_personal": 2.0,
+    "exp_self_or_known": 6.3,
+    "worry_very": 66.5,
+    "worry_any": 89.2
+   },
+   "Malta": {
+    "n": 1000,
+    "exp_personal": 4.7,
+    "exp_self_or_known": 15.4,
+    "worry_very": 41.3,
+    "worry_any": 74.8
+   },
+   "Mexico": {
+    "n": 997,
+    "exp_personal": 6.9,
+    "exp_self_or_known": 27.3,
+    "worry_very": 54.7,
+    "worry_any": 84.2
+   },
+   "Montenegro": {
+    "n": 985,
+    "exp_personal": 2.1,
+    "exp_self_or_known": 23.2,
+    "worry_very": 17.4,
+    "worry_any": 61.1
+   },
+   "Morocco": {
+    "n": 994,
+    "exp_personal": 3.1,
+    "exp_self_or_known": 14.3,
+    "worry_very": 50.2,
+    "worry_any": 75.1
+   },
+   "Netherlands": {
+    "n": 1001,
+    "exp_personal": 5.2,
+    "exp_self_or_known": 25.6,
+    "worry_very": 29.7,
+    "worry_any": 73.7
+   },
+   "New Zealand": {
+    "n": 1000,
+    "exp_personal": 5.4,
+    "exp_self_or_known": 23.4,
+    "worry_very": 20.6,
+    "worry_any": 66.4
+   },
+   "North Macedonia": {
+    "n": 974,
+    "exp_personal": 3.1,
+    "exp_self_or_known": 19.6,
+    "worry_very": 30.9,
+    "worry_any": 70.5
+   },
+   "Norway": {
+    "n": 1001,
+    "exp_personal": 2.7,
+    "exp_self_or_known": 13.8,
+    "worry_very": 6.6,
+    "worry_any": 38.7
+   },
+   "Panama": {
+    "n": 991,
+    "exp_personal": 4.9,
+    "exp_self_or_known": 19.2,
+    "worry_very": 44.9,
+    "worry_any": 75.8
+   },
+   "Peru": {
+    "n": 992,
+    "exp_personal": 6.6,
+    "exp_self_or_known": 27.1,
+    "worry_very": 63.1,
+    "worry_any": 91.9
+   },
+   "Philippines": {
+    "n": 996,
+    "exp_personal": 10.2,
+    "exp_self_or_known": 31.1,
+    "worry_very": 66.2,
+    "worry_any": 88.3
+   },
+   "Poland": {
+    "n": 998,
+    "exp_personal": 1.2,
+    "exp_self_or_known": 6.2,
+    "worry_very": 17.5,
+    "worry_any": 60.0
+   },
+   "Portugal": {
+    "n": 1001,
+    "exp_personal": 5.6,
+    "exp_self_or_known": 20.7,
+    "worry_very": 55.0,
+    "worry_any": 81.0
+   },
+   "Romania": {
+    "n": 977,
+    "exp_personal": 1.8,
+    "exp_self_or_known": 9.0,
+    "worry_very": 28.4,
+    "worry_any": 59.7
+   },
+   "Senegal": {
+    "n": 996,
+    "exp_personal": 7.8,
+    "exp_self_or_known": 24.5,
+    "worry_very": 60.8,
+    "worry_any": 82.4
+   },
+   "Serbia": {
+    "n": 991,
+    "exp_personal": 2.6,
+    "exp_self_or_known": 21.4,
+    "worry_very": 20.3,
+    "worry_any": 65.8
+   },
+   "Slovakia": {
+    "n": 989,
+    "exp_personal": 4.4,
+    "exp_self_or_known": 23.8,
+    "worry_very": 15.9,
+    "worry_any": 69.5
+   },
+   "Slovenia": {
+    "n": 998,
+    "exp_personal": 1.9,
+    "exp_self_or_known": 10.0,
+    "worry_very": 22.2,
+    "worry_any": 54.4
+   },
+   "South Africa": {
+    "n": 988,
+    "exp_personal": 19.6,
+    "exp_self_or_known": 48.2,
+    "worry_very": 69.2,
+    "worry_any": 83.4
+   },
+   "South Korea": {
+    "n": 1000,
+    "exp_personal": 3.8,
+    "exp_self_or_known": 9.8,
+    "worry_very": 31.9,
+    "worry_any": 74.9
+   },
+   "Spain": {
+    "n": 1012,
+    "exp_personal": 5.9,
+    "exp_self_or_known": 25.0,
+    "worry_very": 36.5,
+    "worry_any": 75.5
+   },
+   "Sri Lanka": {
+    "n": 997,
+    "exp_personal": 3.3,
+    "exp_self_or_known": 13.4,
+    "worry_very": 34.6,
+    "worry_any": 64.3
+   },
+   "Sweden": {
+    "n": 1002,
+    "exp_personal": 5.5,
+    "exp_self_or_known": 23.5,
+    "worry_very": 6.6,
+    "worry_any": 43.7
+   },
+   "Switzerland": {
+    "n": 1011,
+    "exp_personal": 3.0,
+    "exp_self_or_known": 14.1,
+    "worry_very": 16.8,
+    "worry_any": 56.1
+   },
+   "Taiwan": {
+    "n": 999,
+    "exp_personal": 1.3,
+    "exp_self_or_known": 8.5,
+    "worry_very": 21.5,
+    "worry_any": 60.5
+   },
+   "Thailand": {
+    "n": 1000,
+    "exp_personal": 0.5,
+    "exp_self_or_known": 5.7,
+    "worry_very": 22.0,
+    "worry_any": 64.7
+   },
+   "Türkiye": {
+    "n": 988,
+    "exp_personal": 2.1,
+    "exp_self_or_known": 21.2,
+    "worry_very": 43.2,
+    "worry_any": 73.8
+   },
+   "United Kingdom": {
+    "n": 1004,
+    "exp_personal": 3.1,
+    "exp_self_or_known": 11.9,
+    "worry_very": 16.3,
+    "worry_any": 53.4
+   },
+   "Uruguay": {
+    "n": 998,
+    "exp_personal": 4.1,
+    "exp_self_or_known": 20.6,
+    "worry_very": 50.3,
+    "worry_any": 77.5
+   },
+   "Vietnam": {
+    "n": 1000,
+    "exp_personal": 0.8,
+    "exp_self_or_known": 13.5,
+    "worry_very": 33.6,
+    "worry_any": 69.6
+   }
+  }
+ },
+ "gallup_law_and_order_2025": {
+  "verdict": "rejected",
+  "why": "Copyright notice with no clear reuse permission; the index also mixes in confidence in police. Figures were compared (r=0.75 with the World Risk Poll composite) and are not kept here."
+ }
+}

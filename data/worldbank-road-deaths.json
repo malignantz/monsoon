@@ -1,0 +1,270 @@
+{
+ "_meta": {
+  "title": "Road traffic deaths per 100,000 people (WHO estimate), World Bank indicator SH.STA.TRAF.P5",
+  "url": "https://data.worldbank.org/indicator/SH.STA.TRAF.P5",
+  "api": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.TRAF.P5?format=json&mrnev=1",
+  "licence": "CC BY 4.0 (World Bank Open Data)",
+  "retrieved": "2026-12-07",
+  "note": "Latest value the World Bank publishes is the 2019 WHO estimate for every country here. Country-wide, all road users. Taiwan is not in World Bank data; its row is a national figure (see source)."
+ },
+ "countries": {
+  "ALB": {
+   "rate": 11.7,
+   "year": "2019"
+  },
+  "ARG": {
+   "rate": 14.1,
+   "year": "2019"
+  },
+  "ARM": {
+   "rate": 20,
+   "year": "2019"
+  },
+  "AUS": {
+   "rate": 4.9,
+   "year": "2019"
+  },
+  "AUT": {
+   "rate": 4.9,
+   "year": "2019"
+  },
+  "BGR": {
+   "rate": 9.2,
+   "year": "2019"
+  },
+  "BIH": {
+   "rate": 13.5,
+   "year": "2019"
+  },
+  "BRA": {
+   "rate": 16,
+   "year": "2019"
+  },
+  "CAN": {
+   "rate": 5.3,
+   "year": "2019"
+  },
+  "CHE": {
+   "rate": 2.2,
+   "year": "2019"
+  },
+  "CHL": {
+   "rate": 14.9,
+   "year": "2019"
+  },
+  "COL": {
+   "rate": 15.4,
+   "year": "2019"
+  },
+  "CRI": {
+   "rate": 14.8,
+   "year": "2019"
+  },
+  "CYP": {
+   "rate": 5.8,
+   "year": "2019"
+  },
+  "CZE": {
+   "rate": 5.9,
+   "year": "2019"
+  },
+  "DEU": {
+   "rate": 3.8,
+   "year": "2019"
+  },
+  "DNK": {
+   "rate": 3.7,
+   "year": "2019"
+  },
+  "ECU": {
+   "rate": 20.1,
+   "year": "2019"
+  },
+  "ESP": {
+   "rate": 3.9,
+   "year": "2019"
+  },
+  "EST": {
+   "rate": 4.5,
+   "year": "2019"
+  },
+  "FIN": {
+   "rate": 3.9,
+   "year": "2019"
+  },
+  "FRA": {
+   "rate": 5.1,
+   "year": "2019"
+  },
+  "GBR": {
+   "rate": 3.2,
+   "year": "2019"
+  },
+  "GEO": {
+   "rate": 12.4,
+   "year": "2019"
+  },
+  "GRC": {
+   "rate": 8.3,
+   "year": "2019"
+  },
+  "GTM": {
+   "rate": 22.9,
+   "year": "2019"
+  },
+  "HRV": {
+   "rate": 7.9,
+   "year": "2019"
+  },
+  "HUN": {
+   "rate": 7.7,
+   "year": "2019"
+  },
+  "IDN": {
+   "rate": 11.3,
+   "year": "2019"
+  },
+  "IRL": {
+   "rate": 3.1,
+   "year": "2019"
+  },
+  "ITA": {
+   "rate": 5.3,
+   "year": "2019"
+  },
+  "JPN": {
+   "rate": 3.6,
+   "year": "2019"
+  },
+  "KAZ": {
+   "rate": 12.7,
+   "year": "2019"
+  },
+  "KHM": {
+   "rate": 19.6,
+   "year": "2019"
+  },
+  "KOR": {
+   "rate": 8.6,
+   "year": "2019"
+  },
+  "LKA": {
+   "rate": 19.7,
+   "year": "2019"
+  },
+  "LTU": {
+   "rate": 8.1,
+   "year": "2019"
+  },
+  "LVA": {
+   "rate": 8.1,
+   "year": "2019"
+  },
+  "MAR": {
+   "rate": 17,
+   "year": "2019"
+  },
+  "MEX": {
+   "rate": 12.8,
+   "year": "2019"
+  },
+  "MKD": {
+   "rate": 5.1,
+   "year": "2019"
+  },
+  "MLT": {
+   "rate": 4.1,
+   "year": "2019"
+  },
+  "MNE": {
+   "rate": 7.6,
+   "year": "2019"
+  },
+  "MYS": {
+   "rate": 22.5,
+   "year": "2019"
+  },
+  "NLD": {
+   "rate": 4,
+   "year": "2019"
+  },
+  "NOR": {
+   "rate": 2.1,
+   "year": "2019"
+  },
+  "NZL": {
+   "rate": 9.6,
+   "year": "2019"
+  },
+  "PAN": {
+   "rate": 13.9,
+   "year": "2019"
+  },
+  "PER": {
+   "rate": 13.6,
+   "year": "2019"
+  },
+  "PHL": {
+   "rate": 12,
+   "year": "2019"
+  },
+  "POL": {
+   "rate": 9.4,
+   "year": "2019"
+  },
+  "PRT": {
+   "rate": 8.2,
+   "year": "2019"
+  },
+  "ROU": {
+   "rate": 10.3,
+   "year": "2019"
+  },
+  "SEN": {
+   "rate": 23.5,
+   "year": "2019"
+  },
+  "SRB": {
+   "rate": 7.5,
+   "year": "2019"
+  },
+  "SVK": {
+   "rate": 6.1,
+   "year": "2019"
+  },
+  "SVN": {
+   "rate": 5.1,
+   "year": "2019"
+  },
+  "SWE": {
+   "rate": 3.1,
+   "year": "2019"
+  },
+  "THA": {
+   "rate": 32.2,
+   "year": "2019"
+  },
+  "TUR": {
+   "rate": 6.7,
+   "year": "2019"
+  },
+  "TWN": {
+   "rate": 12.6,
+   "year": "2024",
+   "source": "Taiwan MOTC count of deaths within 30 days (2,950 in 2024) over a population of about 23.4 million; our division",
+   "url": "https://www.taipeitimes.com/News/taiwan/archives/2025/03/06/2003832970"
+  },
+  "URY": {
+   "rate": 14.8,
+   "year": "2019"
+  },
+  "VNM": {
+   "rate": 30.6,
+   "year": "2019"
+  },
+  "ZAF": {
+   "rate": 22.2,
+   "year": "2019"
+  }
+ }
+}

@@ -7,7 +7,7 @@
 // pages only) and og/ (.png only; binary, so only the file type is checked).
 //
 //   • data/cost-evidence/*.json — component notes, evidence claims & quotes, _doc
-//   • data/safety-inputs-v3.json — property / women's / visitor rationale, audit notes
+//   • data/safety-inputs.json — property / women's / visitor rationale, audit notes
 //   • data/cities/*.json         — per-city editorial rationale, research notes, source quotes
 //   • data/travel-data.json      — the safety bake `note` string
 //
@@ -48,7 +48,7 @@ if (existsSync(evDir)) {
   }
 }
 
-const safetyPath = join(root, 'data/safety-inputs-v3.json');
+const safetyPath = join(root, 'data/safety-inputs.json');
 if (existsSync(safetyPath)) {
   for (const [city, v] of Object.entries(readJson(safetyPath))) {
     if (!v || typeof v !== 'object') continue;
@@ -58,7 +58,7 @@ if (existsSync(safetyPath)) {
 }
 
 // Per-city inputs for cities added through scripts/add_city.py: the editorial
-// rationale, research notes and source quotes are private like safety-inputs-v3.
+// rationale, research notes and source quotes are private like safety-inputs.
 const citiesDir = join(root, 'data/cities');
 if (existsSync(citiesDir)) {
   for (const f of readdirSync(citiesDir)) {
