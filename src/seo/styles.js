@@ -2,6 +2,7 @@
 // app's own src/app.css :root block at build time, so a palette change there
 // flows here without a second copy to keep in sync.
 import appCss from '../app.css?raw';
+import fontsCss from '../fonts.css?raw';
 
 const rootBlock = /:root\s*\{[\s\S]*?\n\}/.exec(appCss)?.[0];
 if (!rootBlock) throw new Error('[seo] could not find the :root token block in src/app.css');
@@ -170,5 +171,5 @@ const minify = (css) =>
 // Printing stays light: the dark tokens apply to screens only.
 const DARK_CSS = `@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;${darkBlock}}}`;
 
-export const BASE_CSS = minify(rootBlock) + minify(DARK_CSS) + minify(PAGE_CSS);
+export const BASE_CSS = minify(fontsCss) + minify(rootBlock) + minify(DARK_CSS) + minify(PAGE_CSS);
 export { minify };
