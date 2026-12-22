@@ -21,8 +21,9 @@
 
   <div class="strip-wrap">
     <MonthStrip cells={year.cells} size="lg" labels selected={year.best} />
-    <div class="strip-months" aria-label="Month pages">
-      {#each MONTHS as m, i}<a href={monthPath(i)} title="Where to be in {MONTHS_LONG[i]}">{m}</a>{/each}
+    <!-- Month-page links sit over the strip's own labelled cells, so there is one set of labels. -->
+    <div class="strip-links" aria-label="Month pages">
+      {#each MONTHS as _, i}<a href={monthPath(i)} title="Where to be in {MONTHS_LONG[i]}"><span class="sr-only">Where to be in {MONTHS_LONG[i]}</span></a>{/each}
     </div>
   </div>
 

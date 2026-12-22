@@ -156,7 +156,6 @@
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0;
-    opacity: 0.85;
     line-height: 1;
   }
 

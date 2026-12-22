@@ -30,52 +30,54 @@
 </script>
 
 <div class="cardwrap" class:comparing={!!compare} class:picked={compare?.on}>
-  <button
-    type="button"
-    class="fav"
-    class:on={faved}
-    aria-pressed={faved}
-    aria-label={faved ? `Remove ${city.name} from favorites` : `Save ${city.name} to favorites`}
-    title={faved ? 'Saved' : 'Save'}
-    onclick={() => toggleFavorite(city.key)}
-  >{faved ? '♥' : '♡'}</button>
-
-  <button type="button" class="card" class:withadd={!!onaddtoyear} onclick={() => onopen(city.key)}>
-    <div class="top">
-      <div class="names">
-        <span class="city-name" style:view-transition-name={hero ? 'city-hero' : undefined}>{city.name}</span>
-        <span class="country">{city.country}</span>
+  <div class="cardbox">
+    <button type="button" class="card" class:withadd={!!onaddtoyear} onclick={() => onopen(city.key)}>
+      <div class="top">
+        <div class="names">
+          <span class="city-name" style:view-transition-name={hero ? 'city-hero' : undefined}>{city.name}</span>
+          <span class="country">{city.country}</span>
+        </div>
+        <div class="score {mode === 'value' ? 'neutral' : `band-${cells[month].band}`}">
+          <span class="num big">{Math.round(score)}</span>
+          <span class="lbl">{mode === 'value' ? 'Best Value' : 'Score'}</span>
+        </div>
       </div>
-      <div class="score {mode === 'value' ? 'neutral' : `band-${cells[month].band}`}">
-        <span class="num big">{Math.round(score)}</span>
-        <span class="lbl">{mode === 'value' ? 'Best Value' : 'Score'}</span>
+
+      <MonthStrip {cells} selected={month} />
+      <span class="sr-only">{yearSummary}</span>
+
+      <p class="why">{finding ?? (why || city.draw)}</p>
+
+      <div class="meta">
+        <span class="num cost">{fmtMoney(cityCost(m))}<em>/mo {partyWord()}</em></span>
+        <span class="tags">
+          <span class="tag">{city.region}</span>
+          {#if city.schengen}<span class="tag schengen">◆ Schengen</span>{/if}
+          {#if m.risk >= 1}<span class="tag hazard" title={m.riskNote}>hazard</span>{/if}
+        </span>
       </div>
-    </div>
+    </button>
 
-    <MonthStrip {cells} selected={month} />
-    <span class="sr-only">{yearSummary}</span>
+    {#if onaddtoyear}
+      <button
+        type="button"
+        class="addyear"
+        aria-label="Add {city.name} to my year, from {MONTHS[month]}"
+        title="Add to my year from {MONTHS[month]}"
+        onclick={() => onaddtoyear(city.key, month)}
+      >+ Year</button>
+    {/if}
 
-    <p class="why">{finding ?? (why || city.draw)}</p>
-
-    <div class="meta">
-      <span class="num cost">{fmtMoney(cityCost(m))}<em>/mo {partyWord()}</em></span>
-      <span class="tags">
-        <span class="tag">{city.region}</span>
-        {#if city.schengen}<span class="tag schengen">◆ Schengen</span>{/if}
-        {#if m.risk >= 1}<span class="tag hazard" title={m.riskNote}>hazard</span>{/if}
-      </span>
-    </div>
-  </button>
-
-  {#if onaddtoyear}
     <button
       type="button"
-      class="addyear"
-      aria-label="Add {city.name} to my year, from {MONTHS[month]}"
-      title="Add to my year from {MONTHS[month]}"
-      onclick={() => onaddtoyear(city.key, month)}
-    >+ Year</button>
-  {/if}
+      class="fav"
+      class:on={faved}
+      aria-pressed={faved}
+      aria-label={faved ? `Remove ${city.name} from favorites` : `Save ${city.name} to favorites`}
+      title={faved ? 'Saved' : 'Save'}
+      onclick={() => toggleFavorite(city.key)}
+    >{faved ? '♥' : '♡'}</button>
+  </div>
 
   {#if compare}
     <label class="cmp" class:on={compare.on} class:off={compare.full && !compare.on} title={compare.full && !compare.on ? 'Three cities picked — remove one to add another' : undefined}>
@@ -93,14 +95,26 @@
 </div>
 
 <style>
+  /* Equal-height cards in a grid row: the wrapper and the card both stretch, and
+     the meta row is pinned to the bottom. */
   .cardwrap {
-    position: relative;
+    display: flex;
+    flex-direction: column;
   }
 
+  .cardbox {
+    position: relative;
+    display: flex;
+    flex: 1;
+  }
+
+  /* The heart ends the meta row (outside the card's button, so no nested
+     interactive). 30px drawn; the .meta padding reserves its width, so nothing
+     sits beside the score badge. */
   .fav {
     position: absolute;
-    top: 11px;
-    right: 11px;
+    bottom: 11px;
+    right: 9px;
     z-index: var(--z-raised);
     width: 30px;
     height: 30px;
@@ -114,11 +128,11 @@
     line-height: 1;
     color: var(--ink-3);
     cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    opacity: 0.75;
+    transition: opacity 0.15s ease, color 0.15s ease, transform 0.12s ease, translate 0.15s ease;
   }
 
-  /* Heart is discoverable on hover/focus, but always visible once saved. */
+  /* A quiet outline at rest, full on hover/focus and once saved. */
   .cardwrap:hover .fav,
   .fav:focus-visible,
   .fav.on {
@@ -129,28 +143,29 @@
 
   .fav.on { color: var(--terra); }
 
-  /* Touch has no hover, so the discover-on-hover heart would be invisible and
-     unreachable. On coarse pointers it's always shown and given a roomier hit
-     area (saving is also available full-size in the city sheet, so this stays a
-     secondary target). */
+  /* Ride along with the card's hover lift so the heart stays on its row. */
+  .cardwrap:has(.card:hover) .fav { translate: 0 -3px; }
+
+  /* Coarse pointers: a ::before stretches the target to the 44px tap floor
+     without growing the drawn heart. */
   @media (hover: none) and (pointer: coarse) {
-    .fav {
-      opacity: 1;
-      width: var(--tap);
-      height: var(--tap);
-      top: 6px;
-      right: 6px;
+    .fav { opacity: 1; }
+
+    .fav::before {
+      content: '';
+      position: absolute;
+      inset: -7px;
     }
   }
 
   /* "+ Year": a quiet pill on the meta row's right edge, outside the card's
      button (no nested interactive) like the heart. Position: the card is 1px
      border + 14px bottom padding; the meta row is ~21px tall, so its centre sits
-     ~25px up from the wrapper's bottom — a 24px pill at bottom: 13px is centred
-     on it, and right: 12px puts it just inside the card's 16px text gutter. */
+     ~25px up from the box's bottom — a 24px pill at bottom: 13px is centred on
+     it, and right: 44px sits just left of the heart. */
   .addyear {
     position: absolute;
-    right: 12px;
+    right: 44px;
     bottom: 13px;
     z-index: var(--z-raised);
     height: 24px;
@@ -192,14 +207,9 @@
     box-shadow: 0 10px 24px -14px rgba(33, 36, 30, 0.35);
   }
 
-  /* Room for the pill (54px wide + 12px inset − 16px gutter + 8px gap ≈ 58px,
-     rounded up). The tags wrap inside what is left instead of running under it. */
-  .card.withadd .meta { padding-right: 62px; }
-
-  .card.withadd .tags {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
+  /* Room for the pill (54px wide + 44px inset − 16px gutter + 8px gap ≈ 90px).
+     The tags wrap inside what is left instead of running under it. */
+  .card.withadd .meta { padding-right: 90px; }
 
   /* Touch has no hover: always shown, 32px tall, and a ::before stretches the
      target to the 44px tap floor without growing the drawn pill. */
@@ -208,11 +218,11 @@
       opacity: 1;
       height: 32px;
       padding: 0 11px;
-      right: 10px;
+      right: 48px;
       bottom: 9px;
     }
 
-    .card.withadd .meta { padding-right: 66px; }
+    .card.withadd .meta { padding-right: 98px; }
 
     .addyear::before {
       content: '';
@@ -343,8 +353,6 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
-    /* Clear the top-right corner for the favorite heart. */
-    padding-right: 30px;
   }
 
   .names {
@@ -396,7 +404,6 @@
     letter-spacing: 0;
     text-transform: uppercase;
     white-space: nowrap;
-    opacity: 0.85;
   }
 
   .why {
@@ -409,7 +416,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
-    -webkit-line-clamp: 1;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
   }
 
@@ -419,7 +426,8 @@
     align-items: center;
     gap: 8px;
     border-top: 1px solid var(--line-soft);
-    padding-top: 10px;
+    padding: 10px 24px 0 0;
+    margin-top: auto;
   }
 
   .cost {
@@ -442,6 +450,8 @@
 
   .tags {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 5px;
   }
 

@@ -5,15 +5,18 @@
   import { monthPath, MONTHS_LONG, BEST_INDEX } from './derive.js';
 
   let { crumbs = [], currentMonth = -1, site, children } = $props();
+
+  // The app's logo strip (Bali's year), same twelve bands, as markup.
+  const BRAND_BANDS = ['ok', 'ok', 'good', 'good', 'good', 'great', 'great', 'good', 'good', 'good', 'ok', 'ok'];
 </script>
 
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Monsoon</a>
+    <a class="brand" href="/" aria-label="Monsoon.fyi home"><span class="lockup"><span class="name">Monsoon<span class="tld">.fyi</span></span><span class="brandstrip" aria-hidden="true">{#each BRAND_BANDS as b}<i class="band-{b}"></i>{/each}</span></span></a>
     <nav class="nav" aria-label="Site">
       <a href="/cities/">All cities</a>
-      <a href={BEST_INDEX}>Where to be</a>
-      <a href={monthPath(site.thisMonth)}>Where to be in {MONTHS_LONG[site.thisMonth]}</a>
+      <a class="opt" href={BEST_INDEX}>Where to be</a>
+      <a class="opt" href={monthPath(site.thisMonth)}>Where to be in {MONTHS_LONG[site.thisMonth]}</a>
       <a href="/">Open the app</a>
     </nav>
   </header>

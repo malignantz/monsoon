@@ -2,7 +2,9 @@
   import ScoreInfo from './ScoreInfo.svelte';
   import Legend from './Legend.svelte';
   import CostWeight from './CostWeight.svelte';
-  import { qolFor, valueFor, fmtMoney, swimNow, MONTHS, cityCost, partyWord, prefs } from './data.svelte.js';
+  import MonthStrip from './MonthStrip.svelte';
+  import { stripSummary } from './stripSummary.js';
+  import { stripCells, qolFor, valueFor, fmtMoney, swimNow, MONTHS, cityCost, partyWord, prefs } from './data.svelte.js';
 
   // Dense view of the same ranking the cards show. The parent (This month) owns
   // all filtering and hands us an already-filtered list; we only sort columns.
@@ -17,6 +19,7 @@
 
   const COLS = $derived([
     { k: 'name',  label: 'City',      num: false },
+    { k: 'strip', label: 'Year',      num: false, plain: true, tip: 'Each city’s twelve months; the selected month is outlined' },
     { k: 'qol',   label: 'Score',      num: true, tip: 'Best month money aside: weather, safety, air quality, seasonality & events · 0-100' },
     { k: 'value', label: 'Best Value', num: true, tip: 'Score relative to cost, weighted as you set it in ⓘ · unitless index, compare cities only' },
     { k: 'weather', label: 'Weather', num: true, tip: 'Temperature & sunshine comfort · 0–100' },
@@ -45,6 +48,7 @@
         weather: m.weather,
         air: m.air,
         safety: c.safety?.score ?? 0,
+        cells: stripCells(c, preset),
         cost: cityCost(m),
         risk: m.risk,
         riskNote: m.riskNote,
@@ -96,13 +100,18 @@
         <tr>
           {#each COLS as col}
             <th
+              class="c-{col.k}"
               class:numh={col.num}
               class:sorted={sortKey === col.k}
               aria-sort={sortKey === col.k ? (sortDir < 0 ? 'descending' : 'ascending') : undefined}
             >
-              <button type="button" class="thbtn" title={col.tip} onclick={() => setSort(col.k)}>
-                {col.label}{#if col.num}<span class="sort-arrow">{sortKey === col.k ? (sortDir < 0 ? '↓' : '↑') : '⇅'}</span>{/if}
-              </button>
+              {#if col.plain}
+                <span class="thplain" title={col.tip}>{col.label}</span>
+              {:else}
+                <button type="button" class="thbtn" title={col.tip} onclick={() => setSort(col.k)}>
+                  {col.label}{#if col.num}<span class="sort-arrow">{sortKey === col.k ? (sortDir < 0 ? '↓' : '↑') : '⇅'}</span>{/if}
+                </button>
+              {/if}
             </th>
           {/each}
         </tr>
@@ -156,11 +165,15 @@
                 >+</button>
               {/if}
             </td>
+            <td class="c-strip">
+              <div class="tstrip"><MonthStrip cells={r.cells} selected={month} /></div>
+              <span class="sr-only">{stripSummary(r.cells)}</span>
+            </td>
             <td class="num {shade(r.qol)}">{Math.round(r.qol)}</td>
             <td class="num">{r.value.toFixed(1)}</td>
-            <td class="num {shade(r.weather)}">{Math.round(r.weather)}</td>
-            <td class="num {shade(r.air)}">{Math.round(r.air)}</td>
-            <td class="num {shade(r.safety)}">{Math.round(r.safety)}</td>
+            <td class="num c-weather {shade(r.weather)}">{Math.round(r.weather)}</td>
+            <td class="num c-air {shade(r.air)}">{Math.round(r.air)}</td>
+            <td class="num c-safety {shade(r.safety)}">{Math.round(r.safety)}</td>
             <td class="num">{fmtMoney(r.cost)}</td>
           </tr>
         {/each}
@@ -180,6 +193,10 @@
   }
 
   .tablecap :global(.wrap) { margin-bottom: 0; }
+
+  @media (max-width: 700px) {
+    .tablecap { align-items: flex-start; margin: 12px 2px 10px; }
+  }
 
   .pop-dial { margin: 2px 0 4px; }
 
@@ -283,20 +300,6 @@
     }
   }
 
-  @media (max-width: 700px) {
-    .tableouter::after {
-      content: '';
-      position: absolute;
-      top: 1px;
-      bottom: 1px;
-      right: 1px;
-      width: 26px;
-      border-radius: 0 14px 14px 0;
-      background: linear-gradient(90deg, transparent, rgb(var(--shade-rgb) / 0.08));
-      pointer-events: none;
-    }
-  }
-
   .tablewrap {
     background: var(--card);
     border: 1px solid var(--line);
@@ -310,22 +313,47 @@
     font-size: 13px;
   }
 
+  /* Number columns hug their content (width 1%); the strip column takes the
+     slack. */
+  th,
+  td {
+    width: 1%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  th.c-strip,
+  td.c-strip { width: auto; }
+
+  .tstrip {
+    min-width: 150px;
+    padding-right: 12px;
+  }
+
+  th.c-strip,
+  td.c-strip { text-align: left; }
+
+  .thplain { cursor: default; }
+
   th {
     text-align: right;
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-3);
-    padding: 12px 14px 8px;
+    padding-top: 12px;
+    padding-bottom: 8px;
     cursor: pointer;
     user-select: none;
     white-space: nowrap;
   }
 
   th:first-child { text-align: left; }
-  th:hover { color: var(--ink); }
+  th:not(.c-strip):hover { color: var(--ink); }
 
   .thbtn {
+    position: relative;
+    text-align: inherit;
     background: none;
     border: none;
     padding: 0;
@@ -338,7 +366,11 @@
 
   .hz { cursor: help; }
 
+  /* Hangs off the label's right edge so headers end exactly where their numbers
+     do. */
   .sort-arrow {
+    position: absolute;
+    left: 100%;
     margin-left: 3px;
     font-size: 9px;
     opacity: 0;
@@ -349,7 +381,8 @@
   th.sorted .sort-arrow { opacity: 1; }
 
   td {
-    padding: 8px 14px;
+    padding-top: 8px;
+    padding-bottom: 8px;
     border-top: 1px solid var(--line-soft);
     text-align: right;
     white-space: nowrap;
@@ -395,5 +428,45 @@
     font-size: 12px;
     color: var(--ink-3);
     margin: 10px 2px 60px;
+  }
+
+  /* Narrower screens drop the year strip, and phones the three sub-scores (they
+     are all in the city sheet), so the table fits without sideways scrolling. */
+  @media (max-width: 1000px) {
+    .c-strip { display: none; }
+
+    th.c-name,
+    td.city { width: auto; }
+  }
+
+  @media (max-width: 700px) {
+    .c-weather,
+    .c-air,
+    .c-safety { display: none; }
+
+    th,
+    td {
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+
+    th:first-child,
+    td.city { padding-left: 12px; }
+
+    th:last-child,
+    td:last-child { padding-right: 12px; }
+
+    /* Two-word headers stack rather than widen the table. */
+    th {
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
+      white-space: normal;
+      vertical-align: bottom;
+    }
+
+    td.city { white-space: normal; }
+
+    /* Beside the compare checkbox the name wraps instead of dropping below it. */
+    .tcmp + .cityinfo { max-width: calc(100% - 46px); }
   }
 </style>

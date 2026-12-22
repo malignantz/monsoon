@@ -23,7 +23,7 @@
     aria-expanded={open}
     aria-controls={id}
     onclick={() => (open = !open)}
-  >{label}<span class="chev" class:up={open} aria-hidden="true">›</span></button>
+  ><span class="lbl">{label}</span><span class="chev" class:up={open} aria-hidden="true">›</span></button>
 {/if}
 
 {#if open}
@@ -70,7 +70,7 @@
   .srctoggle {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     margin-top: 12px;
     padding: 0;
     border: none;
@@ -78,18 +78,21 @@
     font-family: var(--sans);
     font-size: 12px;
     color: var(--ink-3);
-    text-decoration: underline dotted;
-    text-underline-offset: 3px;
     cursor: pointer;
   }
 
-  .srctoggle:hover { color: var(--ink); text-decoration-style: solid; }
+  .srctoggle:hover { color: var(--ink); }
+
+  /* On the label only, so the turned chevron is not underlined too. */
+  .lbl { text-decoration: underline dotted; text-underline-offset: 3px; }
+  .srctoggle:hover .lbl { text-decoration-style: solid; }
 
   .chev {
-    display: inline-block;
+    width: 1em;
+    line-height: 1;
+    text-align: center;
     transform: rotate(90deg);
     transition: transform 0.15s ease;
-    text-decoration: none;
   }
 
   .chev.up { transform: rotate(-90deg); }

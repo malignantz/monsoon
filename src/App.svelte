@@ -656,11 +656,11 @@
 
     <nav>
       {#each NAV as n}
-        <button type="button" class="navbtn" class:on={view === n.id} data-prefetch={n.id === 'year' ? 'year' : undefined} onclick={() => (view = n.id)}>
+        <button type="button" class="navbtn" class:on={view === n.id} aria-current={view === n.id ? 'page' : undefined} data-prefetch={n.id === 'year' ? 'year' : undefined} onclick={() => (view = n.id)}>
           {n.label}
         </button>
       {/each}
-      <button type="button" class="howto" data-prefetch="howto" onclick={openHowTo} aria-label="How to use Monsoon"><span class="howto-long">How it works</span><span class="howto-short">Guide</span></button>
+      <button type="button" class="howto" data-prefetch="howto" onclick={openHowTo} aria-label="How to use Monsoon">How it works</button>
     </nav>
 
     <!-- The gear sits outside <nav> so on phones it can ride up beside the logo,
@@ -706,6 +706,8 @@
   <footer class="basefoot">
     <span>Your ancestors moved with the seasons. {cities.length} cities, scored month by month — clean air, mild weather, no typhoons, festivals on, 90 Schengen days at a time.</span>
     <span class="footlinks">
+      <button type="button" class="num footlink footguide" data-prefetch="howto" onclick={openHowTo}>how it works</button>
+      <span class="footguide" aria-hidden="true">·</span>
       <a class="num footlink" href="/cities/">all cities</a>
       <span aria-hidden="true">·</span>
       <a class="num footlink" href="/best/">where to be</a>
@@ -814,10 +816,9 @@
 
   .bar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 2px;
-    padding-bottom: 16px;
+    align-items: stretch;
+    gap: 2px;
+    min-height: 60px;
     border-bottom: 1.5px solid var(--ink);
   }
 
@@ -825,6 +826,7 @@
     display: flex;
     align-items: baseline;
     gap: 14px;
+    align-self: center;
     margin-right: auto;
     padding: 4px 6px 4px 0;
     background: none;
@@ -900,6 +902,7 @@
 
   nav {
     display: flex;
+    align-items: stretch;
     gap: 2px;
     margin-left: 24px;
   }
@@ -910,16 +913,32 @@
     font-size: 14px;
     font-weight: 600;
     color: var(--ink-2);
-    padding: 7px 13px;
-    border-radius: 999px;
+    padding: 0 13px;
+    border-radius: 8px 8px 0 0;
     white-space: nowrap;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
   }
 
   .navbtn:hover { color: var(--ink); }
 
+  /* The current view: ink text and a heavier ink underline sitting on the
+     header rule (shape and weight, not colour alone). */
   .navbtn.on {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .navbtn.on::after {
+    content: '';
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    bottom: -1.5px;
+    height: 4px;
+    border-radius: 2px 2px 0 0;
     background: var(--ink);
-    color: var(--paper);
   }
 
   .util {
@@ -930,6 +949,7 @@
     background: none;
     border: none;
     color: var(--ink-3);
+    align-self: center;
     padding: 9px;
     margin-left: 2px;
     border-radius: 999px;
@@ -947,10 +967,12 @@
     font-size: 14px;
     font-weight: 600;
     color: var(--terra-deep);
-    padding: 7px 13px;
+    padding: 0 13px;
     margin-left: 2px;
     border-radius: 999px;
     cursor: pointer;
+    align-self: center;
+    min-height: 36px;
     white-space: nowrap;
   }
 
@@ -1046,8 +1068,6 @@
     .navbtn,
     .howto {
       min-height: var(--tap);
-      display: inline-flex;
-      align-items: center;
     }
 
     .util {
@@ -1055,39 +1075,32 @@
       min-width: var(--tap);
       margin-right: -10px; /* optical: align the glyph, not its tap box, to the gutter */
     }
-
-    /* Two rows on phones: logo + gear, then the three labelled nav buttons on
-       their own full-width row, so "This month" / "My year" never wrap. */
-    .bar {
-      row-gap: 8px;
-      padding-bottom: 10px;
-    }
-
-    .gear { order: 2; }
-
-    nav {
-      order: 3;
-      width: 100%;
-      margin-left: 0;
-    }
   }
 
-  /* Narrow phones: trim the pills so all three labels still fit one row; at
-     ~320px the guide button drops to its short label. */
-  @media (max-width: 360px) {
-    .navbtn,
-    .howto {
-      padding-left: 11px;
-      padding-right: 11px;
-      font-size: 13.5px;
-    }
+  /* Phones: one row, wordmark left, views and settings right. The guide moves
+     to the footer (.footguide) so the bar keeps room for both view labels. */
+  @media (max-width: 560px) {
+    .bar { min-height: 56px; }
+    .howto { display: none; }
+    nav { margin-left: 8px; }
+    .navbtn { font-size: 14px; padding: 0 9px; }
+    .navbtn.on::after { left: 9px; right: 9px; }
+    .brandstrip { width: 100px; }
+    .name { font-size: 21px; }
   }
 
-  .howto-short { display: none; }
+  @media (max-width: 380px) {
+    .navbtn { font-size: 13.5px; padding: 0 7px; }
+    .navbtn.on::after { left: 7px; right: 7px; }
+    .brandstrip { width: 92px; }
+    .name { font-size: 20px; }
+  }
 
-  @media (max-width: 340px) {
-    .howto-long { display: none; }
-    .howto-short { display: inline; }
+  .footguide { display: none; }
+
+  @media (max-width: 560px) {
+    .footguide { display: inline-flex; }
+    .footlink.footguide { min-height: var(--tap); }
   }
 
   .layer-host { display: contents; }
@@ -1261,7 +1274,7 @@
     }
 
     .shell { padding-top: 0; max-width: none; }
-    .bar { padding-bottom: 8px; border-bottom-width: 1px; }
+    .bar { border-bottom-width: 1px; }
 
     .bcell {
       -webkit-print-color-adjust: exact;

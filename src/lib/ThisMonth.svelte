@@ -1,13 +1,14 @@
 <script>
   import CityCard from './CityCard.svelte';
   import CityTable from './CityTable.svelte';
+  import MonthStrip from './MonthStrip.svelte';
   import Legend from './Legend.svelte';
   import CostWeight from './CostWeight.svelte';
   import RefineSheet from './RefineSheet.svelte';
   import Dropdown from './Dropdown.svelte';
   import FilterControl from './FilterControl.svelte';
   import { screen } from './mobile.svelte.js';
-  import { cities, qolFor, valueFor, cityCost, routeStats, monthOccupancy, prefs, PRESETS, normalizePresetKey, MONTHS, MONTH_LETTERS, favorites } from './data.svelte.js';
+  import { cities, stripCells, qolFor, valueFor, cityCost, routeStats, monthOccupancy, prefs, PRESETS, normalizePresetKey, MONTHS, MONTH_LETTERS, favorites } from './data.svelte.js';
   import { untrack, tick } from 'svelte';
   import { FILTER_BY_ID, filterState, filterCtx, chipText, activeFilters, filtersIn, applyFilters, normalizeFilters, clearFilter, clearAllFilters, setFilter } from './filters.svelte.js';
   import { route } from './route.svelte.js';
@@ -57,6 +58,16 @@
   // what the old sticky toolbar carried, nothing more.
   let stuck = $state(false);
   let sentinel = $state();
+
+  // The hero's top-three list needs room; below this the one-line answer stays.
+  let wide = $state(false);
+  $effect(() => {
+    const mq = window.matchMedia('(min-width: 960px)');
+    wide = mq.matches;
+    const on = (e) => (wide = e.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  });
 
   $effect(() => {
     if (!sentinel) return;
@@ -188,14 +199,22 @@
   // ── The #1 answer ──
   // One plain finding under the dek: the top of the list exactly as ranked (the
   // table hides the sort toggle, so it answers by Score there).
+  // On desktop the same ranking shows its top three beside the month.
   const answer = $derived.by(() => {
     const by = density === 'table' ? 'quality' : mode;
-    const top = (by === mode ? rankedScored : rank(filtered, by))[0];
-    if (!top) return null;
+    const picks = (by === mode ? rankedScored : rank(filtered, by)).slice(0, 3);
+    if (!picks.length) return null;
     const narrowed = filtersActive || terms.length > 0;
     const lead = by === 'value' ? 'Best Value' : 'Top';
-    return { city: top.c, score: Math.round(top.s), label: `${lead}${narrowed ? ' match' : ''} for ${monthLong}` };
+    const [top] = picks;
+    return {
+      city: top.c,
+      score: Math.round(top.s),
+      label: `${lead}${narrowed ? ' match' : ''} for ${monthLong}`,
+      picks: picks.map((x) => ({ city: x.c, score: Math.round(x.s), cells: stripCells(x.c, preset) }))
+    };
   });
+  const showTops = $derived(wide && !screen.mobile);
 
   // ── Active scoring lens ──
   // Only surfaced when it isn't the default, so the browse page stays quiet for
@@ -309,7 +328,22 @@
       </div>
     </div>
     <p class="dek">For slow travelers and nomads: {cities.length} cities scored month by month on weather, air, safety and season.</p>
-    {#if answer}
+    {#if answer && showTops}
+      <div class="tops">
+        <p class="tops-k" id="tops-k">{answer.label}</p>
+        <ol aria-labelledby="tops-k">
+          {#each answer.picks as p (p.city.key)}
+            <li>
+              <button type="button" class="top-row" onclick={() => onopen(p.city.key)}>
+                <span class="top-name"><span class="top-city">{p.city.name}</span> <span class="top-country">{p.city.country}</span></span>
+                <span class="top-strip"><MonthStrip cells={p.cells} selected={month} /></span>
+                <span class="num top-score">{p.score}</span>
+              </button>
+            </li>
+          {/each}
+        </ol>
+      </div>
+    {:else if answer}
       <p class="answer">
         <button type="button" class="answer-btn" onclick={() => onopen(answer.city.key)}>
           <span class="answer-k">{answer.label}:</span>
@@ -393,13 +427,7 @@
       {/if}
     {:else}
     <div class="toolbar">
-      <div class="meta-row">
-        <p class="result-count num" aria-live="polite">{countLine}</p>
-        {#if density === 'cards' && keyHidden}
-          <button type="button" class="keylink" onclick={() => (keyHidden = false)}>What do the colours mean?</button>
-        {/if}
-      </div>
-      <div class="segs">
+      <div class="tb-l">
         {#if density !== 'table'}
           <div class="seg" role="group" aria-label="Sort by">
             <button type="button" class:on={mode === 'quality'} aria-pressed={mode === 'quality'} onclick={() => (mode = 'quality')}>Highest Score</button>
@@ -420,6 +448,12 @@
           </fieldset>
           <button type="button" class="lens-more" onclick={onsettings}>Women’s safety and more in Settings</button>
         </Dropdown>
+        <p class="result-count num" aria-live="polite">{countLine}</p>
+        {#if density === 'cards' && keyHidden}
+          <button type="button" class="keylink" onclick={() => (keyHidden = false)}>What do the colours mean?</button>
+        {/if}
+      </div>
+      <div class="tb-r">
         <div class="seg density" role="group" aria-label="View as">
           <button type="button" class:on={density === 'cards'} aria-pressed={density === 'cards'} onclick={() => (density = 'cards')}>
             <svg class="vicon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -699,6 +733,69 @@
     color: var(--ink);
   }
 
+  /* Desktop hero: the month and its answer on the left, the top three for it on
+     the right as a quiet ruled list (no cards, no shadow). */
+  @media (min-width: 960px) {
+    .view-head:has(.tops) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(340px, 430px);
+      grid-template-rows: 1fr auto auto;
+      column-gap: 56px;
+      align-items: end;
+    }
+
+    .view-head:has(.tops) > :not(.tops) { grid-column: 1; }
+    .view-head:has(.tops) .kicker { margin: 0; }
+    .view-head:has(.tops) .tops { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+  }
+
+  .tops-k {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  .tops ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .top-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 118px 28px;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 6px 0;
+    border: none;
+    border-top: 1px solid var(--line);
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+  }
+
+  .tops li:last-child .top-row { border-bottom: 1px solid var(--line); }
+
+  .top-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .top-city {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 580;
+    transition: color 0.15s ease;
+  }
+
+  .top-country { margin-left: 2px; font-size: 12.5px; color: var(--ink-2); }
+  .top-row:hover .top-city { color: var(--terra-deep); }
+
+  .top-score {
+    font-size: 15px;
+    font-weight: 600;
+    text-align: right;
+  }
+
   /* Returning-user resume line: a quiet slip above the hero, not a banner. */
   .resume {
     display: inline-flex;
@@ -810,26 +907,26 @@
     margin-bottom: 18px;
   }
 
-  /* Content toolbar: the result count reads as a quiet caption, and the two pill
-     controls (Highest Score/Best Value + Cards/Table) sit together beneath it as
-     one left-aligned group, wrapping side-by-side → stacked as width allows. They
-     look alike, so grouping them — rather than splitting them to opposite ends —
-     keeps them from reading as misaligned. */
+  /* Content toolbar: one row on desktop. */
   .toolbar {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 9px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
   }
 
-  /* Caption row: count, then (only when relevant) the active lens and the
-     colour-key affordance — all quiet text, wrapping as width allows. */
-  .meta-row {
+  /* Sort, lens and count lead on the left; the view switch and Compare sit on
+     the right edge. */
+  .tb-l,
+  .tb-r {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 12px;
+    align-items: center;
+    gap: 8px 10px;
   }
+
+  .tb-l .result-count { margin-left: 4px; }
 
   .result-count {
     margin: 0;
@@ -853,13 +950,6 @@
   .keylink:hover {
     color: var(--terra-deep);
     text-decoration-color: var(--terra);
-  }
-
-  .segs {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
   }
 
   .seg,
@@ -1349,6 +1439,9 @@
     padding: 0 0 0 1px;
   }
 
+  /* The key wraps inside itself, so the × never drops to a line of its own. */
+  .keyline:not(.mkey) { flex-wrap: nowrap; }
+
   .key-intro {
     font-size: 12px;
     color: var(--ink-2);
@@ -1495,7 +1588,7 @@
   .mstatus-lens { color: var(--ink-3) !important; font-weight: 400 !important; text-align: left; }
   .mstatus-lens strong { font-weight: 600; color: var(--terra-deep); }
 
-  .mkey-bands { display: inline-flex; flex-wrap: nowrap; align-items: baseline; gap: 9px; font-size: 11px; color: var(--ink-3); }
+  .mkey-bands { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font-size: 11px; color: var(--ink-3); }
   .mk { display: inline-flex; align-items: baseline; gap: 4px; color: var(--ink-2); white-space: nowrap; }
   .mk .rng { font-size: 11px; color: var(--ink-3); }
   .msw { display: inline-block; width: 8px; border-radius: 2px; align-self: baseline; }

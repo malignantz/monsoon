@@ -1,0 +1,11 @@
+# Deploy (rarely needed; the Worker only points at the Pages preview branch):
+#   wrangler deploy --config workers/preview/wrangler.toml
+name = "monsoon-preview"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "preview.monsoon.fyi"
+custom_domain = true

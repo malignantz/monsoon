@@ -9,6 +9,8 @@
 # Usage:
 #   scripts/deploy.sh                 # production deploy (branch=main)
 #   scripts/deploy.sh <branch>        # preview deploy on a named branch
+#   scripts/deploy.sh preview         # the branch https://preview.monsoon.fyi serves
+#                                     # (through workers/preview, marked noindex)
 #
 # Runs `npm run check` before the build (SKIP_CHECKS=1 to skip) and
 # `npm run check:seo` after it; either failing aborts the deploy.
@@ -45,6 +47,8 @@ wrangler pages deploy dist \
 echo
 if [ "$BRANCH" = "main" ]; then
   echo "✅ Production deploy live: https://monsoon.fyi"
+elif [ "$BRANCH" = "preview" ]; then
+  echo "✅ Preview deploy live: https://preview.monsoon.fyi"
 else
   echo "✅ Preview deploy uploaded for branch '$BRANCH' (see the *.pages.dev URL above)."
 fi

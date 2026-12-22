@@ -182,7 +182,7 @@
     cursor: default;
   }
 
-  .go-n { font-size: 11.5px; opacity: 0.8; }
+  .go-n { margin-left: 3px; font-size: 11.5px; opacity: 0.8; }
 
   .clear {
     flex: none;
@@ -220,7 +220,7 @@
       padding-right: 14px;
     }
 
-    .pick { height: 36px; }
+    .pick { height: var(--tap); }
 
     .go {
       height: var(--tap);
@@ -234,7 +234,9 @@
       height: var(--tap);
     }
 
-    .hint .slot { display: none; }
+    /* The hint is decoration once a pick exists (it is aria-hidden then); on a
+       phone it only gets clipped by the fade. */
+    .hint[aria-hidden='true'] { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
