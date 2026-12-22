@@ -5,7 +5,7 @@ export const METHOD_VERSION = 'v7';
 
 export const CHANGELOG = [
   {
-    date: '2026-12-07',
+    date: '2026-12-22',
     title: 'Safety now uses measured crime-survey and road-death figures',
     body:
       'Safety is 45% violent crime, 40% everyday crime and 15% road deaths, then a small visitor ' +

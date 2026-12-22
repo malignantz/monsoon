@@ -342,6 +342,15 @@ for (const f of ogFiles) {
   if (existsSync(f) && (!size || size.w !== 1200 || size.h !== 630)) err('og.png', 'default share image is not a 1200x630 PNG');
 }
 
+// Redirects for retired pages: a rule wins over a file on Pages, so it must never
+// cover a page that is built again, and it must land on one that exists.
+for (const line of readFileSync(join(dist, '_redirects'), 'utf8').split('\n')) {
+  const [from, to] = line.trim().split(/\s+/);
+  if (!from?.startsWith('/')) continue;
+  if (pages.has(from)) err('_redirects', `${from} is redirected but also built; delete its line`);
+  if (!pages.has(to)) err('_redirects', `${from} points at ${to}, which is not a generated page`);
+}
+
 const counts = Object.fromEntries(PAGE_TYPES.map((t) => [t, 0]));
 for (const p of pages.keys()) {
   const t = pageType(p);

@@ -2,3 +2,23 @@
 # project as a custom domain (and has a CNAME to monsoon-24p.pages.dev).
 https://www.monsoon.fyi/* https://monsoon.fyi/:splat 301
 http://www.monsoon.fyi/* https://monsoon.fyi/:splat 301
+
+# Comparison pages retired by safety v4 (2026-12-22): the pair no longer passes the
+# gate in src/seo/pairing.js. A redirect wins over a file, so check:seo fails if a
+# listed page is ever built again; delete its line then.
+/compare/bologna-vs-london/ /city/bologna/ 301
+/compare/bologna-vs-paris/ /city/bologna/ 301
+/compare/bratislava-vs-amsterdam/ /city/bratislava/ 301
+/compare/brno-vs-berlin/ /city/brno/ 301
+/compare/bucharest-vs-amsterdam/ /city/bucharest/ 301
+/compare/dumaguete-vs-bangkok/ /city/dumaguete/ 301
+/compare/guanajuato-vs-medellin/ /city/guanajuato/ 301
+/compare/kotor-vs-paris/ /city/kotor/ 301
+/compare/merida-vs-mexico-city/ /city/merida/ 301
+/compare/novi-sad-vs-amsterdam/ /city/novi-sad/ 301
+/compare/novi-sad-vs-berlin/ /city/novi-sad/ 301
+/compare/plovdiv-vs-paris/ /city/plovdiv/ 301
+/compare/plovdiv-vs-prague/ /city/plovdiv/ 301
+/compare/sarande-vs-istanbul/ /city/sarande/ 301
+/compare/tirana-vs-paris/ /city/tirana/ 301
+/compare/wroc-aw-vs-berlin/ /city/wroc-aw/ 301
