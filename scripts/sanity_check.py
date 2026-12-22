@@ -15,6 +15,11 @@ DATA = os.path.join(ROOT, "data", "travel-data.json")
 TOL = 0.06  # one rounding step of slack
 
 
+# Tags that call the whole city safe; only allowed from the "Safe" level up.
+SAFE_TAGS = {"very-low-crime", "tourist-safe"}
+SAFE_TAG_MIN = 80
+
+
 def check_safety_v4(d):
     """Safety v4: shape, score identity, bounds, label, homicide scope and the no-double-count rule."""
     s = d["settings"]
@@ -57,6 +62,10 @@ def check_safety_v4(d):
         want_label = next(b["label"] for b in bands if sf["score"] >= b["min"])
         if sf["label"] != want_label:
             bad(n, f"label {sf['label']!r} != {want_label!r} for score {sf['score']}")
+        # a reassuring tag must not sit beside a level that says otherwise
+        if sf["score"] < SAFE_TAG_MIN:
+            for t in sorted(SAFE_TAGS & set(vs.get("tags") or [])):
+                bad(n, f"tag {t!r} contradicts score {sf['score']} ({sf['label']})")
         # homicide scope
         scope = vi.get("scope")
         if scope not in ("country", "city", "state"):

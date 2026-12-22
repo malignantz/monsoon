@@ -38,10 +38,7 @@
   "womensSafetyNote": "Yucatán women report high safety",
   "visitorAdj": 4,
   "touristRationale": "Safest state capital in Mexico; violent crime against residents and visitors is rare.",
-  "touristTags": [
-   "very-low-crime",
-   "tourist-safe"
-  ],
+  "touristTags": [],
   "homicideOverride": {
    "rate": 3,
    "scope": "state",
@@ -252,8 +249,7 @@
   "visitorAdj": 2,
   "touristRationale": "Chiriquí highlands are among Panama's safest areas; established retiree community.",
   "touristTags": [
-   "expat-haven",
-   "very-low-crime"
+   "expat-haven"
   ],
   "homicideOverride": {
    "rate": 5,

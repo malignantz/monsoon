@@ -13309,7 +13309,7 @@
       "country": "Mexico",
       "region": "LATAM",
       "draw": "Culture / Yucatán",
-      "vibe": "Safe colonial city, Maya sites, cenotes; very hot spring",
+      "vibe": "Colonial city, Maya sites, cenotes; very hot spring",
       "visa": {
         "US": {
           "visaFree": true,
@@ -13689,10 +13689,7 @@
           "adj": 4,
           "applied": 0,
           "rationale": "Safest state capital in Mexico; violent crime against residents and visitors is rare.",
-          "tags": [
-            "very-low-crime",
-            "tourist-safe"
-          ]
+          "tags": []
         },
         "consulted": [],
         "advisory": "Exercise increased caution",
@@ -16379,7 +16376,7 @@
       "country": "Uruguay",
       "region": "S America",
       "draw": "City / coast",
-      "vibe": "Calm, safe capital, rambla, mate; Carnaval marathon",
+      "vibe": "Calm capital, rambla, mate; Carnaval marathon",
       "visa": {
         "US": {
           "visaFree": true,
@@ -24379,8 +24376,7 @@
           "applied": 0,
           "rationale": "Chiriquí highlands are among Panama's safest areas; established retiree community.",
           "tags": [
-            "expat-haven",
-            "very-low-crime"
+            "expat-haven"
           ]
         },
         "consulted": [],
@@ -55142,7 +55138,7 @@
         "note": "Tourist zones"
       },
       "drawDetail": {
-        "narrative": "A polished Bajío city on the rise: aqueduct-framed colonial center, Mexico's fastest-growing wine-and-cheese country (Tequisquiapan, Bernal's monolith) within an hour, and a strong remote-work middle-class infrastructure. Safe-feeling and very livable.",
+        "narrative": "A polished Bajío city on the rise: aqueduct-framed colonial center, Mexico's fastest-growing wine-and-cheese country (Tequisquiapan, Bernal's monolith) within an hour, and a strong remote-work middle-class infrastructure. Very livable.",
         "activities": {
           "adventure": 1,
           "culture": 2,
@@ -59754,7 +59750,6 @@
           "applied": 0,
           "rationale": "Resort town with a mostly older, long-stay visitor base; no sign of visitor-targeted crime beyond the petty theft already in the property score.",
           "tags": [
-            "tourist-safe",
             "expat-haven"
           ]
         },
