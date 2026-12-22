@@ -23,17 +23,19 @@
   {/if}
   <span class="it">◆ Schengen</span>
   <span class="it">≋ swimmable</span>
-  <!-- The compact (bands) key trims these two so it fits two lines on a phone. -->
+  <!-- The compact (bands) key trims these two so it stays short on a phone. -->
   <span class="it">★ {bands ? 'festival' : 'major festival'}</span>
   <span class="it">⚠ {bands ? 'hazard' : 'seasonal hazard'}</span>
 </p>
 
 <style>
+  /* Each entry is one nowrap unit, so a wrap never splits a swatch from its
+     word; even gaps stand in for separators. */
   .legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 3px 6px;
+    gap: 6px 16px;
     margin: 0;
     font-size: 11px;
     color: var(--ink-3);
@@ -41,16 +43,11 @@
 
   .legend span { white-space: nowrap; }
 
-  .it + .it::before,
-  .bandkey + .it::before {
-    content: '· ';
-    margin-right: 6px;
-  }
-
   .bandkey {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 9px;
+    gap: 6px 12px;
   }
 
   .bk {

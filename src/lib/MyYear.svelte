@@ -3,7 +3,7 @@
   import MonthStrip from './MonthStrip.svelte';
   import ScoreInfo from './ScoreInfo.svelte';
   import Legend from './Legend.svelte';
-  import RegionMenu from './RegionMenu.svelte';
+  import Dropdown from './Dropdown.svelte';
   import CostWeight from './CostWeight.svelte';
   import {
     cities,
@@ -798,7 +798,7 @@
   {/if}
 
   {#if planMode}
-    <div class="seedstrip" bind:this={planEl}>
+    <div class="seedstrip" class:cw={seedStyle === 'value'} bind:this={planEl}>
       <div class="seed-copy">
         {#if planMode === 'fill'}
           <p class="seed-head" tabindex="-1" bind:this={planHeadEl}>Fill your open months.</p>
@@ -1250,12 +1250,45 @@
   {#snippet pickerBody()}
   <div class="controls">
     <div class="ctl-row">
-      <div class="ctl-group">
-        <span class="ctl-lbl" aria-hidden="true">Sort by</span>
-        <div class="seg sortseg" role="group" aria-label="Sort city list by">
-          <button type="button" class="segbtn" class:on={sortMode === 'qol'} aria-pressed={sortMode === 'qol'} onclick={() => (sortMode = 'qol')}>Highest Score</button>
-          <button type="button" class="segbtn" class:on={sortMode === 'value'} aria-pressed={sortMode === 'value'} onclick={() => (sortMode = 'value')}>Best Value</button>
-        </div>
+      <div class="seg sortseg" role="group" aria-label="Sort city list by">
+        <button type="button" class="segbtn" class:on={sortMode === 'qol'} aria-pressed={sortMode === 'qol'} onclick={() => (sortMode = 'qol')}>Highest Score</button>
+        <button type="button" class="segbtn" class:on={sortMode === 'value'} aria-pressed={sortMode === 'value'} onclick={() => (sortMode = 'value')}>Best Value</button>
+      </div>
+      <div class="filters">
+        {#if filtersActive(filters)}
+          <button type="button" class="chip clearchip" onclick={resetFilters}>✕ Clear</button>
+        {/if}
+        <Dropdown
+          id="myr-regions"
+          label="Regions"
+          panelLabel="Filter by region"
+          active={regionSel.size > 0}
+          badge={regionSel.size}
+          width={300}
+          onclear={() => (regionSel = new Set())}
+          clearLabel="Clear regions"
+        >
+          <div class="region-list">
+            {#each regions as r}
+              <label class="ropt" class:sel={regionSel.has(r)}>
+                <input type="checkbox" checked={regionSel.has(r)} onchange={() => toggleRegion(r)} />
+                <span>{r}</span>
+              </label>
+            {/each}
+          </div>
+        </Dropdown>
+        <button
+          type="button"
+          class="refine-btn"
+          class:on={showMore || refineActive}
+          aria-expanded={showMore}
+          onclick={() => (showMore = !showMore)}
+        >
+          Refine
+          <svg class="refine-chev" class:open={showMore} viewBox="0 0 10 10" width="9" height="9" aria-hidden="true">
+            <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
       </div>
       <span class="fcount num">{filteredCities.length} of {cities.length} cities pass</span>
     </div>
@@ -1264,22 +1297,6 @@
         <CostWeight value={costWeight} onchange={oncostweight} context="my_year_picker" />
       </div>
     {/if}
-
-    <div class="filters">
-      {#if filtersActive(filters)}
-        <button type="button" class="chip clearchip" onclick={resetFilters}>✕ Clear</button>
-      {/if}
-      <RegionMenu {regions} active={regionSel} ontoggle={toggleRegion} onclear={() => (regionSel = new Set())} />
-      <button
-        type="button"
-        class="chip more"
-        class:on={showMore || refineActive}
-        aria-expanded={showMore}
-        onclick={() => (showMore = !showMore)}
-      >
-        Refine{refineActive ? ' ·' : ''}{showMore ? ' ▴' : ' ▾'}
-      </button>
-    </div>
   </div>
 
   {#if showMore}
@@ -1580,51 +1597,47 @@
      paths: adopt the example, or start from scratch. A warm tint keeps it
      inviting and native to the paper palette. */
   .seedstrip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 28px;
+    row-gap: 12px;
+    align-items: start;
     margin: 16px 0 14px;
-    padding: 14px 18px;
-    background: linear-gradient(180deg, rgb(var(--terra-rgb) / 0.07), rgb(var(--terra-rgb) / 0.03));
+    padding: 18px 20px;
+    background: rgb(var(--terra-rgb) / 0.06);
     border: 1px solid var(--line);
     border-radius: 14px;
   }
 
-  .seed-copy { flex: 1 1 280px; min-width: 0; }
+  /* Left: the pitch. Right: starting points, must-be-in, then the actions. */
+  .seed-copy { grid-column: 1; grid-row: 1 / span 4; min-width: 0; }
 
   .seed-head {
-    margin: 0 0 3px;
+    margin: 0 0 4px;
     font-family: var(--display);
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 580;
-    color: var(--ink-1);
+    line-height: 1.2;
+    color: var(--ink);
   }
 
-  .seed-sub { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+  .seed-sub { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 44ch; }
 
-  .seed-act { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+  .seed-act { grid-column: 2; grid-row: 3; display: flex; gap: 8px; flex-wrap: wrap; }
 
-  /* Starter-style chooser: each chip re-seeds the ghost preview live. Full-width
-     row so the styles sit between the copy and the commit/clear actions. */
+  /* Starter-style chooser: each chip re-seeds the ghost preview live. */
   .seed-styles {
+    grid-column: 2;
+    grid-row: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    flex: 1 1 100%;
-    order: 2;
   }
-
-  .seed-copy { order: 1; }
-  .seed-act { order: 3; }
 
   /* The cost-weight dial rides under the style chips, only for Best Value. */
-  .seed-cw {
-    flex: 1 1 100%;
-    order: 2;
-    max-width: 420px;
-  }
+  .seed-cw { grid-column: 2; grid-row: 2; max-width: 420px; }
+  .seedstrip.cw .plan-extra { grid-row: 3; }
+  .seedstrip.cw .seed-act { grid-row: 4; }
 
   .seedchip {
     border: 1px solid var(--line);
@@ -1662,14 +1675,17 @@
      must be, what could not be met, and why each stay was picked. They sit
      between the chips and the actions in the panel's flex order. */
   .plan-extra {
-    order: 2;
-    flex: 1 1 100%;
+    grid-column: 2;
+    grid-row: 2;
     min-width: 0;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
   }
+
+  .plan-extra .anchor-miss,
+  .plan-extra .why-panel { flex-basis: 100%; }
 
   .anchor-row {
     display: flex;
@@ -1774,6 +1790,29 @@
   .why-list .num { margin-right: 4px; color: var(--ink-3); }
   .why-list strong { color: var(--ink); font-weight: 600; }
 
+  /* Phones: one tight column, copy, starting points (two even columns),
+     must-be-in, then the actions side by side. */
+  @media (max-width: 700px) {
+    .seedstrip {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .seed-sub { max-width: none; }
+
+    .seed-styles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .seedchip { min-height: var(--tap); padding: 0 10px; }
+    .seed-act .chip { flex: 1 1 0; justify-content: center; text-align: center; }
+  }
+
   /* On touch these meet the 44px floor, as the shared .chip and select do. */
   @media (max-width: 700px) {
     .anchor-x { min-width: var(--tap); min-height: var(--tap); }
@@ -1782,20 +1821,20 @@
       min-height: var(--tap);
       display: inline-flex;
       align-items: center;
+      gap: 4px;
     }
   }
 
   /* The ghost timeline/cards read as a preview, not live data: dimmed, slightly
      desaturated, and inert. */
   .stay.ghost {
-    opacity: 0.5;
-    filter: saturate(0.7);
+    border-style: dashed;
+    filter: saturate(0.6);
     pointer-events: none;
   }
 
   /* Totals/stats show the example's payoff while the ghost is up; a small tag
      marks them as illustrative so the numbers aren't mistaken for a saved year. */
-  .totals.ghost, .mstats.ghost { opacity: 0.72; }
 
   .ghost-tag {
     align-self: center;
@@ -1809,7 +1848,7 @@
     padding: 3px 9px;
   }
 
-  .mrow.filled.ghost { opacity: 0.6; filter: saturate(0.7); pointer-events: none; }
+  .mrow.filled.ghost { border-style: dashed; filter: saturate(0.6); pointer-events: none; }
 
   /* The generator's one-line reason under a suggested stay (mobile). */
   .mwhy { margin: -5px 0 10px; font-size: 12px; line-height: 1.35; color: var(--ink-2); }
@@ -2321,36 +2360,20 @@
   .tv { font-size: 19px; font-weight: 600; }
   .tk { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
 
-  /* Compact control bar — mirrors This month's Sort + Regions ▾ / Refine ▾ row
-     so both surfaces filter the same way. Filters collapse by default, keeping
-     the city list the first thing in view. */
+  /* Compact control bar: sort, then the same Regions and Refine pills as This
+     month, with the count at the right. */
   .controls {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-top: 20px;
+    margin-top: 22px;
   }
 
   .ctl-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px 16px;
-  }
-
-  .ctl-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .ctl-lbl {
-    font-size: 11px;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    line-height: 1;
+    gap: 10px 14px;
   }
 
   .ctl-cw { max-width: 420px; }
@@ -2363,23 +2386,66 @@
   }
 
   .clearchip { color: var(--terra-deep); white-space: nowrap; }
-  .chip.more { white-space: nowrap; }
+
+  /* Refine opens an inline panel, not a popover, so it borrows the Dropdown
+     button's look rather than the component. */
+  .refine-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .refine-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+
+  .refine-btn.on {
+    background: var(--terra-soft);
+    border-color: var(--terra);
+    color: var(--terra-deep);
+    font-weight: 600;
+  }
+
+  .refine-chev { flex: none; opacity: 0.75; transition: transform 0.15s ease; }
+  .refine-chev.open { transform: rotate(180deg); }
+
+  .region-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+  }
+
+  .ropt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  .ropt:hover { background: var(--paper-2); color: var(--ink); }
+  .ropt.sel { color: var(--ink); font-weight: 600; }
+  .ropt input { width: 14px; height: 14px; margin: 0; accent-color: var(--terra); flex-shrink: 0; }
 
   @media (max-width: 700px) {
-    .filters {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      max-width: 100%;
-      width: 100%;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
-      mask-image: linear-gradient(90deg, #000 92%, transparent);
-      padding-bottom: 2px;
-    }
-
-    .filters::-webkit-scrollbar { display: none; }
-    .filters .chip { white-space: nowrap; flex-shrink: 0; }
+    .sortseg { width: 100%; }
+    .sortseg .segbtn { flex: 1 1 0; }
+    .filters { width: 100%; }
+    .filters .chip,
+    .refine-btn,
+    .filters :global(.dd-btn),
+    .filters :global(.dd-x) { min-height: var(--tap); }
+    .ropt { min-height: var(--tap); }
   }
 
   .add {
@@ -2424,6 +2490,10 @@
   }
 
   .fcount { font-size: 11.5px; color: var(--ink-3); margin-left: auto; }
+
+  @media (max-width: 700px) {
+    .fcount { margin-left: 0; }
+  }
 
   .picker { margin-top: 26px; }
 

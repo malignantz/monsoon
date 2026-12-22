@@ -176,7 +176,16 @@
   }
 </script>
 
-<div class="scrim">
+{#snippet addBtn()}
+  <button
+    type="button"
+    class="addyear"
+    onclick={() => onaddtoyear(city.key, month)}
+    title="Add {city.name} to your year, starting {MONTHS[month]}"
+  >+ Add to year</button>
+{/snippet}
+
+<div class="scrim city-layer">
   <button type="button" class="scrim-back" aria-label="Close city sheet" onclick={onclose}></button>
   <div
     class="sheet"
@@ -187,56 +196,55 @@
     bind:this={sheetEl}
     use:focusTrap={{ onescape: onclose }}
   >
-    <header class="hero">
-      <button type="button" class="back" onclick={onclose}>← Monsoon</button>
-      <div class="hero-ctl">
-        <button
-          type="button"
-          class="save"
-          class:on={faved}
-          aria-pressed={faved}
-          onclick={() => toggleFavorite(city.key)}
-        >{faved ? '♥ Saved' : '♡ Save'}</button>
-        <button
-          type="button"
-          class="save share"
-          class:on={copied}
-          onclick={shareCity}
-          title="Copy a link to {city.name}"
-        >
-          {#if copied}
-            <svg class="shareicon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-            Copied
-          {:else}
-            <svg class="shareicon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><polyline points="16 6 12 2 8 6" /><line x1="12" y1="2" x2="12" y2="15" /></svg>
-            Share
-          {/if}
-        </button>
-        {#if onaddtoyear}
-          <button
-            type="button"
-            class="save addyear"
-            onclick={() => onaddtoyear(city.key, month)}
-            title="Add {city.name} to your year, starting {MONTHS[month]}"
-          >+ Add to year</button>
+    <div class="toolbar">
+      <button
+        type="button"
+        class="chip"
+        class:on={faved}
+        aria-pressed={faved}
+        aria-label={faved ? 'Saved' : 'Save'}
+        onclick={() => toggleFavorite(city.key)}
+      ><span class="glyph" aria-hidden="true">{faved ? '♥' : '♡'}</span><span class="lbl">{faved ? 'Saved' : 'Save'}</span></button>
+      <button
+        type="button"
+        class="chip"
+        class:on={copied}
+        aria-label={copied ? 'Copied' : 'Share'}
+        onclick={shareCity}
+        title="Copy a link to {city.name}"
+      >
+        {#if copied}
+          <svg class="shareicon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          <span class="lbl">Copied</span>
+        {:else}
+          <svg class="shareicon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><polyline points="16 6 12 2 8 6" /><line x1="12" y1="2" x2="12" y2="15" /></svg>
+          <span class="lbl">Share</span>
         {/if}
-        {#if oncompare}
-          <button
-            type="button"
-            class="save compare"
-            class:on={compared}
-            aria-pressed={compared}
-            disabled={compareFull && !compared}
-            onclick={() => oncompare(city.key)}
-            title={compared ? `Remove ${city.name} from your comparison` : compareFull ? 'Three cities picked — remove one to add another' : `Compare ${city.name} with up to two other cities`}
-          >{compared ? '✓ Comparing' : compareFull ? 'Compare full' : 'Compare'}</button>
+      </button>
+      {#if oncompare}
+        <button
+          type="button"
+          class="chip"
+          class:on={compared}
+          aria-pressed={compared}
+          disabled={compareFull && !compared}
+          onclick={() => oncompare(city.key)}
+          title={compared ? `Remove ${city.name} from your comparison` : compareFull ? 'Three cities picked — remove one to add another' : `Compare ${city.name} with up to two other cities`}
+        >{compared ? '✓ Comparing' : compareFull ? 'Compare full' : 'Compare'}</button>
+      {/if}
+      <span class="toolbar-end">
+        {#if onaddtoyear}
+          <span class="add-top">{@render addBtn()}</span>
         {/if}
         {#if onstep}
-          <button type="button" class="back step" onclick={() => onstep(-1)} aria-label="Previous city" title="Previous city (←)">‹</button>
-          <button type="button" class="back step" onclick={() => onstep(1)} aria-label="Next city" title="Next city (→)">›</button>
+          <button type="button" class="chip icon" onclick={() => onstep(-1)} aria-label="Previous city" title="Previous city (←)">‹</button>
+          <button type="button" class="chip icon" onclick={() => onstep(1)} aria-label="Next city" title="Next city (→)">›</button>
         {/if}
-        <button type="button" class="back close" onclick={onclose} aria-label="Close">×</button>
-      </div>
+        <button type="button" class="chip icon" onclick={onclose} aria-label="Close">×</button>
+      </span>
+    </div>
+
+    <header class="hero">
       <div class="title">
         <p class="kicker">{city.region} · {city.country} · {city.timezone ?? ''}</p>
         <h1 class="hero-title">{city.name}</h1>
@@ -244,15 +252,14 @@
       </div>
       <div class="snap">
         <div class="snapcell">
+          <span class="k">Score · {MONTHS[month]}</span>
           <span class="num v">{Math.round(qol)}</span>
-          <span class="k">score · {MONTHS[month]}</span>
         </div>
         <div class="snapcell">
+          <span class="k">{saf.label ?? 'Safety'}</span>
           <span class="num v">{saf.score ?? '—'}</span>
-          <span class="k">{saf.label ?? 'safety'}</span>
         </div>
         <div class="snapcell">
-          <span class="num v">{fmtMoney(cityCost(m))}</span>
           <span class="k">/mo {partyWord()}
             <button
               type="button"
@@ -263,6 +270,7 @@
               aria-label="Cost breakdown and sources"
               onclick={() => (costOpen = !costOpen)}>i</button>
           </span>
+          <span class="num v">{fmtMoney(cityCost(m))}</span>
         </div>
         {#if city.swim}
           <div
@@ -270,8 +278,8 @@
             class:off={!swimNow(city, month)}
             title="{city.swim.name}{city.swim.note ? ` — ${city.swim.note}` : ''}"
           >
-            <span class="v"><span class="swim-dot">≋</span> {fmtMonthRange(city.swim.months)}</span>
             <span class="k">{swimNow(city, month) ? `${city.swim.body} · swim now` : `${city.swim.body} · too cold now`}</span>
+            <span class="v"><span class="swim-dot">≋</span> {fmtMonthRange(city.swim.months)}</span>
           </div>
         {/if}
       </div>
@@ -323,7 +331,7 @@
     </header>
 
     <section class="block">
-      <p class="kicker">The year at a glance — click a month</p>
+      <p class="kicker">The year at a glance — pick a month</p>
       <MonthStrip {cells} selected={month} size="lg" labels onselect={onmonth} />
       {#if m.riskNote}
         <p class="risknote">⚠ {MONTHS[month]}: {m.riskNote}</p>
@@ -465,6 +473,10 @@
         {dataAsOfText ? `Data as of ${dataAsOfText} · ` : ''}{#if onmethod}<button type="button" class="howlink" onclick={onmethod}>How this is sourced</button>{:else}How this is sourced: see the methodology{/if}
       </span>
     </footer>
+
+    {#if onaddtoyear}
+      <div class="actionbar">{@render addBtn()}</div>
+    {/if}
   </div>
 </div>
 
@@ -502,41 +514,35 @@
     outline: none;
   }
 
-  .hero-ctl {
-    position: absolute;
-    top: 18px;
-    right: 20px;
+  /* One sticky row: quick actions left, step / close right. The × is the only
+     close control; Escape and the scrim do the same. */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     display: flex;
+    align-items: center;
     gap: 6px;
+    margin: -26px -30px 14px;
+    padding: 12px 30px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line-soft);
+    border-radius: 18px 18px 0 0;
   }
 
-  .hero-ctl .back { margin-bottom: 0; }
-
-  .step {
-    padding: 3px 12px;
-    font-size: 16px;
-    line-height: 1.3;
+  .toolbar-end {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
   }
 
-  .close {
-    padding: 3px 11px;
-    font-size: 17px;
-    line-height: 1.3;
-  }
-
-  .back {
-    background: none;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 14px;
-    font-size: 13px;
-    color: var(--ink-2);
-    margin-bottom: 18px;
-  }
-
-  .back:hover { border-color: var(--ink-2); color: var(--ink); }
-
-  .save {
+  .chip,
+  .addyear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -544,49 +550,43 @@
     font-size: 13px;
     font-weight: 600;
     color: var(--ink-2);
-    cursor: pointer;
     white-space: nowrap;
     transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
   }
 
-  .save:hover { border-color: var(--terra); color: var(--terra-deep); }
+  .chip:hover { border-color: var(--terra); color: var(--terra-deep); }
 
-  .save:disabled,
-  .save:disabled:hover {
+  .chip:disabled,
+  .chip:disabled:hover {
     border-color: var(--line);
     color: var(--ink-3);
     cursor: default;
   }
 
-  /* Icon + label sit on one baseline; the icon is the standard share glyph
-     (tray + up arrow), swapping to a check on copy. */
-  .save.share {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .shareicon { flex: none; }
-
-  .save.on {
+  .chip.on {
     color: var(--terra-deep);
     border-color: var(--terra);
     background: var(--terra-soft);
   }
 
-  /* The new browse→plan action leads the cluster: filled ink so it reads as the
-     primary thing to do with a city you like. */
-  .save.addyear {
+  .chip.icon { padding: 3px 12px; font-size: 17px; line-height: 1.3; }
+  .shareicon { flex: none; }
+
+  /* The browse-to-plan action: filled ink so it reads as the thing to do with a
+     city you like. Top bar on desktop, bottom action bar on phones. */
+  .addyear {
     background: var(--ink);
     border-color: var(--ink);
     color: var(--paper);
   }
 
-  .save.addyear:hover {
+  .addyear:hover {
     background: var(--terra);
     border-color: var(--terra);
     color: var(--paper);
   }
+
+  .actionbar { display: none; }
 
   h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 600; }
 
@@ -602,33 +602,36 @@
     font-size: 16px;
   }
 
+  /* Facts: one ruled row, label above value, no boxes. */
   .snap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin-top: 20px;
+    border-block: 1px solid var(--line);
   }
 
   .snapcell {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 8px 14px;
     display: flex;
     flex-direction: column;
-    min-width: 90px;
+    gap: 3px;
+    padding: 10px 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
-  .snapcell.swim { border-color: var(--teal); color: var(--teal); }
-  .snapcell.swim .k { color: var(--teal); }
+  .snapcell:first-child { padding-left: 0; }
+  .snapcell + .snapcell { border-left: 1px solid var(--line-soft); }
 
-  .snapcell.swim.off { border-color: var(--line); color: var(--ink-3); }
-  .snapcell.swim.off .k { color: var(--ink-3); }
-  .swim-dot { font-weight: 700; }
+  .snapcell.swim .v,
+  .snapcell.swim .k,
   .snapcell.swim .swim-dot { color: var(--teal); }
+  .snapcell.swim.off .v,
+  .snapcell.swim.off .k,
   .snapcell.swim.off .swim-dot { color: var(--ink-3); }
-  .v { font-size: 19px; font-weight: 600; }
-  .k { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .swim-dot { font-weight: 700; }
+  .v { font-size: 20px; font-weight: 600; line-height: 1.2; }
+  .k { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); line-height: 1.3; }
 
   .block { margin-top: 26px; }
 
@@ -864,9 +867,9 @@
 
   /* ───────── Mobile: the sheet becomes a true bottom sheet ─────────
      Anchored to the bottom edge, full width, scrolling internally and clearing
-     the home indicator. The header action cluster un-anchors into a wrapping
-     row with comfortable targets, and the dense event grid stacks to two lines
-     so blurbs and the "major" badge stop spilling past the right edge. */
+     the home indicator. The toolbar stays one sticky row (icons for Save and
+     Share), Add to year moves to a bar at the sheet's foot, facts go 2x2, and
+     the dense event grid stacks so blurbs stop spilling past the right edge. */
   @media (max-width: 600px) {
     .scrim {
       padding: 0;
@@ -883,59 +886,54 @@
       max-height: var(--sheet-max-h);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 16px var(--pad-x) calc(20px + var(--safe-b));
+      padding: 0 var(--pad-x);
     }
 
-    /* A grab handle so the bottom-sheet affordance reads at a glance. */
-    .sheet::before {
-      content: '';
+    .toolbar {
+      margin: 0 calc(-1 * var(--pad-x)) 12px;
+      padding: 8px var(--pad-x);
+      gap: 4px;
+    }
+
+    .toolbar-end { gap: 4px; }
+    .add-top { display: none; }
+
+    .chip { min-height: var(--tap); min-width: var(--tap); padding: 0 10px; }
+    .chip .lbl { display: none; }
+    .chip.icon { min-width: var(--tap); padding: 0; }
+    .shareicon { width: 18px; height: 18px; }
+
+    .snap { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+    .snapcell { padding: 10px 14px; }
+    .snapcell:nth-child(odd) { padding-left: 0; border-left: none; }
+    .snapcell:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+
+    .foot { padding-bottom: 20px; }
+
+    .actionbar {
       position: sticky;
-      top: 0;
+      bottom: 0;
+      z-index: 2;
       display: block;
-      width: 40px;
-      height: 4px;
-      margin: -4px auto 10px;
-      border-radius: 999px;
-      background: var(--line);
+      margin: 0 calc(-1 * var(--pad-x));
+      padding: 10px var(--pad-x) calc(10px + var(--safe-b));
+      background: var(--paper);
+      border-top: 1px solid var(--line);
     }
 
-    .hero-ctl {
-      position: static;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 6px 0 4px;
-    }
-
-    .hero-ctl .save {
-      min-height: var(--tap);
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .step,
-    .close {
-      min-width: var(--tap);
-      min-height: var(--tap);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-    }
-
-    /* Push prev/next/close to the right so save/share lead the row. */
-    .step:first-of-type { margin-left: auto; }
+    .actionbar .addyear { width: 100%; min-height: var(--tap); font-size: 14px; }
   }
 
-  /* With Compare in it, the action cluster is too wide to float beside
-     "← Monsoon" on small tablets; it drops to its own right-aligned row. */
-  @media (min-width: 601px) and (max-width: 760px) {
-    .hero-ctl {
-      position: static;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      margin: -6px 0 14px;
-    }
+  /* An open sheet prints on its own, without the page behind it. */
+  @media print {
+    :global(.shell:has(~ .city-layer)) { display: none; }
+
+    .toolbar,
+    .actionbar { display: none; }
+
+    .scrim { position: static; overflow: visible; padding: 0; background: none; }
+    .scrim-back { display: none; }
+    .sheet { max-width: none; border: none; border-radius: 0; padding: 0; max-height: none; overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 
   @media (max-width: 720px) {
