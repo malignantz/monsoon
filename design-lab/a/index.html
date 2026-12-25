@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monsoon.fyi: where to be, month by month</title>
+<meta name="description" content="Every city has good months and bad months. Say when, where and how much, and see where to be.">
+<link rel="icon" href="data:,">
+<script>
+(function(){var q=matchMedia('(prefers-color-scheme: dark)');function t(){document.documentElement.dataset.theme=q.matches?'dark':'light'}t();q.addEventListener('change',t)})()
+</script>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#answer">Skip to the cities</a>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="index.html" aria-label="Monsoon.fyi, start over">
+      <span class="name">Monsoon<span class="tld">.fyi</span></span>
+      <span class="brandstrip" aria-hidden="true"></span>
+    </a>
+    <nav aria-label="Main">
+      <button type="button" class="hbtn" id="savedBtn" hidden></button>
+      <button type="button" class="hbtn" id="findBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>Find a city</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="ask" aria-labelledby="lede">
+      <h1 id="lede">Every city has good months and bad months. When and where suits you?</h1>
+      <p class="sentence" id="sentence">
+        <span class="w">I want to be</span>
+        <button type="button" class="word" data-open="what"></button>
+        <span class="w">in</span>
+        <button type="button" class="word" data-open="when"></button>
+        <span class="w">for up to</span>
+        <button type="button" class="word" data-open="cost"></button>
+        <span class="w" id="permonth">a month,</span>
+        <button type="button" class="word" data-open="where"></button><span class="w" id="stop">.</span>
+        <button type="button" class="word extra" data-open="more" hidden></button>
+      </p>
+      <p class="more">
+        <button type="button" class="linkish" data-open="more" id="moreBtn"></button>
+        <button type="button" class="linkish" id="reset" hidden>Start over</button>
+      </p>
+    </section>
+
+    <section id="answer" tabindex="-1" aria-labelledby="count">
+      <div class="answerhead">
+        <h2 id="count" aria-live="polite"></h2>
+        <p class="key" id="key"></p>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Where the scores come from.</strong> Each of <span id="n"></span> cities gets a score out of 100 for every month, from its weather, air, safety, season and events. Cost is never part of the score. Costs are typical monthly totals in US dollars, including rent.</p>
+    <button type="button" class="linkish" id="units"></button>
+  </footer>
+</div>
+
+<div class="sticky" id="sticky" inert>
+  <div role="group" aria-label="Change your sentence">
+    <button type="button" data-open="what"></button>
+    <button type="button" data-open="when"></button>
+    <button type="button" data-open="cost"></button>
+    <button type="button" data-open="where"></button>
+  </div>
+</div>
+
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<dialog id="find" aria-labelledby="findTitle">
+  <div class="dhead"><h2 id="findTitle">Find a city</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+  <label class="sr-only" for="q">City or country</label>
+  <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="City or country">
+  <p class="fnote" id="fnote" role="status"></p>
+  <ul id="found"></ul>
+</dialog>
+<dialog id="city" aria-labelledby="cityName"></dialog>
+
+<noscript>Monsoon needs JavaScript to answer your sentence.</noscript>
+<script src="../shared/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

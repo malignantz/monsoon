@@ -1,0 +1,58 @@
+<title>Monsoon Design Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="shared/fonts.css">
+<link rel="stylesheet" href="shared/tokens.css">
+<style>
+/* Layout: the recommended design large, then the five it came from as equal rows. Tokens come from Monsoon's own tokens.css. */
+body { background: var(--paper); color: var(--ink); font: 16px/1.55 'Schibsted Grotesk', system-ui, sans-serif; }
+.w { max-width: 1120px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(32px, 6vw, 50px); } h2 { font-size: 28px; } h3 { font-size: 22px; }
+p { max-width: 62ch; margin: 0; } .dim { color: var(--ink-2); }
+section { border-top: 1px solid var(--ink); padding-top: 24px; margin-top: 48px; display: grid; gap: 18px; }
+.pics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.55fr); gap: 16px; align-items: start; }
+.pics img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; }
+.go { justify-self: start; display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
+.go.alt { background: none; color: var(--terra-deep); padding: 0; text-decoration: underline; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
+.opt { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 32px; padding-block: 24px; border-top: 1px solid var(--line); align-items: start; }
+.opt > div { display: grid; gap: 10px; }
+.t { overflow-x: auto; } table { border-collapse: collapse; width: 100%; max-width: 640px; } th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .opt { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<div class="w">
+  <h1>Monsoon design options</h1>
+  <p class="dim" style="margin-top:12px">Working prototypes with Monsoon’s real data for 121 cities. The live site has not changed.</p>
+
+  <section>
+    <h2>Recommended: the merged design</h2>
+    <p>Pick a month, narrow by budget, place or swimming, then open a city. Cities are grouped as great, good, okay and poor, cheapest first, so there is no sorting to understand. Safety, air and rain sit behind one link.</p>
+    <a class="go" href="final/index.html">Try the merged design</a>
+    <div class="pics"><img src="shots/final-phone.jpg" alt="Merged design on a phone"><img src="shots/final-desk.jpg" alt="Merged design on a laptop"></div>
+    <h3>The site today</h3>
+    <div class="pics"><img src="shots/live-phone.jpg" alt="Current site on a phone"><img src="shots/live-desk.jpg" alt="Current site on a laptop"></div>
+  </section>
+
+  <section>
+    <h2>How testers did</h2>
+    <p>Two AI testers per design, one on a phone and one on a laptop, did the same three tasks. All of them got every answer right, so the difference is effort. With one run each, small gaps mean little, and AI testers do not behave like real visitors.</p>
+    <div class="t"><table><thead><tr><th>Design</th><th class="n">Actions, phone</th><th class="n">Actions, laptop</th></tr></thead><tbody>
+      <tr><td>Site today</td><td class="n">28</td><td class="n">19</td></tr>
+      <tr><td><strong>Merged design</strong></td><td class="n">12</td><td class="n">12</td></tr>
+      <tr><td>Quiet version</td><td class="n">10</td><td class="n">12</td></tr>
+      <tr><td>Two cities</td><td class="n">13</td><td class="n">15</td></tr>
+      <tr><td>Moods</td><td class="n">18</td><td class="n">14</td></tr>
+      <tr><td>Whole year</td><td class="n">16</td><td class="n">21</td></tr>
+      <tr><td>Sentence</td><td class="n">20</td><td class="n">22</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section>
+    <h2>The five it came from</h2>
+    <div class="opt"><div><h3>Sentence</h3><p>You finish a sentence such as “somewhere warm in January for up to $2,000”.</p><p class="dim">The quickest to grasp, but it fills half a phone screen and hides the months.</p><a class="go alt" href="a/index.html">Try Sentence</a></div><div class="pics"><img src="shots/a-phone.jpg" alt="Sentence on a phone"><img src="shots/a-desk.jpg" alt="Sentence on a laptop"></div></div>
+    <div class="opt"><div><h3>Two cities</h3><p>One city turns bad, another turns good, and a line shows the move.</p><p class="dim">The best explanation of the idea, but on a phone it pushes the results off the first screen.</p><a class="go alt" href="b/index.html">Try Two cities</a></div><div class="pics"><img src="shots/b-phone.jpg" alt="Two cities on a phone"><img src="shots/b-desk.jpg" alt="Two cities on a laptop"></div></div>
+    <div class="opt"><div><h3>Moods</h3><p>Start from a wish such as “swim and spend little” or “escape the heat”.</p><p class="dim">Friendly, but it only works if the six moods are the right ones.</p><a class="go alt" href="c/index.html">Try Moods</a></div><div class="pics"><img src="shots/c-phone.jpg" alt="Moods on a phone"><img src="shots/c-desk.jpg" alt="Moods on a laptop"></div></div>
+    <div class="opt"><div><h3>Whole year</h3><p>Opens on a finished year of good months that you can change.</p><p class="dim">Striking on a laptop. It answers a bigger question than most newcomers have, and is the most work to build.</p><a class="go alt" href="d/index.html">Try Whole year</a></div><div class="pics"><img src="shots/d-phone.jpg" alt="Whole year on a phone"><img src="shots/d-desk.jpg" alt="Whole year on a laptop"></div></div>
+    <div class="opt"><div><h3>Quiet version</h3><p>Today’s site with most of the controls removed.</p><p class="dim">The easiest to use and to build, but it looks the plainest. The merged design started here.</p><a class="go alt" href="e/index.html">Try Quiet version</a></div><div class="pics"><img src="shots/e-phone.jpg" alt="Quiet version on a phone"><img src="shots/e-desk.jpg" alt="Quiet version on a laptop"></div></div>
+  </section>
+</div>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monsoon.fyi: follow the good months</title>
+<meta name="description" content="121 cities scored month by month, so slow travelers know where to be and when.">
+<script>document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#places">Skip to the cities</a>
+<header class="top wrap">
+  <a class="logo" href="index.html" aria-label="Monsoon.fyi home">
+    <span class="word">Monsoon<span class="tld">.fyi</span></span>
+    <span class="mark" aria-hidden="true"></span>
+  </a>
+  <span class="tag">follow the good months</span>
+  <div class="find">
+    <label class="sr-only" for="q">Find a city</label>
+    <input id="q" type="search" placeholder="Find a city" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+    <div id="hits" role="listbox" aria-label="Matching cities" hidden></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="h1">
+    <h1 id="h1">Every city has good months and bad months. <em>Move with them.</em></h1>
+    <div class="board" id="board"></div>
+    <div class="under">
+      <p class="key"><span class="keys">
+        <span><i class="sw great"></i>Great <b>85+</b></span>
+        <span><i class="sw good"></i>Good <b>75+</b></span>
+        <span><i class="sw ok"></i>So-so <b>65+</b></span>
+        <span><i class="sw bad"></i>Bad</span></span>
+        <span class="what">Scores out of 100 for weather, air, safety, season and events.</span>
+      </p>
+      <button type="button" class="quiet" id="pair">Show another pair</button>
+    </div>
+  </section>
+
+  <section id="places" class="places wrap" aria-labelledby="h2" tabindex="-1">
+    <div class="phead">
+      <div class="when">
+        <button type="button" class="arrow" id="prev" aria-label="Previous month">‹</button>
+        <h2 id="h2"></h2>
+        <button type="button" class="arrow" id="next" aria-label="Next month">›</button>
+      </div>
+      <p class="count" id="count" role="status"></p>
+      <div class="filters">
+        <div class="cost">
+          <label for="max" id="maxl"></label>
+          <input type="range" id="max" min="0" step="1">
+        </div>
+        <div class="party" role="group" aria-label="How many people">
+          <button type="button" data-p="1">For one</button><button type="button" data-p="2">For two</button>
+        </div>
+        <div class="where"><label class="sr-only" for="where">Part of the world</label><select id="where"></select></div>
+        <button type="button" class="swim" id="swim"><span class="box" aria-hidden="true"></span>Warm enough to swim</button>
+      </div>
+    </div>
+    <div class="bar g" id="bar">
+      <span class="hd">City</span>
+      <div class="mos" role="group" aria-label="Month"></div>
+      <span class="hd r">Score</span>
+    </div>
+    <div class="list">
+      <div class="wash g" aria-hidden="true"><span></span><span class="w"><i></i></span></div>
+      <ul id="rows"></ul>
+    </div>
+    <div id="more"></div>
+  </section>
+</main>
+<footer class="foot wrap">
+  <p>Costs are estimates in US dollars for one month. Use Monsoon to plan, then check visas, travel advice and local conditions before you go.</p>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sname"></dialog>
+<script src="../shared/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

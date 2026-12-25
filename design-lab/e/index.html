@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoon: where to be, month by month</title>
+<meta name="description" content="121 cities, scored for every month of the year, for people who stay one to three months.">
+<link rel="icon" href="data:,">
+<script>
+  (function (q) {
+    var set = function () { document.documentElement.dataset.theme = q.matches ? 'dark' : 'light'; };
+    set(); q.addEventListener('change', set);
+  })(matchMedia('(prefers-color-scheme: dark)'));
+</script>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#list">Skip to the cities</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#" id="brand" aria-label="Monsoon.fyi, all cities">
+      <span class="word">Monsoon<i>.fyi</i></span>
+      <span class="mark" aria-hidden="true" id="mark"></span>
+    </a>
+    <nav aria-label="Main">
+      <button type="button" class="tab" data-view="cities">Cities</button>
+      <button type="button" class="tab" data-view="year">My year<span id="yearCount"></span></button>
+      <button type="button" class="searchbtn" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="searchBox">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="cities">
+    <h1>Where to be in <span id="h1Month"></span><span class="dot">.</span></h1>
+    <p class="lede">Every city has good months and bad months. Move with them.</p>
+
+    <div class="months" role="group" aria-label="Month" id="months"></div>
+
+    <div class="filters">
+      <div class="menuwrap">
+        <button type="button" class="pill" id="budgetBtn" aria-expanded="false" aria-controls="budgetMenu"><span></span></button>
+        <div class="menu" id="budgetMenu" role="group" aria-label="Monthly budget" hidden></div>
+      </div>
+      <div class="menuwrap">
+        <button type="button" class="pill" id="placeBtn" aria-expanded="false" aria-controls="placeMenu"><span></span></button>
+        <div class="menu" id="placeMenu" role="group" aria-label="Part of the world" hidden></div>
+      </div>
+      <button type="button" class="pill plain" id="swimBtn" aria-pressed="false"><span><i>Can </i>swim</span></button>
+      <div class="search" id="searchBox">
+        <label class="sr-only" for="q">Find a city</label>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="search" id="q" placeholder="Find a city or country" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <p class="status" id="status" role="status"></p>
+    <p class="key" id="key">
+      <span>Each strip is one city’s year, January to December:</span>
+      <span class="sw"><i class="band-great"></i>great</span>
+      <span class="sw"><i class="band-good"></i>good</span>
+      <span class="sw"><i class="band-ok"></i>okay</span>
+      <span class="sw"><i class="band-bad"></i>poor</span>
+      <button type="button" class="link" data-do="how">How we score</button>
+    </p>
+    <div id="list" tabindex="-1"></div>
+
+    <section class="how" id="how" tabindex="-1">
+      <h2>What the score counts</h2>
+      <p>Each city gets a score out of 100 for each month. It covers five things: weather, safety, air quality, season (how busy the city is with visitors) and festivals. Great starts at about 85, good at 75 and okay at 65. Anything lower is poor.</p>
+      <p>Cost is not part of the score. It is always shown beside it, in US dollars, for a month of rent and daily life.</p>
+    </section>
+  </main>
+
+  <main id="year" hidden></main>
+
+  <footer>Monsoon covers <span id="total"></span> cities, for stays of one to three months.</footer>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheetName"></dialog>
+<div class="sr-only" id="say" role="status"></div>
+<script src="../shared/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

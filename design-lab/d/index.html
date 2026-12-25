@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoon.fyi: a year of good months</title>
+<meta name="description" content="Plan a year of slow travel around each city's good months. 121 cities scored month by month.">
+<script>
+(function(){var q=matchMedia('(prefers-color-scheme: dark)');function s(){document.documentElement.dataset.theme=q.matches?'dark':'light'}s();q.addEventListener('change',s)})()
+</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#year">Skip to the year</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./index.html" aria-label="Monsoon.fyi, start again">
+      <span class="word">Monsoon<i>.fyi</i></span>
+      <span class="mini" aria-hidden="true"><b class="ok"></b><b class="ok"></b><b class="good"></b><b class="good"></b><b class="good"></b><b class="great"></b><b class="great"></b><b class="good"></b><b class="good"></b><b class="good"></b><b class="ok"></b><b class="ok"></b></span>
+    </a>
+    <button class="find" id="find" type="button" data-act="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>Find a city</button>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>A whole year of good months<span class="dot">.</span></h1>
+      <p>Every city has good months and bad ones. So stay while it is good, then move on to the next. Here is a year that does it. <button type="button" class="link" data-act="tomonth">Only want one month?</button></p>
+    </div>
+    <section class="limits" id="limits" aria-label="Your limits"></section>
+    <section id="year" tabindex="-1" aria-label="Your year"></section>
+    <section id="month" aria-labelledby="month-h"></section>
+  </main>
+  <footer>
+    <p>121 cities, each scored from 0 to 100 in every month on weather, air, safety, season and events. Costs are estimates in US dollars for a month of living there; flights are not included.</p>
+  </footer>
+</div>
+<dialog id="panel" aria-labelledby="panel-h"></dialog>
+<div id="toast" role="status"></div>
+<noscript>This page needs JavaScript to build your year.</noscript>
+<script src="../shared/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

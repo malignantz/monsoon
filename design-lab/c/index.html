@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monsoon.fyi: follow the good months</title>
+<meta name="description" content="121 cities scored month by month for slow travelers.">
+<link rel="icon" href="data:,">
+<script>
+(function(){var q=matchMedia('(prefers-color-scheme: dark)');function s(){document.documentElement.dataset.theme=q.matches?'dark':'light'}s();q.addEventListener('change',s)})()
+</script>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <button type="button" class="brand" data-act="home" aria-label="Monsoon.fyi, start again">
+    <span class="word">Monsoon<i>.fyi</i></span>
+    <span class="mark" aria-hidden="true"><b class="ok"></b><b class="ok"></b><b class="good"></b><b class="good"></b><b class="good"></b><b class="great"></b><b class="great"></b><b class="good"></b><b class="good"></b><b class="good"></b><b class="ok"></b><b class="ok"></b></span>
+  </button>
+  <nav aria-label="Site">
+    <button type="button" class="nav" data-act="find" data-k="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>Find a city</button>
+    <button type="button" class="nav wide" data-act="how" data-k="how">How it works</button>
+    <button type="button" class="nav unit" data-act="unit" data-k="unit"></button>
+  </nav>
+</header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="foot wrap">
+  <button type="button" class="link" data-act="how" data-k="how2">How it works</button>
+  <p>A planning guide, not a booking engine. Check visas, travel advice and local conditions before you go.</p>
+</footer>
+<p class="sr-only" role="status" aria-live="polite" id="live"></p>
+<dialog id="edit" aria-labelledby="edit-h"></dialog>
+<dialog id="city" aria-labelledby="city-h"></dialog>
+<dialog id="find" aria-labelledby="find-h"></dialog>
+<dialog id="how" aria-labelledby="how-h"></dialog>
+<script src="../shared/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
