@@ -4,7 +4,8 @@
 # Pages project `monsoon` is NOT git-connected, so a GitHub push does not
 # deploy anything — this script is the release path. It runs the build (which
 # includes the private-file leak guard) and then uploads dist/ as the
-# production deploy that updates monsoon.fyi.
+# production deploy that updates monsoon.fyi. A production deploy then releases
+# the private agent API (scripts/deploy-agent.sh), so both answer from one dataset.
 #
 # Usage:
 #   scripts/deploy.sh                 # production deploy (branch=main)
@@ -47,6 +48,8 @@ wrangler pages deploy dist \
 echo
 if [ "$BRANCH" = "main" ]; then
   echo "✅ Production deploy live: https://monsoon.fyi"
+  # The agent API bundles the same data and engine, so it is released with the site.
+  bash scripts/deploy-agent.sh
 elif [ "$BRANCH" = "preview" ]; then
   echo "✅ Preview deploy live: https://preview.monsoon.fyi"
 else

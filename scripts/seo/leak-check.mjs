@@ -19,77 +19,12 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
 import { GENERATED_TREES } from './trees.mjs';
+import { privateMarkers } from './private-markers.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const outArg = process.argv.indexOf('--out');
 const dist = join(root, outArg > 0 ? process.argv[outArg + 1] : 'dist');
-const MIN = 16; // shorter strings ("estimated", "home cooking") are too generic to be evidence of a leak
-
-const markers = new Map(); // text -> where it came from
-const add = (s, from) => {
-  if (typeof s !== 'string') return;
-  const t = s.trim();
-  if (t.length >= MIN && !/^https?:\/\//.test(t)) markers.set(t, from);
-};
-const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
-
-const evDir = join(root, 'data/cost-evidence');
-if (existsSync(evDir)) {
-  for (const f of readdirSync(evDir)) {
-    if (!f.endsWith('.json')) continue;
-    const j = readJson(join(evDir, f));
-    for (const c of Object.values(j.components ?? {})) add(c?.note, `cost-evidence/${f} note`);
-    for (const e of j.evidence ?? []) {
-      add(e?.quote, `cost-evidence/${f} evidence quote`);
-      add(e?.claim, `cost-evidence/${f} evidence claim`);
-      add(e?.note, `cost-evidence/${f} evidence note`);
-    }
-    add(j.accomSeasonality?._doc, `cost-evidence/${f} _doc`);
-  }
-}
-
-const safetyPath = join(root, 'data/safety-inputs.json');
-if (existsSync(safetyPath)) {
-  for (const [city, v] of Object.entries(readJson(safetyPath))) {
-    if (!v || typeof v !== 'object') continue;
-    for (const k of ['propertyNote', 'womensSafetyNote', 'touristRationale']) add(v[k], `safety-inputs ${city}.${k}`);
-    add(v._audit?.note, `safety-inputs ${city}._audit.note`);
-  }
-}
-
-// Per-city inputs for cities added through scripts/add_city.py: the editorial
-// rationale, research notes and source quotes are private like safety-inputs.
-const citiesDir = join(root, 'data/cities');
-if (existsSync(citiesDir)) {
-  for (const f of readdirSync(citiesDir)) {
-    if (!f.endsWith('.json') || f.startsWith('_')) continue;
-    const j = readJson(join(citiesDir, f));
-    const sf = j.safety ?? {};
-    for (const k of ['propertyNote', 'womensSafetyNote', 'touristRationale']) add(sf[k], `cities/${f} safety.${k}`);
-    for (const [k, v] of Object.entries(sf.rationale ?? {})) add(v, `cities/${f} safety.rationale.${k}`);
-    add(j.researchNotes, `cities/${f} researchNotes`);
-    add(j.season?.rationale, `cities/${f} season.rationale`);
-    add(j.english?.rationale, `cities/${f} english.rationale`);
-    add(j.climateAir?.notes, `cities/${f} climateAir.notes`);
-    const sources = [
-      ...(sf.consulted ?? []), ...(j.visaSources ?? []), ...(j.english?.sources ?? []), ...(j.season?.sources ?? []),
-      ...(j.hazards ?? []).map((h) => h.source), ...(j.events ?? []).map((e) => e.source), j.swim?.source
-    ];
-    for (const s of sources) {
-      add(s?.quote, `cities/${f} source quote`);
-      add(s?.note, `cities/${f} source note`);
-    }
-  }
-}
-
-const tdPath = join(root, 'data/travel-data.json');
-if (existsSync(tdPath)) {
-  for (const c of readJson(tdPath).cities ?? []) {
-    add(c.safety?.note, `travel-data ${c.name} safety.note`);
-    add(c.safety?.crime?.note, `travel-data ${c.name} safety.crime.note`);
-    add(c.safety?.visitor?.rationale, `travel-data ${c.name} safety.visitor.rationale`);
-  }
-}
+const markers = privateMarkers(); // text -> where it came from
 
 // Generated SEO outputs.
 function walk(dir, acc = []) {

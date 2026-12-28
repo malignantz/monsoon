@@ -16,14 +16,17 @@
     "test:currency": "node scripts/test-currency.mjs",
     "update:fx": "node scripts/update-fx-rates.mjs",
     "check:seeds": "node scripts/check-seeds.mjs",
+    "check:agent": "node scripts/check-agent.mjs",
     "test:events": "node scripts/test-events.mjs",
     "report:events": "node scripts/analytics-report.mjs",
-    "check": "npm run test:schengen && npm run test:daycount && npm run test:currency && npm run test:events && npm run check:seeds && npm run check:ids && npm run check:evidence",
+    "check": "npm run test:schengen && npm run test:daycount && npm run test:currency && npm run test:events && npm run check:seeds && npm run check:agent && npm run check:ids && npm run check:evidence",
     "check:build": "bash scripts/build.sh && npm run check:seo",
     "deploy": "bash scripts/deploy.sh",
+    "deploy:agent": "bash scripts/deploy-agent.sh",
     "check:evidence": "python3 scripts/build_costs.py check && python3 scripts/collect_evidence.py check && python3 scripts/summarize_rent_samples.py --check && python3 scripts/check_rent_coverage.py"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@resvg/resvg-js": "^2.6.2",
     "@sveltejs/vite-plugin-svelte": "^5.0.3",
     "svelte": "^5.16.0",
