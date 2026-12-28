@@ -521,14 +521,17 @@ function topTwo() {
 const stayOrder = (s) => (s.start + s.len > 12 ? s.start - 12 : s.start);
 
 // Open months → generation blocks [{start, len}], earliest start (from Jan) first.
-function openBlocks(open) {
+// With `first` set (the month the trip begins), the year runs from there instead
+// and no block crosses back over it.
+function openBlocks(open, first = null) {
   const runs = [];
-  if (open.every(Boolean)) runs.push({ start: 0, n: 12 });
+  const from = first ?? 0;
+  if (open.every(Boolean)) runs.push({ start: from, n: 12 });
   else
     for (let m = 0; m < 12; m++) {
-      if (!open[m] || open[(m + 11) % 12]) continue;
+      if (!open[m] || (open[(m + 11) % 12] && m !== first)) continue;
       let n = 0;
-      while (open[(m + n) % 12]) n++;
+      while (open[(m + n) % 12] && !(n && (m + n) % 12 === first)) n++;
       runs.push({ start: m, n });
     }
   const blocks = [];
@@ -543,7 +546,7 @@ function openBlocks(open) {
       at += len;
     }
   }
-  return blocks.sort((a, b) => a.start - b.start);
+  return blocks.sort((a, b) => ((a.start - from + 12) % 12) - ((b.start - from + 12) % 12));
 }
 
 // planYear(style, preset, costWeight, { locked, anchors }) →
@@ -556,12 +559,15 @@ function openBlocks(open) {
 //   unmet   anchors [{month, label}] the result doesn't satisfy
 //   open    months (0-11) still empty
 // `locked`: [{key, start, len}] (never mutated; copies come back). `anchors`:
-// [{month (0-11), regions: [string], label}].
+// [{month (0-11), regions: [string], label}]. `allow(city, month)`: optional extra
+// test a generated stay must pass in every month it covers. `first`: optional
+// month (0-11) the trip begins; the default lays the year out from January. The
+// site passes neither; workers/agent does.
 export function planYear(
   style = 'quality',
   presetKey = 'balanced',
   costWeight = DEFAULT_COST_WEIGHT,
-  { locked = [], anchors = [] } = {}
+  { locked = [], anchors = [], allow = null, first = null } = {}
 ) {
   let pool = cities;
   if (style === 'nonschengen') pool = cities.filter((c) => !c.schengen);
@@ -580,6 +586,7 @@ export function planYear(
     anchorBy.set(a.month, { month: a.month, regions: regs, label: a.label ?? regs.join(' / ') });
   }
   const accepts = (c, m) => {
+    if (allow && !allow(c, m)) return false;
     const a = anchorBy.get(m);
     return !a || a.regions.includes(c.region);
   };
@@ -624,7 +631,7 @@ export function planYear(
   const usedRegions = new Set(lockedStays.map((s) => cityByKey.get(s.key)?.region).filter(Boolean));
   const usedKeys = new Set(lockedStays.map((s) => s.key));
 
-  for (const { start, len: L } of openBlocks(open0)) {
+  for (const { start, len: L } of openBlocks(open0, first)) {
     const top = topTwo();
     for (const c of pool) {
       if (usedKeys.has(c.key)) continue;
@@ -669,8 +676,8 @@ export function planYear(
     if (!open0[m]) continue;
     const occ = monthOccupancy(stays);
     if (occ[m]) continue;
-    const prev = occ[(m + 11) % 12];
-    const next = occ[(m + 1) % 12];
+    const prev = m === first ? null : occ[(m + 11) % 12];
+    const next = (m + 1) % 12 === first ? null : occ[(m + 1) % 12];
     const top = topTwo();
     for (const nb of [prev, next]) {
       const c = nb && meta.has(nb) && cityByKey.get(nb.key);
