@@ -92,6 +92,7 @@ td.note{white-space:normal;text-align:left;color:var(--ink-2);font-size:13px;min
 .band-ok{background:var(--band-ok);color:var(--band-ok-ink)}
 .band-bad{background:var(--band-bad);color:var(--band-bad-ink)}
 .flag{color:var(--terra-deep);font-size:12.5px}
+.gv{display:inline-block;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .muted{color:var(--ink-3)}
 .small{font-size:13.5px}
 ul.plain,ol.plain{list-style:none;margin:0;padding:0}

@@ -38,6 +38,7 @@ One registry for both views. Every function takes the values object last; it def
 |---|---|---|---|---|---|---|
 | `maxBudget` | `b` | Budget | budget | primary | both | always |
 | `regions` | `region` | Where | where | primary | both | always |
+| `goodValue` | `gv` | Good value | value | primary | both | always |
 | `swimOnly` | `swim` | Can swim | swim | primary when `prefs.swim`, else more | both | always |
 | `minWater` | `water` | Sea at least | swim | more | both | `prefs.swim` or set |
 | `minHigh` | `warm` | Warm: daytime high at least | weather | more | both | always |
@@ -56,7 +57,7 @@ Value units: `maxBudget` USD (options are round steps in the visitor's currency)
 
 | Export | Returns |
 |---|---|
-| `GROUPS` | `[{ id, label }]`: Budget, Where, Weather, Swimming, Air and safety, Stay limits, Score, Mine, Language (More filters sections, in order). |
+| `GROUPS` | `[{ id, label }]`: Budget, Where, Good value, Weather, Swimming, Air and safety, Stay limits, Score, Mine, Language (More filters sections, in order). |
 | `filtersFor(view, ctx, values)` | `[{ filter, placement }]` offered in that view and visible now, registry order. |
 | `placementOf(filter, ctx, values)` | `'primary' \| 'more'`. |
 | `filtersIn(groupId)` | Entries in one of `GROUPS` (all views). |
@@ -87,7 +88,7 @@ URL helpers (Cities only, used by `urlState.js` and App): `FILTER_KEYS`, `filter
 
 ## URL (`src/lib/urlState.js`)
 
-Owned keys: `view m sort cw layout city compare` plus `FILTER_KEYS` (`region b score swim water hi warm rain air safety ns`). Passed through: `i route n from` and anything else. `sort` and `cw` are still owned (dropped on the next write) but never read or written. `OWNED_KEYS` and `PASSTHROUGH_KEYS` are exported; the filter test checks no key is used twice.
+Owned keys: `view m sort cw layout city compare` plus `FILTER_KEYS` (`region b score swim water hi warm rain air safety ns gv`). Passed through: `i route n from` and anything else. `sort` and `cw` are still owned (dropped on the next write) but never read or written. `OWNED_KEYS` and `PASSTHROUGH_KEYS` are exported; the filter test checks no key is used twice.
 
 ## Plans and undo (`src/lib/route.svelte.js`, pure helpers in `src/lib/plans.js`)
 
@@ -183,3 +184,15 @@ Each stream writes its side to this table. The other side's file in your worktre
 | `FilterBar` (A) | `view`, `values`, `ctx`, `cities`, `month` (fixed in wave 1). | ThisMonth (A), MyYear (B) |
 
 `onaddtoyear(key, month)` no longer adds at once: App opens the one "Add to my year" panel (B), where the visitor picks the start month and the length. Cards, rows, the city page and the comparison only call it.
+
+## Good value (`src/lib/goodValue.js`, pure; `goodValueAt` in data.svelte.js)
+
+A mark, never a number; it never changes a Score. A city is Good value in a month when its rounded Score is 75 or more and its `cost1` (for one, US dollars) is at or under the cut: the cost at rank ceil(N/3) of all N cities that month, cheapest first. Equal prices pass together. Filters, party size and currency never change it. Test: `npm run test:goodvalue` (in `npm run check`).
+
+| Export | Meaning |
+|---|---|
+| `goodValueAt(city, m)` (data.svelte.js) | The mark for the app (uses `qolFor` and every city). |
+| `isGoodValue(city, m, score, list)`, `inCheapestThird(city, m, list)`, `valueCut(list, m)` | The rule; the cut is cached per list and month. |
+| `GOOD_VALUE`, `GOOD_VALUE_RULE`, `goodValueLine(m)` | "Good value", the rule in one sentence, the city page line. |
+| `GoodValueTag.svelte` | The quiet outlined tag (title and screen-reader text give the rule). Cards, board rows, the table, My year stays. |
+| Filter `goodValue` (`gv=1`) | Main row in both views, a toggle with a ×. `sort=value` and `cw=` stay ignored. |

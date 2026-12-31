@@ -298,7 +298,13 @@
       <p class="qhint">Each city's monthly cost is the sum of itemized costs for one person living
         mid-range, each with its own source, date and confidence, then scaled for two people and
         adjusted by season. Cost is never part of the Score. Cities lists the cheapest first inside
-        each colour, and in My year the "best value" planning style prefers cheaper good months.</p>
+        each colour, and in My year the "Best for the money" planning style leans toward cheaper good
+        months.</p>
+      <p class="qhint"><strong>Good value</strong> is a mark, never a number. A city has it in a month
+        when its rounded Score is 75 or more (great or good) and its cost for one person, in US dollars,
+        is in the cheapest third of all {cities.length} cities that month. Every city is ranked, not only
+        the ones a filter leaves, so filters, party size and currency never change who has it. It never
+        changes a Score.</p>
       {#if rentPass}
         <p class="qhint"><strong>Rent</strong> is what a month in an entire studio or one-bedroom
           costs on Airbnb: a flexible one-month stay in {fmtStayMonths(rentPass.months, ' or ')}, within 15 km

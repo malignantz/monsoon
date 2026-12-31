@@ -91,6 +91,10 @@
         your favorites.</p>
       <p>Each filter you set shows as a tag. Remove the tag to remove the filter, or clear them all at
         once.</p>
+      <p><b>Good value</b> marks a city in a month when the month is great or good and its price is in
+        the cheapest third of all cities that month. Prices are compared for one person, so the mark
+        stays the same whoever is traveling. It is a mark, not a number, and it never changes a Score.
+        Tap "Good value" beside Budget and Where to see only those cities.</p>
     </section>
 
     <section class="q" aria-labelledby="h-year">

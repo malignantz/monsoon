@@ -15,7 +15,10 @@ export const CHANGELOG = [
       'filter list shared with My year. You can keep several saved plans, and a shared link now opens ' +
       'as a preview that never replaces your own. Settings has switches for the two stay limits ' +
       '(Schengen 90/180 and 183 days in one country), both on at first, and a Swimming switch that ' +
-      'adds swim marks and sea temperature for cities by the sea. No Score changed.'
+      'adds swim marks and sea temperature for cities by the sea. A new Good value mark, with a ' +
+      'filter of the same name, picks out a city in a month that is great or good and priced in the ' +
+      'cheapest third of all cities that month. It is a mark, not a number, and it never changes a ' +
+      'Score. No Score changed.'
   },
   {
     date: '2026-12-22',

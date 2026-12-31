@@ -15,7 +15,8 @@ import {
   SCORE_WEIGHTS,
   stripCells,
   eventsInMonth,
-  fmtMoney
+  fmtMoney,
+  goodValueAt
 } from '../lib/data.svelte.js';
 import fame from '../../data/seo/fame.json';
 import { provFor, fmtDate, fmtWindow, normConfidence, CHIP_LABEL, reportUrl, FEEDBACK_REPO } from '../lib/provenance.js';
@@ -341,6 +342,7 @@ export function buildSite({ detail, now = new Date() }) {
     const rows = p.months.map((m, i) => ({
       m,
       hazard: m.risk >= 1 ? hazardText(m) : null,
+      value: goodValueAt(city, i),
       events: eventsInMonth(p, i, 2).map((e) => ({ name: e.name, tier: e.tier }))
     }));
     const related = relatedCities(city, cities, 4).map((r) => ({

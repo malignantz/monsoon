@@ -4,6 +4,7 @@
   import Shell from './Shell.svelte';
   import MonthStrip from '../lib/MonthStrip.svelte';
   import { MONTHS, fmtMoney, fmtTemp } from '../lib/data.svelte.js';
+  import { GOOD_VALUE_RULE } from '../lib/goodValue.js';
   import { MONTHS_LONG, monthPath, cityPath, appCityUrl, appYearUrl, monthsText, drawText } from './derive.js';
 
   let { c, year, rows, related, sources, sea = null, safety, cost, hubs = [], regionLabel, comparisons = [], site, crumbs } = $props();
@@ -96,6 +97,7 @@
               <td class="num">{fmtMoney(row.m.cost1)}</td>
               <td class="num">{fmtMoney(row.m.cost2)}</td>
               <td class="note">
+                {#if row.value}<span class="gv" title={GOOD_VALUE_RULE}>Good value</span>{#if row.hazard || row.events.length}<br />{/if}{/if}
                 {#if row.hazard}<span class="flag">⚠ {row.hazard}</span>{#if row.events.length}<br />{/if}{/if}
                 {#each row.events as e, j}{e.tier >= 3 ? '★ ' : ''}{e.name}{j < row.events.length - 1 ? ', ' : ''}{/each}
               </td>
@@ -104,7 +106,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small muted">PM2.5 is the monthly mean in µg/m³. Costs are per month, in US dollars.</p>
+    <p class="small muted">PM2.5 is the monthly mean in µg/m³. Costs are per month, in US dollars. {#if rows.some((x) => x.value)}{GOOD_VALUE_RULE} It never changes a Score.{/if}</p>
   </section>
 
   {#if sea}
