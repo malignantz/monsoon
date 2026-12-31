@@ -42,6 +42,13 @@ checks that by hash on every run.
      rerun the same command later. Use `--offline` to bake from what is cached.
    - `--no-build` skips the npm/SEO steps for a fast loop; run `add_city.py --check`
      before committing.
+4b. **Sea temperature (sea swim cities only).** Add `swim.spot` {lat, lng, note} by hand: the
+   beach named in `swim.name`, just offshore, not the city centre. Then run
+   `python3 scripts/sea_temp.py fetch`. It writes `swim.water` (12 monthly °C values, source, cell,
+   distance) into the city file and `data/sea-temp.json`. Re-bake the city, then run
+   `python3 scripts/check_sea_temp.py` (also in `npm run check`) and read its warnings. Lakes,
+   rivers and cenotes get no spot and no water. Method and sources:
+   `docs/data-changes/2026-12-31-sea-temperature.md`.
 5. **Log it.** Add a `docs/data-changes/<date>-<topic>.md` entry (one line per city: why
    it was added) and a `src/lib/changelog.js` entry. Commit the input files, the derived
    data files and `src/lib/cityIds.v1.js` together.
@@ -68,6 +75,7 @@ estimate and write the rationale. Never invent an event blurb or a citation.
 | Season phase | Editorial | Rationale + tourism statistics or credible guides. |
 | Hazard flags | Editorial, sourced | Typhoon/hurricane/cyclone, monsoon, extreme heat, smoke/haze, dust; met-service or NOAA/JMA-type source per flag. Level 2 is rare. |
 | Swim months | Editorial, sourced | Sea ≳ 20–21 °C or the local swim season; sea-temperature source. |
+| Swim spot (sea) | Fact | The beach in `swim.name`, placed just offshore; `swim.water` is derived from it by `scripts/sea_temp.py`, never by hand. |
 | Events | Sourced | Verified months (latest edition); tier rubric below; factual blurbs only. |
 | Draw, vibe, narrative, activities | Editorial | Existing voice; concrete; no superlatives you cannot back. |
 | Climate (high/low/humidity/rain days), PM2.5 | Pipeline | Never authored by hand. |
