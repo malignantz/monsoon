@@ -5,7 +5,8 @@
   import { safetyLabel } from './safetyBands.js';
   import { compareShareUrl } from './urlState.js';
   import { focusTrap, isTopLayer } from './focusTrap.js';
-  import { cityByKey, stripCells, qolFor, band, bandOf, cityCost, partyWord, fmtMoney, fmtTemp, eventsInMonth, MONTHS, MONTH_LETTERS, prefs, stayLimits, detailStatus, retryDetail, shareOrCopy } from './data.svelte.js';
+  import { cityByKey, stripCells, qolFor, band, bandOf, cityCost, partyWord, fmtMoney, fmtTemp, eventsInMonth, MONTHS, MONTH_LETTERS, prefs, stayLimits, detailStatus, retryDetail, shareOrCopy, goodValueAt } from './data.svelte.js';
+  import { GOOD_VALUE_RULE } from './goodValue.js';
   import { showSwim } from './filters.svelte.js';
   import { BAND_WORD, monthRanges } from './monthText.js';
   import { WOMENS_SAFETY_TAG } from './scoreWords.js';
@@ -176,6 +177,13 @@
             vals: cols.map((x) => x.cost),
             texts: cols.map((x) => fmtMoney(x.cost)),
             best: 'low'
+          },
+          {
+            label: 'Good value',
+            sub: 'great or good, cheapest third',
+            title: GOOD_VALUE_RULE,
+            kind: 'text',
+            texts: cols.map((x) => (goodValueAt(x.c, month) ? 'Yes' : 'No'))
           }
         ]
       },
@@ -354,7 +362,7 @@
               {/if}
               {#each grp.rows as r}
                 <tr class="k-{r.kind}">
-                  <th scope="row" class="rl">
+                  <th scope="row" class="rl" title={r.title}>
                     {r.label}
                     {#if r.sub}<span class="rl-sub">{r.sub}</span>{/if}
                   </th>

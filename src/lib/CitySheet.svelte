@@ -27,8 +27,10 @@
     settings,
     sources,
     dataAsOf,
-    rentPass
+    rentPass,
+    goodValueAt
   } from './data.svelte.js';
+  import { goodValueLine, GOOD_VALUE_RULE } from './goodValue.js';
   import { filterState, showSwim, regionName } from './filters.svelte.js';
   import { route } from './route.svelte.js';
   import { MONTH_NAMES, BAND_WORD, bandOf, verdictText, reasons, outlook, bestText, monthRanges } from './monthText.js';
@@ -141,6 +143,10 @@
     const at = (v) => monthRanges(yearCosts.map((c, i) => (c === v ? i : -1)).filter((i) => i >= 0));
     return `From ${fmtMoney(lo)} in ${at(lo)} to ${fmtMoney(hi)} in ${at(hi)}.`;
   });
+  // Good value (goodValue.js): a mark per month, never a number.
+  const valueMonths = $derived(city.months.map((_, i) => goodValueAt(city, i)));
+  const anyValue = $derived(valueMonths.some(Boolean));
+  const valueLine = $derived(valueMonths[month] ? goodValueLine(month) : '');
   const budget = $derived(filterState.maxBudget);
   const overBy = $derived(budget != null && cityCost(m) > budget + 0.01 ? cityCost(m) - budget : 0);
 
@@ -282,6 +288,10 @@
           {/each}
         </div>
         <p class="cnote">A month in {monthName}, for rent and daily life. {costRange}</p>
+        {#if valueLine}
+          {@const [head, tail] = valueLine.split(': ')}
+          <p class="gvline" title={GOOD_VALUE_RULE}><span class="gvhead">{head}</span>: {tail}</p>
+        {/if}
         {#if overBy}
           <p class="over">{fmtMoney(overBy)} over your budget of {fmtMoney(budget)}.</p>
         {/if}
@@ -351,13 +361,16 @@
                   <td class="num">{fmtTemp(x.high)}</td>
                   <td class="num">{x.rain ?? '—'}</td>
                   <td class="air">{AIR_WORD[x.airCat] ?? x.airCat ?? '—'}</td>
-                  <td class="num">{fmtMoney(cityCost(x))}</td>
+                  <td class="num">{fmtMoney(cityCost(x))}{#if valueMonths[i]}<span class="gvm" title="Good value in {MONTH_NAMES[i]}" aria-hidden="true">✓</span><span class="sr-only">, good value</span>{:else if anyValue}<span class="gvm off" aria-hidden="true">✓</span>{/if}</td>
                   {#if sea}<td class="num">{formatWater(sea[i], prefs.units)}</td>{/if}
                 </tr>
               {/each}
             </tbody>
           </table>
         </div>
+        {#if anyValue}
+          <p class="gvkey"><span aria-hidden="true">✓</span> {GOOD_VALUE_RULE}</p>
+        {/if}
       </section>
 
       <div class="quiet">
@@ -708,6 +721,18 @@
   .cc.mine b { font-size: 22px; font-weight: 600; color: var(--ink); }
   .cnote { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-2); }
   .over { margin: 4px 0 0; font-size: 13.5px; color: var(--band-bad-text); }
+  .gvline { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
+  .gvhead {
+    padding: 0 7px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .gvm { margin-left: 3px; font-family: var(--sans); font-size: 11px; color: var(--ink-2); }
+  .gvm.off { visibility: hidden; }
+  .gvkey { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
 
   /* ── The month in words ── */
   .outlook { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
