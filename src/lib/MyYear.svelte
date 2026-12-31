@@ -65,7 +65,7 @@
     clearAllFilters,
     showSwim
   } from './filters.svelte.js';
-  import { waterC, formatWater } from './water.js';
+  import { waterC, formatWater, waterBand } from './water.js';
   import { WOMENS_SAFETY_TAG } from './scoreWords.js';
   import { track } from './analytics.js';
 
@@ -145,8 +145,8 @@
     return stayMonths(stay).some((m) => c.months[m].risk >= 1);
   }
 
-  // Sea temperature over a stay's months, for the Swimming switch: "Sea 24°C
-  // to 27°C", or null (then a one-month stay or a lake city shows the chip).
+  // Sea temperature over a stay's months, for the Swimming switch: "Sea 17 to
+  // 19°C, cool", or null (then a lake, river or cenote city shows the chip).
   const swimOn = $derived(showSwim(yearFilters));
   function seaRange(stay) {
     const c = cityByKey.get(stay.key);
@@ -158,7 +158,15 @@
     const hi = Math.max(...vals);
     const a = formatWater(lo, prefs.units);
     const b = formatWater(hi, prefs.units);
-    return a === b ? `Sea ${a}` : `Sea ${a} to ${b}`;
+    // The word for each end, from the whole degrees shown (water.js bands).
+    const wa = waterBand(lo).label.toLowerCase();
+    const wb = waterBand(hi).label.toLowerCase();
+    const word = wa === wb ? wa : `${wa} to ${wb}`;
+    if (a === b) return `Sea ${a}, ${word}`;
+    // "Sea 17 to 19°C" when both ends are plain numbers in the same unit.
+    const unit = a.slice(-2);
+    const range = /^\d/.test(a) && b.endsWith(unit) ? `${a.slice(0, -2)} to ${b}` : `${a} to ${b}`;
+    return `Sea ${range}, ${word}`;
   }
 
   // Split a stay into render segments (handles the Dec→Jan wrap).
@@ -745,7 +753,7 @@
   {#snippet staySea(stay)}
     {@const c = cityByKey.get(stay.key)}
     {@const r = seaRange(stay)}
-    {#if r && stay.len > 1}<span class="sea num">≋ {r}</span>{:else}<WaterChip city={c} month={stay.start} />{/if}
+    {#if r}<span class="sea num">≋ {r}</span>{:else}<WaterChip city={c} month={stay.start} />{/if}
   {/snippet}
 
   <!-- A faint, inert row for a stay the planner would add (phone list). -->
