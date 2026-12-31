@@ -1,139 +1,92 @@
 <script>
+  // Cities: the home screen. "Where to be in December." A month picker, the
+  // filters, a status line with one removable tag per set filter, then the
+  // cities grouped by colour (great, good, okay; poor behind "Show all"),
+  // cheapest first. Ways out when few cities are good, a two-city example, and
+  // a small "More ways to look" line (the table and Compare cities).
+  //
+  // Filters only hide cities. The Score on every card is the same for everyone.
   import CityCard from './CityCard.svelte';
   import CityTable from './CityTable.svelte';
-  import MonthStrip from './MonthStrip.svelte';
+  import CityPair, { pickPair } from './CityPair.svelte';
+  import MonthPicker from './MonthPicker.svelte';
+  import FilterBar from './FilterBar.svelte';
+  import Intro from './Intro.svelte';
   import Legend from './Legend.svelte';
-  import CostWeight from './CostWeight.svelte';
-  import RefineSheet from './RefineSheet.svelte';
-  import Dropdown from './Dropdown.svelte';
-  import FilterControl from './FilterControl.svelte';
-  import { screen } from './mobile.svelte.js';
-  import { cities, stripCells, qolFor, valueFor, cityCost, routeStats, monthOccupancy, prefs, PRESETS, normalizePresetKey, MONTHS, MONTH_LETTERS, favorites } from './data.svelte.js';
+  import ScoreInfo from './ScoreInfo.svelte';
   import { untrack, tick } from 'svelte';
-  import { FILTER_BY_ID, filterState, filterCtx, chipText, activeFilters, legacyFiltersIn, applyFilters, normalizeFilters, clearFilter, clearAllFilters, setFilter } from './filters.svelte.js';
+  import { cities, qolFor, cityCost, prefs, saveSettings, stayLimits, MONTHS, favorites } from './data.svelte.js';
+  import {
+    FILTERS,
+    filterState,
+    filterCtx,
+    normalizeFilters,
+    applyFilters,
+    monthPassesFilters,
+    activeFilters,
+    chipText,
+    clearFilter,
+    clearAllFilters,
+    setFilter,
+    budgetOptions,
+    defaultFilterValues
+  } from './filters.svelte.js';
+  import { groupCities, shownInGroup, statusText, isGood, MONTH_NAMES, citiesText, BAND_WORD } from './monthText.js';
+  import { SCORE_HELP, SCORE_HELP_TITLE, WOMENS_SAFETY_TAG } from './scoreWords.js';
   import { route } from './route.svelte.js';
   import { MAX_COMPARE } from './compare.js';
-  import { valueWins } from './valueWin.js';
+  import { track } from './analytics.js';
+  import { screen } from './mobile.svelte.js';
 
+  // Old props (mode, preset, keyHidden, costWeight, oncostweight) may still be
+  // passed by an older App; they land in `_old` and are ignored.
   let {
     month = $bindable(0),
-    preset = $bindable('balanced'),
-    mode = $bindable('quality'),
-    currentMonth,
-    costWeight,
     density = $bindable('cards'),
-    keyHidden = $bindable(false),
-    // The list as the user currently sees it (filtered + sorted), so the city
-    // sheet's ←/→ steps through the same order.
+    // The cities as shown, in order (including any revealed by "Show all"), so
+    // the city page's ←/→ steps through the same list.
     visibleKeys = $bindable([]),
+    currentMonth = -1,
     heroKey = null,
     openKey = null,
     onopen,
-    oncostweight,
-    onsettings,
-    onresume,
-    // Compare: picking mode on/off, the current picks, and the two actions.
     comparing = false,
     compareKeys = [],
     oncompare,
     oncomparemode,
-    onaddtoyear = null
+    onaddtoyear = null,
+    onsettings = null,
+    onresume = null,
+    onhowto = null,
+    ..._old
   } = $props();
 
-  // Filters live in the registry (filters.svelte.js): one state object, read by
-  // the filter pass, both control surfaces, the chips, the counts and the URL.
-  // ctx is what their options and tests depend on.
-  const ctx = $derived(filterCtx(month, preset));
+  const ctx = $derived(filterCtx(month));
   // Budget and temperature steps follow party, currency and units; re-snap so a
-  // Settings change never leaves a cap that no option represents.
+  // Settings change never leaves a value no option represents.
   $effect(() => {
     const c = ctx;
     untrack(() => normalizeFilters(c));
   });
-  let query = $state('');
-  let showAll = $state(false);
-  let tableOrder = $state([]);
 
-  // Once the hero scrolls away, a compact bar re-exposes month + rank — exactly
-  // what the old sticky toolbar carried, nothing more.
-  let stuck = $state(false);
-  let sentinel = $state();
-
-  // The hero's top-three list needs room; below this the one-line answer stays.
-  let wide = $state(false);
-  $effect(() => {
-    const mq = window.matchMedia('(min-width: 960px)');
-    wide = mq.matches;
-    const on = (e) => (wide = e.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  });
-
-  $effect(() => {
-    if (!sentinel) return;
-    // Only "stuck" once the sentinel has left through the TOP of the viewport.
-    // A sentinel still below the fold (short phones, or on first paint) is also
-    // "not intersecting" — without the top check the bar used to appear on top
-    // of the static controls it duplicates.
-    const io = new IntersectionObserver(([e]) => (stuck = !e.isIntersecting && e.boundingClientRect.top < 0), {
-      rootMargin: '-4px 0px 0px 0px'
-    });
-    io.observe(sentinel);
-    return () => io.disconnect();
-  });
-
-  const CAP = 48;
-  const BANDS = [
-    { k: 'great', label: 'great', range: '85+' },
-    { k: 'good', label: 'good', range: '75+' },
-    { k: 'ok', label: 'ok', range: '65+' },
-    { k: 'bad', label: 'avoid', range: '' }
-  ];
-
+  // The Score as the badge shows it (rounded), so colour, word and number agree.
+  const scoreOf = (c, m) => Math.round(qolFor(c, m));
+  const costOf = (c, m) => cityCost(c.months[m]);
+  const monthName = $derived(MONTH_NAMES[month]);
+  const forWho = $derived(prefs.party === 'couple' ? 'for two' : 'for one');
   const compareFull = $derived(compareKeys.length >= MAX_COMPARE);
-  const monthLong = $derived(new Date(2026, month, 1).toLocaleString('en-US', { month: 'long' }));
+  const compareFor = (key) => (comparing ? { on: compareKeys.includes(key), full: compareFull } : null);
 
-  const active = $derived(activeFilters());
-  const filtersActive = $derived(active.length > 0);
-  // Desktop row: three filters get their own button, the rest sit in "More".
-  const ROW = ['regions', 'maxBudget', 'minScore'].map((id) => FILTER_BY_ID[id]);
-  const MORE_GROUPS = [
-    { label: 'Weather', items: legacyFiltersIn('weather') },
-    { label: 'Air and safety', items: legacyFiltersIn('airsafety') },
-    { label: 'Stay', items: legacyFiltersIn('stay') }
-  ];
-  // Row C chips: only filters hidden inside "More" (the row buttons show their own value).
-  const moreActive = $derived(active.filter((f) => ['weather', 'airsafety', 'stay'].includes(f.group)));
-  const moreCount = $derived(moreActive.length);
-  // "Budget: ≤ $2,000" once set, the plain name otherwise.
-  const rowLabel = (f) => {
-    const name = f.short ?? f.label;
-    return f.isActive(filterState[f.id]) ? `${name}: ${f.chipLabel(filterState[f.id], ctx)}` : name;
-  };
-
-  // ── Phones: one control row + the Refine sheet ──
-  let refineOpen = $state(false);
-  let searchOpen = $state(false);
-  let findWrap = $state();
-  // What the Refine button counts: each active filter once (regions as one).
-  // View and Compare are not filters and never count.
-  const refineCount = $derived(active.length);
-  // The table has no sort toggle, so there the row is [search][Refine].
-  const findShown = $derived(searchOpen || query !== '' || density === 'table');
-  async function openSearch() {
-    searchOpen = true;
-    await tick();
-    findWrap?.querySelector('input')?.focus();
+  // ── Month ──
+  function setMonth(i, from) {
+    if (i === month) return;
+    month = i;
+    track('month_pick', { month: MONTHS[i], from });
   }
-  // A narrowing filter, a search or a non-default lens earns the status line.
-  const statusShown = $derived(filtersActive || terms.length > 0 || lensLabel !== '');
-
-  const resetFilters = clearAllFilters;
 
   // ── Find a city ──
   // Diacritics-insensitive: NFD strips combining accents (Málaga → malaga), and
-  // the handful of letters NFD can't split (ł, ø, ß…) are folded by hand so
-  // "wroclaw" finds Wrocław and "gdansk" finds Gdańsk.
+  // the letters NFD can't split (ł, ø, ß…) are folded by hand.
   const FOLD = { ł: 'l', ø: 'o', đ: 'd', ð: 'd', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', þ: 'th' };
   const fold = (s) =>
     s
@@ -141,1476 +94,834 @@
       .normalize('NFD')
       .replace(/[̀-ͯ]/g, '')
       .replace(/[łøđðßæœıþ]/g, (ch) => FOLD[ch]);
-
   const haystack = new Map(cities.map((c) => [c.key, fold(`${c.name} ${c.country}`)]));
+  const nameOf = new Map(cities.map((c) => [c.key, fold(c.name)]));
+
+  let query = $state('');
+  let searchOpen = $state(false);
+  let searchInput = $state();
   const terms = $derived(fold(query).trim().split(/\s+/).filter(Boolean));
-  const matchesQuery = (c) => terms.every((t) => haystack.get(c.key).includes(t));
+  const searching = $derived(terms.length > 0);
+  // While searching, filters pause: a search always finds the city.
+  const hits = $derived.by(() => {
+    if (!searching) return [];
+    const first = terms[0];
+    return cities
+      .filter((c) => terms.every((t) => haystack.get(c.key).includes(t)))
+      .sort((a, b) => Number(nameOf.get(b.key).startsWith(first)) - Number(nameOf.get(a.key).startsWith(first)) || a.name.localeCompare(b.name));
+  });
 
-  function clearQuery(e) {
+  async function openSearch() {
+    searchOpen = true;
+    await tick();
+    searchInput?.focus();
+  }
+
+  function endSearch(focusList = true) {
     query = '';
-    e?.currentTarget?.closest('.find')?.querySelector('input')?.focus();
+    searchOpen = false;
+    if (focusList) listEl?.focus({ preventScroll: true });
   }
 
-  // One filter pass, shared by both densities. Cards re-rank it by the toolbar's
-  // Highest Score/Best Value mode; the table column-sorts it itself.
-  const filtered = $derived(applyFilters(terms.length ? cities.filter(matchesQuery) : cities, ctx));
-  const countLine = $derived(
-    filtered.length === cities.length ? `${cities.length} cities` : `${filtered.length} of ${cities.length} cities`
+  // ── Filters ──
+  const active = $derived(activeFilters(ctx));
+  const filtersOn = $derived(active.length > 0);
+  const matched = $derived(applyFilters(cities, ctx));
+  const goodN = $derived(matched.filter((c) => isGood(scoreOf(c, month))).length);
+  const status = $derived(
+    statusText({ matched: matched.length, total: cities.length, good: goodN, month, filtered: filtersOn })
   );
-  // "Budget ≤ $1,500, Good air only" — the empty state names what is set.
-  const activeNames = $derived(active.map((f) => chipText(f, ctx)).join(', '));
 
-  // How many cities the search alone matches — tells the empty state whether
-  // the query or the filters are what's excluding everything.
-  const queryHits = $derived(terms.length ? cities.filter(matchesQuery).length : 0);
-
-  function rank(list, by) {
-    return list
-      .map((c) => ({
-        c,
-        s: by === 'value' ? valueFor(c, month, preset, costWeight) : qolFor(c, month, preset),
-        cost: cityCost(c.months[month])
-      }))
-      .sort((a, b) => {
-        const diff = b.s - a.s;
-        // Best Value tiebreaker (within 1pt): no budget cap here, so cheaper first.
-        if (by === 'value' && Math.abs(diff) < 1.0) return a.cost - b.cost;
-        return diff;
-      });
+  function clearFilters() {
+    clearAllFilters();
+    track('filter_use', { style: 'clear_all', from: 'cities' });
   }
 
-  // Plain-words Best Value wins ("38% cheaper than …"), only while the cards are
-  // sorted by Best Value.
-  const wins = $derived(mode === 'value' && density === 'cards' ? valueWins(filtered, month, preset) : null);
+  function removeWomensSafety() {
+    prefs.womensSafety = false;
+    saveSettings();
+  }
 
-  // "+ Year" shows only when a route already exists and still has an open month
-  // (a full year would just answer with a "year is full" toast), and never in
-  // compare mode, where cards and rows already carry a checkbox.
-  const canAdd = $derived(route.stays.length > 0 && monthOccupancy(route.stays).some((x) => x === null));
-  const addToYear = $derived(canAdd && !comparing ? onaddtoyear : null);
-
-  const rankedScored = $derived(rank(filtered, mode));
-  const ranked = $derived(rankedScored.map((x) => x.c));
-
+  // One analytics event per filter changed (menus, tags, ways out, Clear).
+  const snapshot = () => Object.fromEntries(FILTERS.filter((f) => f.key || f.id === 'favOnly').map((f) => [f.id, JSON.stringify(filterState[f.id])]));
+  let lastFilters = untrack(snapshot);
   $effect(() => {
-    visibleKeys = density === 'table' ? tableOrder : ranked.map((c) => c.key);
+    const now = snapshot();
+    untrack(() => {
+      for (const id in now) if (now[id] !== lastFilters[id]) track('filter_use', { style: id, from: 'cities' });
+      lastFilters = now;
+    });
   });
 
-  // ── The #1 answer ──
-  // One plain finding under the dek: the top of the list exactly as ranked (the
-  // table hides the sort toggle, so it answers by Score there).
-  // On desktop the same ranking shows its top three beside the month.
-  const answer = $derived.by(() => {
-    const by = density === 'table' ? 'quality' : mode;
-    const picks = (by === mode ? rankedScored : rank(filtered, by)).slice(0, 3);
-    if (!picks.length) return null;
-    const narrowed = filtersActive || terms.length > 0;
-    const lead = by === 'value' ? 'Best Value' : 'Top';
-    const [top] = picks;
-    return {
-      city: top.c,
-      score: Math.round(top.s),
-      label: `${lead}${narrowed ? ' match' : ''} for ${monthLong}`,
-      picks: picks.map((x) => ({ city: x.c, score: Math.round(x.s), cells: stripCells(x.c, preset) }))
+  // ── Groups ──
+  const groups = $derived(groupCities(matched, month, { score: scoreOf, cost: costOf }));
+  const hasBetter = $derived(groups.some((g) => !g.rest));
+  // Groups opened with "Show all" (reset when the month changes).
+  let opened = $state({});
+  $effect(() => {
+    month;
+    untrack(() => (opened = {}));
+  });
+  // Poor cities wait behind "Show all" while anything better is on show.
+  const shownOf = (g) => (g.rest && hasBetter && !opened[g.band] ? 0 : shownInGroup(g, !!opened[g.band]));
+
+  let listEl = $state();
+  async function showAll(g) {
+    const before = shownOf(g);
+    opened = { ...opened, [g.band]: true };
+    track('show_all', { style: g.band, from: 'cities' });
+    await tick();
+    const cards = listEl?.querySelectorAll(`[data-band="${g.band}"] .cardwrap .open`);
+    cards?.[before]?.focus({ preventScroll: false });
+  }
+
+  // ── Ways out: one change that leads to more great or good cities ──
+  function goodWith(patch, m = month) {
+    const values = { ...filterState, ...patch };
+    return applyFilters(cities, filterCtx(m), values).filter((c) => isGood(scoreOf(c, m))).length;
+  }
+  const MAIN = new Set(['maxBudget', 'regions', 'swimOnly', 'minWater']);
+  const fixes = $derived.by(() => {
+    if (searching || density === 'table') return [];
+    const n = goodN;
+    if (n >= 4) return [];
+    const out = [];
+    const add = (label, patch, m = null) => {
+      const g = goodWith(patch, m ?? month);
+      if (g > n) out.push({ label, patch, month: m, good: g });
     };
+    if (filterState.maxBudget != null) {
+      const up = budgetOptions(ctx).filter((o) => o.v > filterState.maxBudget + 0.01);
+      const hit = up.find((o) => goodWith({ maxBudget: o.v }) > n);
+      if (hit) add(hit.label, { maxBudget: hit.v });
+      else add('Any budget', { maxBudget: null });
+    }
+    if (filterState.regions.length) add('Anywhere', { regions: [] });
+    if (filterState.swimOnly) add('Without swimming', { swimOnly: false });
+    if (filterState.minWater != null) add('Any sea temperature', { minWater: null });
+    const extra = active.filter((f) => !MAIN.has(f.id));
+    if (extra.length) {
+      const fresh = defaultFilterValues();
+      add(extra.length === 1 ? `Without “${chipText(extra[0], ctx)}”` : 'Without the other filters', Object.fromEntries(extra.map((f) => [f.id, fresh[f.id]])));
+    }
+    const byMonth = MONTHS.map((_, i) => i)
+      .filter((i) => i !== month)
+      .map((i) => [i, goodWith({}, i)])
+      .filter((x) => x[1] > n)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 2)
+      .sort((a, b) => a[0] - b[0]);
+    for (const [i] of byMonth) add(MONTH_NAMES[i], {}, i);
+    return out;
   });
-  const showTops = $derived(wide && !screen.mobile);
 
-  // ── Active scoring lens ──
-  // Only surfaced when it isn't the default, so the browse page stays quiet for
-  // most people but never silently ranks by a lens someone forgot they set.
-  const lensKey = $derived(normalizePresetKey(preset));
-  const lensName = $derived(`${PRESETS[lensKey].label}${prefs.womensSafety ? ' · women’s safety' : ''}`);
-  const lensLabel = $derived(
-    lensKey === 'balanced' && !prefs.womensSafety
-      ? ''
-      : `${PRESETS[lensKey].label}${prefs.womensSafety ? ' · women’s safety' : ''}`
-  );
+  function applyFix(fx) {
+    for (const [id, v] of Object.entries(fx.patch)) setFilter(id, v);
+    if (fx.month != null) setMonth(fx.month, 'ways_out');
+    tick().then(() => {
+      const y = listEl.getBoundingClientRect().top + scrollY - 120;
+      if (scrollY > y) scrollTo(0, y);
+      listEl.focus({ preventScroll: true });
+    });
+  }
 
-  // ── Returning-user resume line ──
-  const yourYear = $derived.by(() => {
-    if (!route.stays.length) return null;
-    const st = routeStats(route.stays, preset);
-    return { stays: route.stays.length, avg: Math.round(st.avgQol) };
+  // ── The two-city example ──
+  const pair = $derived.by(() => {
+    if (searching || density === 'table' || !goodN) return null;
+    const top = groups.find((g) => !g.rest)?.cities.slice(0, 6) ?? [];
+    const loose = { ...defaultFilterValues(), maxBudget: filterState.maxBudget };
+    return pickPair(cities, {
+      month,
+      score: scoreOf,
+      cost: costOf,
+      passes: (c, m) => monthPassesFilters(c, m, ctx),
+      passesLoose: filtersOn ? (c, m) => monthPassesFilters(c, m, ctx, loose) : null,
+      schengen: stayLimits().schengen,
+      top
+    });
   });
+
+  // The results in the order drawn: the first good group, the ways out, the
+  // example, the other good groups, then okay and poor.
+  const parts = $derived.by(() => {
+    const good = groups.filter((g) => g.band === 'great' || g.band === 'good');
+    const rest = groups.filter((g) => !good.includes(g));
+    const few = fixes.length && matched.length ? [{ kind: 'few' }] : [];
+    const ex = pair ? [{ kind: 'pair' }] : [];
+    const wrap = (g) => ({ kind: 'group', g });
+    const head = good.length ? [wrap(good[0]), ...few, ...ex, ...good.slice(1).map(wrap)] : few;
+    return [...head, ...rest.map(wrap)];
+  });
+
+  let tableOrder = $state([]);
+  $effect(() => {
+    visibleKeys =
+      density === 'table'
+        ? tableOrder
+        : searching
+          ? hits.map((c) => c.key)
+          : parts.flatMap((p) => (p.kind === 'group' ? p.g.cities.slice(0, shownOf(p.g)).map((c) => c.key) : []));
+  });
+
+  // ── Returning visitors: the way back to My year ──
+  const yourYear = $derived(route.stays.length ? route.stays.length : 0);
+
+  // ── Phones: a compact month bar once the picker scrolls away ──
+  let pickerEl = $state();
+  let stuck = $state(false);
+  $effect(() => {
+    if (!pickerEl) return;
+    const io = new IntersectionObserver(([e]) => (stuck = !e.isIntersecting && e.boundingClientRect.top < 0), {
+      rootMargin: '0px 0px 0px 0px'
+    });
+    io.observe(pickerEl);
+    return () => io.disconnect();
+  });
+  function backToPicker() {
+    pickerEl?.scrollIntoView({ block: 'center' });
+    pickerEl?.querySelector('[aria-checked="true"]')?.focus({ preventScroll: true });
+  }
 </script>
 
-<!-- Month labels hold the width of the widest month, so the picker beside the
-     headline and the pills after the selected one never shift when the month
-     changes. Every month name sits in one grid cell; only the current one shows. -->
-{#snippet fixedWidth(label, dot = false)}
-  <span class="fixw">
-    {#each MONTHS as m}
-      <span class="fixw-ghost" aria-hidden="true">{m}{#if dot}<span class="dot">.</span>{/if}</span>
-    {/each}
-    <span class="fixw-label">{label}{#if dot}<span class="dot">.</span>{/if}</span>
-  </span>
+{#snippet tag(text, label, onremove)}
+  <button type="button" class="tag" aria-label="Remove filter: {label}" onclick={onremove}>{text}<span aria-hidden="true">×</span></button>
 {/snippet}
 
-<!-- One applied filter: its value in words, and a real Remove button. -->
-{#snippet chip(f)}
-  {@const t = chipText(f, ctx)}
-  <button type="button" class="fchip" aria-label="Remove {t}" onclick={() => clearFilter(f.id)}>
-    <span>{t}</span>
-    <svg class="fchip-x" viewBox="0 0 10 10" width="9" height="9" aria-hidden="true">
-      <path d="M2 2 8 8M8 2 2 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-    </svg>
-  </button>
+{#snippet card(city)}
+  <CityCard {city} {month} {heroKey} {openKey} {onopen} compare={compareFor(city.key)} {oncompare} {onaddtoyear} />
 {/snippet}
 
-<section>
-  <div class="stickbar" class:show={stuck} aria-hidden={!stuck}>
-    <div class="stickbar-inner">
-      <span class="stick-now">{@render fixedWidth(MONTHS[month])}</span>
-      <div class="monthsel compact" role="group" aria-label="Choose month">
-        {#each MONTH_LETTERS as l, i}
-          <button
-            type="button"
-            class="mbtn"
-            class:on={i === month}
-            class:now={i === currentMonth}
-            title={MONTHS[i]}
-            aria-label={MONTHS[i]}
-            aria-pressed={i === month}
-            tabindex={stuck ? 0 : -1}
-            onclick={() => (month = i)}
-          >
-            {#if i === month}{@render fixedWidth(MONTHS[i])}{:else}{l}{/if}
-          </button>
-        {/each}
-      </div>
-      {#if density !== 'table'}
-        <div class="seg" role="group" aria-label="Sort by">
-          <button type="button" class:on={mode === 'quality'} aria-pressed={mode === 'quality'} tabindex={stuck ? 0 : -1} onclick={() => (mode = 'quality')}>Highest Score</button>
-          <button type="button" class:on={mode === 'value'} aria-pressed={mode === 'value'} tabindex={stuck ? 0 : -1} onclick={() => (mode = 'value')}>Best Value</button>
-        </div>
-      {/if}
-      {#if screen.mobile}
-        <button type="button" class="stick-refine" class:on={refineCount > 0} aria-label="Refine{refineCount ? `, ${refineCount} active` : ''}" aria-haspopup="dialog" tabindex={stuck ? 0 : -1} onclick={() => (refineOpen = true)}>
-          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <line x1="2" y1="4.5" x2="14" y2="4.5" /><line x1="2" y1="11.5" x2="14" y2="11.5" /><circle cx="10" cy="4.5" r="1.8" fill="var(--paper)" /><circle cx="6" cy="11.5" r="1.8" fill="var(--paper)" />
-          </svg>
-        </button>
-      {/if}
-    </div>
-  </div>
-
-  {#if yourYear}
-    <button type="button" class="resume" onclick={onresume}>
-      <span class="resume-k">Your year:</span>
-      <span class="num">{yourYear.stays} {yourYear.stays === 1 ? 'stay' : 'stays'}</span>
-      <span class="resume-sep" aria-hidden="true">·</span>
-      <span>avg score <span class="num">{yourYear.avg}</span></span>
-      <span class="resume-sep" aria-hidden="true">·</span>
-      <span class="resume-go">Resume <span aria-hidden="true">→</span></span>
+<section class="cities" class:board={density === 'cards'} style:--m={month}>
+  {#if yourYear && onresume}
+    <button type="button" class="resume" data-prefetch="year" onclick={onresume}>
+      My year: {yourYear} {yourYear === 1 ? 'stay' : 'stays'} planned. <span class="go">Open My year <span aria-hidden="true">→</span></span>
     </button>
   {/if}
 
-  <header class="view-head">
-    <p class="kicker">Where should I be in</p>
-    <div class="title-row">
-      <h1>{@render fixedWidth(MONTHS[month], true)}</h1>
-      <div class="monthsel" role="group" aria-label="Choose month">
-        {#each MONTH_LETTERS as l, i}
-          <button
-            type="button"
-            class="mbtn"
-            class:on={i === month}
-            class:now={i === currentMonth}
-            title="{MONTHS[i]}{i === currentMonth ? ' (current month)' : ''}"
-            aria-label={MONTHS[i]}
-            aria-pressed={i === month}
-            onclick={() => (month = i)}
-          >
-            {#if i === month}{@render fixedWidth(MONTHS[i])}{:else}{l}{/if}
-          </button>
-        {/each}
-      </div>
-    </div>
-    <p class="dek">For slow travelers and nomads: {cities.length} cities scored month by month on weather, air, safety and season.</p>
-    {#if answer && showTops}
-      <div class="tops">
-        <p class="tops-k" id="tops-k">{answer.label}</p>
-        <ol aria-labelledby="tops-k">
-          {#each answer.picks as p (p.city.key)}
-            <li>
-              <button type="button" class="top-row" onclick={() => onopen(p.city.key)}>
-                <span class="top-name"><span class="top-city">{p.city.name}</span> <span class="top-country">{p.city.country}</span></span>
-                <span class="top-strip"><MonthStrip cells={p.cells} selected={month} /></span>
-                <span class="num top-score">{p.score}</span>
-              </button>
-            </li>
-          {/each}
-        </ol>
-      </div>
-    {:else if answer}
-      <p class="answer">
-        <button type="button" class="answer-btn" onclick={() => onopen(answer.city.key)}>
-          <span class="answer-k">{answer.label}:</span>
-          <span class="answer-city">{answer.city.name}, {answer.city.country}</span>
-          <span class="answer-score">— <span class="num">{answer.score}</span>.</span>
-        </button>
-      </p>
-    {/if}
+  <header class="head">
+    <h1>Where to be in {monthName}<span class="dot">.</span></h1>
+    <p class="lede">Every city has good months and bad months. Move with them.</p>
   </header>
 
-  <div class="controls">
-    {#if screen.mobile}
-      <div class="mbar">
-        {#if findShown}
-          <div class="find" role="search" bind:this={findWrap}>
-            <svg class="find-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-              <circle cx="7" cy="7" r="4.5" /><line x1="10.4" y1="10.4" x2="14" y2="14" />
-            </svg>
-            <input
-              type="search"
-              placeholder="Find a city"
-              aria-label="Find a city or country"
-              autocomplete="off"
-              spellcheck="false"
-              bind:value={query}
-              onkeydown={(e) => {
-                if (e.key === 'Escape') {
-                  e.stopPropagation();
-                  if (query) query = '';
-                  else searchOpen = false;
-                }
-              }}
-            />
-            {#if query}
-              <button type="button" class="find-clear" aria-label="Clear search" onclick={clearQuery}>×</button>
-            {/if}
-          </div>
-          {#if density !== 'table'}
-            <button type="button" class="mbar-done" onclick={() => { if (!query) searchOpen = false; else document.activeElement?.blur?.(); }}>Done</button>
-          {/if}
+  <div class="introwrap"><Intro {onhowto} /></div>
+
+  <div class="monthbar" data-stickbar>
+    <span class="bh">City</span>
+    <div class="picker" bind:this={pickerEl}>
+      <MonthPicker {month} {currentMonth} onpick={(i) => setMonth(i, 'picker')} />
+    </div>
+    <span class="bh">What to expect</span>
+    <span class="bh r">A month, {forWho}</span>
+    <span class="bh r">Score</span>
+    <span class="bh"></span>
+  </div>
+
+  <div class="filterrow" class:searchopen={searchOpen || searching}>
+    <FilterBar view="cities" values={filterState} {ctx} {cities} {month} />
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+      <input
+        bind:this={searchInput}
+        type="search"
+        placeholder="Find a city or country"
+        aria-label="Find a city or country"
+        autocomplete="off"
+        spellcheck="false"
+        bind:value={query}
+        onkeydown={(e) => {
+          if (e.key === 'Escape' && (query || searchOpen)) {
+            e.stopPropagation();
+            if (query) query = '';
+            else searchOpen = false;
+          } else if (e.key === 'Enter') e.currentTarget.blur();
+        }}
+      />
+    </div>
+    <button type="button" class="searchbtn" aria-label="Find a city" aria-expanded={searchOpen || searching} onclick={() => (searchOpen || searching ? endSearch(false) : openSearch())}>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+    </button>
+  </div>
+
+  <div class="under">
+    <div class="status">
+      <p role="status">
+        {#if searching}
+          {hits.length ? `${citiesText(hits.length)} for “${query.trim()}”.` : ''}{#if filtersOn}{' '}Filters are paused while you search.{/if}
         {:else}
-          <div class="seg mseg" role="group" aria-label="Sort by">
-            <button type="button" class:on={mode === 'quality'} aria-pressed={mode === 'quality'} onclick={() => (mode = 'quality')}>
-              <span class="lbl-long">Highest Score</span><span class="lbl-short" aria-hidden="true">Score</span>
-            </button>
-            <button type="button" class:on={mode === 'value'} aria-pressed={mode === 'value'} onclick={() => (mode = 'value')}>Best Value</button>
-          </div>
-          <button type="button" class="mbar-icon" aria-label="Find a city" onclick={openSearch}>
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-              <circle cx="7" cy="7" r="4.5" /><line x1="10.4" y1="10.4" x2="14" y2="14" />
-            </svg>
-          </button>
+          {status}
         {/if}
-        <button type="button" class="mbar-refine" class:on={refineCount > 0} aria-haspopup="dialog" aria-expanded={refineOpen} onclick={() => (refineOpen = true)}>
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-              <line x1="2" y1="4.5" x2="14" y2="4.5" /><line x1="2" y1="11.5" x2="14" y2="11.5" /><circle cx="10" cy="4.5" r="1.8" fill="var(--card)" /><circle cx="6" cy="11.5" r="1.8" fill="var(--card)" />
-            </svg>
-            Refine{refineCount ? ` · ${refineCount}` : ''}
-          </button>
-      </div>
-      {#if filtersActive}
-        <div class="mchips" role="group" aria-label="Applied filters">
+      </p>
+      {#if searching}
+        <button type="button" class="link" onclick={() => endSearch()}>Show all cities</button>
+      {:else}
+        <div class="tags">
           {#each active as f (f.id)}
-            {@render chip(f)}
+            {@const t = chipText(f, ctx)}
+            {@render tag(t, t, () => clearFilter(f.id))}
           {/each}
+          {#if prefs.womensSafety}
+            <button type="button" class="tag ws" aria-label="Remove: {WOMENS_SAFETY_TAG}" onclick={removeWomensSafety}>{WOMENS_SAFETY_TAG}<span aria-hidden="true">×</span></button>
+          {/if}
+          {#if filtersOn}<button type="button" class="link" onclick={clearFilters}>Clear filters</button>{/if}
+          {#if density === 'table'}<button type="button" class="link" onclick={() => (density = 'cards')}>Show as cards</button>{/if}
         </div>
       {/if}
-      <p class="sr-only" aria-live="polite">{countLine}</p>
-      {#if statusShown}
-        <p class="mstatus">
-          <span class="num">{countLine}</span>
-          {#if lensLabel}
-            <span class="dotsep" aria-hidden="true">·</span>
-            <button type="button" class="mstatus-lens" onclick={onsettings}>Ranked for: <strong>{lensLabel}</strong></button>
-          {/if}
-          {#if filtersActive || terms.length}
-            <span class="dotsep" aria-hidden="true">·</span>
-            <button type="button" class="mstatus-clear" onclick={() => { resetFilters(); query = ''; searchOpen = false; }}>Clear all</button>
-          {/if}
-        </p>
-      {/if}
-    {:else}
-    <div class="toolbar">
-      <div class="tb-l">
-        {#if density !== 'table'}
-          <div class="seg" role="group" aria-label="Sort by">
-            <button type="button" class:on={mode === 'quality'} aria-pressed={mode === 'quality'} onclick={() => (mode = 'quality')}>Highest Score</button>
-            <button type="button" class:on={mode === 'value'} aria-pressed={mode === 'value'} onclick={() => (mode = 'value')}>Best Value</button>
+    </div>
+    <div class="key">
+      <Legend bands intro={screen.mobile ? 'One city’s year:' : 'Each strip is one city’s year:'} icons={false} />
+      <span class="what">
+        <span aria-hidden="true">What is the Score?</span>
+        <ScoreInfo title={SCORE_HELP_TITLE} align="right">
+          {#each SCORE_HELP as p, i (i)}<span class="help">{p}</span>{/each}
+        </ScoreInfo>
+      </span>
+    </div>
+  </div>
+
+  {#if comparing}
+    <p class="cmpnote">
+      Tick two or three cities to compare them side by side.
+      <button type="button" class="link" onclick={oncomparemode}>Stop comparing</button>
+    </p>
+  {/if}
+
+  <div class="list" class:none={!searching && !matched.length} bind:this={listEl} tabindex="-1" id="cities-list">
+    {#if searching}
+      {#if !hits.length}
+        <div class="empty">
+          <h2>We don’t have “{query.trim()}”</h2>
+          <p>Monsoon covers {cities.length} cities so far. Try a country instead.</p>
+          <div class="acts"><button type="button" class="more" onclick={() => endSearch()}>Show all cities</button></div>
+        </div>
+      {:else if density === 'table'}
+        <CityTable cities={hits} {month} {onopen} bind:order={tableOrder} compare={comparing ? { keys: compareKeys, full: compareFull } : null} {oncompare} {onaddtoyear} />
+      {:else}
+        <section class="group">
+          <div class="grid">
+            {#each hits as city (city.key)}{@render card(city)}{/each}
           </div>
+        </section>
+      {/if}
+    {:else if !matched.length}
+      <div class="empty">
+        {#if filterState.favOnly && favorites.size === 0 && active.length === 1}
+          <h2>No favorites yet</h2>
+          <p>Tap the heart on any city to keep it here.</p>
+        {:else}
+          <h2>No city fits all of that in {monthName}</h2>
+          <p>{fixes.length ? 'Change one thing and you would have:' : 'No single change helps. Clear the filters and add them back one at a time.'}</p>
         {/if}
-        <!-- The scoring lens, the same setting Settings → Optimize for edits. -->
-        <Dropdown id="lens" label="Scored for: {lensName}" panelLabel="Scored for" width={300}>
-          {#snippet button()}<span class="lens-k">Scored for:</span> <strong class="lens-v">{lensName}</strong>{/snippet}
-          <fieldset class="lensset">
-            <legend class="sr-only">Scored for</legend>
-            {#each Object.entries(PRESETS) as [k, p] (k)}
-              <label class="lensopt">
-                <input type="radio" name="lens" checked={lensKey === k} onchange={() => (preset = k)} />
-                <span><strong>{p.label}</strong><em>{p.blurb}</em></span>
-              </label>
-            {/each}
-          </fieldset>
-          <button type="button" class="lens-more" onclick={onsettings}>Women’s safety and more in Settings</button>
-        </Dropdown>
-        <p class="result-count num" aria-live="polite">{countLine}</p>
-        {#if density === 'cards' && keyHidden}
-          <button type="button" class="keylink" onclick={() => (keyHidden = false)}>What do the colours mean?</button>
-        {/if}
-      </div>
-      <div class="tb-r">
-        <div class="seg density" role="group" aria-label="View as">
-          <button type="button" class:on={density === 'cards'} aria-pressed={density === 'cards'} onclick={() => (density = 'cards')}>
-            <svg class="vicon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="2" y="2" width="5" height="5" rx="1" /><rect x="9" y="2" width="5" height="5" rx="1" /><rect x="2" y="9" width="5" height="5" rx="1" /><rect x="9" y="9" width="5" height="5" rx="1" />
-            </svg>
-            <span class="seglbl">Cards</span>
-          </button>
-          <button type="button" class:on={density === 'table'} aria-pressed={density === 'table'} onclick={() => (density = 'table')}>
-            <svg class="vicon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-              <line x1="2.5" y1="4" x2="13.5" y2="4" /><line x1="2.5" y1="8" x2="13.5" y2="8" /><line x1="2.5" y1="12" x2="13.5" y2="12" />
-            </svg>
-            <span class="seglbl">Table</span>
-          </button>
-        </div>
-        <!-- Compare is a mode, not a per-card fixture: switched on, each card
-             (or table row) gains a labelled checkbox and the tray appears. Off,
-             browse carries no extra chrome at all, on touch or desktop. -->
-        <button
-          type="button"
-          class="cmpmode"
-          class:on={comparing}
-          aria-pressed={comparing}
-          title={comparing ? 'Stop comparing (clears your picks)' : 'Pick two or three cities to compare side by side'}
-          onclick={oncomparemode}
-        >
-          <svg class="vicon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <rect x="2" y="2.5" width="5" height="11" rx="1" /><rect x="9" y="2.5" width="5" height="11" rx="1" />
-          </svg>
-          Compare
-        </button>
-      </div>
-    </div>
-
-    {#if density === 'cards' && mode === 'value'}
-      <!-- Best Value only: the dial that sets how much cost counts in it. -->
-      <div class="costrow">
-        <CostWeight value={costWeight} onchange={oncostweight} context="this_month" />
-      </div>
-    {/if}
-
-    <div class="filterbar">
-      <div class="find" role="search">
-        <svg class="find-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <circle cx="7" cy="7" r="4.5" /><line x1="10.4" y1="10.4" x2="14" y2="14" />
-        </svg>
-        <input
-          type="search"
-          placeholder="Find a city"
-          aria-label="Find a city or country"
-          autocomplete="off"
-          spellcheck="false"
-          bind:value={query}
-          onkeydown={(e) => {
-            if (e.key === 'Escape' && query) {
-              e.stopPropagation();
-              query = '';
-            }
-          }}
-        />
-        {#if query}
-          <button type="button" class="find-clear" aria-label="Clear search" onclick={clearQuery}>×</button>
-        {/if}
-      </div>
-
-      <div class="filters">
-        {#each ROW as f (f.id)}
-          <Dropdown
-            id="f-{f.id}"
-            label={rowLabel(f)}
-            panelLabel={f.label}
-            active={f.isActive(filterState[f.id])}
-            width={f.kind === 'multi' ? 300 : 220}
-            onclear={() => clearFilter(f.id)}
-            clearLabel="Clear {(f.short ?? f.label).toLowerCase()}"
-          >
-            <div class="pop-head">
-              <span class="pop-title">{f.legend ? f.legend(ctx) : f.label}</span>
-              {#if f.isActive(filterState[f.id])}
-                <button type="button" class="pop-clear" onclick={() => clearFilter(f.id)}>Clear</button>
-              {/if}
-            </div>
-            <FilterControl filter={f} {ctx} variant="list" showLegend={false} />
-          </Dropdown>
-        {/each}
-        <Dropdown id="f-more" label="More filters" panelLabel="More filters" active={moreCount > 0} badge={moreCount} width={440} fitHeight>
-          {#each MORE_GROUPS as g (g.label)}
-            <section class="more-group">
-              <h3 class="pop-title">{g.label}</h3>
-              <div class="more-items">
-                {#each g.items as f (f.id)}
-                  <FilterControl filter={f} {ctx} variant="pills" />
-                {/each}
-              </div>
-            </section>
+        <div class="acts">
+          {#each fixes as fx (fx.label)}
+            <button type="button" class="more" onclick={() => applyFix(fx)}>{fx.label}: {fx.good} great or good</button>
           {/each}
-        </Dropdown>
-        <button
-          type="button"
-          class="chip fav"
-          class:on={filterState.favOnly}
-          aria-pressed={filterState.favOnly}
-          title="Show only saved cities"
-          onclick={() => setFilter('favOnly', !filterState.favOnly)}
-        >
-          <span aria-hidden="true">{filterState.favOnly ? '♥' : '♡'}</span> Favorites{#if favorites.size}<span class="num fav-n"> · {favorites.size}</span>{/if}
-        </button>
-        {#if filtersActive && !moreCount}
-          <button type="button" class="clearall" onclick={resetFilters}>Clear all</button>
+          <button type="button" class="more" onclick={clearFilters}>Clear filters</button>
+        </div>
+      </div>
+    {:else if density === 'table'}
+      <CityTable cities={matched} {month} {onopen} bind:order={tableOrder} compare={comparing ? { keys: compareKeys, full: compareFull } : null} {oncompare} {onaddtoyear} />
+    {:else}
+      {#each parts as p (p.kind === 'group' ? p.g.band : p.kind)}
+        {#if p.kind === 'group'}
+          {@const g = p.g}
+          {@const n = shownOf(g)}
+          <section class="group" data-band={g.band} aria-labelledby="g-{g.band}">
+            <div class="ghead">
+              <h2 id="g-{g.band}">{g.heading}</h2>
+              <span>{g.note}</span>
+            </div>
+            {#if n}
+              <div class="grid">
+                {#each g.cities.slice(0, n) as city (city.key)}{@render card(city)}{/each}
+              </div>
+            {/if}
+            {#if n < g.cities.length}
+              <button type="button" class="more all" onclick={() => showAll(g)}>
+                {n ? `Show all ${g.cities.length} ${g.word} cities` : `Show the ${g.cities.length} ${g.word} ${g.cities.length === 1 ? 'city' : 'cities'}`}
+              </button>
+            {/if}
+          </section>
+        {:else if p.kind === 'few'}
+          <div class="empty few">
+            <h2>{goodN ? `Only ${goodN} great or good in ${monthName}` : `Nothing that fits is great or good in ${monthName}`}</h2>
+            <p>Change one thing and you would have:</p>
+            <div class="acts">
+              {#each fixes as fx (fx.label)}
+                <button type="button" class="more" onclick={() => applyFix(fx)}>{fx.label}: {fx.good} great or good</button>
+              {/each}
+              {#if filtersOn}<button type="button" class="more" onclick={clearFilters}>Clear filters</button>{/if}
+            </div>
+          </div>
+        {:else if p.kind === 'pair' && pair}
+          <CityPair {pair} {onopen} onplan={onresume} />
         {/if}
-      </div>
-    </div>
-
-    {#if moreCount}
-      <div class="applied" role="group" aria-label="Applied filters">
-        {#each moreActive as f (f.id)}
-          {@render chip(f)}
-        {/each}
-        <button type="button" class="clearall" onclick={resetFilters}>Clear all</button>
-      </div>
-    {/if}
+      {/each}
     {/if}
   </div>
 
-  <div class="stick-sentinel" bind:this={sentinel} aria-hidden="true"></div>
-
-  {#if density === 'cards' && !keyHidden}
-    <!-- The whole key on one compact line: what a strip is, the four bands (with
-         their height cue), the icons. Dismissed once, it stays dismissed. -->
-    <div class="keyline" class:mkey={screen.mobile}>
-      <span class="key-intro">Each strip is a city’s year:</span>
-      {#if screen.mobile}
-        <span class="mkey-bands">
-          {#each BANDS as b}
-            <span class="mk"><span class="msw msw-{b.k}" aria-hidden="true"></span>{b.label}{#if b.range}<span class="num rng">&nbsp;{b.range}</span>{/if}</span>
-          {/each}
-        </span>
-      {:else}
-        <Legend bands />
-      {/if}
-      <button type="button" class="key-x" aria-label="Hide the colour key" title="Hide" onclick={() => (keyHidden = true)}>×</button>
-    </div>
-  {/if}
-
-  {#if refineOpen && screen.mobile}
-    <RefineSheet
-      {ctx}
-      count={filtered.length}
-      total={cities.length}
-      favCount={favorites.size}
-      bind:density
-      bind:keyHidden
-      {mode}
-      {costWeight}
-      {oncostweight}
-      {comparing}
-      {oncomparemode}
-      anyActive={filtersActive || terms.length > 0}
-      onclear={() => { resetFilters(); query = ''; }}
-      onclose={() => (refineOpen = false)}
-    />
-  {/if}
-
-  {#if filtered.length === 0}
-    <div class="emptystate">
-      {#if terms.length && queryHits === 0}
-        <p>No city or country matches “{query.trim()}”.</p>
-        <button type="button" class="chip clearchip" onclick={clearQuery}>Clear search</button>
-      {:else if terms.length && filtersActive}
-        <p>“{query.trim()}” matches {queryHits} {queryHits === 1 ? 'city' : 'cities'}, but none pass your filters: {activeNames}.</p>
-        <button type="button" class="chip clearchip" onclick={resetFilters}>Clear all filters</button>
-      {:else if filterState.favOnly && favorites.size === 0 && active.length === 1}
-        <p>No saved cities yet. Tap the heart on any city to save it here.</p>
-        <button type="button" class="chip clearchip" onclick={() => clearFilter('favOnly')}><span aria-hidden="true">←</span> Back to all cities</button>
-      {:else}
-        <p>No cities match all of: {activeNames}.</p>
-        <button type="button" class="chip clearchip" onclick={resetFilters}>Clear all filters</button>
-      {/if}
-    </div>
-  {:else if density === 'table'}
-    <CityTable
-      cities={filtered}
-      {month}
-      {preset}
-      {costWeight}
-      {oncostweight}
-      {onopen}
-      bind:order={tableOrder}
-      compare={comparing ? { keys: compareKeys, full: compareFull } : null}
-      {oncompare}
-      onaddtoyear={addToYear}
-    />
-  {:else}
-    <div class="grid">
-      {#each ranked.slice(0, showAll ? ranked.length : CAP) as city (city.key)}
-        <CityCard
-          {city}
-          {month}
-          {preset}
-          {mode}
-          {costWeight}
-          {heroKey}
-          {openKey}
-          {onopen}
-          compare={comparing ? { on: compareKeys.includes(city.key), full: compareFull } : null}
-          {oncompare}
-          onaddtoyear={addToYear}
-          finding={wins?.get(city.key) ?? null}
-        />
-      {/each}
-    </div>
-
-    <div class="gridfoot">
-      <span class="count num">
-        Showing {showAll ? ranked.length : Math.min(CAP, ranked.length)} of {ranked.length} for {MONTHS[month]}
-      </span>
-      {#if ranked.length > CAP}
-        <button type="button" class="chip" onclick={() => (showAll = !showAll)}>
-          {showAll ? `Show top ${CAP}` : `Show all ${ranked.length}`}
-        </button>
-      {/if}
-    </div>
-  {/if}
+  <div class="ways">
+    <h2 class="sr-only">More ways to look</h2>
+    <span class="ways-k" aria-hidden="true">More ways to look:</span>
+    {#if density === 'table'}
+      <button type="button" class="link" onclick={() => (density = 'cards')}>Cards, grouped by colour</button>
+    {:else}
+      <button type="button" class="link" onclick={() => (density = 'table')}>A table you can sort</button>
+    {/if}
+    <button type="button" class="link" aria-pressed={comparing} onclick={oncomparemode}>{comparing ? 'Stop comparing' : 'Compare cities side by side'}</button>
+  </div>
 </section>
 
+<!-- Phones: the month stays one tap away once the picker has scrolled off. -->
+<div class="minibar" class:show={stuck} inert={!stuck} data-stickbar>
+  <button type="button" class="step" aria-label="Previous month, {MONTH_NAMES[(month + 11) % 12]}" onclick={() => setMonth((month + 11) % 12, 'compact_bar')}>‹</button>
+  <button type="button" class="now" onclick={backToPicker}><span class="sr-only">Choose a month. Now showing </span>{monthName}</button>
+  <button type="button" class="step" aria-label="Next month, {MONTH_NAMES[(month + 1) % 12]}" onclick={() => setMonth((month + 1) % 12, 'compact_bar')}>›</button>
+</div>
+
 <style>
-  .dek {
-    margin: 8px 0 0;
-    max-width: 110ch;
-    font-family: var(--display);
-    font-style: italic;
-    font-size: 14px;
-    color: var(--ink-2);
-    line-height: 1.35;
-  }
-
-  /* Hero is a vertical lockup; override the shared row layout from app.css. */
-  .view-head {
-    display: block;
-    margin: 26px 0 18px;
-  }
-
-  /* The #1 answer: one plain finding, set in the body face so it reads as the
-     page answering its own question rather than as another control. */
-  .answer {
-    margin: 10px 0 0;
-    font-size: 13.5px;
-    line-height: 1.4;
-  }
-
-  .answer-btn {
-    display: inline;
-    padding: 0;
-    border: none;
-    background: none;
-    font: inherit;
-    color: var(--ink-2);
-    text-align: left;
-  }
-
-  .answer-city {
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    transition: text-decoration-color 0.15s ease, color 0.15s ease;
-  }
-
-  .answer-btn:hover .answer-city {
-    color: var(--terra-deep);
-    text-decoration-color: var(--terra);
-  }
-
-  .answer-score .num {
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  /* Desktop hero: the month and its answer on the left, the top three for it on
-     the right as a quiet ruled list (no cards, no shadow). */
-  @media (min-width: 960px) {
-    .view-head:has(.tops) {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(340px, 430px);
-      grid-template-rows: 1fr auto auto;
-      column-gap: 56px;
-      align-items: end;
-    }
-
-    .view-head:has(.tops) > :not(.tops) { grid-column: 1; }
-    .view-head:has(.tops) .kicker { margin: 0; }
-    .view-head:has(.tops) .tops { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
-  }
-
-  .tops-k {
-    margin: 0 0 6px;
-    font-size: 12.5px;
-    color: var(--ink-3);
-  }
-
-  .tops ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .top-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 118px 28px;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    padding: 6px 0;
-    border: none;
-    border-top: 1px solid var(--line);
-    background: none;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-  }
-
-  .tops li:last-child .top-row { border-bottom: 1px solid var(--line); }
-
-  .top-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-  .top-city {
-    font-family: var(--display);
-    font-size: 17px;
-    font-weight: 580;
-    transition: color 0.15s ease;
-  }
-
-  .top-country { margin-left: 2px; font-size: 12.5px; color: var(--ink-2); }
-  .top-row:hover .top-city { color: var(--terra-deep); }
-
-  .top-score {
-    font-size: 15px;
-    font-weight: 600;
-    text-align: right;
-  }
-
-  /* Returning-user resume line: a quiet slip above the hero, not a banner. */
-  .resume {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 7px;
-    margin: 18px 0 -8px;
-    padding: 6px 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    font-size: 12.5px;
-    color: var(--ink-2);
-    text-align: left;
-    transition: border-color 0.15s ease;
-  }
-
-  .resume:hover { border-color: var(--ink-3); }
-
-  .resume-k { color: var(--ink-3); }
-  .resume-sep { color: var(--ink-3); }
-
-  .resume-go {
-    font-weight: 600;
-    color: var(--terra-deep);
-  }
-
-  .resume:hover .resume-go { color: var(--terra); }
-
-  @media (max-width: 700px) {
-    .view-head { margin: 18px 0 16px; }
-    .view-head .kicker { margin: 0; }
-    .resume {
-      min-height: var(--tap);
-      margin: 14px 0 -4px;
-    }
-  }
-
-  .title-row {
-    display: flex;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin-top: 6px;
-  }
-
-  .fixw {
-    display: inline-grid;
-    justify-items: start;
-  }
-
-  .fixw > * { grid-area: 1 / 1; }
-  .fixw-ghost { visibility: hidden; }
-  .mbtn .fixw { justify-items: center; }
-
-  /* The month picker sits flush under the headline word — title and control
-     read as one object. The big word is the current selection. */
-  .monthsel {
-    display: flex;
-    align-items: center;
-    height: 34px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    overflow: hidden;
-    background: var(--card);
-    margin-bottom: 7px;
-  }
-
-  .mbtn {
-    position: relative;
-    border: none;
-    background: none;
-    width: 27px;
-    height: 100%;
-    padding: 0;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ink-3);
-    transition: color 0.15s ease;
-  }
-
-  .mbtn:hover { color: var(--ink); }
-
-  .mbtn.now::after {
-    content: '';
-    position: absolute;
-    bottom: 3px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: var(--terra);
-  }
-
-  .mbtn.on {
-    width: auto;
-    padding: 0 11px;
-    background: var(--terra);
-    color: var(--on-terra);
-  }
-
-  .mbtn.on.now::after { background: var(--on-terra); }
-
-  .controls {
+  .cities {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-bottom: 18px;
+    padding-bottom: 24px;
   }
 
-  /* Content toolbar: one row on desktop. */
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
-  }
+  .resume { order: 0; }
+  .head { order: 1; }
+  .introwrap { order: 2; }
+  .monthbar { order: 3; }
+  .filterrow { order: 4; }
+  .under { order: 5; }
+  .cmpnote { order: 6; }
+  .list { order: 7; }
+  .ways { order: 8; }
 
-  /* Sort, lens and count lead on the left; the view switch and Compare sit on
-     the right edge. */
-  .tb-l,
-  .tb-r {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
-  }
-
-  .tb-l .result-count { margin-left: 4px; }
-
-  .result-count {
-    margin: 0;
-    font-size: 12.5px;
-    color: var(--ink-3);
-  }
-
-  .keylink {
-    border: none;
-    background: none;
+  /* ── Return to My year ── */
+  .resume {
+    align-self: flex-start;
+    min-height: var(--tap);
+    margin: 10px 0 -14px;
     padding: 0;
-    font-size: 12px;
-    color: var(--ink-3);
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-underline-offset: 3px;
-    white-space: nowrap;
-    transition: color 0.15s ease, text-decoration-color 0.15s ease;
-  }
-
-  .keylink:hover {
-    color: var(--terra-deep);
-    text-decoration-color: var(--terra);
-  }
-
-  .seg,
-  .seg.density {
-    display: flex;
-    align-items: center;
-    height: 32px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    overflow: hidden;
-    background: var(--card);
-    flex-shrink: 0;
-  }
-
-  .seg button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: none;
+    border: 0;
     background: none;
-    font-size: 12.5px;
+    font-size: 14px;
+    color: var(--ink-2);
+    text-align: left;
+  }
+
+  .resume .go {
     font-weight: 600;
-    color: var(--ink-3);
-    padding: 0 14px;
-    height: 100%;
-    transition: color 0.15s ease;
+    color: var(--terra-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  .seg button:hover { color: var(--ink); }
-
-  .seg button.on {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  /* Grid / rows glyphs read as a view switcher at a glance; dimmed on the
-     inactive segment so only the active mode's icon carries full weight. */
-  .vicon {
-    flex: none;
-    opacity: 0.85;
-  }
-
-  .seg.density button.on .vicon { opacity: 1; }
-
-  /* Compare mode toggle: a single pill in the segmented controls' vocabulary
-     (same height, border and ink "on" fill), so it reads as a view switch. */
-  .cmpmode {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 32px;
-    padding: 0 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    font-size: 12.5px;
+  /* ── Heading ── */
+  h1 {
+    margin: 30px 0 0;
+    font-size: clamp(27px, 7.3vw, 52px);
     font-weight: 600;
-    color: var(--ink-3);
-    flex-shrink: 0;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
   }
 
-  .cmpmode:hover { color: var(--ink); border-color: var(--ink-3); }
+  .dot { color: var(--terra); }
 
-  .cmpmode.on {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
+  .lede {
+    margin: 6px 0 0;
+    font: italic 400 18px/1.4 var(--display);
+    color: var(--ink-2);
   }
 
-  .cmpmode .vicon { opacity: 0.7; }
-  .cmpmode.on .vicon { opacity: 1; }
-  .seg.density button:not(.on) .vicon { opacity: 0.6; }
-
-  /* Cost-weight dial: sits under the toolbar, only while ranking by Best Value.
-     Capped width so the slider reads as a control, not a full-bleed bar. */
-  .costrow {
-    max-width: 420px;
-    margin-top: -2px;
+  /* ── Month bar ── */
+  .monthbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    margin-top: 16px;
+    padding: 6px 0;
+    background: var(--paper);
   }
 
-  /* Search leads the filter row on desktop; on phones it takes its own row. */
-  .filterbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
-  }
+  .bh { display: none; }
 
-  .find {
+  /* ── Filters and search ── */
+  .filterrow {
     position: relative;
-    flex: 0 1 220px;
-    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 10px;
   }
 
-  .find-icon {
+  .search {
+    position: relative;
+    flex: none;
+    width: 270px;
+    margin-left: auto;
+  }
+
+  .search svg {
     position: absolute;
-    left: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--ink-3);
+    left: 15px;
+    top: 14px;
+    color: var(--ink-2);
     pointer-events: none;
   }
 
-  .find input {
+  .search input {
     width: 100%;
-    height: 30px;
-    padding: 0 30px 0 30px;
+    height: var(--tap);
     border-radius: 999px;
-    font-size: 12.5px;
-    transition: border-color 0.15s ease;
+    padding: 0 14px 0 39px;
+    font-size: 14px;
   }
 
-  .find input:hover { border-color: var(--ink-3); }
-  .find input:focus { border-color: var(--terra); }
+  .search input::placeholder { color: var(--ink-3); opacity: 1; }
 
-  .find input::placeholder {
-    color: var(--ink-3);
-    opacity: 1;
-  }
+  .searchbtn { display: none; }
 
-  /* We draw our own clear button (consistent across browsers, tap-sized on phones). */
-  .find input::-webkit-search-cancel-button,
-  .find input::-webkit-search-decoration {
-    -webkit-appearance: none;
-    appearance: none;
-  }
-
-  .find-clear {
-    position: absolute;
-    right: 3px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 999px;
-    background: none;
-    color: var(--ink-3);
-    font-size: 16px;
-    line-height: 1;
-  }
-
-  .find-clear:hover { color: var(--ink); background: var(--paper-2); }
-
-  .filters {
+  /* ── Status, tags and the key ── */
+  .under {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    justify-content: flex-start;
-  }
-
-  .clearchip { color: var(--terra-deep); white-space: nowrap; }
-  .chip.fav { white-space: nowrap; height: 30px; }
-  .fav-n { font-size: 11.5px; }
-
-  /* ── Lens dropdown: says what the ranking is for, and changes it ── */
-  .lens-k { font-weight: 500; color: var(--ink-3); }
-  .lens-v { font-weight: 600; color: var(--terra-deep); }
-
-  .lensset {
-    margin: 0;
-    padding: 0;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .lensopt {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    padding: 7px 8px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.12s ease;
-  }
-
-  .lensopt:hover { background: var(--paper-2); }
-
-  .lensopt input {
-    margin: 3px 0 0;
-    accent-color: var(--terra);
-    flex: none;
-  }
-
-  .lensopt span { display: flex; flex-direction: column; gap: 1px; }
-  .lensopt strong { font-size: 13px; font-weight: 600; color: var(--ink); }
-  .lensopt em { font-style: normal; font-size: 12px; line-height: 1.35; color: var(--ink-3); }
-
-  .lens-more {
-    display: block;
-    margin: 6px 0 0;
-    padding: 8px 8px 2px;
-    width: 100%;
-    border: none;
-    border-top: 1px solid var(--line-soft);
-    background: none;
-    text-align: left;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--terra-deep);
-  }
-
-  .lens-more:hover { color: var(--terra); }
-
-  /* ── Filter popovers ── */
-  .pop-head {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 0 8px 8px;
-    margin-bottom: 4px;
-    border-bottom: 1px solid var(--line-soft);
+    align-items: center;
+    gap: 4px 24px;
+    margin-top: 12px;
+    min-height: var(--tap);
   }
 
-  .pop-title {
-    margin: 0;
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    line-height: 1.3;
-  }
-
-  .pop-clear {
-    border: none;
-    background: none;
-    padding: 0;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--terra-deep);
-  }
-
-  .more-group {
+  .status {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 4px 4px 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 12px;
+    font-size: 14px;
   }
 
-  /* Group headings stay in view while the capped panel scrolls. */
-  .more-group > .pop-title {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    margin: 0 -14px;
-    padding: 10px 14px 6px;
-    background: var(--card);
-  }
+  .status p { margin: 0; }
 
-  .more-group + .more-group {
-    border-top: 1px solid var(--line-soft);
-  }
-
-  .more-group:last-child { padding-bottom: 4px; }
-
-  .more-items {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  /* ── Applied filters: one removable chip each, then Clear all ── */
-  .applied {
+  .tags {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
   }
 
-  .fchip {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    height: 26px;
-    padding: 0 9px 0 11px;
+  .tag {
+    min-height: 34px;
+    padding: 0 12px;
     border: 1px solid var(--terra);
     border-radius: 999px;
     background: var(--terra-soft);
-    font-size: 12px;
-    font-weight: 600;
     color: var(--terra-deep);
-    white-space: nowrap;
-    flex: none;
-    transition: background 0.15s ease, border-color 0.15s ease;
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
   }
 
-  .fchip:hover { border-color: var(--terra-deep); }
-  .fchip-x { flex: none; opacity: 0.8; }
+  /* The drawn tag is 34px; the target reaches 44px. */
+  .tag::before {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
+  }
 
-  .clearall {
-    height: 26px;
-    padding: 0 6px;
-    border: none;
+  .tag span { margin-left: 7px; }
+
+  .tag.ws {
+    border-color: var(--schengen);
+    background: var(--schengen-soft);
+    color: var(--schengen);
+  }
+
+  .link {
+    min-height: var(--tap);
+    padding: 0 8px;
+    border: 0;
     background: none;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--terra-deep);
     text-decoration: underline;
-    text-decoration-color: rgb(var(--terra-rgb) / 0.4);
     text-underline-offset: 3px;
   }
 
-  .clearall:hover { color: var(--terra); }
-
-  /* Phones: the applied chips scroll sideways under the control row. */
-  .mchips {
+  .key {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 16px;
+  }
+
+  .what {
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
-    margin: 8px calc(-1 * var(--pad-x)) 0;
-    padding: 0 var(--pad-x) 2px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    font-size: 13px;
+    color: var(--ink-2);
+    white-space: nowrap;
   }
 
-  .mchips::-webkit-scrollbar { display: none; }
-  .mchips .fchip { height: 36px; font-size: 13px; padding: 0 12px 0 14px; }
+  .help { display: block; margin-top: 6px; }
 
-  .chip.fav.on {
-    color: var(--terra-deep);
-    border-color: var(--terra);
-    background: var(--terra-soft);
+  .cmpnote {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--ink-2);
   }
 
-  @media (max-width: 700px) {
-    .title-row { gap: 10px 14px; }
-    .monthsel { width: 100%; height: var(--tap); }
-    .mbtn { width: auto; flex: 1; }
+  /* ── Results ── */
+  .list { outline: none; }
 
-    /* Sort + Cards/Table segmented controls meet the tap floor on touch. The
-       density toggle goes icon-only (labels stay for screen readers) so both
-       controls share one row at 375px. */
-    .seg,
-    .seg.density,
-    .cmpmode { height: var(--tap); }
+  .group { margin-top: 18px; }
+  .group ~ .group { margin-top: 36px; }
 
-    .seg button { padding: 0 13px; }
-
-    .seg.density button { padding: 0 15px; }
-
-    .seglbl {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-
-    .find { flex: 1 1 100%; }
-
-    .find input {
-      height: var(--tap);
-      font-size: 16px; /* ≥16px stops iOS zooming the page on focus */
-      padding-left: 34px;
-      padding-right: var(--tap);
-    }
-
-    .find-icon { left: 13px; }
-
-    .find-clear {
-      right: 0;
-      width: var(--tap);
-      height: var(--tap);
-      font-size: 19px;
-    }
-
-    .find-clear:hover { background: none; }
-
-    .filters {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      max-width: 100%;
-      width: 100%;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
-      mask-image: linear-gradient(90deg, #000 92%, transparent);
-      padding-bottom: 2px;
-    }
-
-    .filters::-webkit-scrollbar { display: none; }
-    .filters .chip { white-space: nowrap; flex-shrink: 0; }
+  .ghead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+    padding: 10px 0;
   }
 
-  .stick-sentinel {
-    height: 0;
+  .ghead h2 {
     margin: 0;
+    font-size: 25px;
   }
 
-  /* A solid paper slab, never translucent: it slides (transform only — no
-     opacity fade, which left it half-transparent over cards mid-scroll on
-     phones) and is fully hidden with visibility when parked off-screen. Its own
-     layer + an opaque background-color keep card text from showing through. */
-  .stickbar {
+  .ghead span {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .more {
+    min-height: var(--tap);
+    padding: 0 20px;
+    border: 1px solid var(--ink-3);
+    border-radius: 999px;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .more:hover { background: var(--paper-2); }
+
+  .more.all {
+    display: block;
+    margin-top: 14px;
+  }
+
+  .empty {
+    margin-top: 24px;
+    padding: 20px 22px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .empty h2 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .empty p { margin: 6px 0; }
+
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  /* ── More ways to look ── */
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    margin-top: 36px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .ways .link { padding: 0 4px; }
+
+  /* ── Phone compact month bar ── */
+  .minibar {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: var(--z-sticky);
-    isolation: isolate;
-    background-color: var(--paper);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 8px 18px -14px rgb(var(--shade-rgb) / 0.45);
-    padding-top: var(--safe-t);
-    transform: translateY(-100%);
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0s linear 0.22s;
-  }
-
-  .stickbar.show {
-    transform: translateY(0);
-    visibility: visible;
-    pointer-events: auto;
-    transition:
-      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0s;
-  }
-
-  .stickbar-inner {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 9px var(--pad-x);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .stick-now {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 16px;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-    min-width: 0;
-  }
-
-  .monthsel.compact {
-    height: 30px;
-  }
-
-  .monthsel.compact .mbtn {
-    width: 24px;
-    font-size: 11px;
-  }
-
-  .monthsel.compact .mbtn.on {
-    width: auto;
-    padding: 0 9px;
-  }
-
-  .stickbar .seg {
-    height: 30px;
-    margin-left: auto;
-  }
-
-  @media (max-width: 700px) {
-    .stickbar-inner { padding: 8px var(--pad-x); gap: 8px; }
-    .stick-now { display: none; }
-    .monthsel.compact { flex: 1; }
-    .monthsel.compact .mbtn { flex: 1; width: auto; }
-    .stickbar .seg { display: none; }
-  }
-
-  /* The colour key, compressed to one quiet line (wraps to two on phones),
-     with a dismiss control at its end. */
-  .keyline {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 4px 10px;
-    margin: -4px 0 14px;
-    padding: 0 0 0 1px;
-  }
-
-  /* The key wraps inside itself, so the × never drops to a line of its own. */
-  .keyline:not(.mkey) { flex-wrap: nowrap; }
-
-  .key-intro {
-    font-size: 12px;
-    color: var(--ink-2);
-    white-space: nowrap;
-  }
-
-  .keyline :global(.legend) { flex: 0 1 auto; min-width: 0; }
-
-  .key-x {
-    width: 24px;
-    height: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    background: none;
-    color: var(--ink-3);
-    font-size: 15px;
-    line-height: 1;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .key-x:hover { color: var(--ink); border-color: var(--line); }
-
-  @media (max-width: 700px) {
-    /* Phones: the swatches sit right above the strips they explain, so the
-       intro drops and the key packs into two short lines (bands, then icons).
-       The dismiss button's 44px tap area overhangs into the page gutter. */
-    .keyline { position: relative; padding-right: 26px; }
-    .key-intro { display: none; }
-    .keyline :global(.bandkey) { flex-wrap: wrap; }
-
-    /* Tap-sized, pinned to the line's top-right so wrapping never strands it. */
-    .key-x {
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      width: var(--tap);
-      height: var(--tap);
-    }
-  }
-
-  .emptystate {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 44px 0 30px;
-    font-family: var(--display);
-    font-style: italic;
-    font-size: 14.5px;
-    color: var(--ink-2);
-  }
-
-  .emptystate p { margin: 0; }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 14px;
-  }
-
-  .gridfoot {
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin: 12px 2px 0;
-    padding-bottom: 60px;
+    padding: calc(2px + var(--safe-t)) 8px 2px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 16px -12px rgb(var(--shade-rgb) / 0.5);
+    transform: translateY(-110%);
+    transition: transform 0.18s ease;
   }
 
-  .count {
-    font-size: 12px;
-    color: var(--ink-3);
-  }
+  .minibar.show { transform: none; }
 
-  /* ── Phone home: one control row, status line, one-line band key ── */
-  .mbar { display: flex; align-items: center; gap: 6px; height: var(--tap); }
-  .mseg { flex: 1 1 auto; min-width: 0; }
-  .mseg button { flex: 1 1 auto; justify-content: center; padding: 0 6px; font-size: 12px; white-space: nowrap; }
-  .lbl-short { display: none; }
-  .mbar-icon,
-  .stick-refine {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--ink-2);
-  }
-  .mbar-icon { width: var(--tap); height: var(--tap); }
-  .mbar-refine {
-    flex: none;
-    height: var(--tap);
-    padding: 0 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink-2);
-    white-space: nowrap;
-  }
-  .mbar-refine.on,
-  .stick-refine.on { color: var(--terra-deep); border-color: var(--terra); background: var(--terra-soft); }
-  .mbar .find { flex: 1 1 auto; }
-  .mbar-done {
-    flex: none;
-    height: var(--tap);
-    padding: 0 6px 0 10px;
-    border: none;
+  .minibar button {
+    min-height: var(--tap);
+    border: 0;
     background: none;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--terra-deep);
+    color: var(--ink);
   }
-  .stick-refine { width: var(--tap); height: 34px; }
 
-  .mstatus {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 6px;
-    margin: 8px 0 0;
-    font-size: 12.5px;
-    color: var(--ink-3);
+  .step {
+    width: var(--tap);
+    font-size: 26px;
+    line-height: 1;
   }
-  .mstatus button {
-    min-height: 24px;
-    padding: 0;
-    border: none;
-    background: none;
-    font-size: inherit;
-    color: var(--terra-deep);
-    font-weight: 600;
-  }
-  .mstatus-lens { color: var(--ink-3) !important; font-weight: 400 !important; text-align: left; }
-  .mstatus-lens strong { font-weight: 600; color: var(--terra-deep); }
 
-  .mkey-bands { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font-size: 11px; color: var(--ink-3); }
-  .mk { display: inline-flex; align-items: baseline; gap: 4px; color: var(--ink-2); white-space: nowrap; }
-  .mk .rng { font-size: 11px; color: var(--ink-3); }
-  .msw { display: inline-block; width: 8px; border-radius: 2px; align-self: baseline; }
-  .msw-great { height: 11px; background: var(--band-great); }
-  .msw-good { height: 11px; background: var(--band-good); }
-  .msw-ok { height: 8.5px; background: var(--band-ok); }
-  .msw-bad { height: 6px; background: var(--band-bad); }
+  .minibar .now {
+    flex: 1;
+    font: 600 19px var(--display);
+  }
+
+  /* ── Phones ── */
+  @media (max-width: 767px) {
+    .monthbar {
+      position: static;
+      padding: 0;
+    }
+
+    .minibar { display: flex; }
+  }
 
   @media (max-width: 700px) {
-    .view-head { margin: 14px 0 0; }
-    .view-head h1 { font-size: 40px; line-height: 1; }
-    .title-row { gap: 0; margin-top: 4px; }
-    .monthsel { margin: 10px 0 0; }
-    .dek { margin-top: 10px; }
-    .answer { margin-top: 8px; }
-    .controls { margin: 14px 0 0; gap: 0; }
-    .keyline.mkey { margin: 10px 0 12px; }
-    .keyline.mkey .key-x { top: -13px; }
+    h1 { margin-top: 14px; }
+    /* The intro and the heading say enough on a phone. */
+    .lede { display: none; }
+    .monthbar { margin-top: 10px; }
+    .filterrow {
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-right: 48px;
+    }
+    .search {
+      display: none;
+      order: 9;
+      width: 100%;
+      margin: 4px 0 0;
+    }
+    .filterrow.searchopen .search { display: block; }
+    .search input { font-size: 16px; }
+    .searchbtn {
+      position: absolute;
+      right: -6px;
+      top: 0;
+      display: grid;
+      place-items: center;
+      width: var(--tap);
+      height: var(--tap);
+      border: 0;
+      background: none;
+      color: var(--ink);
+    }
+    .filterrow.searchopen .searchbtn { color: var(--terra-deep); }
+    .under { display: block; margin-top: 8px; }
+    .status .link { padding: 0 4px; }
+    .key { margin-top: 2px; }
+    .group { margin-top: 4px; }
+    .group ~ .group { margin-top: 26px; }
+    .ghead { padding: 8px 0; }
+    .ghead h2 { font-size: 22px; }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    .more.all { width: 100%; }
+    .empty { padding: 16px; }
   }
-  @media (max-width: 379px) {
-    .lbl-long { display: none; }
-    .lbl-short { display: inline; }
-    .mbar-refine { padding: 0 10px; }
+
+  /* ── The board, from 1200px (cards only) ──
+     One row per city under a sticky header whose months are the picker, so
+     each strip's months line up under their names. */
+  @media (min-width: 1200px) {
+    .board {
+      --board-who: 200px;
+      --board-strip: 444px;
+      --board-gap: 14px;
+      --board-cols: var(--board-who) var(--board-strip) minmax(0, 1fr) 110px 62px 92px;
+    }
+
+    .board .under { order: 5; }
+    .board .cmpnote { order: 6; }
+    .board .monthbar { order: 7; }
+    .board .list { order: 8; }
+    .board .ways { order: 9; }
+
+    .board .monthbar {
+      display: grid;
+      grid-template-columns: var(--board-cols);
+      column-gap: var(--board-gap);
+      align-items: end;
+      margin-top: 8px;
+      padding: 0;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .board .bh {
+      display: block;
+      padding-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .board .bh.r { text-align: right; }
+
+    .board .picker :global(.mp) {
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .board .picker :global(.mp button) { min-height: 44px; }
+
+    .board .picker :global(.mp button[aria-checked='true']) { border-radius: 8px 8px 0 0; }
+
+    /* The chosen month's column, shaded down the list. */
+    .board .list {
+      background: linear-gradient(var(--terra-soft), var(--terra-soft)) no-repeat
+        calc(var(--board-who) + var(--board-gap) + var(--m) * (var(--board-strip) / 12)) 0 / calc(var(--board-strip) / 12) 100%;
+    }
+
+    .board .list.none { background: none; }
+
+    .board .group,
+    .board .group ~ .group { margin: 0; }
+
+    .board .ghead {
+      display: block;
+      padding: 24px 0 8px;
+      width: var(--board-who);
+    }
+
+    .board .ghead h2 { font-size: 22px; }
+    .board .ghead span { display: block; }
+
+    .board .grid {
+      display: block;
+      border-top: 1px solid var(--line);
+    }
+
+    .board .more.all { margin: 12px 0 0; }
   }
 </style>
