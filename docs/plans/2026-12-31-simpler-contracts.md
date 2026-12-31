@@ -129,8 +129,8 @@ One undo level, shared. It disappears (`undoInfo()` → `null`) as soon as anyth
 | `shownInGroup(group, open)` | How many to show before "Show all" (a group one over its limit shows whole). |
 | `groupHeading(band, m)` / `groupNote(n)` | "Great in December" / "12 cities, cheapest first". |
 | `statusText({ matched, total, good, month, filtered })` | "41 of 121 cities are great or good in December." / "64 of 121 cities match. 30 are great or good in December." / "No cities match these filters." |
-| `finding(city, m, scores)` | One line for a card: "Warm and dry. Good until March, then heavy rains." |
-| `outlook(city, m, scores)` | "Good until March, then …" / "Its last good month, then …" / "Good all year." / "Better from May." / "No month here scores as good." |
+| `finding(city, m, scores)` | One line for a card: "Warm and dry. Good through February, then heavy rains." |
+| `outlook(city, m, scores)` | "Good through February, then …" / "Its last good month, then …" / "Good all year." / "Better from May." / "No month here scores as good." |
 | `verdictText(m, score)` | "December is a great month here." |
 | `reasons(city, m, { fmtTemp, safetyLabel, swim })` | `{ pro: [], con: [] }`. Pass `fmtTemp` from data.svelte.js, `safetyLabel` from safetyBands.js, `swim: showSwim()`. |
 | `bestText(scores)` | "Best in May to July, 88. Weaker months: November to February." |

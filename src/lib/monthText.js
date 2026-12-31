@@ -155,7 +155,7 @@ export function skyText(x) {
 }
 
 // ── One city, one month ──
-// What comes next: "Good until March, then heavy rains." / "Its last good
+// What comes next: "Good through February, then heavy rains." / "Its last good
 // month, then only okay." / "Good all year." / "Better from May." / "No month
 // here scores as good."
 export function outlook(city, m, scores) {
@@ -165,14 +165,14 @@ export function outlook(city, m, scores) {
     const last = (e + 11) % 12;
     const t = trouble(city.months[e]);
     const then = t || (bandOf(scores[e]) === 'bad' ? 'poor' : 'only okay');
-    return `${last === m ? 'Its last good month' : `Good until ${MONTH_NAMES[last]}`}, then ${then}.`;
+    return `${last === m ? 'Its last good month' : `Good through ${MONTH_NAMES[last]}`}, then ${then}.`;
   }
   const n = nextGoodMonth(scores, m);
   return n < 0 ? 'No month here scores as good.' : `Better from ${MONTH_NAMES[n]}.`;
 }
 
 // The one-line finding on a card: the weather (or the month's main drawback)
-// and the outlook. "Warm and dry. Good until March, then heavy rains."
+// and the outlook. "Warm and dry. Good through February, then heavy rains."
 export function finding(city, m, scores) {
   const x = city.months[m];
   const t = trouble(x);

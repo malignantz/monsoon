@@ -122,13 +122,13 @@ test('good runs, next good month and the outlook', () => {
   assert.equal(T.goodRunLength(Array(12).fill(80), 4), 12);
   const city = { months: Array.from({ length: 12 }, () => ({ high: 75, rain: 3, airCat: 'Good', risk: 0, riskNote: '', season: 'In' })) };
   city.months[2] = { ...city.months[2], risk: 1, riskNote: 'Typhoon & flooding' };
-  assert.equal(T.outlook(city, 0, q), 'Good until February, then typhoons and flooding.');
+  assert.equal(T.outlook(city, 0, q), 'Good through February, then typhoons and flooding.');
   assert.equal(T.outlook(city, 1, q), 'Its last good month, then typhoons and flooding.');
   assert.equal(T.outlook(city, 3, q), 'Better from June.');
   assert.equal(T.outlook(city, 7, q), 'Its last good month, then poor.');
   assert.equal(T.outlook(city, 0, Array(12).fill(86)), 'Good all year.');
   assert.equal(T.outlook(city, 0, Array(12).fill(40)), 'No month here scores as good.');
-  assert.equal(T.finding(city, 0, q), 'Warm and dry. Good until February, then typhoons and flooding.');
+  assert.equal(T.finding(city, 0, q), 'Warm and dry. Good through February, then typhoons and flooding.');
   assert.equal(T.finding(city, 2, q), 'Typhoons and flooding. Better from June.');
 });
 
