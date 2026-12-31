@@ -19,6 +19,7 @@ import {
   schengenCheck
 } from './data.svelte.js';
 import { REGION_NAMES } from './places.js';
+import { MONTH_NAMES } from './months.js';
 
 // ---- Anchors: "I must be in <place> in <month>" ----
 // Broad groups first (the way people actually say it), then every region as-is.
@@ -98,11 +99,9 @@ function topEvent(city, months, minTier) {
   return best;
 }
 
-const listMonths = (ms) => ms.map((m) => MONTHS[m]).join(' and ');
-
-// Why the generator put this stay here: bits joined ' · ', at most four, in the
-// order anchor → merit/festival → how it fit → runner-up → new region.
-// leg: an entry of planYear().legs. opts: { style }.
+// Why the generator put this stay here, in short plain sentences, at most
+// four, in the order anchor → merit/festival → how it fit → runner-up → new
+// region. leg: an entry of planYear().legs. opts: { style }.
 export function legWhy(leg, { style = 'quality' } = {}) {
   const c = cityByKey.get(leg.key);
   if (!c) return '';
@@ -111,16 +110,16 @@ export function legWhy(leg, { style = 'quality' } = {}) {
 
   if (leg.anchor) {
     const m = leg.anchorMonth ?? months[0];
-    bits.push(`${leg.anchor} in ${MONTHS[m]}, as you asked`);
+    bits.push(`${leg.anchor} in ${MONTH_NAMES[m]}, as you asked.`);
   }
 
   const q = Math.round(avg(months.map((m) => qolFor(c, m))));
   const merit =
     style === 'value'
-      ? `Score ${q} at ${fmtMoney(avg(months.map((m) => cityCost(c.months[m]))))}/mo`
-      : `Score ${q}`;
+      ? `Score ${q} at ${fmtMoney(avg(months.map((m) => cityCost(c.months[m]))))} a month.`
+      : `Score ${q}.`;
   const ev = topEvent(c, months, 3);
-  const fest = ev ? (leg.len > 1 ? `${ev.name} in ${MONTHS[ev.month]}` : ev.name) : null;
+  const fest = ev ? (leg.len > 1 ? `${ev.name} in ${MONTH_NAMES[ev.month]}.` : `${ev.name}.`) : null;
   if (style === 'festival') {
     if (fest) bits.push(fest);
     bits.push(merit);
@@ -129,13 +128,12 @@ export function legWhy(leg, { style = 'quality' } = {}) {
     if (fest) bits.push(fest);
   }
 
-  if (leg.trimmed) bits.push(`${leg.len} months keeps the Schengen days under 90`);
-  else if (leg.kind === 'gap') bits.push(`fills ${MONTHS[leg.start]}`);
-  if (leg.stretched?.length) bits.push(`stretched into ${listMonths(leg.stretched)}`);
+  if (leg.trimmed) bits.push(`${leg.len} ${leg.len === 1 ? 'month' : 'months'} keeps the Schengen days under 90.`);
+  if (leg.stretched?.length) bits.push(`Stays on through ${MONTH_NAMES[leg.stretched[leg.stretched.length - 1]]}.`);
 
-  bits.push(leg.runnerUp ? `next best: ${nameOf(leg.runnerUp)}` : 'the only city that fit');
-  if (leg.newRegion) bits.push('new region for the year');
-  return bits.slice(0, 4).join(' · ');
+  bits.push(leg.runnerUp ? `Next best: ${nameOf(leg.runnerUp)}.` : 'The only city that fit.');
+  if (leg.newRegion) bits.push('A new part of the world for the year.');
+  return bits.slice(0, 4).join(' ');
 }
 
 const PHASE = { Peak: 'peak season', In: 'in season', Shoulder: 'shoulder season', Off: 'off season' };
