@@ -155,6 +155,26 @@ try {
     DEFAULT_COST_WEIGHT,
     { full: false, anchorsMet: false }
   );
+
+  // i. Stay-limit rules switched off (Settings): the planner stops holding the
+  // year to them. Schengen off: a year may pass 90/180. Residency off: a
+  // Portugal-only favorites pool may fill the year past 183 days there.
+  {
+    const off = planYear('quality', 'balanced', DEFAULT_COST_WEIGHT, { rules: { schengen: false, residency: true } });
+    const worst = routeStats(off.stays).schengen.worst;
+    const okOff = monthOccupancy(off.stays).filter(Boolean).length === 12 && worst > 90;
+    if (!okOff) failed++;
+    console.log(`${okOff ? '  ok ' : 'FAIL '} rules: Schengen off · quality fills 12/12 and is not held to 90/180 (worst ${worst})`);
+    favorites.clear();
+    for (const c of cities) if (c.country === 'Portugal') favorites.add(c.key);
+    const lock = [stay('lisbon', 0, 3), stay('porto', 3, 3)];
+    const held = planYear('favorites', 'balanced', DEFAULT_COST_WEIGHT, { locked: lock, rules: { schengen: false, residency: true } });
+    const free = planYear('favorites', 'balanced', DEFAULT_COST_WEIGHT, { locked: lock, rules: { schengen: false, residency: false } });
+    const days = (p) => countryDays(p.stays, countryOf).top?.days ?? 0;
+    const okRes = days(held) < RESIDENCY_DAYS && days(free) >= RESIDENCY_DAYS;
+    if (!okRes) failed++;
+    console.log(`${okRes ? '  ok ' : 'FAIL '} rules: residency off · Portugal favorites ${days(held)}d held, ${days(free)}d free`);
+  }
 } finally {
   await server.close();
 }
