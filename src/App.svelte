@@ -710,7 +710,6 @@
         oncompare={toggleCompare}
         oncomparemode={toggleCompareMode}
         onaddtoyear={addToYear}
-        onsettings={openSettings}
         onresume={() => (view = 'year')}
         onhowto={openHowTo}
       />

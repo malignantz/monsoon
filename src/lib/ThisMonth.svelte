@@ -34,7 +34,7 @@
     placeLabel,
     currentPlace
   } from './filters.svelte.js';
-  import { groupCities, shownInGroup, statusText, isGood, MONTH_NAMES, citiesText, BAND_WORD } from './monthText.js';
+  import { groupCities, shownInGroup, statusText, isGood, MONTH_NAMES, citiesText } from './monthText.js';
   import { WOMENS_SAFETY_TAG } from './scoreWords.js';
   import { route } from './route.svelte.js';
   import { MAX_COMPARE } from './compare.js';
@@ -56,7 +56,6 @@
     oncompare,
     oncomparemode,
     onaddtoyear = null,
-    onsettings = null,
     onresume = null,
     onhowto = null
   } = $props();

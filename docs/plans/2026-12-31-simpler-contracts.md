@@ -172,7 +172,7 @@ Each stream writes its side to this table. The other side's file in your worktre
 
 | Component (owner) | Props | Called by |
 |---|---|---|
-| `ThisMonth` (A) | `bind:month`, `bind:density`, `bind:visibleKeys`, `currentMonth`, `heroKey`, `openKey`, `onopen(key, el?)`, `comparing`, `compareKeys`, `oncompare(key)`, `oncomparemode()`, `onaddtoyear(key, month)`, `onsettings()`, `onresume()`, `onhowto()`. Gone: `mode`, `preset`, `keyHidden`, `costWeight`, `oncostweight`. | App (B) |
+| `ThisMonth` (A) | `bind:month`, `bind:density`, `bind:visibleKeys`, `currentMonth`, `heroKey`, `openKey`, `onopen(key, el?)`, `comparing`, `compareKeys`, `oncompare(key)`, `oncomparemode()`, `onaddtoyear(key, month)`, `onresume()`, `onhowto()`. Gone: `mode`, `preset`, `keyHidden`, `costWeight`, `oncostweight`, `onsettings`. | App (B) |
 | `CitySheet` (D) | `city`, `month`, `onclose`, `onmonth(i)`, `onstep(dir)`, `onaddtoyear(key, month)`, `onmethod()`, `compared`, `compareFull`, `oncompare`. Gone: `preset`. | App (B) |
 | `CompareSheet` (D) | `keys`, `month`, `covered`, `onmonth`, `onremove`, `onclose`, `onopencity`, `onaddtoyear(key, month)`. Gone: `preset`, `costWeight`, `oncostweight`. | App (B) |
 | `CompareTray` (D) | unchanged: `keys`, `onremove`, `onclear`, `onopen`. | App (B) |
