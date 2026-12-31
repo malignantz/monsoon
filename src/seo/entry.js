@@ -12,7 +12,7 @@ import {
   settings,
   dataAsOf,
   prefs,
-  PRESETS,
+  SCORE_WEIGHTS,
   stripCells,
   eventsInMonth,
   fmtMoney
@@ -22,6 +22,7 @@ import { provFor, fmtDate, fmtWindow, normConfidence, CHIP_LABEL, reportUrl, FEE
 import { METHOD_VERSION, LAST_UPDATED } from '../lib/changelog.js';
 import { CITY_IDS_V1 } from '../lib/cityIds.v1.js';
 import { publicCity } from './publicData.js';
+import { waterYear, waterBand, formatWater } from '../lib/water.js';
 import {
   SITE,
   MONTHS_LONG,
@@ -97,14 +98,35 @@ function climateNote(label, pv) {
   };
 }
 
+// The sea temperature table for a city with a sea swim spot, or null. Twelve
+// months in °C and °F, the swim months marked, and the source line from the
+// city's own provenance record (falls back to the sources table).
+function seaView(p) {
+  const c = waterYear(p);
+  if (!c) return null;
+  const swimMonths = new Set(p.swim?.months ?? []);
+  const pv = provFor(p, 'water', sources);
+  const srcs = pv?.srcs?.length
+    ? pv.srcs
+    : Object.entries(sources ?? {}).filter(([, v]) => v?.metric === 'water').map(([k, v]) => ({ key: k, ...v }));
+  const licences = [...new Set(srcs.map((s) => s.licence).filter(Boolean))];
+  return {
+    spot: p.swim?.name ?? null,
+    rows: c.map((v, i) => ({ c: formatWater(v, 'C'), f: formatWater(v, 'F'), word: waterBand(v)?.label ?? '', swim: swimMonths.has(i + 1) })),
+    sources: srcs.map((s) => ({ name: s.name, url: s.url ?? null })),
+    licence: licences.join('; ') || null,
+    distanceKm: pv?.distanceKm ?? null
+  };
+}
+
 function sourceNotes(p, year) {
-  const w = PRESETS.balanced.w;
+  const w = SCORE_WEIGHTS;
   const floor = settings.safety_floor_threshold ?? 55;
   const notes = [
     {
       label: 'Score',
       chip: null,
-      text: `Computed from five 0–100 sub-scores with the default Balanced weights: weather ${pct(w.weather)}%, safety ${pct(w.safety)}%, air ${pct(w.air)}%, season ${pct(w.season)}%, events ${pct(w.events)}%. Safety below ${floor} scales the whole score down. Methodology ${METHOD_VERSION}.`,
+      text: `One Score, the same for everyone, from five 0–100 sub-scores: weather ${pct(w.weather)}%, safety ${pct(w.safety)}%, air ${pct(w.air)}%, season ${pct(w.season)}%, events ${pct(w.events)}%. Safety below ${floor} scales the whole score down. Methodology ${METHOD_VERSION}.`,
       links: []
     },
     climateNote('Temperature, humidity and rain days', provFor(p, 'climate', sources)),
@@ -365,7 +387,7 @@ export function buildSite({ detail, now = new Date() }) {
       }
     });
     const ogAlt = `${p.name}, month by month: Score strip for all 12 months, best in ${MONTHS_LONG[year.best]} (${bestQ})`;
-    emit(cityPath(p.key), title, description, CityPage, { c: p, year, rows, related, sources: sourceNotes(p, year), safety, cost, hubs: hubLinks(city.region), regionLabel: regionName(city.region), comparisons: comparisonsFor(city.key), crumbs }, jsonLd, 'article', { ogImage: ogPath, ogAlt });
+    emit(cityPath(p.key), title, description, CityPage, { c: p, year, rows, related, sources: sourceNotes(p, year), sea: seaView(p), safety, cost, hubs: hubLinks(city.region), regionLabel: regionName(city.region), comparisons: comparisonsFor(city.key), crumbs }, jsonLd, 'article', { ogImage: ogPath, ogAlt });
   }
 
   // ---- Month pages ----
@@ -492,7 +514,7 @@ export function buildSite({ detail, now = new Date() }) {
     dateModified: lastUpdated,
     keywords: ['best time to visit', 'seasonal travel', 'slow travel', 'digital nomad', 'climate by month', 'cost of living', 'air quality PM2.5', 'travel safety', 'Schengen 90/180'],
     variableMeasured: [
-      { '@type': 'PropertyValue', name: 'Score', description: 'Headline 0–100 score for a city in a month: the default Balanced blend of the five sub-scores below, scaled down when safety is low.', minValue: 0, maxValue: 100 },
+      { '@type': 'PropertyValue', name: 'Score', description: 'One 0–100 Score for a city in a month, the same for everyone: a blend of the five sub-scores below, scaled down when safety is low.', minValue: 0, maxValue: 100 },
       { '@type': 'PropertyValue', name: 'Weather sub-score', description: 'Month-level weather comfort, 0–100, from temperature, humidity and rain, reduced in hazard-flagged months.', minValue: 0, maxValue: 100 },
       { '@type': 'PropertyValue', name: 'Air quality sub-score', description: 'Month-level air score, 0–100, from monthly PM2.5.', minValue: 0, maxValue: 100 },
       { '@type': 'PropertyValue', name: 'Safety sub-score', description: 'Annual 0–100 safety index per city: 45% violent crime (homicide rate), 40% everyday crime (World Risk Poll survey answers plus a hand-set city adjustment), 15% road deaths, then a small hand-set visitor adjustment.', minValue: 0, maxValue: 100 },
@@ -683,7 +705,7 @@ export function buildSite({ detail, now = new Date() }) {
   for (const f of sitemapFiles) out.push({ path: f.path, content: f.content });
 
   // ---- llms.txt ----
-  const w = PRESETS.balanced.w;
+  const w = SCORE_WEIGHTS;
   // A held-back value carries provenance too ("editorial"); count only named sources.
   const named = (pv) => pv && pv.srcs.some((s) => s.key !== 'editorial');
   const nClimate = cities.filter((c) => named(provFor(P(c.key), 'climate', sources))).length;
@@ -697,14 +719,14 @@ export function buildSite({ detail, now = new Date() }) {
     '',
     `> Monsoon (monsoon.fyi) is a seasonal planner for slow travelers and digital nomads. It scores ${cities.length} cities in ${regions.length} regions for every month of the year, so you can see when each place is at its best, and plan a year of one-to-three-month stays that respects the Schengen 90/180 rule.`,
     '',
-    `Each month gets a 0–100 Score: weather ${pct(w.weather)}%, safety ${pct(w.safety)}%, air quality (PM2.5) ${pct(w.air)}%, season ${pct(w.season)}%, events ${pct(w.events)}%, scaled down when safety is below ${settings.safety_floor_threshold ?? 55}. Bands: 85+ great, 75+ good, 65+ ok. Monthly cost is itemized per city for one person and for a couple. Methodology ${METHOD_VERSION}${site.lastUpdated ? `, last updated ${site.lastUpdated}` : ''}. Some inputs are measured (homicide rates, women's safety survey), some are sourced estimates (cost), and several are editorial (season phase, event tiers, hazard flags); ${climateCoverage} Each city page says which is which.`,
+    `Each month gets a 0–100 Score: weather ${pct(w.weather)}%, safety ${pct(w.safety)}%, air quality (PM2.5) ${pct(w.air)}%, season ${pct(w.season)}%, events ${pct(w.events)}%, scaled down when safety is below ${settings.safety_floor_threshold ?? 55}. Colours: 85 and up great, 75 to 84 good, 65 to 74 okay, under 65 poor. The Score is the same for everyone; filters only hide cities. Monthly cost is itemized per city for one person and for a couple. Methodology ${METHOD_VERSION}${site.lastUpdated ? `, last updated ${site.lastUpdated}` : ''}. Some inputs are measured (homicide rates, women's safety survey), some are sourced estimates (cost), and several are editorial (season phase, event tiers, hazard flags); ${climateCoverage} Each city page says which is which.`,
     '',
     '## Hubs',
     '',
     `- [Where to be, by month and region](${SITE}${BEST_INDEX}): the twelve month rankings and the region pages`,
     `- [All cities](${SITE}/cities/): every city grouped by region, with its 12-month Score strip`,
     ...(comparisons.length ? [`- [City comparisons](${SITE}${COMPARE_INDEX}): ${comparisons.length} lower-cost cities set beside better-known ones, month by month`] : []),
-    `- [The app](${SITE}/): interactive ranking, city sheets and a year planner with a Schengen meter`,
+    `- [The app](${SITE}/): Cities for any month, a page for every city, and My year, a planner with stay-limit warnings (Schengen 90/180, 183 days in one country)`,
     `- [Full text of every page](${SITE}/llms-full.txt): the ${pages.filter((p) => !p.noindex).length} static pages above, as one plain-text file`,
     '',
     '## Where to be, by month',
@@ -742,7 +764,7 @@ export function buildSite({ detail, now = new Date() }) {
   const full = [
     llms.split('\n## Hubs')[0].trimEnd(),
     '',
-    `This file is the full text of the ${corpus.length} static pages on monsoon.fyi (llms.txt is the index). Each section starts with the page's title and canonical URL. Scores are the Balanced preset; costs are US dollars per month.`,
+    `This file is the full text of the ${corpus.length} static pages on monsoon.fyi (llms.txt is the index). Each section starts with the page's title and canonical URL. Scores are the one Score shown in the app; costs are US dollars per month.`,
     '',
     ...corpus.flatMap((p) => ['', `## ${p.title}`, `URL: ${SITE}${p.path}`, '', p.description, '', htmlToText(mainOf(p.body), { shift: 1 }), ''])
   ].join('\n');

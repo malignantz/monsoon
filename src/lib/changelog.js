@@ -5,6 +5,19 @@ export const METHOD_VERSION = 'v7';
 
 export const CHANGELOG = [
   {
+    date: '2026-12-31',
+    title: 'One Score for everyone, and a simpler site',
+    body:
+      'Every city now has one Score a month, the same for everyone. The Balanced, Livability and ' +
+      'High season choices are gone, and Best Value is no longer shown as a number. Filters only hide ' +
+      'cities and never change a Score; Include women’s safety is the one setting that does. The ' +
+      'Cities screen is simpler, with cities grouped great, good and okay, cheapest first, and one ' +
+      'filter list shared with My year. You can keep several saved plans, and a shared link now opens ' +
+      'as a preview that never replaces your own. Settings has switches for the two stay limits ' +
+      '(Schengen 90/180 and 183 days in one country), both on at first, and a Swimming switch that ' +
+      'adds swim marks and sea temperature for cities by the sea. No Score changed.'
+  },
+  {
     date: '2026-12-22',
     title: 'Safety now uses measured crime-survey and road-death figures',
     body:

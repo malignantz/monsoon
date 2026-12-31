@@ -20,7 +20,7 @@ const pick = (obj, keys) =>
 export const PUBLIC_FIELDS = {
   city: ['key', 'name', 'country', 'region', 'timezone', 'schengen', 'solo', 'couple', 'rent', 'var', 'util', 'vibe', 'draw', 'lat', 'lng'],
   english: ['tier', 'note'],
-  swim: ['name', 'months'],
+  swim: ['body', 'name', 'months', 'water'], // water = { c: [12 monthly °C] }, measured sea temperature (public data)
   event: ['name', 'months', 'tier', 'blurb'],
   month: ['airCat', 'risk', 'riskNote', 'season', 'evtTier', 'cost1', 'cost2', 'rain', 'high', 'low', 'pm25'],
   safety: ['score', 'label', 'asOf', 'advisory', 'advisoryLevel', 'date', 'source', 'url'],

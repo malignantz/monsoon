@@ -112,8 +112,8 @@ function frameOf(s, a) {
 function monthRows(subject, anchor) {
   const rows = [];
   for (let m = 0; m < 12; m++) {
-    const sq = r0(qolFor(subject, m, 'balanced'));
-    const aq = r0(qolFor(anchor, m, 'balanced'));
+    const sq = r0(qolFor(subject, m));
+    const aq = r0(qolFor(anchor, m));
     const diff = sq - aq;
     const sCost = subject.months[m].cost1;
     const aCost = anchor.months[m].cost1;

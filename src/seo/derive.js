@@ -55,7 +55,7 @@ export const hazardText = (m) => m.riskNote || (m.risk >= 2 ? 'Severe hazard sea
 
 // ---- One city, twelve months ----
 export function cityYear(city) {
-  const cells = stripCells(city, 'balanced');
+  const cells = stripCells(city);
   const q = cells.map((c) => c.q);
   let best = 0;
   let worst = 0;
@@ -130,7 +130,7 @@ const HAZARD_GROUPS = [
 
 export function rankMonth(all, mIdx) {
   return all
-    .map((c) => ({ city: c, q: qolFor(c, mIdx, 'balanced') }))
+    .map((c) => ({ city: c, q: qolFor(c, mIdx) }))
     .sort((a, b) => b.q - a.q || a.city.name.localeCompare(b.city.name))
     .map((r, i) => ({ ...r, rank: i + 1, band: band(r.q), m: r.city.months[mIdx], why: whyNow(r.city, mIdx) }));
 }
@@ -421,7 +421,7 @@ export function computeHub(attr, region, items) {
     ];
     blurb = `${A.p.name} leads ${W} at ${rnd(first.v)}.`;
     measure = [
-      `Each city’s Score for ${monthIdxs.map((i) => MONTHS_LONG[i]).join(', ').replace(/, ([^,]*)$/, ' and $1')} is the default Balanced Score the app uses (weather, safety, air, season and events, scaled down when safety is low), and cities are ranked by the average of those three months, highest first.`,
+      `Each city’s Score for ${monthIdxs.map((i) => MONTHS_LONG[i]).join(', ').replace(/, ([^,]*)$/, ' and $1')} is the Score the app shows, the same for everyone (weather, safety, air, season and events, scaled down when safety is low), and cities are ranked by the average of those three months, highest first.`,
       `${W === 'winter' ? 'Winter' : 'Summer'} is read as ${span}, so this page exists only for regions where at least ${rnd(NORTHERN_SHARE * 100)}% of the cities are in the northern hemisphere.${south.length ? ` ${south.map((r) => r.p.name).join(', ')} ${south.length === 1 ? 'is' : 'are'} south of the equator and ${south.length === 1 ? 'is' : 'are'} ranked on the same calendar months, so the local season is the opposite.` : ''}`
     ];
   }

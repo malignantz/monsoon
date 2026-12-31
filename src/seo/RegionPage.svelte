@@ -3,7 +3,7 @@
   // attribute (cost, safety, air, winter or summer Score). Every figure comes
   // from derive.js computeHub() over the public city view.
   import Shell from './Shell.svelte';
-  import { PRESETS } from '../lib/data.svelte.js';
+  import { SCORE_WEIGHTS } from '../lib/data.svelte.js';
   import MonthStrip from '../lib/MonthStrip.svelte';
   import { cityPath, BEST_INDEX, appYearUrl } from './derive.js';
 
@@ -13,7 +13,7 @@
   const top = hub.rows.slice(0, TOP);
   const rest = hub.rows.slice(TOP);
   const leader = hub.rows[0]?.p;
-  const w = PRESETS.balanced.w;
+  const w = SCORE_WEIGHTS;
   const pct = (x) => Math.round(x * 100);
 </script>
 

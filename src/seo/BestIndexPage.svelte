@@ -17,7 +17,7 @@
 
   <section aria-labelledby="months">
     <h2 id="months">By month</h2>
-    <p class="small muted">Each page ranks all {site.cityCount} cities for one month by the Balanced Score.</p>
+    <p class="small muted">Each page ranks all {site.cityCount} cities for one month by its Score, the same Score the app shows.</p>
     <ul class="plain sources">
       {#each months as m}
         <li>

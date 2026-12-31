@@ -151,7 +151,7 @@
   <section aria-labelledby="why">
     <h2 id="why">Why these numbers</h2>
     <p>
-      Score is the Balanced default: weather, safety, air, season and events blended to 0–100, with the same weights for both cities. Cost is one person's month in US dollars.
+      Score is the one Score the app shows, the same for everyone: weather, safety, air, season and events blended to 0–100, with the same weights for both cities. Cost is one person's month in US dollars.
       Where each number comes from, with source, date and confidence, is listed on the <a href={cityPath(S.key)}>{S.name}</a> and <a href={cityPath(A.key)}>{A.name}</a> pages.
     </p>
   </section>
