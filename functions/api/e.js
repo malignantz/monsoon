@@ -10,16 +10,22 @@
 //   blob1..8 = event, city, month, from, surface, style, host, path
 //   double1, double2 = event-specific counts (see COUNTS)
 
-// The 13 track() names in the app, plus `entry` (a landing from a static page).
+// The track() names in the app, plus `entry` (a landing from a static page).
+// cost_weight_set and shared_route_adopt are no longer sent by the app (one
+// Score, shared plans open as a preview) but stay accepted for open old tabs.
 export const EVENTS = [
   'surface_view', 'city_sheet_open', 'city_sheet_close', 'add_to_year', 'year_fill',
   'compare_add', 'compare_open', 'cost_weight_set', 'shared_route_adopt',
-  'itinerary_copy_text', 'onboarding_complete', 'settings_save', 'entry'
+  'itinerary_copy_text', 'onboarding_complete', 'settings_save', 'entry',
+  // Simpler Monsoon (2026-12-31): Cities, the intro, plans and stay limits.
+  'month_pick', 'filter_use', 'more_filters_open', 'show_all', 'intro_dismiss',
+  'shared_route_open', 'shared_route_save', 'plan_new', 'plan_switch',
+  'year_example_use', 'stay_limit_off'
 ];
 
 // Allowlisted prop keys. Anything else in `p` is dropped.
 export const STRING_PROPS = ['city', 'month', 'from', 'surface', 'style'];
-const NUMBER_PROPS = ['count', 'stays', 'dwell_ms', 'weight', 'added', 'anchors'];
+const NUMBER_PROPS = ['count', 'stays', 'dwell_ms', 'weight', 'added', 'anchors', 'plans', 'own'];
 
 export const MAX_BODY = 2048;
 export const MAX_STR = 64;
@@ -31,7 +37,12 @@ const COUNTS = {
   cost_weight_set: ['weight'],
   shared_route_adopt: ['stays'],
   itinerary_copy_text: ['stays'],
-  year_fill: ['added', 'anchors']
+  year_fill: ['added', 'anchors'],
+  shared_route_open: ['stays', 'own'],
+  shared_route_save: ['stays', 'plans'],
+  plan_new: ['plans'],
+  plan_switch: ['plans'],
+  year_example_use: ['stays', 'replaced']
 };
 
 const HEADERS = { 'Cache-Control': 'no-store' };
@@ -70,6 +81,8 @@ export async function onRequestPost({ request, env }) {
   let counts = (COUNTS[event] ?? []).map((k) => num(p[k]));
   if (event === 'compare_open') counts = [typeof p.cities === 'string' ? p.cities.split(',').filter(Boolean).length : 0];
   if (event === 'shared_route_adopt') counts = [num(p.stays), p.auto === true ? 1 : 0];
+  // stay_limit_off says which warning was switched off ('schengen' or 'residency') in `kind`.
+  if (event === 'stay_limit_off') s.style = str(p.kind);
   if (event === 'onboarding_complete' || event === 'settings_save') counts = [p.party === 'couple' ? 2 : p.party === 'solo' ? 1 : 0, p.womensSafety === true ? 1 : 0];
 
   let host = '';
