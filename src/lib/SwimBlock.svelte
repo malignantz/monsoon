@@ -29,7 +29,7 @@
   const note = $derived.by(() => {
     const t = typeof sw?.note === 'string' ? sw.note.trim().replace(/\s*—\s*/g, ', ').replace(/[.\s]*$/, '') : '';
     if (!t) return '';
-    const inLine = !inSeason && !(sea != null && sea < 20);
+    const inLine = !inSeason && !(sea != null && Math.round(sea) < 20);
     return inLine ? '' : `${t.charAt(0).toUpperCase()}${t.slice(1)}.`;
   });
 
