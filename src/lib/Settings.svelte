@@ -6,6 +6,7 @@
   //
   // prefs.passport is stored but not shown: it drives nothing a visitor can see.
   import { prefs, saveSettings } from './data.svelte.js';
+  import { syncStayLimitFilters } from './filters.svelte.js';
   import { CURRENCIES, ratesAsOfLabel } from './currency.js';
   import { THEMES, applyTheme } from './theme.js';
   import { focusTrap } from './focusTrap.js';
@@ -47,6 +48,7 @@
     prefs[field] = value;
     if (field === 'theme') applyTheme(value);
     saveSettings();
+    if (field === 'schengenWarn') syncStayLimitFilters();
   }
 
   const toggle = (field) => set(field, !prefs[field]);

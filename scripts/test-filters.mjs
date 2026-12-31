@@ -410,6 +410,18 @@ async function newChecks({ F, data, cities, prefs }) {
     assert.equal('nonsense' in v, false);
   });
 
+  await test('turning the Schengen warning off clears Outside Schengen in both views', async () => {
+    F.filterState.nonSchengen = true;
+    F.yearFilters.nonSchengen = true;
+    F.syncStayLimitFilters();
+    assert.equal(F.filterState.nonSchengen, true, 'kept while the warning is on');
+    prefs.schengenWarn = false;
+    F.syncStayLimitFilters();
+    assert.equal(F.filterState.nonSchengen, false);
+    assert.equal(F.yearFilters.nonSchengen, false);
+    prefs.schengenWarn = true;
+  });
+
   await test('colour and the Score filter follow the rounded Score people see', async () => {
     const S = await import('../src/lib/scoreBand.js');
     const T = await server.ssrLoadModule('/src/lib/monthText.js');

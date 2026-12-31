@@ -9,6 +9,7 @@
   import { RESIDENCY_DAYS } from './dayCount.js';
   import { focusTrap } from './focusTrap.js';
   import { track } from './analytics.js';
+  import { syncStayLimitFilters } from './filters.svelte.js';
 
   let { kind = 'schengen', sch = null, cty = null, onclose, onsettings = null } = $props();
 
@@ -20,6 +21,7 @@
     if (kind === 'schengen') prefs.schengenWarn = false;
     else prefs.residencyWarn = false;
     saveSettings();
+    syncStayLimitFilters();
     track('stay_limit_off', { kind, from: 'my_year' });
     onclose();
   }

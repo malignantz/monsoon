@@ -38,19 +38,20 @@ test('waterC: month by 0-based index', () => {
   assert.equal(waterC({ swim: { body: 'river' } }, 6), null);
 });
 
-test('waterBand: boundaries are inclusive at the lower end', () => {
+test('waterBand: decided from the shown whole degrees, lower bound inclusive', () => {
   const id = (c) => waterBand(c)?.id;
   assert.equal(id(-1.5), 'cold');
-  assert.equal(id(15.9), 'cold');
-  assert.equal(id(16), 'bracing');
-  assert.equal(id(17.9), 'bracing');
+  assert.equal(id(15.4), 'cold');
+  assert.equal(id(15.5), 'bracing'); // shown as 16°C
+  assert.equal(id(17.4), 'bracing');
+  assert.equal(id(17.9), 'cool'); // shown as 18°C
   assert.equal(id(18), 'cool');
-  assert.equal(id(19.9), 'cool');
-  assert.equal(id(20), 'comfortable');
-  assert.equal(id(24.9), 'comfortable');
-  assert.equal(id(25), 'warm');
-  assert.equal(id(28.9), 'warm');
-  assert.equal(id(29), 'bath');
+  assert.equal(id(19.4), 'cool');
+  assert.equal(id(19.9), 'comfortable'); // shown as 20°C
+  assert.equal(id(24.4), 'comfortable');
+  assert.equal(id(24.9), 'warm');
+  assert.equal(id(28.4), 'warm');
+  assert.equal(id(28.9), 'bath');
   assert.equal(id(33), 'bath');
   assert.deepEqual(waterBand(21), { id: 'comfortable', label: 'Comfortable' });
   assert.equal(waterBand(null), null);

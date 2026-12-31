@@ -466,6 +466,15 @@ export function clearAllFilters(values = filterState) {
   for (const f of FILTERS) values[f.id] = fresh(f);
 }
 
+// Run after a stay-limit switch changes (Settings, or "This doesn't apply to
+// me"). Turning the Schengen warning off hides "Outside Schengen" (plan §7), so
+// a set one is cleared in both views rather than left filtering out of sight.
+// A link that sets it while the warning is off still applies it, as a tag.
+export function syncStayLimitFilters() {
+  if (prefs.schengenWarn !== false) return;
+  for (const values of [filterState, yearFilters]) if (values.nonSchengen) clearFilter('nonSchengen', values);
+}
+
 export function setFilter(id, v, values = filterState) {
   values[id] = v;
 }

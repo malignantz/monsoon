@@ -15,6 +15,7 @@
 import { MONTHS, MONTH_NAMES } from './months.js';
 import { stripSummary } from './stripSummary.js';
 import { bandOf, isGood } from './scoreBand.js';
+import { waterBand } from './water.js';
 
 export { MONTHS, MONTH_NAMES };
 
@@ -234,13 +235,10 @@ export const yearSummary = (scores) => stripSummary(scores.map((q) => ({ q, band
 
 // ── Swimming (only when swim marks show) ──
 // Plan §8 words for sea temperature (°C).
+// The word for a sea temperature in °C, from the shown whole degrees
+// (water.js waterBand), so "18°C" never reads "bracing".
 export function waterWord(c) {
-  if (c < 16) return 'cold';
-  if (c < 18) return 'bracing';
-  if (c < 20) return 'cool';
-  if (c < 25) return 'comfortable';
-  if (c < 29) return 'warm';
-  return 'bath-warm';
+  return waterBand(c)?.label.toLowerCase() ?? '';
 }
 
 const defaultWater = (c) => `${Math.round(c)}°C`;
@@ -259,7 +257,7 @@ export function swimLine(city, m, { fmtWater = defaultWater } = {}) {
   if (sw.months.includes(m + 1)) {
     return `Good for swimming in ${MONTH_NAMES[m]}.${sea != null ? ` Sea about ${fmtWater(sea)} (${waterWord(sea)}).` : ''}`;
   }
-  if (sea != null && sea < 20) return `Sea about ${fmtWater(sea)} in ${MONTH_NAMES[m]}: ${waterWord(sea)}.`;
+  if (sea != null && Math.round(sea) < 20) return `Sea about ${fmtWater(sea)} in ${MONTH_NAMES[m]}: ${waterWord(sea)}.`;
   // The city's own note, with any em dash in it turned into a comma.
   const note = typeof sw.note === 'string' ? sw.note.trim().replace(/\s*—\s*/g, ', ').replace(/[.\s]*$/, '') : '';
   return `Outside the usual swim season.${note ? ` ${up(note)}.` : ''}`;

@@ -35,12 +35,14 @@ export function waterC(city, monthIndex0) {
   return y[monthIndex0];
 }
 
-// {id, label} for a temperature in °C: under 16 Cold, 16–17.9 Bracing,
-// 18–19.9 Cool, 20–24.9 Comfortable, 25–28.9 Warm, 29+ Bath-warm. null for no value.
+// {id, label} for a temperature in °C: under 16 Cold, 16–17 Bracing, 18–19
+// Cool, 20–24 Comfortable, 25–28 Warm, 29+ Bath-warm. Decided from the whole
+// degrees people see, so 17.9 (shown as 18°C) is Cool. null for no value.
 export function waterBand(c) {
   if (typeof c !== 'number' || !Number.isFinite(c)) return null;
+  const shown = Math.round(c);
   let band = WATER_BANDS[0];
-  for (const b of WATER_BANDS) if (c >= b.min) band = b;
+  for (const b of WATER_BANDS) if (shown >= b.min) band = b;
   return { id: band.id, label: band.label };
 }
 

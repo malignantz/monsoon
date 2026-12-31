@@ -165,7 +165,8 @@ test('swim line never calls a warm sea cold', () => {
   assert.equal(T.swimLine({ swim: { body: 'lake', months: [7] } }, 6), 'Good for swimming in July.');
   assert.equal(T.swimLine({ swim: null }, 0), '');
   assert.equal(T.swimLine(sea([null, ...Array(11).fill(25)]), 0), 'Outside the usual swim season. Rough seas in winter.');
-  assert.deepEqual([15.9, 16, 17.9, 18, 19.9, 20, 24.9, 25, 28.9, 29].map(T.waterWord), ['cold', 'bracing', 'bracing', 'cool', 'cool', 'comfortable', 'comfortable', 'warm', 'warm', 'bath-warm']);
+  // From the shown whole degrees: 17.9 reads as 18°C, so cool.
+  assert.deepEqual([15.4, 16, 17.4, 17.9, 19.4, 20, 24.4, 25, 28.4, 29].map(T.waterWord), ['cold', 'bracing', 'bracing', 'cool', 'cool', 'comfortable', 'comfortable', 'warm', 'warm', 'bath-warm']);
 });
 
 test('hazard notes read as plain lower-case words', () => {
