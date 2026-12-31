@@ -45,7 +45,7 @@
         {#if c.fest}<span class="fest" aria-hidden="true" title="Major festival">★</span>{/if}
       </button>
     {:else if letters}
-      <span class="col" class:sel={i === selected} class:off={offMonths?.(i)}>
+      <span class="col" class:csel={i === selected} class:off={offMonths?.(i)}>
         <span class="cell band-{c.band}" class:risk1={c.risk === 1} class:risk2={c.risk === 2} title={tip}></span>
         <span class="lt">{MONTH_LETTERS[i]}</span>
       </span>
@@ -158,12 +158,12 @@
     color: var(--ink-3);
   }
 
-  .col.sel .lt {
+  .col.csel .lt {
     color: var(--terra-deep);
     font-weight: 800;
   }
 
-  .col.sel .cell {
+  .col.csel .cell {
     outline: 2px solid var(--terra);
     outline-offset: 1px;
   }
@@ -182,7 +182,7 @@
     .md .cell.band-bad { height: 12px; }
     .md .lt { display: none; }
     .md .sel,
-    .md .col.sel .cell { outline: none; }
+    .md .col.csel .cell { outline: none; }
     .md { gap: 4px; }
   }
 

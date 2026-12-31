@@ -94,7 +94,7 @@
         aria-label="Add {city.name} to my year"
         title="Add to my year"
         onclick={() => onaddtoyear(city.key, month)}
-      ><span aria-hidden="true">+</span><span class="add-l" aria-hidden="true">Add to my year</span></button>
+      ><span aria-hidden="true">+</span><span class="add-l" aria-hidden="true">Add to my year</span><span class="add-s" aria-hidden="true">My year</span></button>
     {/if}
   </div>
   </div>
@@ -117,6 +117,7 @@
 <style>
   .cardwrap {
     position: relative;
+    container-type: inline-size;
     display: grid;
     grid-template:
       'w b' auto
@@ -356,8 +357,12 @@
     outline-offset: -2px;
   }
 
-  @media (max-width: 380px) {
+  /* A narrow card says "+ My year"; the button's name stays "Add … to my year". */
+  .add-s { display: none; }
+
+  @container (max-width: 380px) {
     .add-l { display: none; }
+    .add-s { display: inline; }
     .add { padding: 0 8px; }
   }
 
@@ -416,7 +421,8 @@
     .per { display: none; }
 
     .acts { margin: 0; justify-content: flex-start; }
-    .add-l { display: none; }
+    .add-l,
+    .add-s { display: none; }
     .add { padding: 0; }
 
     /* While comparing, the tick takes the buttons' column. */

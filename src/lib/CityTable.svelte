@@ -88,7 +88,7 @@
 </script>
 
 <div class="tablecap">
-  <Legend bands />
+  <Legend />
   <span class="sortnote">Sorted by {sortWords(activeSort)}. Click a column to sort.</span>
 </div>
 
@@ -155,7 +155,7 @@
                     onopen(r.c.key, e.currentTarget);
                   }}
                 >{r.name}</button>
-                <em>{r.c.country}{#if schengenOn && r.c.schengen}<span class="sch" title="In the Schengen area"> ◆</span>{/if}</em>
+                <em>{r.c.country}{#if schengenOn && r.c.schengen}<span class="sch" title="In the Schengen area">&nbsp;◆</span>{/if}</em>
               </span>
               {#if onaddtoyear}
                 <button

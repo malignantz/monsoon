@@ -100,7 +100,7 @@
 {#snippet selectOptions(f, close = null)}
   <fieldset class="fb-set">
     <legend class="fb-legend">{f.legend ? f.legend(c) : f.label}</legend>
-    <label class="fb-opt" onpointerup={close}>
+    <label class="fb-opt any" onpointerup={close}>
       <input type="radio" name="{uid}-{f.id}" checked={values[f.id] == null} onchange={() => clearFilter(f.id, values)} />
       <span class="fb-t">Any</span>
       {@render n(count(f, null))}
@@ -377,6 +377,25 @@
     background: var(--terra-soft);
     color: var(--terra-deep);
     font-weight: 700;
+  }
+
+  /* "Any" is the resting choice: marked, but quietly. */
+  .fb-opt.any:has(input:checked) {
+    background: none;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .fb-opt.any:has(input:checked)::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    width: 4px;
+    height: 18px;
+    margin-top: -9px;
+    border-radius: 2px;
+    background: var(--ink-3);
   }
 
   .fb-opt:has(input:focus-visible) {
