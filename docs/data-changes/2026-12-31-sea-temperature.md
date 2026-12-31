@@ -156,6 +156,8 @@ Notes that quote a water temperature more than 1.5 °C away from the new numbers
 
 Checked and consistent with the new numbers: Lisbon's "17–19°C even in summer" (Jul and Aug 18.3 and 18.7), La Paz's "Jan–Mar averages ~19–20 °C" (21.0, 20.6, 21.0) and Dakar's "Feb–Apr ~20–21 °C" (20.0, 19.9, 20.6). The note check is a heuristic. It reads the months named next to each temperature, else the swim months.
 
+Later the same day one note was brought in line with the numbers: Nice's "October is marginal (~19°C)" now says ~20°C (Oct 19.8, shown as 20°C). Changed in `data/swim-inputs.json`, applied with `scripts/add_swim.py`, bundle regenerated.
+
 ## Not covered
 
 - Lakes, rivers and cenotes get no numbers. Mérida's swim body is cenotes, so Progreso beach has none.
