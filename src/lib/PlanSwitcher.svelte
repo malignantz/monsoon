@@ -15,6 +15,7 @@
     deletePlan
   } from './route.svelte.js';
   import { track } from './analytics.js';
+  import { openLayer, closeLayer } from './backStack.js';
 
   let { onundoable, onswitch } = $props();
 
@@ -49,6 +50,13 @@
     await tick();
     root?.querySelector('.ps-plan[aria-current="true"]')?.focus();
   }
+
+  // The open menu has a history entry, so Back closes it.
+  $effect(() => {
+    if (!open) return;
+    const layer = openLayer(() => close(!!root?.contains(document.activeElement)));
+    return () => closeLayer(layer);
+  });
 
   $effect(() => {
     if (!open) return;

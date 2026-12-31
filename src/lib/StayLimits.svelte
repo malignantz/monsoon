@@ -8,6 +8,7 @@
   import { prefs, saveSettings } from './data.svelte.js';
   import { RESIDENCY_DAYS } from './dayCount.js';
   import { focusTrap } from './focusTrap.js';
+  import { backClose } from './backStack.js';
   import { track } from './analytics.js';
   import { syncStayLimitFilters } from './filters.svelte.js';
 
@@ -29,7 +30,7 @@
 
 <div class="slscrim">
   <button type="button" class="slback" aria-label="Close" tabindex="-1" onclick={onclose}></button>
-  <div class="sl" role="dialog" aria-modal="true" aria-labelledby="{uid}-t" tabindex="-1" use:focusTrap={{ onescape: onclose }}>
+  <div class="sl" role="dialog" aria-modal="true" aria-labelledby="{uid}-t" tabindex="-1" use:focusTrap={{ onescape: onclose }} use:backClose={onclose}>
     <div class="sl-head">
       <h2 id="{uid}-t">{kind === 'schengen' ? 'Schengen 90/180' : '183 days in one country'}</h2>
       <button type="button" class="sl-x" aria-label="Close" onclick={onclose}>×</button>

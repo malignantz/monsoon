@@ -13,6 +13,7 @@
   import { tick } from 'svelte';
   import { screen } from './mobile.svelte.js';
   import { focusTrap } from './focusTrap.js';
+  import { openLayer, closeLayer } from './backStack.js';
 
   // onclear + clearLabel: an active dropdown gets a separate "×" button beside
   // its main part, so the set value clears without opening the panel.
@@ -101,6 +102,13 @@
       document.removeEventListener('pointerdown', onDown, true);
       document.removeEventListener('keydown', onKey, true);
     };
+  });
+
+  // An open menu has a history entry, so Back closes it (and only it).
+  $effect(() => {
+    if (!open) return;
+    const layer = openLayer(() => close(!!wrap?.contains(document.activeElement)));
+    return () => closeLayer(layer);
   });
 
   // Leaving the panel by Tab closes a popover. A sheet keeps focus inside.

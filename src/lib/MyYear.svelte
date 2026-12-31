@@ -37,6 +37,7 @@
   import { itineraryText, schengenLine, countryLine } from './exportText.js';
   import { screen } from './mobile.svelte.js';
   import { focusTrap } from './focusTrap.js';
+  import { backClose } from './backStack.js';
   import {
     route,
     nextOpenMonth,
@@ -1042,7 +1043,7 @@
       {#if pickerOpen}
         <div class="picker-scrim">
           <button type="button" class="picker-scrim-back" aria-label="Close" tabindex="-1" onclick={closePicker}></button>
-          <div class="picker-sheet" role="dialog" aria-modal="true" aria-label="Add a city to your plan" tabindex="-1" use:focusTrap={{ onescape: closePicker }}>
+          <div class="picker-sheet" role="dialog" aria-modal="true" aria-label="Add a city to your plan" tabindex="-1" use:focusTrap={{ onescape: closePicker }} use:backClose={closePicker}>
             <div class="picker-grab" aria-hidden="true"></div>
             <div class="picker-top">
               <strong class="picker-title">{#if prospect}Add a city for {windowWords}{:else}Your year is full{/if}</strong>

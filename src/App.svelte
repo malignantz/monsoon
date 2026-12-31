@@ -4,6 +4,7 @@
   import CompareTray from './lib/CompareTray.svelte';
   import { lazy } from './lib/lazy.svelte.js';
   import { focusTrap, focusTopLayer } from './lib/focusTrap.js';
+  import { backClose, pushEntry, goBack, popLayers, historyBusy } from './lib/backStack.js';
   import AddToYear from './lib/AddToYear.svelte';
   import { cities, cityByKey, qolFor, decodeRouteCompact, decodeRoute, prefetchDetail } from './lib/data.svelte.js';
   import { route, undoInfo, undo } from './lib/route.svelte.js';
@@ -241,9 +242,8 @@
   const here = () => location.pathname + location.search + location.hash;
 
   let lastView = untrack(() => view);
-  // Set while our own history.back() (closing a pushed sheet) is in flight, so
-  // the sync effect doesn't rewrite the entry we're leaving.
-  let pendingBack = false;
+  // While our own Back step (closing a pushed sheet or panel) is due or in
+  // flight, historyBusy() is true and the sync effect leaves the entries alone.
 
   $effect(() => {
     const target = urlFor();
@@ -251,8 +251,8 @@
     untrack(() => {
       const viewChanged = v !== lastView;
       lastView = v;
-      if (pendingBack || target === here()) return;
-      if (viewChanged) history.pushState({}, '', target);
+      if (historyBusy() || target === here()) return;
+      if (viewChanged) pushEntry({}, target);
       else history.replaceState(history.state, '', target);
     });
   });
@@ -297,7 +297,7 @@
     // Stepping (replace) keeps the entry's `sheet` flag; a fresh open pushes an
     // entry marked as ours, so closing can simply go back to the list.
     if (replace || stacked) history.replaceState(history.state, '', urlFor());
-    else history.pushState({ sheet: true }, '', urlFor());
+    else pushEntry({ sheet: true }, urlFor());
   }
 
   function trackClose() {
@@ -312,8 +312,7 @@
     cityKey = null;
     if (history.state?.sheet) {
       // Opened in-app via pushState: step back, so Back never reopens the sheet.
-      pendingBack = true;
-      history.back();
+      goBack();
     } else {
       // Landed directly on a ?city= link: there's nothing of ours behind it, so
       // drop the param in place and land cleanly on the list.
@@ -389,17 +388,15 @@
     const onPop = () => {
       const s = readUrlState(location.search);
       const nextCity = s.city && cityByKey.has(s.city) ? s.city : null;
-      if (addPanel && !history.state?.addpanel) {
-        // Browser Back closes the Add to my year panel, and nothing else.
-        addPanel = null;
-        return;
-      }
-      if (pendingBack) {
-        // Our own close landed. Keep in-memory state (e.g. a month picked inside
-        // the sheet) and rewrite this entry to match it — pushing instead if the
-        // view changed meanwhile (toast "View year"), so Back still works.
-        pendingBack = false;
-        if ((s.view ?? defaultView()) !== view) history.pushState({}, '', urlFor());
+      // Panels first (backStack.js): Back closes the top one, and nothing else.
+      const ours = popLayers();
+      if (ours === 'wait') return;
+      if (ours === 'own') {
+        // Our own close landed, or Back closed a panel. Keep in-memory state
+        // (e.g. a month picked inside the sheet, a filter set in a menu) and
+        // rewrite this entry to match it — pushing instead if the view changed
+        // meanwhile (toast "Open My year"), so Back still works.
+        if ((s.view ?? defaultView()) !== view) pushEntry({}, urlFor());
         else history.replaceState(history.state, '', urlFor());
         return;
       }
@@ -463,14 +460,13 @@
     if (compareKeys.length < 2) return;
     compareOpen = true;
     track('compare_open', { cities: compareKeys.join(','), month });
-    history.pushState({ compare: true }, '', urlFor());
+    pushEntry({ compare: true }, urlFor());
   }
 
   function closeCompare() {
     compareOpen = false;
     if (history.state?.compare) {
-      pendingBack = true;
-      history.back();
+      goBack();
     } else {
       // Landed directly on a ?compare= link: drop the param in place.
       history.replaceState(history.state, '', urlFor());
@@ -520,14 +516,13 @@
   // Cards, rows, the city page and the comparison only call onaddtoyear(key,
   // month): it opens the one Add to my year panel, where the visitor picks the
   // start month and the length. My year's Edit opens the same panel in move
-  // mode. The panel pushes a history entry so Back closes it, like a sheet.
+  // mode. The panel has a history entry (backClose) so Back closes it.
   let addPanel = $state(null); // { key, month, stayIndex }
 
   function openAddPanel(key, m, stayIndex = -1) {
     if (!cityByKey.has(key)) return;
     toast = null;
     addPanel = { key, month: Number.isInteger(m) && m >= 0 && m < 12 ? m : month, stayIndex };
-    history.pushState({ addpanel: true }, '', here());
   }
 
   function addToYear(key, m) {
@@ -535,12 +530,7 @@
   }
 
   function closeAddPanel() {
-    if (!addPanel) return;
     addPanel = null;
-    if (history.state?.addpanel) {
-      pendingBack = true;
-      history.back();
-    }
   }
 
   function addDone({ kind, key }) {
@@ -793,7 +783,7 @@
 {/if}
 
 {#if addPanel}
-  <AddToYear
+  <div class="layer-host" use:backClose={closeAddPanel}><AddToYear
     key={addPanel.key}
     month={addPanel.month}
     stayIndex={addPanel.stayIndex}
@@ -801,26 +791,26 @@
     onclose={closeAddPanel}
     ondone={addDone}
     onopenyear={openYearFromAdd}
-  />
+  /></div>
 {/if}
 
 {#if settingsOpen}
-  {#if SettingsL.C}<SettingsL.C onclose={closeSettings} />{:else}{@render lazyWait(SettingsL, closeSettings)}{/if}
+  {#if SettingsL.C}<div class="layer-host" use:backClose={closeSettings}><SettingsL.C onclose={closeSettings} /></div>{:else}{@render lazyWait(SettingsL, closeSettings)}{/if}
 {/if}
 
 {#if aboutOpen}
-  {#if AboutL.C}<AboutL.C onclose={() => (aboutOpen = false)} />{:else}{@render lazyWait(AboutL, () => (aboutOpen = false))}{/if}
+  {#if AboutL.C}<div class="layer-host" use:backClose={() => (aboutOpen = false)}><AboutL.C onclose={() => (aboutOpen = false)} /></div>{:else}{@render lazyWait(AboutL, () => (aboutOpen = false))}{/if}
 {/if}
 
 {#if methodOpen}
   <!-- Methodology manages its own Escape (capture phase), focus and scroll
        lock; this host only adds it to the layer stack for the Tab cycle and
        so the sheet under it stops taking ←/→. -->
-  {#if MethodologyL.C}<div class="layer-host" use:focusTrap={{ autofocus: false, restore: false, lock: false }}><MethodologyL.C onclose={() => (methodOpen = false)} /></div>{:else}{@render lazyWait(MethodologyL, () => (methodOpen = false))}{/if}
+  {#if MethodologyL.C}<div class="layer-host" use:focusTrap={{ autofocus: false, restore: false, lock: false }} use:backClose={() => (methodOpen = false)}><MethodologyL.C onclose={() => (methodOpen = false)} /></div>{:else}{@render lazyWait(MethodologyL, () => (methodOpen = false))}{/if}
 {/if}
 
 {#if howToOpen}
-  {#if HowToL.C}<HowToL.C onclose={() => (howToOpen = false)} onmethod={openMethod} onsettings={settingsFromHowTo} />{:else}{@render lazyWait(HowToL, () => (howToOpen = false))}{/if}
+  {#if HowToL.C}<div class="layer-host" use:backClose={() => (howToOpen = false)}><HowToL.C onclose={() => (howToOpen = false)} onmethod={openMethod} onsettings={settingsFromHowTo} /></div>{:else}{@render lazyWait(HowToL, () => (howToOpen = false))}{/if}
 {/if}
 
 <!-- Fallback while a code-split surface loads: invisible for the first 300ms
