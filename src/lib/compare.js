@@ -6,7 +6,7 @@ import { cityByKey, canonicalKey, qolFor, cityCost, stripCells, fmtMoney, stayLi
 
 export const MAX_COMPARE = 3;
 
-// Session-only: a half-built comparison survives a reload or a trip into a
+// Session-only: a half-built comparison survives a reload or a visit to a
 // city sheet, but a new visit starts clean (sessionStorage, not localStorage).
 const SESSION_KEY = 'atlas.compare.v1';
 

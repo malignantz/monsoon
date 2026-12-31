@@ -2,7 +2,7 @@
   import { cityByKey } from './data.svelte.js';
   import { MAX_COMPARE } from './compare.js';
 
-  // The slim bar that holds the in-progress comparison while you browse. It is
+  // The slim bar that holds the comparison being built while you browse. It is
   // the compare mode's visible home: it appears with the first pick (or when
   // the "Compare" toggle is switched on), lists the picks with one-tap removal,
   // and opens the comparison once there are two.
@@ -12,7 +12,7 @@
   const ready = $derived(picks.length >= 2);
   const hint = $derived(
     picks.length === 0
-      ? `Tick up to ${MAX_COMPARE} cities`
+      ? `Pick up to ${MAX_COMPARE} cities`
       : picks.length === 1
         ? 'add one more'
         : picks.length < MAX_COMPARE
@@ -58,7 +58,7 @@
     type="button"
     class="go"
     aria-disabled={!ready}
-    aria-label={ready ? `Open the comparison of ${picks.length} cities` : 'Compare — pick at least two cities first'}
+    aria-label={ready ? `Compare ${picks.length} cities` : 'Compare: pick at least two cities first'}
     title={ready ? 'Open the comparison' : 'Pick at least two cities'}
     onclick={() => ready && onopen()}
   >Compare<span class="go-n num"> {picks.length || ''}</span> <span aria-hidden="true">→</span></button>
