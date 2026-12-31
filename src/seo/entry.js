@@ -115,6 +115,7 @@ function seaView(p) {
     rows: c.map((v, i) => ({ c: formatWater(v, 'C'), f: formatWater(v, 'F'), word: waterBand(v)?.label ?? '', swim: swimMonths.has(i + 1) })),
     sources: srcs.map((s) => ({ name: s.name, url: s.url ?? null })),
     licence: licences.join('; ') || null,
+    citations: [...new Set(srcs.map((s) => s.citation).filter(Boolean))],
     distanceKm: pv?.distanceKm ?? null
   };
 }

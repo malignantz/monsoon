@@ -110,7 +110,7 @@
   {#if sea}
     <section aria-labelledby="sea">
       <h2 id="sea">Sea temperature</h2>
-      <p>{#if sea.spot}At {sea.spot}, the{:else}The{/if} average sea temperature for each month{#if c.swim?.months?.length}, with the usual swim season ({monthsText(c.swim.months)}) marked{/if}. It is shown for planning and is never part of the Score.</p>
+      <p>Average sea temperature {#if sea.spot}at {sea.spot} {/if}for each month{#if c.swim?.months?.length}, with the usual swim season ({monthsText(c.swim.months)}) marked{/if}. It is for planning only and never part of the Score.</p>
       <div class="tablewrap">
         <table class="sea">
           <thead><tr><th scope="col">Month</th><th scope="col">°C</th><th scope="col">°F</th><th scope="col">Feels</th><th scope="col">Swim season</th></tr></thead>
@@ -127,7 +127,7 @@
           </tbody>
         </table>
       </div>
-      <p class="small muted">Source: {#each sea.sources as s, j}{j ? '; ' : ''}{#if s.url}<a href={s.url}>{s.name}</a>{:else}{s.name}{/if}{/each}. The 1991–2020 average for each month, read at the sea cell nearest the beach{sea.distanceKm != null ? ` (${sea.distanceKm} km away)` : ''}.{#if sea.licence}{' '}Licence: {sea.licence}.{/if}</p>
+      <p class="small muted">Source: {#each sea.sources as s, j}{j ? '; ' : ''}{#if s.url}<a href={s.url}>{s.name}</a>{:else}{s.name}{/if}{/each}. The 1991–2020 average for each month, read at the sea cell nearest the beach{sea.distanceKm != null ? ` (${sea.distanceKm} km away)` : ''}.{#if sea.licence}{' '}Licence: {sea.licence}.{/if}{#each sea.citations as ct}{' '}{ct}{/each}</p>
     </section>
   {/if}
 
