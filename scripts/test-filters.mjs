@@ -95,6 +95,8 @@ try {
     for (const qs of cases) actual[tag][qs] = run(qs, c);
   }
 
+  if (!WRITE) await newChecks({ F, data, cities, prefs });
+
   if (WRITE) {
     fs.mkdirSync(new URL('./fixtures/', import.meta.url), { recursive: true });
     fs.writeFileSync(FIXTURE, JSON.stringify(actual, null, 1) + '\n');
@@ -117,6 +119,272 @@ try {
   }
 } finally {
   await server.close();
+}
+
+// Part 2: the registry's new surface.
+async function newChecks({ F, data, cities, prefs }) {
+  const M = await import('../src/lib/filterMigration.js');
+  const U = await server.ssrLoadModule('/src/lib/urlState.js');
+  prefs.party = 'solo';
+  prefs.currency = 'USD';
+  prefs.units = 'F';
+  prefs.swim = false;
+  prefs.schengenWarn = true;
+  const ctx = (month = 0, extra = {}) => ({ ...F.filterCtx(month), ...extra });
+  const vals = (o = {}) => ({ ...F.defaultFilterValues(), ...o });
+
+  await test('every entry has a group, placement, views; keys are unique and do not clash with the URL', async () => {
+    const groups = new Set(F.GROUPS.map((g) => g.id));
+    assert.deepEqual(F.GROUPS.map((g) => g.label), ['Budget', 'Where', 'Weather', 'Swimming', 'Air and safety', 'Stay limits', 'Score', 'Mine', 'Language']);
+    for (const f of F.FILTERS) {
+      assert.ok(groups.has(f.group), `${f.id} group ${f.group}`);
+      assert.ok(['primary', 'more'].includes(F.placementOf(f, ctx(), vals())), `${f.id} placement`);
+      assert.ok(Array.isArray(f.views) && f.views.length && f.views.every((v) => v === 'cities' || v === 'year'), `${f.id} views`);
+      assert.equal(typeof f.monthly, 'boolean', `${f.id} monthly`);
+      assert.ok(/^[A-Z]/.test(f.label) && !/—/.test(f.label), `${f.id} label`);
+    }
+    const all = [...U.OWNED_KEYS, ...U.PASSTHROUGH_KEYS];
+    assert.equal(new Set(all).size, all.length, `duplicate keys: ${all.join(',')}`);
+    assert.ok(F.FILTER_KEYS.includes('warm') && F.FILTER_KEYS.includes('water'));
+    assert.deepEqual(
+      F.FILTERS.filter((f) => !f.key).map((f) => f.id),
+      ['favOnly', 'englishOk']
+    );
+  });
+
+  await test('placement and visibility follow the Settings switches and set values', async () => {
+    const ids = (view, c, v) => F.filtersFor(view, c, v).map((x) => `${x.filter.id}:${x.placement}`);
+    const off = ids('cities', ctx(0, { swim: false, schengenWarn: false }), vals());
+    assert.ok(off.includes('swimOnly:more') && !off.some((x) => x.startsWith('minWater')) && !off.some((x) => x.startsWith('nonSchengen')));
+    assert.ok(!off.some((x) => x.startsWith('englishOk')));
+    assert.ok(off.includes('maxBudget:primary') && off.includes('regions:primary') && off.includes('favOnly:more'));
+    const on = ids('cities', ctx(0, { swim: true, schengenWarn: true }), vals());
+    assert.ok(on.includes('swimOnly:primary') && on.includes('minWater:more') && on.includes('nonSchengen:more'));
+    const set = ids('cities', ctx(0, { swim: false, schengenWarn: false }), vals({ minWater: 24, nonSchengen: true }));
+    assert.ok(set.includes('minWater:more') && set.includes('nonSchengen:more'));
+    assert.ok(ids('year', ctx(), vals()).includes('englishOk:more'));
+    assert.equal(F.filterCtx(3, 'livability').month, 3);
+  });
+
+  await test('minHigh (warm): unit steps, URL round trip, snaps toward looser, compares as shown', async () => {
+    const f = F.FILTER_BY_ID.minHigh;
+    prefs.units = 'C'; // labels format through fmtTemp, which reads Settings
+    assert.deepEqual(f.options(ctx(0, { units: 'C' })).map((o) => o.label), ['At least 20°C', 'At least 25°C', 'At least 28°C']);
+    prefs.units = 'F';
+    assert.deepEqual(f.options(ctx()).map((o) => o.v), [70, 75, 80]);
+    assert.equal(f.fromUrl('77', ctx()), 75); // snaps down
+    assert.equal(f.fromUrl('65', ctx()), null); // below every step: no filter
+    assert.equal(f.fromUrl('25c', ctx(0, { units: 'C' })), 77);
+    assert.equal(f.toUrl(77, ctx(0, { units: 'C' })), '25c');
+    assert.equal(f.toUrl(75, ctx()), '75');
+    assert.equal(f.normalize(77, ctx()), 75);
+    const q = new URLSearchParams('warm=25c');
+    const v = F.filtersFromQuery(q, ctx(0, { units: 'C' }));
+    assert.deepEqual(v, { minHigh: 77 });
+    for (let m = 0; m < 12; m++) {
+      const kept = F.applyFilters(cities, ctx(m), vals({ minHigh: 75 }));
+      assert.ok(kept.length > 0 && kept.length < cities.length, `month ${m}: ${kept.length}`);
+      for (const c of kept) assert.ok(Math.round(c.months[m].high) >= 75);
+    }
+  });
+
+  await test('minWater (water): reads swim.water.c, no number fails, °C in the URL', async () => {
+    const f = F.FILTER_BY_ID.minWater;
+    const fake = [
+      { key: 'warm-sea', months: cities[0].months, swim: { months: [1, 2], water: { c: Array(12).fill(26.4) } } },
+      { key: 'cool-sea', months: cities[0].months, swim: { months: [7], water: { c: Array(12).fill(19.6) } } },
+      { key: 'lake', months: cities[0].months, swim: { body: 'lake', months: [7] } },
+      { key: 'gap', months: cities[0].months, swim: { months: [7], water: { c: [null, 'x', ...Array(10).fill(25)] } } },
+      { key: 'dry', months: cities[0].months, swim: null }
+    ];
+    const keep = (v, m = 0, units = 'C') => F.applyFilters(fake, ctx(m, { units }), vals({ minWater: v })).map((c) => c.key);
+    // Compared as shown: 19.6°C reads 20°C (passes) but 67°F (fails "68°F").
+    assert.deepEqual(keep(20), ['warm-sea', 'cool-sea']);
+    assert.deepEqual(keep(20, 0, 'F'), ['warm-sea']);
+    assert.deepEqual(keep(24, 2), ['warm-sea', 'gap']);
+    assert.deepEqual(keep(27), []);
+    assert.deepEqual(keep(21, 1), ['warm-sea']);
+    assert.deepEqual(f.options(ctx(0, { units: 'F' })).map((o) => o.label), ['At least 68°F', 'At least 75°F', 'At least 81°F']);
+    assert.equal(f.fromUrl('24'), 24);
+    assert.equal(f.fromUrl('26'), 24);
+    assert.equal(f.fromUrl('80f'), 24);
+    assert.equal(f.fromUrl('10'), null);
+    assert.equal(f.toUrl(24), '24');
+    assert.equal(F.seaTempC(fake[3], 0), null);
+    assert.equal(F.seaTempC(fake[3], 1), null);
+    assert.equal(F.seaTempC(fake[0], 5), 26.4);
+  });
+
+  await test('English-friendly: My year only, the planner rule (tier 2+)', async () => {
+    const kept = F.applyFilters(cities, ctx(), vals({ englishOk: true }));
+    assert.deepEqual(kept.map((c) => c.key), cities.filter((c) => (c.english?.tier ?? 0) >= 2).map((c) => c.key));
+    assert.deepEqual(F.FILTER_BY_ID.englishOk.views, ['year']);
+  });
+
+  await test('labels and tags read plainly', async () => {
+    const c = ctx(11);
+    const tag = (id, v) => F.chipText(F.FILTER_BY_ID[id], c, vals({ [id]: v }));
+    assert.equal(tag('maxBudget', 2500), 'Up to $2,500');
+    assert.equal(tag('minScore', 75), 'Score 75+ (good)');
+    assert.equal(tag('swimOnly', true), 'Can swim in December');
+    assert.equal(F.chipText(F.FILTER_BY_ID.swimOnly, { units: 'F' }, vals({ swimOnly: true })), 'Can swim');
+    assert.equal(tag('maxHigh', 85), 'Highs at most 85°F');
+    assert.equal(tag('minHigh', 75), 'Highs at least 75°F');
+    assert.equal(tag('maxRain', 8), 'At most 8 rain days');
+    assert.equal(tag('nonSchengen', true), 'Outside Schengen');
+    assert.equal(tag('regions', ['SE Asia']), 'Southeast Asia');
+    assert.equal(tag('regions', ['W Europe', 'N Europe']), 'Western and Northern Europe');
+    assert.equal(tag('regions', ['W Europe']), 'Western Europe');
+    assert.equal(tag('regions', ['SE Asia', 'Africa']), 'Several places');
+  });
+
+  await test('named places write the existing region slugs', async () => {
+    const v = vals();
+    for (const p of F.PLACES) {
+      F.setPlace(p.id, v);
+      assert.equal(F.placeLabel(v), p.label, p.id);
+      assert.equal(F.currentPlace(v)?.id, p.id);
+      const q = new URLSearchParams();
+      F.writeFiltersToQuery(q, v, ctx());
+      const back = F.filtersFromQuery(q, ctx());
+      assert.deepEqual(back?.regions ?? [], v.regions, p.id);
+    }
+    F.setPlace('europe', v);
+    const q = new URLSearchParams();
+    F.writeFiltersToQuery(q, v, ctx());
+    assert.equal(q.get('region'), 'e-europe,n-europe,s-europe,w-europe');
+    F.setPlace('nope', v);
+    assert.deepEqual(v.regions, []);
+    assert.equal(F.placeLabel(vals({ regions: [...data.regions] })), 'Anywhere');
+    const every = new Set(F.PLACES.flatMap((p) => p.regions));
+    for (const r of data.regions) assert.ok(every.has(r), `${r} is in no place`);
+  });
+
+  await test('counts: each option counted with the other set filters kept', async () => {
+    const v = vals({ maxBudget: 3000, swimOnly: true });
+    for (let m = 0; m < 12; m += 3) {
+      const c = ctx(m);
+      for (const o of F.FILTER_BY_ID.maxBudget.options(c)) {
+        const want = F.applyFilters(cities, c, { ...v, maxBudget: o.v }).length;
+        assert.equal(F.countFor('maxBudget', o.v, cities, c, v), want);
+      }
+      assert.equal(F.countFor('maxBudget', null, cities, c, v), F.applyFilters(cities, c, vals({ swimOnly: true })).length);
+      assert.equal(F.countFor('regions', F.placeRegions('se-asia'), cities, c, v), F.applyFilters(cities, c, { ...v, regions: ['SE Asia'] }).length);
+    }
+    assert.equal(v.maxBudget, 3000); // values untouched
+    assert.equal(F.countFor('minScore', null, cities, ctx(), vals()), cities.length);
+  });
+
+  await test('the values argument: both stores work, Cities is the default', async () => {
+    const y = vals();
+    F.setFilter('maxRain', 8, y);
+    assert.equal(y.maxRain, 8);
+    assert.equal(F.filterState.maxRain, null);
+    assert.deepEqual(F.activeFilters(ctx(), y).map((f) => f.id), ['maxRain']);
+    assert.equal(F.activeCount(ctx(), y), 1);
+    F.clearFilter('maxRain', y);
+    assert.equal(y.maxRain, null);
+    F.setFilter('maxBudget', 2000, y);
+    F.setFilter('regions', ['SE Asia'], y);
+    F.clearAllFilters(y);
+    assert.deepEqual(y, vals());
+    prefs.party = 'couple';
+    const z = vals({ maxBudget: 2000 });
+    F.normalizeFilters(F.filterCtx(0), z);
+    assert.equal(z.maxBudget, 2500);
+    prefs.party = 'solo';
+    assert.equal(typeof F.yearFilters, 'object');
+    assert.deepEqual(Object.keys(F.yearFilters).sort(), Object.keys(vals()).sort());
+  });
+
+  await test('a stay passes when every month passes (and month-free filters once)', async () => {
+    const v = vals({ maxRain: 8, minSafety: 68, regions: ['S Europe', 'SE Asia'] });
+    let checked = 0;
+    for (const c of cities)
+      for (const [start, len] of [[0, 3], [10, 4], [5, 1]]) {
+        const each = Array.from({ length: len }, (_, j) => F.monthPassesFilters(c, (start + j) % 12, ctx(), v));
+        assert.equal(F.stayPassesFilters(c, start, len, ctx(), v), each.every(Boolean), `${c.key} ${start}+${len}`);
+        checked++;
+      }
+    // Matches the old planner rule on the shared criteria.
+    const P = await server.ssrLoadModule('/src/lib/planner.js');
+    const old = { ...P.defaultFilters(), regions: ['S Europe', 'SE Asia'], maxRain: 8, minSafety: 68, maxCost: 3000, swimOnly: true };
+    const now = vals({ regions: ['S Europe', 'SE Asia'], maxRain: 8, minSafety: 68, maxBudget: 3000, swimOnly: true });
+    for (const c of cities) assert.equal(F.stayPassesFilters(c, 4, 3, ctx(), now), P.stayPasses(c, 4, 3, old), c.key);
+    assert.ok(checked > 300);
+    assert.equal(F.stayPassesFilters(cities[0], 0, 12, ctx(), vals()), true);
+  });
+
+  await test('showSwim: the Settings switch or a set swim filter', async () => {
+    assert.equal(F.showSwim(vals()), false);
+    assert.equal(F.showSwim(vals({ swimOnly: true })), true);
+    assert.equal(F.showSwim(vals({ minWater: 20 })), true);
+    prefs.swim = true;
+    assert.equal(F.showSwim(vals()), true);
+    prefs.swim = false;
+  });
+
+  await test('old My year filters move over once, always toward the looser choice', async () => {
+    const steps = F.migrationSteps(ctx());
+    const mig = (o) => M.migrateYearFilters(o, steps);
+    const R = data.regions;
+    assert.deepEqual(mig({ regions: [...R] }), { regions: [] });
+    assert.deepEqual(mig({ regions: [...M.LEGACY_REGIONS] }), { regions: [] });
+    assert.deepEqual(mig({ regions: [] }), { regions: [] });
+    assert.deepEqual(mig({ regions: ['SE Asia', 'Bogus', 'Africa'] }), { regions: ['Africa', 'SE Asia'] });
+    assert.deepEqual(mig({ maxCost: 2350 }), { maxBudget: 2500 });
+    assert.deepEqual(mig({ maxCost: '3000' }), { maxBudget: 3000 });
+    assert.deepEqual(mig({ maxCost: 99999 }), {});
+    assert.deepEqual(mig({ maxCost: '' }), {});
+    assert.deepEqual(mig({ minSafety: 70 }), { minSafety: 68 });
+    assert.deepEqual(mig({ minSafety: 58 }), { minSafety: 55 });
+    assert.deepEqual(mig({ minSafety: 40 }), {});
+    assert.deepEqual(mig({ minAir: 97 }), { air: 'good' });
+    assert.deepEqual(mig({ minAir: 82 }), { air: 'moderate' });
+    assert.deepEqual(mig({ minAir: 70 }), {});
+    assert.deepEqual(mig({ maxRain: 5 }), { maxRain: 8 });
+    assert.deepEqual(mig({ maxRain: 30 }), {});
+    assert.deepEqual(mig({ englishOk: true, nonSchengen: true, swimOnly: true }), { englishOk: true, nonSchengen: true, swimOnly: true });
+    assert.deepEqual(mig({ english: 2 }), { englishOk: true });
+    for (const junk of [null, 'x', [], 5]) assert.deepEqual(mig(junk), {});
+    // The full old default, saved by any My year, means no filters at all.
+    const P = await server.ssrLoadModule('/src/lib/planner.js');
+    assert.deepEqual(F.yearFiltersFrom(mig({ ...P.defaultFilters(), regions: [] }), ctx()), vals());
+    // Couples in euros get their own steps.
+    const eur = M.migrateYearFilters({ maxCost: 2600 }, F.migrationSteps({ ...ctx(), party: 'couple', currency: 'EUR' }));
+    assert.ok(eur.maxBudget >= 2600 && F.FILTER_BY_ID.maxBudget.options({ ...ctx(), party: 'couple', currency: 'EUR' }).some((o) => Math.abs(o.v - eur.maxBudget) < 0.01));
+    // A migrated value never keeps fewer cities than the old filter did.
+    // (Air is left out: the old filter read the air score, the new one the air category.)
+    for (const old of [{ maxCost: 2350 }, { minSafety: 70 }, { maxRain: 5 }, { regions: ['SE Asia'] }])
+      for (let m = 0; m < 12; m++) {
+        const now = F.yearFiltersFrom(mig(old), ctx());
+        const before = cities.filter((c) => P.stayPasses(c, m, 1, { ...P.defaultFilters(), ...old })).length;
+        const after = cities.filter((c) => F.stayPassesFilters(c, m, 1, ctx(), now)).length;
+        assert.ok(after >= before, `${JSON.stringify(old)} month ${m}: ${before} → ${after}`);
+      }
+  });
+
+  await test('saved My year values are cleaned on load', async () => {
+    const v = F.yearFiltersFrom({ maxBudget: 2100, minScore: 70, air: 'bad', regions: ['SE Asia', 3], swimOnly: 'yes', minWater: '24', nonsense: 1 }, ctx());
+    assert.equal(v.maxBudget, 2500);
+    assert.equal(v.minScore, 65);
+    assert.equal(v.air, null);
+    assert.deepEqual(v.regions, ['SE Asia']);
+    assert.equal(v.swimOnly, false);
+    assert.equal(v.minWater, 24);
+    assert.equal('nonsense' in v, false);
+  });
+
+  await test('old links with sort and cw open normally and drop them on the next write', async () => {
+    globalThis.location = { search: '', pathname: '/', hash: '' };
+    const search = '?b=2500&region=se-asia&swim=1&sort=value&cw=0.2';
+    const s = U.readUrlState(search);
+    assert.equal(s.mode, null);
+    assert.equal(s.costWeight, null);
+    assert.deepEqual(Object.keys(s.filters).sort(), ['maxBudget', 'regions', 'swimOnly']);
+    const url = U.buildUrl({ view: 'month', month: 0, mode: 'value', costWeight: 0.2, density: 'cards', filters: { ...vals(), ...s.filters } }, { currentMonth: 0, search });
+    assert.equal(url, '/?region=se-asia&b=2500&swim=1');
+  });
 }
 
 if (!WRITE) {
