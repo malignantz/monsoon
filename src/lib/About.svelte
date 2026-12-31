@@ -6,8 +6,8 @@
 
   const MOMENTS = [
     { label: 'Monthly', text: 'A city can be brilliant in May and miserable in August.' },
-    { label: 'Personal', text: 'Rank for Score, daily livability, high season, or Best Value.' },
-    { label: 'Practical', text: 'Costs, Schengen math, air quality, hazards, and safety stay in the frame.' }
+    { label: 'Fair', text: 'One Score for everyone. Filters only hide cities.' },
+    { label: 'Practical', text: 'Prices, air, safety, hazards and stay limits stay in view.' }
   ];
 
 </script>
@@ -29,7 +29,7 @@
 
     <section class="q origin">
       <span class="qlabel">The spark</span>
-      <p class="qhint">It started with an itinerary through Southeast Asia that did something quietly
+      <p class="qhint">It started with a plan for a year in Southeast Asia that did something quietly
         clever: it moved with the weather, following the kinder months and slipping around the
         seasonal heavy rains. Not long after, Monsoon was born.</p>
     </section>
@@ -51,24 +51,25 @@
 
     <section class="q">
       <span class="qlabel">What it helps you find</span>
-      <p class="qhint">Monsoon scores cities across weather, air, safety, season, events, and cost, then
-        lets your preferences change the answer. The best result might be a famous city in its prime,
-        but the fun is often stranger than that: a place you had barely heard of offering an excellent
-        month at a fraction of the price.</p>
+      <p class="qhint">Monsoon gives every city one Score a month, the same for everyone, from weather,
+        air, safety, crowds and festivals. Prices sit beside it, and each group of cities is listed
+        cheapest first. The best answer might be a famous city in its prime, but it is often stranger
+        than that: a place you had barely heard of offering an excellent month at a fraction of the
+        price.</p>
       <p class="pull">Plovdiv can feel like Barcelona for half off.</p>
     </section>
 
     <section class="q">
       <span class="qlabel">The point</span>
       <p class="qhint">This is not a bucket-list machine. It is an atlas for living well as you move:
-        build a year around mild weather, cleaner air, local energy, visa constraints, and the price of
-        actually being there. Sort by Best Value when you want the hidden gems to rise.</p>
+        build a year in My year around mild weather, cleaner air, local energy, stay limits, and the
+        price of actually being there.</p>
     </section>
 
     <footer class="foot">
       <div class="notes">
-        <p class="disclaim">Monsoon counts anonymous page views (Cloudflare Web Analytics) and a few in-app actions, such as adding a city to your year, to learn what helps. No cookies, no IDs, nothing personal, and nothing leaves your browser if Global Privacy Control is on.</p>
-        <p class="disclaim">Monsoon is free and has no ads. If it helped you plan a trip, you can <a href="https://buymeacoffee.com/garrettholmes" target="_blank" rel="noopener">buy me a coffee</a>.</p>
+        <p class="disclaim">Monsoon counts anonymous page views (Cloudflare Web Analytics) and a few in-app actions, such as adding a city to My year, to learn what helps. No cookies, no IDs, nothing personal, and nothing leaves your browser if Global Privacy Control is on.</p>
+        <p class="disclaim">Monsoon is free and has no ads. If it helped you plan, you can <a href="https://buymeacoffee.com/garrettholmes" target="_blank" rel="noopener">buy me a coffee</a>.</p>
         <p class="disclaim">Use it as a planning signal, then re-check visas, advisories, and local
           conditions before you book.</p>
       </div>
