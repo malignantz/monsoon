@@ -1,6 +1,6 @@
 // Plain-language summary of a city's 12-month strip, for screen readers (the
 // strip itself is colour-only). "Best months: Apr–Jun, Sep–Oct".
-import { MONTHS } from './data.svelte.js';
+import { MONTHS } from './months.js'; // pure, so monthText.js and node tests can use this module
 
 // Cyclic runs of true flags → [[start, len], …], ordered by start month.
 function runs(flags) {

@@ -10,7 +10,7 @@
   import { screen } from './mobile.svelte.js';
   import { cities, stripCells, qolFor, valueFor, cityCost, routeStats, monthOccupancy, prefs, PRESETS, normalizePresetKey, MONTHS, MONTH_LETTERS, favorites } from './data.svelte.js';
   import { untrack, tick } from 'svelte';
-  import { FILTER_BY_ID, filterState, filterCtx, chipText, activeFilters, filtersIn, applyFilters, normalizeFilters, clearFilter, clearAllFilters, setFilter } from './filters.svelte.js';
+  import { FILTER_BY_ID, filterState, filterCtx, chipText, activeFilters, legacyFiltersIn, applyFilters, normalizeFilters, clearFilter, clearAllFilters, setFilter } from './filters.svelte.js';
   import { route } from './route.svelte.js';
   import { MAX_COMPARE } from './compare.js';
   import { valueWins } from './valueWin.js';
@@ -98,9 +98,9 @@
   // Desktop row: three filters get their own button, the rest sit in "More".
   const ROW = ['regions', 'maxBudget', 'minScore'].map((id) => FILTER_BY_ID[id]);
   const MORE_GROUPS = [
-    { label: 'Weather', items: filtersIn('weather') },
-    { label: 'Air and safety', items: filtersIn('airsafety') },
-    { label: 'Stay', items: filtersIn('stay') }
+    { label: 'Weather', items: legacyFiltersIn('weather') },
+    { label: 'Air and safety', items: legacyFiltersIn('airsafety') },
+    { label: 'Stay', items: legacyFiltersIn('stay') }
   ];
   // Row C chips: only filters hidden inside "More" (the row buttons show their own value).
   const moreActive = $derived(active.filter((f) => ['weather', 'airsafety', 'stay'].includes(f.group)));

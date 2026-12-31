@@ -71,8 +71,17 @@ export const prefs = $state({
   units: storedSettings?.units === 'C' || storedSettings?.units === 'F' ? storedSettings.units : defaultUnits(), // temperatures, display only
   currency: isCurrency(storedSettings?.currency) ? storedSettings.currency : initialCurrency(), // money, display only (costs stay USD)
   theme: isTheme(storedSettings?.theme) ? storedSettings.theme : 'system', // 'system' | 'light' | 'dark', display only
-  passport: storedSettings?.passport ?? null // TODO: visa data — would drive per-passport visa-free windows
+  passport: storedSettings?.passport ?? null, // TODO: visa data — would drive per-passport visa-free windows
+  // Stay limits (Settings): warn about, and plan around, the Schengen 90/180
+  // rule and 183+ days in one country. Both on unless switched off.
+  schengenWarn: typeof storedSettings?.schengenWarn === 'boolean' ? storedSettings.schengenWarn : true,
+  residencyWarn: typeof storedSettings?.residencyWarn === 'boolean' ? storedSettings.residencyWarn : true,
+  // Swimming (Settings): show swim marks and sea temperature. Off for new visitors.
+  swim: typeof storedSettings?.swim === 'boolean' ? storedSettings.swim : false
 });
+
+// The two stay-limit switches, for screens that gate their warnings on them.
+export const stayLimits = () => ({ schengen: prefs.schengenWarn, residency: prefs.residencyWarn });
 
 export function saveSettings() {
   if (typeof localStorage === 'undefined') return;
@@ -82,7 +91,17 @@ export function saveSettings() {
   const firstTime = !onboarded.done;
   localStorage.setItem(
     SETTINGS_KEY,
-    JSON.stringify({ party: prefs.party, womensSafety: prefs.womensSafety, units: prefs.units, currency: prefs.currency, theme: prefs.theme, passport: prefs.passport })
+    JSON.stringify({
+      party: prefs.party,
+      womensSafety: prefs.womensSafety,
+      units: prefs.units,
+      currency: prefs.currency,
+      theme: prefs.theme,
+      passport: prefs.passport,
+      schengenWarn: prefs.schengenWarn,
+      residencyWarn: prefs.residencyWarn,
+      swim: prefs.swim
+    })
   );
   onboarded.done = true;
   track(firstTime ? 'onboarding_complete' : 'settings_save', {
@@ -188,13 +207,19 @@ export function prefetchDetail() {
   retryDetail();
 }
 
-// ---- "Optimize for" lenses: weights over stored component scores ----
+// ---- One score: the Balanced weights over stored component scores ----
 // The in-app methodology dialog (Methodology.svelte) is the public write-up.
+//
+// @deprecated PRESETS and the lens keys: since 2026-12-31 there is one Score
+// for everyone. qolFor ignores the preset, so every lens gives the Balanced
+// result; PRESETS stays exported only so the old lens picker still renders
+// until the screens drop it. Do not read weights from it.
+const SCORE_WEIGHTS = { weather: 0.35, safety: 0.24, air: 0.18, season: 0.13, events: 0.1 };
 export const PRESETS = {
   balanced: {
     label: 'Balanced',
     blurb: 'Weather, safety, and air lead; season and events add a smaller nudge.',
-    w: { weather: 0.35, safety: 0.24, air: 0.18, season: 0.13, events: 0.1 }
+    w: SCORE_WEIGHTS
   },
   livability: {
     label: 'Livability',
@@ -263,16 +288,17 @@ export function safetyFloor(safety) {
   return FLOOR_MIN + (1 - FLOOR_MIN) * (safety / FLOOR_T);
 }
 
-// Recompute the headline Score client-side from stored component scores.
-export function qolFor(city, mIdx, presetKey = 'balanced') {
+// Recompute the headline Score client-side from stored component scores. One
+// score for everyone: always the Balanced weights with the safety floor. The
+// third argument is accepted and ignored so older callers keep compiling.
+// eslint-disable-next-line no-unused-vars
+export function qolFor(city, mIdx, _presetIgnored) {
   const m = city.months[mIdx];
-  const preset = PRESETS[normalizePresetKey(presetKey)];
-  const w = preset.w;
+  const w = SCORE_WEIGHTS;
   const saf = safetyInput(city);
   const base =
     w.weather * m.weather + w.safety * saf + w.air * m.air + w.season * m.seasonScore + w.events * m.eventScore;
-  const peakPenalty = m.season === 'Peak' ? (preset.peakPenalty ?? 0) : 0;
-  return Math.max(0, safetyFloor(saf) * base - peakPenalty);
+  return Math.max(0, safetyFloor(saf) * base);
 }
 
 // costWeight is the exponent on cost. Legacy 'classic' (the old binary model)
@@ -292,7 +318,7 @@ export function band(qol) {
   return 'bad';
 }
 
-// Strip cells for a city under a preset:
+// Strip cells for a city (the preset argument is ignored: one score):
 // [{q, band, risk, fest, weather, air, season, events, airCat, seasonPhase}]
 // Carries every month-varying component of the headline Score (safety is the
 // one static input) so tooltips can break down what drives each month.
@@ -546,7 +572,7 @@ function openBlocks(open) {
   return blocks.sort((a, b) => a.start - b.start);
 }
 
-// planYear(style, preset, costWeight, { locked, anchors }) →
+// planYear(style, presetIgnored, costWeight, { locked, anchors, rules }) →
 //   { stays, added, legs, unmet, open }
 //   stays   locked ∪ generated, chronological
 //   added   only the generated stays, same order
@@ -556,13 +582,22 @@ function openBlocks(open) {
 //   unmet   anchors [{month, label}] the result doesn't satisfy
 //   open    months (0-11) still empty
 // `locked`: [{key, start, len}] (never mutated; copies come back). `anchors`:
-// [{month (0-11), regions: [string], label}].
+// [{month (0-11), regions: [string], label}]. `rules`: which stay limits the
+// plan is held to, { schengen, residency }, defaulting to the Settings switches
+// (stayLimits()). With `schengen` false nothing is held to 90/180 (and no
+// Schengen stay is trimmed for it); with `residency` false a country may take
+// 183+ days. The preset argument is ignored (one score).
 export function planYear(
   style = 'quality',
   presetKey = 'balanced',
   costWeight = DEFAULT_COST_WEIGHT,
-  { locked = [], anchors = [] } = {}
+  { locked = [], anchors = [], rules } = {}
 ) {
+  const holdSchengen = rules?.schengen ?? prefs.schengenWarn;
+  const holdResidency = rules?.residency ?? prefs.residencyWarn;
+  // A stay the active rules refuse, judged against the stays placed so far.
+  const breaksSchengen = (c, stays, stay) => holdSchengen && c.schengen && !schengenCheck([...stays, stay]).ok;
+  const breaksResidency = (stays, stay) => holdResidency && countryCheckAdd(stays, stay).days >= RESIDENCY_DAYS;
   let pool = cities;
   if (style === 'nonschengen') pool = cities.filter((c) => !c.schengen);
   else if (style === 'favorites') pool = cities.filter((c) => favorites.has(c.key));
@@ -629,15 +664,15 @@ export function planYear(
     for (const c of pool) {
       if (usedKeys.has(c.key)) continue;
       const options = [{ start, len: L }];
-      if (c.schengen && L >= 2) {
+      if (holdSchengen && c.schengen && L >= 2) {
         options.push({ start, len: L - 1 }, { start: (start + 1) % 12, len: L - 1 });
       }
       for (const p of options) {
         const stay = { key: c.key, ...p };
         // Keep every seed honest: never place a Schengen stay that takes the year
         // past 90 real days in any 180 — not even into the caution band.
-        if (c.schengen && !schengenCheck([...stays, stay]).ok) continue;
-        if (countryCheckAdd(stays, stay).days >= RESIDENCY_DAYS) continue;
+        if (breaksSchengen(c, stays, stay)) continue;
+        if (breaksResidency(stays, stay)) continue;
         if (!acceptsStay(c, p)) continue;
         let s = blockScore(c, start, L, p);
         if (usedRegions.has(c.region)) s *= SEED_VARIETY;
@@ -674,15 +709,17 @@ export function planYear(
     const top = topTwo();
     for (const nb of [prev, next]) {
       const c = nb && meta.has(nb) && cityByKey.get(nb.key);
-      if (!c || c.schengen || !accepts(c, m)) continue;
-      if (countryCheckAdd(stays, { key: c.key, start: m, len: 1 }).days >= RESIDENCY_DAYS) continue;
+      // Stretching a Schengen stay would need a 90/180 check of its own; with the
+      // rule off any generated neighbour may stretch.
+      if (!c || (holdSchengen && c.schengen) || !accepts(c, m)) continue;
+      if (breaksResidency(stays, { key: c.key, start: m, len: 1 })) continue;
       top.offer({ key: c.key, score: monthScore(c, m), extend: nb });
     }
     for (const c of pool) {
       if (usedKeys.has(c.key) || !accepts(c, m)) continue;
       const stay = { key: c.key, start: m, len: 1 };
-      if (c.schengen && !schengenCheck([...stays, stay]).ok) continue;
-      if (countryCheckAdd(stays, stay).days >= RESIDENCY_DAYS) continue;
+      if (breaksSchengen(c, stays, stay)) continue;
+      if (breaksResidency(stays, stay)) continue;
       top.offer({ key: c.key, score: monthScore(c, m) * SEED_VARIETY, city: c });
     }
     const fill = top.best;

@@ -10,7 +10,7 @@
   import CostWeight from './CostWeight.svelte';
   import FilterControl from './FilterControl.svelte';
   import { focusTrap } from './focusTrap.js';
-  import { GROUPS, filtersIn, filterState, setFilter } from './filters.svelte.js';
+  import { LEGACY_GROUPS, legacyFiltersIn, filterState, setFilter } from './filters.svelte.js';
 
   let {
     ctx,
@@ -29,7 +29,7 @@
     onclose
   } = $props();
 
-  const sections = GROUPS.map((g) => ({ ...g, items: filtersIn(g.id) })).filter((g) => g.items.length);
+  const sections = LEGACY_GROUPS.map((g) => ({ ...g, items: legacyFiltersIn(g.id) })).filter((g) => g.items.length);
   const allRegions = $derived(filterState.regions.length === 0);
   const countText = $derived(count === total ? `${total} cities` : `${count} of ${total} cities`);
 
