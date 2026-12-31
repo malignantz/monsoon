@@ -154,6 +154,28 @@ if (typeof window !== 'undefined') {
         } catch {}
       });
     });
+
+    // Another tab saved the plans. Take its copy as ours, so the next edit
+    // here never writes back a stale list and drops a plan made over there.
+    // This tab stays on its own current plan while that plan still exists.
+    // The last-written markers are set to the new state, so taking it in
+    // writes nothing (no echo back and forth between tabs).
+    window.addEventListener('storage', (e) => {
+      if (e.key !== PLANS_STORE || e.newValue == null) return;
+      let raw;
+      try {
+        raw = JSON.parse(e.newValue);
+      } catch {
+        return;
+      }
+      if (!raw || !Array.isArray(raw.plans)) return;
+      const next = readPlans(raw, { sanitize: sanitizeStays });
+      const id = next.plans.some((p) => p.id === store.currentId) ? store.currentId : next.currentId;
+      commit({ ...next, currentId: id });
+      lastRoute = JSON.stringify({ name: route.name, stays: plainStays(route.stays) });
+      lastCurrent = { id, value: lastRoute };
+      lastPlans = JSON.stringify(fullState());
+    });
   });
 }
 
