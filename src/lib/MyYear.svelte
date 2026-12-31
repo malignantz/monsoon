@@ -24,7 +24,6 @@
     schengenCheckAdd,
     countryCheck,
     countryCheckAdd,
-    partyWord,
     encodeRouteCompact,
     shareUrl,
     shareOrCopy,
@@ -728,11 +727,11 @@
     <div class={compact ? 'mstats' : 'totals'} class:ghost={planMode}>
       {#if planMode}<span class="ghost-tag">{planMode === 'fill' ? 'With the faint stays' : 'Example year'}</span>{/if}
       {#if compact}
-        <span class="mstat"><strong class="num">{Math.round(s.avgQol) || '0'}</strong> average Score</span>
-        <span class="mstat"><strong class="num">{s.months ? fmtMoney(s.avgCost) : '0'}</strong> a month, {partyWord()}</span>
+        <span class="mstat"><strong class="num">{Math.round(s.avgQol) || '0'}</strong> average Score <ScoreInfo /></span>
+        <span class="mstat"><strong class="num">{s.months ? fmtMoney(s.avgCost) : '0'}</strong> a month {prefs.party === 'couple' ? 'for two' : 'for one'}</span>
       {:else}
         <div class="tot"><span class="num tv">{s.months ? Math.round(s.avgQol) : '0'}</span><span class="tk">average Score <ScoreInfo /></span></div>
-        <div class="tot"><span class="num tv">{s.months ? fmtMoney(s.avgCost) : '0'}</span><span class="tk">a month, {partyWord()}</span></div>
+        <div class="tot"><span class="num tv">{s.months ? fmtMoney(s.avgCost) : '0'}</span><span class="tk">a month {prefs.party === 'couple' ? 'for two' : 'for one'}</span></div>
         <div class="tot"><span class="num tv">{s.months ? fmtMoney(s.totalCost) : '0'}</span><span class="tk">{s.months ? `${s.months}-month total` : 'total'}</span></div>
         <div class="tot"><span class="num tv">{s.festivals}</span><span class="tk">major festivals</span></div>
       {/if}
@@ -939,7 +938,7 @@
        its own (the board's names truncate and its controls don't print). -->
   {#if boardStays.length}
     <table class="printlist">
-      <thead><tr><th>Months</th><th>City</th><th>Score</th><th>A month, {partyWord()}</th></tr></thead>
+      <thead><tr><th>Months</th><th>City</th><th>Score</th><th>A month {prefs.party === 'couple' ? 'for two' : 'for one'}</th></tr></thead>
       <tbody>
         {#each [...boardStays].sort((a, b) => calendarOrder(a) - calendarOrder(b)) as stay (stay)}
           {@const c = cityByKey.get(stay.key)}
@@ -1010,7 +1009,7 @@
             <li>
               <div class="rail">
                 <span class="num rowq" title="Average Score over the months you would stay">{Math.round(s)}</span>
-                <span class="railcost num" title="Average a month, {partyWord()}, over the months you would stay">{fmtMoney(cost)}<em>/mo</em></span>
+                <span class="railcost num" title="Average a month {prefs.party === 'couple' ? 'for two' : 'for one'}, over the months you would stay">{fmtMoney(cost)}<em>/mo</em></span>
               </div>
               <div class="rowbody">
                 <div class="rowhead">

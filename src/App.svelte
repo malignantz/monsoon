@@ -134,8 +134,11 @@
     settingsOpen = false;
   }
 
+  // A shared plan on show is someone else's: viewing it saves nothing, not
+  // even the last view, so a first-time visitor who leaves comes back to Cities.
   $effect(() => {
     const next = JSON.stringify({ view, density });
+    if (sharedRoute) return;
     try {
       localStorage.setItem(PREFS, next);
     } catch {}
