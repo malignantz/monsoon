@@ -56,6 +56,28 @@ def managed_names():
     return {v["name"] for v in load_inputs().values()}
 
 
+# ---------------- swim.spot / swim.water (shared by add_swim.py and add_city.py) ----------------
+
+WATER_SRC = {"sst-cci-clim3": 10.0, "oisst-ltm": 25.0}  # source key -> max spot-to-cell km
+
+
+def check_water(name, body, m):
+    """spot/water only on sea entries; water is null or 12 plausible monthly deg C values."""
+    if body != "sea":
+        assert "spot" not in m and "water" not in m, f"{name}: spot/water only for sea"
+        return
+    assert m.get("spot"), f"{name}: sea entry without spot (see scripts/sea_temp.py)"
+    sp = m["spot"]
+    assert -90 <= sp["lat"] <= 90 and -180 <= sp["lng"] <= 180 and sp.get("note"), f"{name}: bad spot"
+    assert "water" in m, f"{name}: no water yet; run scripts/sea_temp.py fetch"
+    w = m["water"]
+    if w is None:
+        return
+    assert w["src"] in WATER_SRC, f"{name}: bad water.src {w['src']}"
+    assert len(w["c"]) == 12 and all(-2 <= x <= 35 for x in w["c"]), f"{name}: bad water.c"
+    assert 0 <= w["km"] <= WATER_SRC[w["src"]], f"{name}: water cell too far ({w['km']} km)"
+
+
 # ---------------- minimal JSON-Schema validator ----------------
 
 _TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
