@@ -10,12 +10,19 @@
   import { focusTrap } from './focusTrap.js';
   import { backClose } from './backStack.js';
   import { track } from './analytics.js';
+  import { MONTHS, MONTH_NAMES } from './months.js';
   import { syncStayLimitFilters } from './filters.svelte.js';
 
   let { kind = 'schengen', sch = null, cty = null, onclose, onsettings = null } = $props();
 
   const uid = $props.id();
-  const words = (s) => String(s ?? '').replace(/\s*–\s*/g, ' to ');
+  // "Mar–Aug" → "from March to August"; "Mar" → "in March".
+  const full = (m) => MONTH_NAMES[MONTHS.indexOf(m.trim())] ?? m.trim();
+  function span(w) {
+    const [a, b] = String(w ?? '').split('–');
+    return b ? `from ${full(a)} to ${full(b)}` : `in ${full(a)}`;
+  }
+  const RULE = 'The limit is 90 in any 180 days.';
   const dayWord = (n) => (n === 1 ? 'day' : 'days');
 
   function notForMe() {
@@ -44,19 +51,22 @@
         {#if !sch?.anySchengen}
           <p>No stays in the Schengen area.</p>
         {:else if sch.breach}
-          <p class="bad"><strong class="num">{sch.worst}</strong> of 90 days in {words(sch.window)}. That is {sch.over} {dayWord(sch.over)} over.</p>
+          <p class="bad"><strong class="num">{sch.worst}</strong> days in the Schengen area {span(sch.window)}. {RULE} That is {sch.over} {dayWord(sch.over)} over.</p>
         {:else if sch.caution}
-          <p class="tight"><strong class="num">{sch.worst}</strong> of 90 days in {words(sch.window)}. Leave {sch.over} {dayWord(sch.over)} early.</p>
+          <p class="tight"><strong class="num">{sch.worst}</strong> days in the Schengen area {span(sch.window)}. {RULE} Leave {sch.over} {dayWord(sch.over)} early.</p>
         {:else if sch.atLimit}
-          <p><strong class="num">90</strong> of 90 days in {words(sch.window)}. No days to spare.</p>
+          <p><strong class="num">90</strong> days in the Schengen area {span(sch.window)}. {RULE} No days to spare.</p>
         {:else}
-          <p><strong class="num">{sch.worst}</strong> of 90 days in the busiest stretch, {words(sch.window)}. {sch.remaining} {dayWord(sch.remaining)} to spare.</p>
+          <p><strong class="num">{sch.worst}</strong> days in the Schengen area {span(sch.window)}, the busiest stretch. {RULE} {sch.remaining} {dayWord(sch.remaining)} to spare.</p>
         {/if}
       </div>
     {:else}
       <p>Many countries treat 183 days or more in a year as the usual mark for tax residency. Rules differ from country to country. This is a planning signal, not tax advice.</p>
       <div class="sl-plan">
         <p class="sl-lbl">This plan, days in each country</p>
+        {#if cty?.top && cty.state !== 'ok'}
+          <p class:bad={cty.state === 'over'} class:tight={cty.state === 'near'}><strong class="num">{cty.top.days}</strong> days in {cty.top.country} in one year. The usual mark is {RESIDENCY_DAYS} days.</p>
+        {/if}
         {#if cty?.rows?.length}
           <ul class="sl-rows">
             {#each cty.rows as r (r.country)}

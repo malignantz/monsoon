@@ -711,7 +711,7 @@
         {#if showSch}
           <button type="button" class="lpill sch" class:bad={sch.breach} class:tight={schTight && !sch.breach} onclick={() => (limitsPanel = 'schengen')}>
             <span class="lp-k">◆ Schengen</span>
-            <strong class="num">{sch.breach ? `${sch.over} days over` : sch.caution ? `${sch.worst} of 90, tight` : `${sch.worst} of 90 days`}</strong>
+            <strong class="num">{sch.breach ? `${sch.worst} days · limit 90` : sch.caution ? `${sch.worst} of 90, tight` : `${sch.worst} of 90 days`}</strong>
             <span class="lp-state">{schState}</span>
           </button>
         {/if}
@@ -719,7 +719,7 @@
           <button type="button" class="lpill cty" class:near={cty.state === 'near'} class:over={cty.state === 'over'} onclick={() => (limitsPanel = 'residency')}>
             <span class="lp-k">Longest in one country</span>
             <strong class="num">{cty.top.country}, {cty.top.days} days</strong>
-            {#if cty.state !== 'ok'}<span class="lp-state">{cty.state === 'over' ? '183 or more' : 'Close to 183'}</span>{/if}
+            {#if cty.state !== 'ok'}<span class="lp-state">{cty.state === 'over' ? 'Over 183' : 'Close to 183'}</span>{/if}
           </button>
         {/if}
       </div>
