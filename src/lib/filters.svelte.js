@@ -304,29 +304,9 @@ export const FILTERS = [
     }
   }),
   select({
-    id: 'maxHigh',
-    key: 'hi',
-    label: 'Daytime high at most',
-    short: 'Not too hot',
-    group: 'weather',
-    placement: 'more',
-    monthly: true,
-    options: highMaxOptions,
-    same: (a, b) => a != null && b != null && near(a, b),
-    // Compared as displayed, so a city shown at 80°F passes "At most 80°F".
-    test: (c, ctx, v) => {
-      const h = c.months[ctx.month].high;
-      return h == null || shownTemp(h, ctx.units) <= shownTemp(v, ctx.units);
-    },
-    chipLabel: (v) => `Highs at most ${fmtTemp(v)}`,
-    toUrl: highToUrl,
-    fromUrl: (s, ctx) => ceilOption(parseHigh(s), highMaxOptions(ctx)),
-    normalize: (v, ctx) => ceilOption(v, highMaxOptions(ctx))
-  }),
-  select({
     id: 'minHigh',
     key: 'warm',
-    label: 'Daytime high at least',
+    label: 'Warm: daytime high at least',
     short: 'Warm',
     group: 'weather',
     placement: 'more',
@@ -343,6 +323,26 @@ export const FILTERS = [
     // A minimum snaps down: never stricter than asked.
     fromUrl: (s, ctx) => floorOption(parseHigh(s), highMinOptions(ctx)),
     normalize: (v, ctx) => floorOption(v, highMinOptions(ctx))
+  }),
+  select({
+    id: 'maxHigh',
+    key: 'hi',
+    label: 'Not too hot: daytime high at most',
+    short: 'Not too hot',
+    group: 'weather',
+    placement: 'more',
+    monthly: true,
+    options: highMaxOptions,
+    same: (a, b) => a != null && b != null && near(a, b),
+    // Compared as displayed, so a city shown at 80°F passes "At most 80°F".
+    test: (c, ctx, v) => {
+      const h = c.months[ctx.month].high;
+      return h == null || shownTemp(h, ctx.units) <= shownTemp(v, ctx.units);
+    },
+    chipLabel: (v) => `Highs at most ${fmtTemp(v)}`,
+    toUrl: highToUrl,
+    fromUrl: (s, ctx) => ceilOption(parseHigh(s), highMaxOptions(ctx)),
+    normalize: (v, ctx) => ceilOption(v, highMaxOptions(ctx))
   }),
   select({
     id: 'maxRain',

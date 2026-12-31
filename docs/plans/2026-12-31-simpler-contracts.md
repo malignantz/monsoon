@@ -40,8 +40,8 @@ One registry for both views. Every function takes the values object last; it def
 | `regions` | `region` | Where | where | primary | both | always |
 | `swimOnly` | `swim` | Can swim | swim | primary when `prefs.swim`, else more | both | always |
 | `minWater` | `water` | Sea at least | swim | more | both | `prefs.swim` or set |
-| `maxHigh` | `hi` | Daytime high at most | weather | more | both | always |
-| `minHigh` | `warm` | Daytime high at least | weather | more | both | always |
+| `minHigh` | `warm` | Warm: daytime high at least | weather | more | both | always |
+| `maxHigh` | `hi` | Not too hot: daytime high at most | weather | more | both | always |
 | `maxRain` | `rain` | Rain days at most | weather | more | both | always |
 | `air` | `air` | Air quality | airsafety | more | both | always |
 | `minSafety` | `safety` | Safety at least | airsafety | more | both | always |
