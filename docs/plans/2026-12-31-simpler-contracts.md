@@ -156,3 +156,38 @@ Props: `{ view = 'cities' | 'year', values, ctx, cities, month }`. `values` is `
 | `removeStayRef(stay)` | App, the old add toasts | Use `removeStay` (records undo) or `undo()` after `addCity` |
 | `mode` / `costWeight` from `readUrlState`, `COST_WEIGHT_STOPS`, `snapCostWeight`, `CostWeight.svelte`, `valueWin.js` | App, ThisMonth, MyYear | A and B |
 | `filterCtx(month, preset)` second argument | ThisMonth | A |
+
+## Sea temperature (`src/lib/water.js`, pure) and the swim mark
+
+Data: sea swim cities carry `city.swim.water = { c: [12 monthly means, °C] }` (or `null` when no sea cell is near the beach); lakes, rivers and cenotes have no number. `city.swim` also has `body` (`sea | lake | river | cenotes`), `name`, `months` (1-12) and `note`.
+
+| Export | Meaning |
+|---|---|
+| `waterYear(city)` | The twelve values in °C, or `null`. |
+| `waterC(city, m)` | One month in °C, or `null`. |
+| `waterBand(c)` | `{ id, label }`: Cold, Bracing, Cool, Comfortable, Warm, Bath-warm. |
+| `formatWater(c, units)` | "24°C" / "75°F" (`units` = `prefs.units`, `'C'` or `'F'`). |
+| `WaterChip.svelte` `{ city, month }` | The one swim mark for cards, rows and stays ("≋ 24°C", strong in a swim month, muted outside; "≋ lake" and so on in swim months only). Draw it only when `showSwim()` is true. |
+| `swimLine(city, m, { fmtWater })` in `monthText.js` | The sentence for the chosen month. Pass `fmtWater: (c) => formatWater(c, prefs.units)`. |
+
+## Shared words (`src/lib/scoreWords.js`)
+
+`SCORE_HELP_TITLE`, `SCORE_HELP` (the three lines behind every "What is this?" next to a score; show them inside `ScoreInfo.svelte`), `SCORE_COLOURS`, `WOMENS_SAFETY_TAG` (the removable tag on Cities and My year while the setting is on; removing it sets `prefs.womensSafety = false` and calls `saveSettings()`), `INTRO_LINES`, `INTRO_SEEN_KEY`.
+
+## Component props after wave 2 (the contract between streams)
+
+Each stream writes its side to this table. The other side's file in your worktree is still the old one until the merge, so a prop you pass may be ignored there, and that is expected.
+
+| Component (owner) | Props | Called by |
+|---|---|---|
+| `ThisMonth` (A) | `bind:month`, `bind:density`, `bind:visibleKeys`, `currentMonth`, `heroKey`, `openKey`, `onopen(key, el?)`, `comparing`, `compareKeys`, `oncompare(key)`, `oncomparemode()`, `onaddtoyear(key, month)`, `onsettings()`, `onresume()`, `onhowto()`. Gone: `mode`, `preset`, `keyHidden`, `costWeight`, `oncostweight`. | App (B) |
+| `CitySheet` (D) | `city`, `month`, `onclose`, `onmonth(i)`, `onstep(dir)`, `onaddtoyear(key, month)`, `onmethod()`, `compared`, `compareFull`, `oncompare`. Gone: `preset`. | App (B) |
+| `CompareSheet` (D) | `keys`, `month`, `covered`, `onmonth`, `onremove`, `onclose`, `onopencity`, `onaddtoyear(key, month)`. Gone: `preset`, `costWeight`, `oncostweight`. | App (B) |
+| `CompareTray` (D) | unchanged: `keys`, `onremove`, `onclear`, `onopen`. | App (B) |
+| `Settings` (C) | `onclose`. Gone: `bind:preset`. | App (B) |
+| `HowTo` (C) | `onclose`, `onmethod()` (opens Methodology), `onsettings()` (opens Settings). | App (B) |
+| `Methodology`, `About` (C) | unchanged: `onclose`. | App (B) |
+| `MyYear` (B) | B's own. | App (B) |
+| `FilterBar` (A) | `view`, `values`, `ctx`, `cities`, `month` (fixed in wave 1). | ThisMonth (A), MyYear (B) |
+
+`onaddtoyear(key, month)` no longer adds at once: App opens the one "Add to my year" panel (B), where the visitor picks the start month and the length. Cards, rows, the city page and the comparison only call it.
