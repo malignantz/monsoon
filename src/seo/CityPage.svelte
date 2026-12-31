@@ -110,7 +110,7 @@
   {#if sea}
     <section aria-labelledby="sea">
       <h2 id="sea">Sea temperature</h2>
-      <p>Average sea temperature {sea.spot ? `at ${sea.spot} for each month` : 'for each month'}{#if c.swim?.months?.length}, with the usual swim season ({monthsText(c.swim.months)}) marked{/if}. It is for planning only and never part of the Score.</p>
+      <p>Average sea temperature {sea.spot ? `at ${sea.spot} for each month` : 'for each month'}{#if c.swim?.months?.length}, with the usual swim season ({monthsText(c.swim.months)}) marked{/if}, from NOAA OISST (1991 to 2020 monthly averages). It is for planning only and never part of the Score.</p>
       <div class="tablewrap">
         <table class="sea">
           <thead><tr><th scope="col">Month</th><th scope="col">°C</th><th scope="col">°F</th><th scope="col">Feels</th><th scope="col">Swim season</th></tr></thead>

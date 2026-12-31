@@ -129,8 +129,8 @@
     <section class="q" aria-labelledby="h-numbers">
       <h2 id="h-numbers">Where the numbers come from</h2>
       <p>Weather and air come from measured and modelled data. Safety comes from crime and road
-        figures. Prices come from rent listings and cited cost pages. Some inputs are set by hand, and
-        each city page says which.</p>
+        figures. Prices come from rent listings and cited cost pages. Sea temperature is the NOAA OISST
+        monthly average. Some inputs are set by hand, and each city page says which.</p>
       {#if onmethod}
         <button type="button" class="link" onclick={() => go(onmethod)}>Read the full method</button>
       {/if}

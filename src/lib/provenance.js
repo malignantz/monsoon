@@ -149,7 +149,7 @@ export function monthRows(city, mIdx, { sources, settings, weights, detailReady,
       ? `Day ${fmtTemp(m.high)} / night ${fmtTemp(m.low)} · humidity ${m.hum}% · ${m.rain} rain days (monthly averages)`
       : `${m.rain} rain days (monthly average)`,
     ...(clim ? provRowBits(clim) : { sources: [], sourceText: ESTIMATE_SOURCE, chip: 'low' }),
-    method: 'Temperature 40% (day high 60%, night low 40%, each against a comfort band), humidity 25%, rain days 35% on a tiered penalty.'
+    method: 'Temperature 40% (day high 60%, night low 40%, each against a comfort range), humidity 25%, rain days 35% on a tiered penalty.'
   });
 
   if (m.risk >= 1) {
