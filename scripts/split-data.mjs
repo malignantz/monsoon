@@ -28,6 +28,16 @@
 //                       such), plus {few} when that pass found too few listings.
 //   detail month evt  — the per-month events string that drives eventScore,
 //                       so the sheet can name what an Events score counts.
+//
+// Sea temperature (scripts/sea_temp.py; display only, never scored):
+//   core swim.water   — {c: [12 monthly deg C, Jan..Dec]} for sea swim cities
+//                       (null when no sea cell is close enough); swim.spot stays
+//                       out of core.
+//   detail prov.water — {source, spot, cell, distanceKm, confidence, note}: where
+//                       the numbers were read. Added here, not in travel-data.json,
+//                       because apply_climate_air.py rewrites prov and sources.
+//   core.sources      — the rows of the water sources actually used, from
+//                       data/sea-temp.json _meta.sources (metric "water").
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -155,6 +165,36 @@ function readMeta(rel, pickDate) {
 
 const latest = (xs) => xs.filter(Boolean).sort().at(-1) ?? null;
 
+// ---- Sea temperature (data/sea-temp.json, written by scripts/sea_temp.py) ----
+const WATER_CONF = { 'sst-cci-clim3': 'high', 'oisst-ltm': 'medium' };
+
+function loadWaterSources() {
+  const p = join(root, 'data/sea-temp.json');
+  if (!existsSync(p)) return {};
+  return JSON.parse(readFileSync(p, 'utf8'))._meta?.sources ?? {};
+}
+
+// Core keeps body/name/months/note as before, plus water.c; spot, cell and
+// distance go to the detail layer (prov.water).
+function coreSwim(s) {
+  if (!s) return s;
+  const { spot, water, ...rest } = s;
+  return 'water' in s ? { ...rest, water: water && { c: water.c } } : rest;
+}
+
+function waterProv(s) {
+  const w = s?.water;
+  if (!w) return null;
+  return {
+    source: w.src,
+    spot: s.spot?.note ?? null,
+    cell: w.cell,
+    distanceKm: w.km,
+    confidence: WATER_CONF[w.src] ?? null,
+    note: `Read at the nearest sea cell to ${s.spot?.note ?? 'the beach'}, ${w.km} km away (cell centre ${w.cell[0]}, ${w.cell[1]}).`
+  };
+}
+
 // The newest Airbnb pass any city's rent comes from, and that pass's summary.
 function loadRentPass(costProv) {
   const id = latest([...costProv.values()].map((c) => c.rentPass?.id));
@@ -186,6 +226,13 @@ export function splitTravelData() {
 
   const costProv = loadCostProv();
   const rentPass = loadRentPass(costProv);
+  const waterSources = loadWaterSources();
+  const waterUsed = Object.fromEntries(
+    [...new Set(raw.cities.map((c) => c.swim?.water?.src).filter(Boolean))].map((k) => {
+      if (!waterSources[k]) throw new Error(`swim.water.src ${k} has no row in data/sea-temp.json _meta.sources`);
+      return [k, waterSources[k]];
+    })
+  );
   const asOf = {
     safety: latest(raw.cities.map((c) => c.safety?.asOf)),
     advisory: latest(raw.cities.map((c) => c.safety?.date)),
@@ -198,13 +245,14 @@ export function splitTravelData() {
   const core = {
     settings: raw.settings,
     // Top-level source table; absent until the climate/air pipeline writes it.
-    sources: raw.sources ?? null,
+    sources: raw.sources || Object.keys(waterUsed).length ? { ...(raw.sources ?? {}), ...waterUsed } : null,
     asOf,
     // The newest Airbnb pass behind rentSrc: when it was checked and the stay months searched (1-12).
     rentPass: rentPass.id ? { on: rentPass.on, months: rentPass.months } : null,
     months: raw.months,
     cities: raw.cities.map((c) => ({
       ...pick(c, CORE_CITY),
+      ...('swim' in c ? { swim: coreSwim(c.swim) } : {}),
       ...rentSrc(c.name, costProv, rentPass),
       // Slim safety: just what qolFor and the list/table views read.
       safety: c.safety && {
@@ -217,16 +265,20 @@ export function splitTravelData() {
   };
 
   const detail = {
-    cities: raw.cities.map((c) => ({
-      safety: c.safety,
-      drawDetail: c.drawDetail,
-      ...(c.prov ? { prov: c.prov } : {}),
-      ...(costProv.has(c.name) ? { costProv: (({ rentPass, rentEst, ...cp }) => cp)(costProv.get(c.name)) } : {}),
-      months: c.months.map((m) => ({
-        ...pick(m, DETAIL_MONTH),
-        ...(m.events ? { evt: m.events } : {})
-      }))
-    }))
+    cities: raw.cities.map((c) => {
+      const wp = waterProv(c.swim);
+      const prov = wp ? { ...(c.prov ?? {}), water: wp } : c.prov;
+      return {
+        safety: c.safety,
+        drawDetail: c.drawDetail,
+        ...(prov ? { prov } : {}),
+        ...(costProv.has(c.name) ? { costProv: (({ rentPass, rentEst, ...cp }) => cp)(costProv.get(c.name)) } : {}),
+        months: c.months.map((m) => ({
+          ...pick(m, DETAIL_MONTH),
+          ...(m.events ? { evt: m.events } : {})
+        }))
+      };
+    })
   };
 
   const out = join(root, 'src/generated');

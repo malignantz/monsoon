@@ -166,6 +166,9 @@ def compose(inp, d):
     if inp["swim"]:
         w = inp["swim"]
         swim = {"body": w["body"], "name": w["name"], "months": sorted(set(w["months"])), "note": w.get("note")}
+        if w["body"] == "sea":  # spot by hand, water from scripts/sea_temp.py (display only)
+            CI.check_water(inp["name"], "sea", w)
+            swim["spot"], swim["water"] = w["spot"], w["water"]
 
     months = []
     for i in range(12):

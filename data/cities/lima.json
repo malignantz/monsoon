@@ -71,6 +71,33 @@
       3
     ],
     "note": "The Humboldt Current keeps the Pacific cool: ~21°C at best in Jan-Mar, under 18°C mid-year. Beaches are pebbly; check DIGESA beach-health ratings.",
+    "spot": {
+      "lat": -12.127,
+      "lng": -77.042,
+      "note": "Miraflores (Costa Verde)"
+    },
+    "water": {
+      "c": [
+        20.8,
+        21.5,
+        21.2,
+        19.7,
+        18.9,
+        18.4,
+        17.7,
+        17.1,
+        16.9,
+        16.9,
+        17.8,
+        19.2
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        -12.125,
+        -77.125
+      ],
+      "km": 9.0
+    },
     "source": {
       "title": "seatemperatu.re: Lima sea temperature by month",
       "url": "https://www.seatemperatu.re/south-america/peru/lima/when.html",

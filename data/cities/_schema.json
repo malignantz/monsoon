@@ -69,6 +69,28 @@
           "body": {"enum": ["sea", "lake", "river", "cenotes"]},
           "name": {"type": "string"}, "months": {"$ref": "#/$defs/months"},
           "note": {"type": ["string", "null"]},
+          "spot": {
+            "type": "object", "required": ["lat", "lng", "note"], "additionalProperties": false,
+            "description": "Sea only: the beach named in `name`, placed just offshore (not the city centre). scripts/sea_temp.py reads the sea temperature at the nearest sea cell to it.",
+            "properties": {
+              "lat": {"type": "number", "minimum": -90, "maximum": 90},
+              "lng": {"type": "number", "minimum": -180, "maximum": 180},
+              "note": {"type": "string", "description": "Beach name as shown, e.g. 'Kata (west coast)'."},
+              "oisstCell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}, "description": "Optional hand-reviewed OISST cell centre, only where the nearest 0.25 degree cell sits over the wrong coast."}
+            }
+          },
+          "water": {
+            "description": "Sea only, written by scripts/sea_temp.py (never by hand): monthly mean sea temperature Jan..Dec in deg C at the nearest sea cell to `spot`, or null when no cell is close enough. Display only.",
+            "oneOf": [{"type": "null"}, {
+              "type": "object", "required": ["c", "src", "cell", "km"], "additionalProperties": false,
+              "properties": {
+                "c": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"type": "number", "minimum": -2, "maximum": 35}},
+                "src": {"enum": ["sst-cci-clim3", "oisst-ltm"]},
+                "cell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+                "km": {"type": "number", "minimum": 0, "maximum": 25}
+              }
+            }]
+          },
           "source": {"$ref": "#/$defs/source"}
         }
       }]

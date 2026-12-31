@@ -1,0 +1,1847 @@
+{
+ "_meta": {
+  "doc": "Derived by scripts/sea_temp.py; do not edit by hand. Sea temperature at each sea swim spot: both sources where read, the chosen one in the inputs' swim.water. Display only, never scored.",
+  "generated": "2026-12-31",
+  "used": [
+   "oisst-ltm"
+  ],
+  "sources": {
+   "oisst-ltm": {
+    "name": "NOAA OISST v2.1 long-term monthly means (1991–2020), NOAA PSL",
+    "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+    "licence": "No restrictions on use (NOAA CDR Program open data policy); PSL asks for the acknowledgement in the citation",
+    "window": "1991-01-01..2020-12-31",
+    "retrieved": "2026-12-31",
+    "method": "Satellite and in-situ blended sea surface temperature analysis on a 0.25° grid (about 25 km). Monthly long-term mean at the nearest sea cell within 25 km of the beach.",
+    "citation": "NOAA OISST V2 High Resolution Dataset data provided by the NOAA PSL, Boulder, Colorado, USA, from their website at https://psl.noaa.gov. Dataset: Huang, B. et al. (2020), NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1, doi:10.25921/RE9P-PT57 (1991-2020 monthly long-term means). Monthly means at the nearest sea cell to each beach, derived by Monsoon.",
+    "metric": "water",
+    "role": "fallback"
+   }
+  },
+  "oisstFile": {
+   "url": "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc",
+   "sha256": "5bcb7c974b5e440466d477d209b02fa538a41f173cebe9611ab6e729c130c346",
+   "retrieved": "2026-12-31"
+  },
+  "ceda": "not read: dap.ceda.ac.uk/robots.txt and data.ceda.ac.uk/robots.txt were 'User-agent: * Disallow: /' on 2026-12-31",
+  "limits": {
+   "cciKm": 10.0,
+   "oisstKm": 25.0,
+   "cciDays": [
+    8,
+    15,
+    22
+   ]
+  }
+ },
+ "spots": {
+  "agadir": {
+   "name": "Agadir",
+   "spot": {
+    "lat": 30.414,
+    "lng": -9.615,
+    "note": "Agadir Bay"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     30.375,
+     -9.625
+    ],
+    "km": 4.4,
+    "c": [
+     17.3,
+     16.7,
+     16.9,
+     17.0,
+     17.5,
+     18.5,
+     19.4,
+     20.1,
+     19.9,
+     19.7,
+     18.7,
+     18.1
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "alicante": {
+   "name": "Alicante",
+   "spot": {
+    "lat": 38.344,
+    "lng": -0.476,
+    "note": "El Postiguet"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     38.375,
+     -0.375
+    ],
+    "km": 9.5,
+    "c": [
+     14.7,
+     14.1,
+     14.5,
+     15.9,
+     18.4,
+     21.8,
+     24.9,
+     26.2,
+     24.8,
+     22.0,
+     18.9,
+     16.3
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "antalya": {
+   "name": "Antalya",
+   "spot": {
+    "lat": 36.864,
+    "lng": 30.643,
+    "note": "Konyaaltı"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     36.875,
+     30.625
+    ],
+    "km": 2.0,
+    "c": [
+     17.8,
+     16.9,
+     16.9,
+     18.1,
+     21.1,
+     24.8,
+     27.8,
+     29.0,
+     27.8,
+     25.1,
+     22.2,
+     19.6
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "athens": {
+   "name": "Athens",
+   "spot": {
+    "lat": 37.862,
+    "lng": 23.745,
+    "note": "Glyfada (Athens Riviera)"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     37.875,
+     23.625
+    ],
+    "km": 10.6,
+    "c": [
+     15.2,
+     14.5,
+     14.7,
+     15.9,
+     18.6,
+     22.3,
+     25.1,
+     25.9,
+     25.0,
+     22.8,
+     20.1,
+     17.3
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "auckland": {
+   "name": "Auckland",
+   "spot": {
+    "lat": -36.845,
+    "lng": 174.833,
+    "note": "Mission Bay"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -36.625,
+     174.875
+    ],
+    "km": 24.7,
+    "c": [
+     20.3,
+     21.1,
+     20.6,
+     19.4,
+     17.8,
+     15.9,
+     14.4,
+     13.8,
+     14.2,
+     15.3,
+     16.9,
+     18.8
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "bali-canggu-ubud": {
+   "name": "Bali (Canggu/Ubud)",
+   "spot": {
+    "lat": -8.662,
+    "lng": 115.128,
+    "note": "Batu Bolong, Canggu"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -8.625,
+     115.125
+    ],
+    "km": 4.1,
+    "c": [
+     28.8,
+     28.8,
+     28.9,
+     28.8,
+     28.1,
+     27.3,
+     26.4,
+     26.0,
+     26.3,
+     27.1,
+     28.3,
+     28.7
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "barcelona": {
+   "name": "Barcelona",
+   "spot": {
+    "lat": 41.377,
+    "lng": 2.197,
+    "note": "Barceloneta"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     41.375,
+     2.375
+    ],
+    "km": 14.9,
+    "c": [
+     13.5,
+     13.0,
+     13.3,
+     14.4,
+     17.0,
+     20.6,
+     23.8,
+     25.3,
+     23.7,
+     20.9,
+     17.3,
+     14.9
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "busan": {
+   "name": "Busan",
+   "spot": {
+    "lat": 35.156,
+    "lng": 129.16,
+    "note": "Haeundae"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     35.125,
+     129.125
+    ],
+    "km": 4.7,
+    "c": [
+     14.8,
+     13.7,
+     13.7,
+     14.7,
+     16.6,
+     20.0,
+     23.2,
+     26.1,
+     24.6,
+     21.9,
+     19.3,
+     16.9
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "cape-town": {
+   "name": "Cape Town",
+   "spot": {
+    "lat": -34.112,
+    "lng": 18.478,
+    "note": "Muizenberg (False Bay)",
+    "oisstCell": [
+     -34.125,
+     18.625
+    ]
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -34.125,
+     18.625
+    ],
+    "km": 13.6,
+    "c": [
+     18.6,
+     18.5,
+     17.6,
+     16.3,
+     15.9,
+     15.4,
+     14.7,
+     14.7,
+     15.2,
+     15.8,
+     17.0,
+     18.1
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "catania-sicily": {
+   "name": "Catania (Sicily)",
+   "spot": {
+    "lat": 37.516,
+    "lng": 15.103,
+    "note": "San Giovanni li Cuti"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     37.375,
+     15.125
+    ],
+    "km": 15.8,
+    "c": [
+     15.2,
+     14.6,
+     14.7,
+     15.8,
+     18.2,
+     21.6,
+     24.7,
+     26.2,
+     25.0,
+     22.5,
+     19.6,
+     16.7
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "chania-crete": {
+   "name": "Chania (Crete)",
+   "spot": {
+    "lat": 35.522,
+    "lng": 24.005,
+    "note": "Nea Chora, Chania"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     35.625,
+     24.125
+    ],
+    "km": 15.8,
+    "c": [
+     16.1,
+     15.5,
+     15.7,
+     16.6,
+     18.9,
+     22.4,
+     24.9,
+     25.7,
+     24.7,
+     22.7,
+     20.3,
+     17.9
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "copenhagen": {
+   "name": "Copenhagen",
+   "spot": {
+    "lat": 55.665,
+    "lng": 12.577,
+    "note": "Islands Brygge harbour bath"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     55.625,
+     12.625
+    ],
+    "km": 5.4,
+    "c": [
+     3.2,
+     2.4,
+     3.1,
+     5.6,
+     9.9,
+     14.3,
+     17.1,
+     17.9,
+     15.4,
+     11.9,
+     8.5,
+     5.3
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "costa-adeje-tenerife": {
+   "name": "Costa Adeje (Tenerife)",
+   "spot": {
+    "lat": 28.092,
+    "lng": -16.743,
+    "note": "Playa del Duque"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     28.125,
+     -16.625
+    ],
+    "km": 12.1,
+    "c": [
+     19.8,
+     19.2,
+     19.1,
+     19.4,
+     20.2,
+     21.4,
+     22.2,
+     23.1,
+     23.7,
+     23.6,
+     22.3,
+     21.0
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "da-nang": {
+   "name": "Da Nang",
+   "spot": {
+    "lat": 16.06,
+    "lng": 108.25,
+    "note": "My Khe beach"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     16.125,
+     108.375
+    ],
+    "km": 15.2,
+    "c": [
+     23.5,
+     23.1,
+     23.7,
+     25.2,
+     27.6,
+     29.1,
+     29.4,
+     29.7,
+     29.3,
+     27.9,
+     26.5,
+     24.9
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "dakar": {
+   "name": "Dakar",
+   "spot": {
+    "lat": 14.753,
+    "lng": -17.516,
+    "note": "Ngor"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     14.875,
+     -17.625
+    ],
+    "km": 17.9,
+    "c": [
+     21.3,
+     20.0,
+     19.9,
+     20.6,
+     22.3,
+     25.2,
+     27.1,
+     27.9,
+     28.2,
+     28.2,
+     26.7,
+     24.0
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "dublin": {
+   "name": "Dublin",
+   "spot": {
+    "lat": 53.29,
+    "lng": -6.11,
+    "note": "Forty Foot, Sandycove"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     53.375,
+     -6.125
+    ],
+    "km": 9.5,
+    "c": [
+     9.1,
+     8.1,
+     7.9,
+     8.7,
+     10.6,
+     13.1,
+     14.7,
+     15.1,
+     14.5,
+     13.4,
+     12.1,
+     10.6
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "dumaguete": {
+   "name": "Dumaguete",
+   "spot": {
+    "lat": 9.19,
+    "lng": 123.272,
+    "note": "Dauin"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     9.125,
+     123.375
+    ],
+    "km": 13.4,
+    "c": [
+     27.2,
+     26.9,
+     27.3,
+     28.1,
+     29.0,
+     29.4,
+     29.2,
+     29.0,
+     29.1,
+     29.2,
+     28.9,
+     28.1
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "florianopolis": {
+   "name": "Florianópolis",
+   "spot": {
+    "lat": -27.63,
+    "lng": -48.444,
+    "note": "Joaquina (east coast)"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -27.625,
+     -48.375
+    ],
+    "km": 6.8,
+    "c": [
+     25.6,
+     25.7,
+     25.3,
+     23.9,
+     21.6,
+     19.5,
+     17.8,
+     17.7,
+     18.8,
+     20.5,
+     22.3,
+     24.1
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "fukuoka": {
+   "name": "Fukuoka",
+   "spot": {
+    "lat": 33.597,
+    "lng": 130.352,
+    "note": "Momochi Seaside Park"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     33.625,
+     130.125
+    ],
+    "km": 21.3,
+    "c": [
+     15.5,
+     14.0,
+     14.1,
+     15.4,
+     17.9,
+     20.7,
+     24.4,
+     26.7,
+     25.3,
+     22.7,
+     20.4,
+     17.9
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "funchal-madeira": {
+   "name": "Funchal (Madeira)",
+   "spot": {
+    "lat": 32.644,
+    "lng": -16.9,
+    "note": "Barreirinha lido"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     32.625,
+     -16.875
+    ],
+    "km": 3.2,
+    "c": [
+     18.7,
+     18.1,
+     17.9,
+     18.4,
+     19.3,
+     20.9,
+     22.2,
+     23.4,
+     23.7,
+     22.8,
+     21.4,
+     19.9
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "galle": {
+   "name": "Galle",
+   "spot": {
+    "lat": 6.007,
+    "lng": 80.249,
+    "note": "Unawatuna Bay"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     6.125,
+     80.125
+    ],
+    "km": 19.0,
+    "c": [
+     27.8,
+     28.2,
+     29.0,
+     29.5,
+     29.0,
+     28.2,
+     27.5,
+     27.6,
+     27.8,
+     28.1,
+     28.5,
+     28.2
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "gdansk": {
+   "name": "Gdańsk",
+   "spot": {
+    "lat": 54.414,
+    "lng": 18.63,
+    "note": "Brzeźno"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     54.375,
+     18.875
+    ],
+    "km": 16.4,
+    "c": [
+     4.2,
+     2.9,
+     3.1,
+     5.4,
+     9.7,
+     14.4,
+     17.7,
+     19.0,
+     16.6,
+     12.9,
+     9.2,
+     6.2
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "george-town-penang": {
+   "name": "George Town (Penang)",
+   "spot": {
+    "lat": 5.476,
+    "lng": 100.247,
+    "note": "Batu Ferringhi"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     5.375,
+     100.125
+    ],
+    "km": 17.6,
+    "c": [
+     29.0,
+     29.3,
+     29.8,
+     30.1,
+     30.4,
+     30.5,
+     30.2,
+     30.0,
+     29.7,
+     29.4,
+     29.3,
+     29.1
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "helsinki": {
+   "name": "Helsinki",
+   "spot": {
+    "lat": 60.17,
+    "lng": 24.893,
+    "note": "Hietaniemi"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     60.125,
+     24.875
+    ],
+    "km": 5.1,
+    "c": [
+     2.1,
+     0.8,
+     0.7,
+     2.2,
+     6.2,
+     11.4,
+     16.1,
+     17.2,
+     14.4,
+     10.3,
+     7.0,
+     4.2
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "hoi-an": {
+   "name": "Hoi An",
+   "spot": {
+    "lat": 15.913,
+    "lng": 108.358,
+    "note": "An Bang beach"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     16.125,
+     108.375
+    ],
+    "km": 23.6,
+    "c": [
+     23.5,
+     23.1,
+     23.7,
+     25.2,
+     27.6,
+     29.1,
+     29.4,
+     29.7,
+     29.3,
+     27.9,
+     26.5,
+     24.9
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "hua-hin": {
+   "name": "Hua Hin",
+   "spot": {
+    "lat": 12.568,
+    "lng": 99.965,
+    "note": "Hua Hin beach"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     12.625,
+     100.125
+    ],
+    "km": 18.5,
+    "c": [
+     27.2,
+     27.8,
+     28.7,
+     29.9,
+     30.4,
+     30.0,
+     29.6,
+     29.3,
+     29.3,
+     29.2,
+     28.7,
+     27.7
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "izmir": {
+   "name": "Izmir",
+   "spot": {
+    "lat": 38.372,
+    "lng": 26.765,
+    "note": "Urla"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     38.375,
+     26.875
+    ],
+    "km": 9.6,
+    "c": [
+     16.3,
+     15.9,
+     15.8,
+     16.5,
+     18.8,
+     21.9,
+     23.2,
+     23.7,
+     22.7,
+     21.0,
+     18.8,
+     17.3
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "joao-pessoa": {
+   "name": "João Pessoa",
+   "spot": {
+    "lat": -7.115,
+    "lng": -34.819,
+    "note": "Tambaú"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -7.125,
+     -34.625
+    ],
+    "km": 21.4,
+    "c": [
+     27.9,
+     28.4,
+     28.7,
+     28.7,
+     28.2,
+     27.3,
+     26.6,
+     26.2,
+     26.3,
+     26.7,
+     27.2,
+     27.6
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "kotor": {
+   "name": "Kotor",
+   "spot": {
+    "lat": 42.428,
+    "lng": 18.765,
+    "note": "Bay of Kotor at Kotor"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     42.375,
+     18.625
+    ],
+    "km": 12.9,
+    "c": [
+     14.3,
+     14.0,
+     14.2,
+     15.4,
+     18.8,
+     22.7,
+     25.1,
+     25.9,
+     23.6,
+     21.1,
+     18.6,
+     16.1
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "la-paz-baja": {
+   "name": "La Paz (Baja)",
+   "spot": {
+    "lat": 24.33,
+    "lng": -110.33,
+    "note": "Balandra / El Tecolote"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     24.375,
+     -110.375
+    ],
+    "km": 6.8,
+    "c": [
+     21.0,
+     20.6,
+     21.0,
+     21.9,
+     23.4,
+     24.6,
+     27.0,
+     28.8,
+     29.1,
+     28.7,
+     26.4,
+     23.3
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "lagos-algarve": {
+   "name": "Lagos (Algarve)",
+   "spot": {
+    "lat": 37.09,
+    "lng": -8.668,
+    "note": "Praia Dona Ana"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     37.125,
+     -8.625
+    ],
+    "km": 5.4,
+    "c": [
+     15.9,
+     15.2,
+     15.3,
+     16.0,
+     16.9,
+     18.6,
+     19.4,
+     19.9,
+     20.0,
+     19.4,
+     18.0,
+     16.8
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "las-palmas": {
+   "name": "Las Palmas",
+   "spot": {
+    "lat": 28.138,
+    "lng": -15.44,
+    "note": "Las Canteras"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     28.125,
+     -15.375
+    ],
+    "km": 6.5,
+    "c": [
+     19.5,
+     18.8,
+     18.8,
+     19.1,
+     20.0,
+     21.2,
+     21.9,
+     22.7,
+     23.4,
+     23.2,
+     22.0,
+     20.6
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "lima": {
+   "name": "Lima",
+   "spot": {
+    "lat": -12.127,
+    "lng": -77.042,
+    "note": "Miraflores (Costa Verde)"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -12.125,
+     -77.125
+    ],
+    "km": 9.0,
+    "c": [
+     20.8,
+     21.5,
+     21.2,
+     19.7,
+     18.9,
+     18.4,
+     17.7,
+     17.1,
+     16.9,
+     16.9,
+     17.8,
+     19.2
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "lisbon": {
+   "name": "Lisbon",
+   "spot": {
+    "lat": 38.675,
+    "lng": -9.336,
+    "note": "Carcavelos"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     38.625,
+     -9.375
+    ],
+    "km": 6.5,
+    "c": [
+     15.2,
+     14.6,
+     14.7,
+     15.4,
+     16.4,
+     17.7,
+     18.3,
+     18.7,
+     18.8,
+     18.3,
+     17.2,
+     16.0
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "malaga": {
+   "name": "Málaga",
+   "spot": {
+    "lat": 36.716,
+    "lng": -4.408,
+    "note": "La Malagueta"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     36.625,
+     -4.375
+    ],
+    "km": 10.5,
+    "c": [
+     15.3,
+     15.0,
+     15.3,
+     16.1,
+     17.6,
+     19.8,
+     22.1,
+     23.4,
+     21.7,
+     19.5,
+     17.3,
+     16.0
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "melbourne": {
+   "name": "Melbourne",
+   "spot": {
+    "lat": -37.869,
+    "lng": 144.968,
+    "note": "St Kilda"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -37.875,
+     144.875
+    ],
+    "km": 8.2,
+    "c": [
+     20.1,
+     20.7,
+     19.9,
+     17.7,
+     15.2,
+     13.0,
+     11.6,
+     11.1,
+     12.1,
+     14.3,
+     16.5,
+     18.5
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "montevideo": {
+   "name": "Montevideo",
+   "spot": {
+    "lat": -34.916,
+    "lng": -56.15,
+    "note": "Pocitos"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -34.875,
+     -56.125
+    ],
+    "km": 5.1,
+    "c": [
+     23.4,
+     23.6,
+     22.4,
+     19.4,
+     16.1,
+     12.9,
+     11.1,
+     11.9,
+     13.4,
+     16.3,
+     19.1,
+     21.7
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "nha-trang": {
+   "name": "Nha Trang",
+   "spot": {
+    "lat": 12.24,
+    "lng": 109.2,
+    "note": "Nha Trang Bay"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     12.125,
+     109.375
+    ],
+    "km": 22.9,
+    "c": [
+     24.5,
+     24.7,
+     25.9,
+     27.5,
+     28.9,
+     28.6,
+     28.1,
+     28.3,
+     28.9,
+     28.0,
+     26.8,
+     25.5
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "nice": {
+   "name": "Nice",
+   "spot": {
+    "lat": 43.692,
+    "lng": 7.262,
+    "note": "Baie des Anges"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     43.625,
+     7.375
+    ],
+    "km": 11.8,
+    "c": [
+     13.9,
+     13.3,
+     13.5,
+     14.6,
+     17.5,
+     21.1,
+     23.7,
+     24.6,
+     22.4,
+     19.8,
+     17.4,
+     15.4
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "oslo": {
+   "name": "Oslo",
+   "spot": {
+    "lat": 59.903,
+    "lng": 10.752,
+    "note": "Sørenga"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": null,
+   "chosen": null
+  },
+  "palermo": {
+   "name": "Palermo",
+   "spot": {
+    "lat": 38.204,
+    "lng": 13.328,
+    "note": "Mondello"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     38.125,
+     13.375
+    ],
+    "km": 9.7,
+    "c": [
+     15.0,
+     14.4,
+     14.6,
+     15.8,
+     18.6,
+     22.4,
+     25.8,
+     27.0,
+     25.3,
+     22.6,
+     19.6,
+     16.7
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "paphos": {
+   "name": "Paphos",
+   "spot": {
+    "lat": 34.752,
+    "lng": 32.41,
+    "note": "Paphos town beaches"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     34.875,
+     32.375
+    ],
+    "km": 14.0,
+    "c": [
+     17.2,
+     16.5,
+     16.8,
+     17.9,
+     20.5,
+     24.1,
+     27.0,
+     27.8,
+     26.5,
+     24.6,
+     22.0,
+     19.2
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "phuket": {
+   "name": "Phuket",
+   "spot": {
+    "lat": 7.82,
+    "lng": 98.294,
+    "note": "Kata (west coast)"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     7.875,
+     98.125
+    ],
+    "km": 19.6,
+    "c": [
+     28.4,
+     28.7,
+     29.2,
+     29.7,
+     29.9,
+     29.6,
+     29.3,
+     29.2,
+     28.8,
+     28.6,
+     28.7,
+     28.6
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "porto": {
+   "name": "Porto",
+   "spot": {
+    "lat": 41.177,
+    "lng": -8.695,
+    "note": "Matosinhos"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     41.125,
+     -8.625
+    ],
+    "km": 8.2,
+    "c": [
+     13.6,
+     13.2,
+     13.6,
+     14.4,
+     15.5,
+     16.7,
+     17.1,
+     17.3,
+     17.4,
+     16.6,
+     15.5,
+     14.3
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "riga": {
+   "name": "Riga",
+   "spot": {
+    "lat": 57.066,
+    "lng": 24.105,
+    "note": "Vecāķi"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     57.125,
+     24.125
+    ],
+    "km": 6.7,
+    "c": [
+     2.3,
+     0.9,
+     1.0,
+     3.4,
+     8.6,
+     13.8,
+     17.9,
+     18.7,
+     15.6,
+     11.3,
+     7.6,
+     4.8
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "rome": {
+   "name": "Rome",
+   "spot": {
+    "lat": 41.728,
+    "lng": 12.275,
+    "note": "Ostia"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     41.625,
+     12.375
+    ],
+    "km": 14.1,
+    "c": [
+     14.8,
+     14.1,
+     14.1,
+     15.4,
+     18.4,
+     21.9,
+     24.6,
+     25.6,
+     23.7,
+     21.4,
+     18.8,
+     16.3
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "sarande": {
+   "name": "Sarandë",
+   "spot": {
+    "lat": 39.87,
+    "lng": 20.003,
+    "note": "Sarandë town beach"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     39.875,
+     19.875
+    ],
+    "km": 10.9,
+    "c": [
+     15.4,
+     14.7,
+     14.8,
+     16.0,
+     18.9,
+     22.1,
+     23.9,
+     25.3,
+     24.3,
+     22.2,
+     19.8,
+     17.1
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "split": {
+   "name": "Split",
+   "spot": {
+    "lat": 43.501,
+    "lng": 16.446,
+    "note": "Bačvice"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     43.375,
+     16.375
+    ],
+    "km": 15.1,
+    "c": [
+     14.1,
+     13.3,
+     13.5,
+     14.8,
+     17.9,
+     21.8,
+     24.0,
+     24.6,
+     22.8,
+     20.8,
+     18.6,
+     16.1
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "tallinn": {
+   "name": "Tallinn",
+   "spot": {
+    "lat": 59.468,
+    "lng": 24.822,
+    "note": "Pirita"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     59.625,
+     24.875
+    ],
+    "km": 17.7,
+    "c": [
+     2.2,
+     0.9,
+     0.8,
+     2.4,
+     6.3,
+     11.6,
+     16.4,
+     17.4,
+     14.7,
+     10.6,
+     7.2,
+     4.4
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "the-hague": {
+   "name": "The Hague",
+   "spot": {
+    "lat": 52.112,
+    "lng": 4.27,
+    "note": "Scheveningen"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     52.125,
+     4.375
+    ],
+    "km": 7.3,
+    "c": [
+     6.1,
+     5.4,
+     6.2,
+     8.6,
+     11.8,
+     14.9,
+     17.5,
+     18.9,
+     17.6,
+     14.7,
+     11.2,
+     8.0
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "thessaloniki": {
+   "name": "Thessaloniki",
+   "spot": {
+    "lat": 40.497,
+    "lng": 22.928,
+    "note": "Perea"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     40.375,
+     22.875
+    ],
+    "km": 14.3,
+    "c": [
+     13.5,
+     12.8,
+     13.1,
+     14.9,
+     18.8,
+     23.0,
+     25.5,
+     26.5,
+     24.5,
+     21.2,
+     18.0,
+     15.2
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "tirana": {
+   "name": "Tirana",
+   "spot": {
+    "lat": 41.298,
+    "lng": 19.475,
+    "note": "Durrës beach"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     41.375,
+     19.375
+    ],
+    "km": 12.0,
+    "c": [
+     14.6,
+     14.0,
+     14.2,
+     15.6,
+     18.8,
+     22.6,
+     24.4,
+     25.1,
+     23.6,
+     21.4,
+     19.1,
+     16.4
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "valencia": {
+   "name": "Valencia",
+   "spot": {
+    "lat": 39.479,
+    "lng": -0.32,
+    "note": "Malvarrosa"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     39.375,
+     -0.125
+    ],
+    "km": 20.4,
+    "c": [
+     14.3,
+     13.7,
+     14.1,
+     15.5,
+     18.1,
+     21.7,
+     24.7,
+     26.1,
+     24.7,
+     21.9,
+     18.6,
+     15.9
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "valletta": {
+   "name": "Valletta",
+   "spot": {
+    "lat": 35.832,
+    "lng": 14.565,
+    "note": "St Peter's Pool"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     35.875,
+     14.625
+    ],
+    "km": 7.2,
+    "c": [
+     16.1,
+     15.4,
+     15.3,
+     16.2,
+     18.5,
+     22.1,
+     25.1,
+     26.5,
+     25.6,
+     23.6,
+     21.0,
+     18.0
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "vancouver": {
+   "name": "Vancouver",
+   "spot": {
+    "lat": 49.284,
+    "lng": -123.15,
+    "note": "English Bay"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     49.125,
+     -123.125
+    ],
+    "km": 17.8,
+    "c": [
+     7.1,
+     7.2,
+     7.9,
+     9.6,
+     12.2,
+     14.4,
+     16.1,
+     16.3,
+     14.3,
+     11.3,
+     9.1,
+     7.7
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "vina-del-mar": {
+   "name": "Viña del Mar",
+   "spot": {
+    "lat": -32.97,
+    "lng": -71.55,
+    "note": "Reñaca"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -32.875,
+     -71.625
+    ],
+    "km": 12.7,
+    "c": [
+     16.8,
+     17.2,
+     16.7,
+     15.4,
+     14.4,
+     13.7,
+     13.0,
+     12.7,
+     12.8,
+     13.4,
+     14.3,
+     15.6
+    ]
+   },
+   "chosen": "oisst-ltm"
+  },
+  "wellington": {
+   "name": "Wellington",
+   "spot": {
+    "lat": -41.29,
+    "lng": 174.792,
+    "note": "Oriental Bay"
+   },
+   "cci": null,
+   "cciNote": "not fetched (CEDA robots.txt; needs --allow-ceda)",
+   "oisst": {
+    "cell": [
+     -41.375,
+     174.875
+    ],
+    "km": 11.7,
+    "c": [
+     15.9,
+     16.6,
+     16.1,
+     15.1,
+     14.2,
+     12.9,
+     12.2,
+     12.0,
+     12.3,
+     12.9,
+     13.8,
+     14.9
+    ]
+   },
+   "chosen": "oisst-ltm"
+  }
+ }
+}

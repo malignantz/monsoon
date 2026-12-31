@@ -75,6 +75,33 @@
       2
     ],
     "note": "Cold Humboldt Current water, about 15–16 °C even in summer; this is the locals' lifeguarded beach season (mid-Dec to 15 Mar), not warm-water swimming.",
+    "spot": {
+      "lat": -32.97,
+      "lng": -71.55,
+      "note": "Reñaca"
+    },
+    "water": {
+      "c": [
+        16.8,
+        17.2,
+        16.7,
+        15.4,
+        14.4,
+        13.7,
+        13.0,
+        12.7,
+        12.8,
+        13.4,
+        14.3,
+        15.6
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        -32.875,
+        -71.625
+      ],
+      "km": 12.7
+    },
     "source": {
       "title": "seatemperatu.re — Viña del Mar sea temperature",
       "url": "https://www.seatemperatu.re/south-america/chile/vina-del-mar/",

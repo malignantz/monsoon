@@ -53,6 +53,8 @@
   }
   const airSrcs = sourcesFor('pm25', [/pm2\.?5|pm25/i, /\bcams\b/i, /air[- ]quality/i]);
   const climateSrcs = sourcesFor('climate', [/era5|temperature/i, /climate|weather/i], airSrcs[0]);
+  // Sea temperature at the swim beaches (scripts/sea_temp.py); only sources actually used are in the table.
+  const waterSrcs = (sources ? Object.entries(sources) : []).filter(([, v]) => v?.metric === 'water').map(([k, v]) => ({ key: k, ...v }));
 
   // Coverage once the detail layer (which carries per-city prov) is in: how many
   // cities rest on a named source vs a held-back editorial estimate.
@@ -155,6 +157,16 @@
       note: 'Each item carries its own source and date, and a confidence unless it is included in rent.'
     },
     { input: 'Swim months (display only)', source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.swim) || '—' },
+    ...(waterSrcs.length
+      ? [{
+          input: 'Sea temperature at the swim beach (display only)',
+          sources: waterSrcs.map((s) => ({ name: s.name, url: s.url ?? null })),
+          type: 'Measured (satellite)',
+          refreshed: fmtDate(waterSrcs.map((s) => s.retrieved).filter(Boolean).sort().at(-1)) || '—',
+          licence: [...new Set(waterSrcs.map((s) => s.licence).filter(Boolean))].join(' · ') || null,
+          note: ['The 1991–2020 average for each month, read at the nearest sea cell to the beach each city names; it is shown next to the swim months and never changes a score.', ...waterSrcs.map((s) => s.citation).filter(Boolean)].join(' ')
+        }]
+      : []),
     {
       input: 'U.S. travel advisory (shown, never scored)',
       source: { name: 'U.S. Department of State', url: 'https://travel.state.gov/en/international-travel/travel-advisories.html' },

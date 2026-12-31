@@ -167,6 +167,33 @@
       9
     ],
     "note": "Haeundae is lifeguarded from about 26 June to mid-September; other beaches July–August. October water is still about 22 °C but beaches are unpatrolled.",
+    "spot": {
+      "lat": 35.156,
+      "lng": 129.16,
+      "note": "Haeundae"
+    },
+    "water": {
+      "c": [
+        14.8,
+        13.7,
+        13.7,
+        14.7,
+        16.6,
+        20.0,
+        23.2,
+        26.1,
+        24.6,
+        21.9,
+        19.3,
+        16.9
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        35.125,
+        129.125
+      ],
+      "km": 4.7
+    },
     "source": {
       "title": "seatemperature.org: Busan monthly sea temperature",
       "url": "https://www.seatemperature.org/asia/south-korea/busan.htm",
