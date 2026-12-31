@@ -1,9 +1,9 @@
 <script>
   // /best/where-to-be-in-<month>/ — every city ranked for one month by the
-  // default (Balanced) Score, exactly as the app's This month view ranks it.
+  // one Score, exactly as the app's Cities view scores it.
   import Shell from './Shell.svelte';
   import MonthStrip from '../lib/MonthStrip.svelte';
-  import { fmtMoney, PRESETS } from '../lib/data.svelte.js';
+  import { fmtMoney, SCORE_WEIGHTS } from '../lib/data.svelte.js';
   import { MONTHS_LONG, monthPath, cityPath, appMonthUrl, appYearUrl, BEST_INDEX } from './derive.js';
 
   let { mIdx, facts, top, rest, site, crumbs } = $props();
@@ -13,7 +13,7 @@
   const prev = (mIdx + 11) % 12;
   const next = (mIdx + 1) % 12;
   const LIST_MAX = 8;
-  const w = PRESETS.balanced.w;
+  const w = SCORE_WEIGHTS;
   const pct = (x) => Math.round(x * 100);
 </script>
 
@@ -67,7 +67,7 @@
         </li>
       {/each}
     </ol>
-    <p class="small muted">Score is the default Balanced blend of weather, safety, air, season and events for {M}. Cost is one person's month in US dollars. The strip shows each city's whole year, with {M} outlined.</p>
+    <p class="small muted">Score is the one Score the app shows, the same for everyone: weather, safety, air, season and events for {M}. Cost is one person's month in US dollars. The strip shows each city's whole year, with {M} outlined.</p>
     <div class="ctas end">
       <a class="btn primary" href={appYearUrl('best-month')}>Build a year around {facts.leader.city.name}</a>
       <a class="btn ghost" href={appMonthUrl(mIdx, 'best-month')}>See {M} in Monsoon</a>

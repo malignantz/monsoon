@@ -1,19 +1,20 @@
-# Itinerary & city sharing
+# Plan and city sharing
 
 Every share feature puts everything needed to reconstruct the view **in the URL**:
 no backend, no database, no link shortener. A link is self-contained and works
 forever (subject to the durability contract below).
 
-## City and comparison links — `?city=<key>`, `?compare=<a>,<b>`
+## City and comparison links: `?city=<key>`, `?compare=<a>,<b>`
 
 The city sheet is deep-linked: `?city=lisbon&m=jun` opens Lisbon's sheet on June
-over This month. The sheet's Share button emits exactly that (`cityShareUrl` in
+over Cities. The sheet's Share button emits exactly that (`cityShareUrl` in
 [urlState.js](../src/lib/urlState.js)): the native share sheet on phones, a
 clipboard copy elsewhere (`shareOrCopy` in [data.svelte.js](../src/lib/data.svelte.js)).
 The comparison's Share button emits `?compare=lisbon,porto&m=jun` the same way
 (`compareShareUrl`). Nothing to encode: the slugs *are* the payload. The other
-browse params (`view`, `m`, `sort`, `layout`, `region`) are described in
-[urlState.js](../src/lib/urlState.js) and the README.
+browse params (`view`, `m`, `layout` and the filter keys) are described in
+[urlState.js](../src/lib/urlState.js) and the README. Old `sort` and `cw` keys still
+open; they are ignored and dropped on the next URL write.
 
 ## Itinerary links — `?i=<base64url>` (compact, the format we emit)
 
@@ -95,23 +96,35 @@ slug, so it needs no percent-encoding.
 ## Landing experience
 
 Opening a `?i=` or `?route=` link drops the visitor into **My year**
-([App.svelte](../src/App.svelte) decodes it on load):
+([App.svelte](../src/App.svelte) decodes it on load). It **always opens as a
+read-only preview** titled "Shared plan" (plus its name, if it has one). Nothing is
+adopted automatically and no saved plan changes until the visitor presses a button:
 
-- **No saved year yet:** the shared route becomes their own year straight away
-  (`adoptRoute(…, 'auto')` in [route.svelte.js](../src/lib/route.svelte.js)), saved
-  to `localStorage`. A one-line banner says someone shared it and it is now their
-  starting point, with **Keep it** and **Undo** (back to the empty board). The
-  share params are stripped so a reload shows their year.
-- **Already has a saved year:** a **read-only preview** (`sharedRoute` →
-  `previewing` in [MyYear.svelte](../src/lib/MyYear.svelte)) that never silently
-  overwrites theirs. The banner offers **Save a copy** (replaces their year, with an
-  Undo banner until the first edit) or **Show my year**. Adding a city from a sheet
-  during the preview goes to their own year; the toast says so and offers **Show my
-  year**.
+- **Save to my plans** adds it as a new plan beside their own (`savePlan` in
+  [route.svelte.js](../src/lib/route.svelte.js)), opens it, and removes the share keys
+  from the URL. A toast confirms "Saved to your plans. Your other plans are
+  unchanged." with **Undo**.
+- If the same stays are already saved (`findSamePlan`), the preview says "You
+  already have this plan" and offers **Open it** instead.
+- **Close** goes back to their own current plan. A first-time visitor sees
+  **Start my own year** instead.
+- One quiet line under the title says which party size and currency the prices
+  use, from the visitor's own Settings, so the receiver knows why numbers can
+  differ from the sender's.
+- Adding a city from a sheet during the preview goes to their own current plan; the
+  toast says so.
 
-On resolve, `i`, `route` and `n` are dropped from the URL. A shared route carries
-only the itinerary, not the sharer's lens or party size: it renders under the
-*visitor's* settings. The itinerary is the shareable unit; the lens is personal.
+## Saved plans
+
+A visitor can keep up to 12 plans. They are stored under `atlas.plans.v1` as
+`{ v: 1, currentId, plans: [{ id, name, stays, updated }] }`, built on first load
+from `atlas.route.v1`. The current plan is mirrored back to `atlas.route.v1` as
+`{ name, stays }`, so an older build still finds it. A shared link becomes one more
+plan in this list; it never replaces another.
+
+A shared link carries only the plan (its stays and optional name), not the
+sender's party size, currency or other settings: it renders under the *visitor's*
+settings. Scores are the same for everyone, so only prices and units can differ.
 
 My year's **Copy as text** includes the same `?i=` link at the end of the
-plain-text itinerary.
+plain-text plan.

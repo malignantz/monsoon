@@ -170,7 +170,7 @@ export function defaultCard({ cityCount, regionCount, cells = [] } = {}, opts) {
   const measure = pickMeasure(opts);
   const qs = cells.map((c) => Number(c?.q)).filter(Number.isFinite);
   const top = qs.length ? roundQ(Math.max(...qs)) : null;
-  let s = open('Monsoon — follow the good months', `${cityCount} cities scored month by month.`);
+  let s = open('Monsoon: follow the good months', `${cityCount} cities scored month by month.`);
   s += brand(measure);
   if (top != null) {
     const b = BAND[bandOf(top)];
@@ -185,7 +185,7 @@ export function defaultCard({ cityCount, regionCount, cells = [] } = {}, opts) {
   s += txt(MX - 4, 338, head.text, { family: FONT.display, weight: 400, size: head.size });
   const sub = fit(
     measure,
-    `${cityCount} cities scored month by month — weather, air, safety, cost.`,
+    `${cityCount} cities scored month by month: weather, air, safety, cost.`,
     FONT.body,
     400,
     CONTENT_W,
@@ -201,7 +201,7 @@ export function defaultCard({ cityCount, regionCount, cells = [] } = {}, opts) {
 // data: { name, country, region, cells, best: {month:'May', q:92}, fromSolo:'$1,420', safety?: {score,label} }
 export function cityCard({ name, country, region, cells = [], best, fromSolo, safety } = {}, opts) {
   const measure = pickMeasure(opts);
-  let s = open(`${name} — Monsoon`, `${name}: Score by month.`);
+  let s = open(`${name} | Monsoon`, `${name}: Score by month.`);
   s += brand(measure);
 
   if (safety && Number.isFinite(Number(safety.score))) {
@@ -264,7 +264,7 @@ function monthIndex(m) {
 // data: { month:'June', leaders:[{name,country,q,cost}] (3-5), great:31, total:120 }
 export function monthCard({ month, leaders = [], great, total } = {}, opts) {
   const measure = pickMeasure(opts);
-  let s = open(`Where to be in ${month} — Monsoon`, `Top-scoring cities in ${month}.`);
+  let s = open(`Where to be in ${month} | Monsoon`, `Top-scoring cities in ${month}.`);
   s += brand(measure);
   const title = fit(measure, `Where to be in ${month}`, FONT.display, 400, CONTENT_W, 88, 52);
   s += txt(MX - 3, 232, title.text, { family: FONT.display, weight: 400, size: title.size });
@@ -328,7 +328,7 @@ function wrapTwo(measure, text, family, weight, maxW, maxSize, minSize) {
 // data: { a:{name,cells,cost}, b:{name,cells,cost}, claim, winMonths:[0-11 indexes where A wins] }
 export function compareCard({ a, b, claim, winMonths = [] } = {}, opts) {
   const measure = pickMeasure(opts);
-  let s = open(`${a?.name} vs ${b?.name} — Monsoon`, claim || `${a?.name} vs ${b?.name}`);
+  let s = open(`${a?.name} vs ${b?.name} | Monsoon`, claim || `${a?.name} vs ${b?.name}`);
   s += brand(measure);
 
   // Headline "A vs B": names in Fraunces, "vs" small in the body face. Measure at

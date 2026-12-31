@@ -16,7 +16,7 @@
   <p class="kicker">{count} comparisons · {groups.length} regions</p>
   <h1>Lower-cost cities beside better-known ones, month by month</h1>
   <p class="lede">
-    Each page sets one city against a better-known city nearby and shows, for every month, which one scores higher on the Balanced Score and what a month costs in each.
+    Each page sets one city against a better-known city nearby and shows, for every month, which one has the higher Score and what a month costs in each.
     A comparison is published only when the lower-cost city wins enough months, by enough, for the claim to hold.
   </p>
 

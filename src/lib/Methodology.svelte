@@ -3,7 +3,7 @@
   // language, but a scrollable sources-and-methods write-up instead of controls.
   // Opened from the footer's "methodology" link and from the city sheet footer
   // ("How this is sourced"), so it stacks above the sheet.
-  import { sources, settings, dataAsOf, cities, detailStatus, DEFAULT_COST_WEIGHT, rentPass } from './data.svelte.js';
+  import { sources, settings, dataAsOf, cities, detailStatus, rentPass, SCORE_WEIGHTS } from './data.svelte.js';
   import { provFor, fmtDate, fmtWindow, fmtStayMonths, FEEDBACK_REPO } from './provenance.js';
   import { METHOD_VERSION, CHANGELOG, LAST_UPDATED } from './changelog.js';
 
@@ -19,14 +19,16 @@
 
   const BRAND_BANDS = ['ok', 'ok', 'good', 'good', 'good', 'great', 'great', 'good', 'good', 'good', 'ok', 'ok'];
 
-  // The headline Score weights (Balanced preset · METHODOLOGY §6).
+  // The one Score's weights (SCORE_WEIGHTS, METHODOLOGY §6).
   const WEIGHTS = [
-    { label: 'Weather', pct: 35 },
-    { label: 'Safety', pct: 24 },
-    { label: 'Air', pct: 18 },
-    { label: 'Season', pct: 13 },
-    { label: 'Events', pct: 10 }
+    { label: 'Weather', pct: Math.round(SCORE_WEIGHTS.weather * 100) },
+    { label: 'Safety', pct: Math.round(SCORE_WEIGHTS.safety * 100) },
+    { label: 'Air', pct: Math.round(SCORE_WEIGHTS.air * 100) },
+    { label: 'Season', pct: Math.round(SCORE_WEIGHTS.season * 100) },
+    { label: 'Events', pct: Math.round(SCORE_WEIGHTS.events * 100) }
   ];
+  // Sea temperature coverage, from the data itself.
+  const seaCities = cities.filter((c) => Array.isArray(c.swim?.water?.c)).length;
 
   // Which entry of the top-level sources table feeds a metric family. The
   // table is keyed by short names chosen by the pipeline, so match on what
@@ -75,7 +77,7 @@
 
   function measuredRow(input, srcs, metric, fallbackNote) {
     if (!srcs.length) {
-      return { input, source: { name: 'No source yet: estimates, being replaced with measured data' }, type: 'Unsourced estimate', refreshed: '—', note: fallbackNote };
+      return { input, source: { name: 'No source yet: estimates, being replaced with measured data' }, type: 'Unsourced estimate', refreshed: 'Not dated', note: fallbackNote };
     }
     const cov = coverage?.[metric];
     const text = srcs.map((s) => `${s.name} ${s.method ?? ''}`).join(' ');
@@ -86,7 +88,7 @@
       input,
       sources: srcs.map((s) => ({ name: s.name, url: s.url ?? null })),
       type: measured && modelled ? 'Measured + modelled' : modelled ? 'Modelled' : 'Measured',
-      refreshed: fmtDate(srcs.map((s) => s.retrieved).filter(Boolean).sort().at(-1)) || '—',
+      refreshed: fmtDate(srcs.map((s) => s.retrieved).filter(Boolean).sort().at(-1)) || 'Not dated',
       licence: [...new Set(srcs.map((s) => s.licence).filter(Boolean))].join(' · ') || null,
       note: [
         windows.length ? `${windows.join(' / ')} averages.` : '',
@@ -99,51 +101,51 @@
     measuredRow('Day and night temperature, humidity, rain days (per month)', climateSrcs, 'climate',
       'Values were estimated without a citable source.'),
     measuredRow('PM2.5 (monthly mean)', airSrcs, 'pm25', 'Values were estimated without a citable source.'),
-    { input: 'Hazard flags (typhoon, flood, heat, smoke months)', source: null, type: 'Editorial estimate', refreshed: '—' },
+    { input: 'Hazard flags (typhoon, flood, heat, smoke months)', source: null, type: 'Editorial estimate', refreshed: 'Not dated' },
     {
       input: 'Intentional-homicide rate (45% of safety)',
       source: { name: 'World Bank / UNODC', url: 'https://data.worldbank.org/indicator/VC.IHR.PSRC.P5' },
       type: 'Measured',
-      refreshed: fmtDate(dataAsOf.safety) || '—',
+      refreshed: fmtDate(dataAsOf.safety) || 'Not dated',
       note: 'The country figure, or WHO modelled estimates where the national figure is stale. Where a figure is published for the city or its state, that is used instead and labelled as a city or state figure. Each city sheet links its own.'
     },
     {
       input: 'Violent-crime survey answers (40% of safety, country)',
       source: { name: 'Lloyd’s Register Foundation World Risk Poll 2025', url: 'https://www.lrfoundation.org.uk/world-risk-poll-data' },
       type: 'Measured (survey)',
-      refreshed: fmtDate(dataAsOf.safety) || '—',
+      refreshed: fmtDate(dataAsOf.safety) || 'Not dated',
       note: 'Fielded by Gallup. Two answers per country: the share harmed by violent crime, or knowing someone who was, in the past two years, and the share very worried about it. It asks about violent crime, not theft.'
     },
-    { input: 'City adjustment to everyday crime (at most ±15 points)', source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.safety) || '—', note: 'Covers pickpocketing, bag-snatching, scams, and cities calmer or rougher than their country.' },
+    { input: 'City adjustment to everyday crime (at most ±15 points)', source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.safety) || 'Not dated', note: 'Covers pickpocketing, bag-snatching, scams, and cities calmer or rougher than their country.' },
     {
       input: 'Road traffic deaths per 100,000 (15% of safety, country)',
       source: { name: 'WHO estimate via World Bank', url: 'https://data.worldbank.org/indicator/SH.STA.TRAF.P5' },
       type: 'Modelled (WHO estimate)',
-      refreshed: fmtDate(dataAsOf.safety) || '—',
+      refreshed: fmtDate(dataAsOf.safety) || 'Not dated',
       note: '2019 for most countries.'
     },
     {
       input: 'Visitor adjustment (−8 to +5 points)',
       source: null,
       type: 'Editorial estimate',
-      refreshed: fmtDate(dataAsOf.safety) || '—',
+      refreshed: fmtDate(dataAsOf.safety) || 'Not dated',
       note: 'For risks that fall differently on visitors than residents. Where a city sheet lists other pages that were consulted, they are linked there.'
     },
     {
       input: "Women who feel safe walking alone at night (country)",
       source: { name: 'Gallup World Poll via the Georgetown WPS Index 2025/26', url: 'https://giwps.georgetown.edu/the-index/' },
       type: 'Measured (survey)',
-      refreshed: fmtDate(dataAsOf.womens) || '—'
+      refreshed: fmtDate(dataAsOf.womens) || 'Not dated'
     },
-    { input: "Women's street-safety city adjustment", source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.safety) || '—' },
-    { input: 'Season phase (peak, in, shoulder, off)', source: null, type: 'Editorial estimate', refreshed: '—' },
-    { input: 'Event tiers and the event each month counts', source: null, type: 'Editorial estimate', refreshed: '—' },
+    { input: "Women's street-safety city adjustment", source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.safety) || 'Not dated' },
+    { input: 'Season phase (peak, in, shoulder, off)', source: null, type: 'Editorial estimate', refreshed: 'Not dated' },
+    { input: 'Event tiers and the event each month counts', source: null, type: 'Editorial estimate', refreshed: 'Not dated' },
     ...(rentPass
       ? [{
           input: 'Rent (entire studio or one-bedroom, one month)',
           source: { name: 'Airbnb search results' },
           type: 'Measured (listing sample)',
-          refreshed: fmtDate(rentPass.on) || '—',
+          refreshed: fmtDate(rentPass.on) || 'Not dated',
           note: '40th percentile of the listings kept in each city, price before taxes.'
         }]
       : []),
@@ -153,25 +155,25 @@
         : 'Cost line items (rent, utilities, food, transport, coworking, SIM, other)',
       source: { name: 'Cited cost-of-living pages, linked per item on each city sheet' },
       type: 'Sourced estimate',
-      refreshed: fmtDate(dataAsOf.cost) || '—',
+      refreshed: fmtDate(dataAsOf.cost) || 'Not dated',
       note: 'Each item carries its own source and date, and a confidence unless it is included in rent.'
     },
-    { input: 'Swim months (display only)', source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.swim) || '—' },
+    { input: 'Swim months (display only)', source: null, type: 'Editorial estimate', refreshed: fmtDate(dataAsOf.swim) || 'Not dated' },
     ...(waterSrcs.length
       ? [{
           input: 'Sea temperature at the swim beach (display only)',
           sources: waterSrcs.map((s) => ({ name: s.name, url: s.url ?? null })),
           type: 'Measured (satellite)',
-          refreshed: fmtDate(waterSrcs.map((s) => s.retrieved).filter(Boolean).sort().at(-1)) || '—',
+          refreshed: fmtDate(waterSrcs.map((s) => s.retrieved).filter(Boolean).sort().at(-1)) || 'Not dated',
           licence: [...new Set(waterSrcs.map((s) => s.licence).filter(Boolean))].join(' · ') || null,
-          note: ['The 1991–2020 average for each month, read at the nearest sea cell to the beach each city names; it is shown next to the swim months and never changes a score.', ...waterSrcs.map((s) => s.citation).filter(Boolean)].join(' ')
+          note: ['The 1991–2020 average for each month, read at the nearest sea cell to the beach each city names. It is shown next to the swim months and never changes a Score.', ...waterSrcs.map((s) => s.citation).filter(Boolean)].join(' ')
         }]
       : []),
     {
       input: 'U.S. travel advisory (shown, never scored)',
       source: { name: 'U.S. Department of State', url: 'https://travel.state.gov/en/international-travel/travel-advisories.html' },
       type: 'Official',
-      refreshed: fmtDate(dataAsOf.advisory) || '—'
+      refreshed: fmtDate(dataAsOf.advisory) || 'Not dated'
     }
   ]);
 
@@ -211,16 +213,16 @@
       </span>
       <p class="kicker">Methodology<span class="tld"> · {METHOD_VERSION}</span></p>
       <h1>How a month is scored</h1>
-      <p class="lede">Every city is scored for all twelve months. One headline <strong>Score</strong>
+      <p class="lede">Every city is scored for all twelve months. One <strong>Score</strong>
         blends five sub-scores. Some inputs are measured, some are modelled, and several are
-        editorial estimates set by hand. The table below says which is which.</p>
+        estimates set by hand. The table below says which is which.</p>
       <p class="ver num">Version {METHOD_VERSION}{LAST_UPDATED ? ` · last updated ${fmtDate(LAST_UPDATED)}` : ''}</p>
     </header>
 
     <section class="q">
-      <span class="qlabel">The headline: Score</span>
-      <p class="qhint">A weighted blend of five 0–100 sub-scores, then knocked down by a
-        low-safety floor so a beautiful month in a dangerous place can't ride the weather to the top.</p>
+      <span class="qlabel">One Score, the same for everyone</span>
+      <p class="qhint">A weighted blend of five 0–100 sub-scores, then pulled down by a
+        low-safety floor so a beautiful month in a risky place can't ride the weather to the top.</p>
       <div class="weights">
         {#each WEIGHTS as w}
           <div class="wrow">
@@ -230,21 +232,23 @@
           </div>
         {/each}
       </div>
-      <p class="qnote">Score defaults. Livability and High season re-weight the same
-        sub-scores live; Livability ignores season and events and only subtracts a small peak-season
-        crowding penalty. The safety floor always applies.</p>
+      <p class="qhint">Everyone sees the same Score for a city and month. Filters only hide
+        cities; they never change a Score. One setting does: <em>Include women's safety</em>, which
+        blends the women's street-safety estimate into the safety sub-score. While it is on, the
+        screens say so with a tag you can remove.</p>
+      <p class="qnote">The colours: great 85 and up, good 75 to 84, okay 65 to 74, poor under 65.</p>
     </section>
 
     <section class="q">
       <span class="qlabel">Weather</span>
       <p class="qhint">Day-high and night-low temperature against separate comfort bands, humidity,
-        and a tiered rain penalty (a few tropical downpours ≠ a washout). A per-month hazard flag,
+        and a tiered rain penalty (a few tropical downpours are not a washout). A per-month hazard flag,
         set by hand, scales the whole term down for typhoon, flood and heatwave months.</p>
     </section>
 
     <section class="q">
       <span class="qlabel">Air</span>
-      <p class="qhint">Monthly mean PM2.5 on a two-tier penalty curve — gentle to 35 µg/m³, then
+      <p class="qhint">Monthly mean PM2.5 on a two-tier penalty curve: gentle to 35 µg/m³, then
         steep, mirroring where health impact accelerates. Thresholds follow the WHO 2021 guideline
         and interim targets.</p>
     </section>
@@ -274,30 +278,27 @@
 
     <section class="q">
       <span class="qlabel">Women's street-safety</span>
-      <p class="qhint">Shown alongside Safety but <strong>not folded into the headline</strong> unless the
-        women's-safety setting is enabled. A country baseline from the share of women who say they feel
+      <p class="qhint">Shown alongside Safety but <strong>not part of the Score</strong> unless
+        <em>Include women's safety</em> is on in Settings. A country baseline from the share of women who say they feel
         safe walking alone at night, plus a hand-set per-city adjustment for harassment of foreign women
         and within-country variation.</p>
     </section>
 
     <section class="q">
-      <span class="qlabel">Season &amp; Events</span>
-      <p class="qhint">Season scores the month's tourism phase (peak → off). Events scores the
+      <span class="qlabel">Season and events</span>
+      <p class="qhint">Season scores the month's tourism phase, from peak to off, so crowded months
+        count for less. Events scores the
         biggest event on the city’s calendar for that month, on a 0–3 tier, so the score and the calendar always agree. Season phase, event dates and tiers are hand-set. Events
         is weighted lightly, because over a multi-week stay a single festival matters less than
         breathable air and safe streets. Each city sheet names the event behind the month's score.</p>
     </section>
 
     <section class="q">
-      <span class="qlabel">Cost &amp; Best Value</span>
-      <p class="qhint">Each city's monthly cost is the sum of eight itemized components for one anchor
-        persona (a solo nomad living mid-range), each with its own source, date and confidence,
-        then scaled for a couple and adjusted for accommodation seasonality. <strong>Best Value</strong>
-        is the only place the Score meets cost: Score ÷ (monthly cost in $1,000s)<sup>w</sup>, where
-        <em>w</em> is the cost weight. The default <em>w</em> = {DEFAULT_COST_WEIGHT} damps cost so a
-        great month at a fair price outranks a merely cheap one; <em>w</em> = 1 is the classic Score
-        per $1,000. You can change <em>w</em> on any Best Value ranking. A unitless index for
-        comparing cities.</p>
+      <span class="qlabel">Cost</span>
+      <p class="qhint">Each city's monthly cost is the sum of itemized costs for one person living
+        mid-range, each with its own source, date and confidence, then scaled for two people and
+        adjusted by season. Cost is never part of the Score. Cities lists the cheapest first inside
+        each colour, and in My year the "best value" planning style prefers cheaper good months.</p>
       {#if rentPass}
         <p class="qhint"><strong>Rent</strong> is what a month in an entire studio or one-bedroom
           costs on Airbnb: a flexible one-month stay in {fmtStayMonths(rentPass.months, ' or ')}, within 15 km
@@ -318,6 +319,30 @@
           Where a city had too few listings in a window, those months keep the earlier hand-set
           pattern.</p>
       {/if}
+    </section>
+
+    <section class="q">
+      <span class="qlabel">Stay limits</span>
+      <p class="qhint">My year gives two warnings. Neither hides a city or changes a Score, and both
+        can be switched off in Settings.</p>
+      <p class="qhint"><strong>Schengen 90/180</strong>: more than 90 days in the Schengen area in any
+        180 days. Days are counted as real calendar days across every rolling 180-day window. Turn it
+        off if you have an EU passport or residence permit.</p>
+      <p class="qhint"><strong>183 days in one country</strong>: a plan that puts 183 days or more in
+        one country, the usual mark for tax residency. Rules vary by country, so treat it as a prompt
+        to check, not tax advice.</p>
+    </section>
+
+    <section class="q">
+      <span class="qlabel">Swimming and sea temperature</span>
+      <p class="qhint">Swim months are set by hand for each city with a beach, lake, river or cenote
+        nearby. Sea temperature is the 1991–2020 average for each month, read at the sea cell nearest
+        the beach each city names{#if waterSrcs.length}, from {waterSrcs.map((s) => s.name).join(' and ')}{/if}.
+        {#if seaCities}{seaCities} cities have a number.{/if} Lakes, rivers and cenotes have no number.</p>
+      <p class="qhint">Both are for display only and never part of a Score. They show when
+        <em>Show swimming and sea temperature</em> is on in Settings, or when a swim filter is set.
+        Words for the water: under 16°C cold, 16 to 17 bracing, 18 to 19 cool, 20 to 24 comfortable,
+        25 to 28 warm, 29 and up bath-warm.</p>
     </section>
 
     <section class="q">
@@ -351,7 +376,7 @@
       <p class="qhint">These inputs are set by hand and are part of the score: the city
         adjustment to everyday crime, the visitor adjustment, season phase, event
         tiers and hazard flags. Also hand-set, but kept out of the score: swim months, and the per-city
-        women's-safety adjustment (unless you turn on the women's-safety setting). On each city sheet
+        women's-safety adjustment (unless <em>Include women's safety</em> is on). On each city sheet
         these are labelled <em>Editorial estimate</em>, with the note stored for them where one exists.</p>
       <p class="qhint">Confidence on the city sheet: <strong>High</strong> for official statistics and
         surveys with a stored link; <strong>Medium</strong> for modelled estimates and secondary city

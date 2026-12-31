@@ -32,7 +32,7 @@ export function documentHtml({ path, title, description, ogType = 'website', jso
   const url = SITE + path;
   const img = SITE + (ogImage ?? '/og.png');
   // Pages on a per-page card describe that card; the rest keep the site line.
-  const alt = ogAlt ?? `Monsoon — follow the good months. ${cityCount} cities scored month by month.`;
+  const alt = ogAlt ?? `Monsoon: follow the good months. ${cityCount} cities scored month by month.`;
   const ld = jsonLd ? { '@context': 'https://schema.org', '@graph': jsonLd } : null;
   return `<!doctype html>
 <html lang="en">

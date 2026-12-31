@@ -1,12 +1,12 @@
 <script>
-  // /city/<slug>/ — one city across twelve months. Every value comes from the
+  // /city/<slug>/: one city across twelve months. Every value comes from the
   // public view (publicData.js) or from derive.js over the app's own scoring.
   import Shell from './Shell.svelte';
   import MonthStrip from '../lib/MonthStrip.svelte';
   import { MONTHS, fmtMoney, fmtTemp } from '../lib/data.svelte.js';
   import { MONTHS_LONG, monthPath, cityPath, appCityUrl, appYearUrl, monthsText } from './derive.js';
 
-  let { c, year, rows, related, sources, safety, cost, hubs = [], regionLabel, comparisons = [], site, crumbs } = $props();
+  let { c, year, rows, related, sources, sea = null, safety, cost, hubs = [], regionLabel, comparisons = [], site, crumbs } = $props();
 
   const r = (n) => Math.round(n);
   const range = ([a, b]) => (a === b ? fmtMoney(a) : `${fmtMoney(a)}–${fmtMoney(b)}`);
@@ -28,7 +28,7 @@
   </div>
 
   <p class="lede">
-    {#if year.standout}<strong>{year.summary}</strong>{:else}<strong>No month reaches the good band (75+).</strong>{/if}
+    {#if year.standout}<strong>{year.summary}</strong>{:else}<strong>No month scores as good (75 or more).</strong>{/if}
     Its highest Score is {MONTHS_LONG[year.best]} ({r(year.q[year.best])}); its lowest is {MONTHS_LONG[year.worst]} ({r(year.q[year.worst])}).
     {#if year.avoid}Months scoring under 65: {year.avoid}.{/if}
     {#if year.hazards.length}Hazard flags: {#each year.hazards as h, i}{h.note} ({h.when}){i < year.hazards.length - 1 ? '; ' : '.'}{/each}{/if}
@@ -90,8 +90,8 @@
               <th scope="row"><a href={monthPath(i)}>{MONTHS_LONG[i]}</a></th>
               <td><span class="pill band-{year.cells[i].band}">{r(year.q[i])}</span></td>
               <td class="num">{fmtTemp(row.m.high)} / {fmtTemp(row.m.low)}</td>
-              <td class="num">{row.m.rain ?? '—'}</td>
-              <td class="num">{row.m.pm25 ?? '—'} <span class="muted small">{row.m.airCat}</span></td>
+              <td class="num">{row.m.rain ?? 'n/a'}</td>
+              <td class="num">{row.m.pm25 ?? 'n/a'} <span class="muted small">{row.m.airCat}</span></td>
               <td>{row.m.season}</td>
               <td class="num">{fmtMoney(row.m.cost1)}</td>
               <td class="num">{fmtMoney(row.m.cost2)}</td>
@@ -107,6 +107,30 @@
     <p class="small muted">PM2.5 is the monthly mean in µg/m³. Costs are per month, in US dollars.</p>
   </section>
 
+  {#if sea}
+    <section aria-labelledby="sea">
+      <h2 id="sea">Sea temperature</h2>
+      <p>Average sea temperature {sea.spot ? `at ${sea.spot} for each month` : 'for each month'}{#if c.swim?.months?.length}, with the usual swim season ({monthsText(c.swim.months)}) marked{/if}. It is for planning only and never part of the Score.</p>
+      <div class="tablewrap">
+        <table class="sea">
+          <thead><tr><th scope="col">Month</th><th scope="col">°C</th><th scope="col">°F</th><th scope="col">Feels</th><th scope="col">Swim season</th></tr></thead>
+          <tbody>
+            {#each sea.rows as w, i}
+              <tr>
+                <th scope="row">{MONTHS_LONG[i]}</th>
+                <td class="num">{w.c}</td>
+                <td class="num">{w.f}</td>
+                <td>{w.word}</td>
+                <td>{w.swim ? 'Yes' : ''}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Source: {#each sea.sources as s, j}{j ? '; ' : ''}{#if s.url}<a href={s.url}>{s.name}</a>{:else}{s.name}{/if}{/each}. The 1991–2020 average for each month, read at the sea cell nearest the beach{sea.distanceKm != null ? ` (${sea.distanceKm} km away)` : ''}.{#if sea.licence}{' '}Licence: {sea.licence}.{/if}{#each sea.citations as ct}{' '}{ct}{/each}</p>
+    </section>
+  {/if}
+
   {#if c.narrative || events.length}
     <section aria-labelledby="draw">
       <h2 id="draw">The draw{c.draw ? `: ${c.draw.toLowerCase()}` : ''}</h2>
@@ -117,7 +141,7 @@
           {#each events as e}
             <li>
               <span class="when">{monthsText(e.months)}</span>
-              <span><b>{e.name}</b>{#if e.tier >= 3}<span class="tier">Major</span>{/if}{#if e.blurb}<span class="muted"> — {e.blurb}</span>{/if}</span>
+              <span><b>{e.name}</b>{#if e.tier >= 3}<span class="tier">Major</span>{/if}{#if e.blurb}<span class="muted">: {e.blurb}</span>{/if}</span>
             </li>
           {/each}
         </ul>
@@ -185,7 +209,7 @@
                 <th scope="row">{it.label}</th>
                 <td class="num">{fmtMoney(it.usd)}</td>
                 <td class="note">{#if it.url}<a href={it.url}>{it.source ?? 'source'}</a>{:else}{it.sourceText}{/if}{it.asOf ? ` · ${it.asOf}` : ''}</td>
-                <td>{it.confidence ?? '—'}</td>
+                <td>{it.confidence ?? 'Not given'}</td>
               </tr>
             {/each}
           </tbody>
@@ -200,7 +224,7 @@
       {#each sources as s}
         <li>
           <b>{s.label}</b>{#if s.chip}<span class="chip {s.chip === 'Editorial estimate' ? 'editorial' : s.chip === 'Low' ? 'low' : ''}">{s.chip}</span>{/if}
-          — {s.text}{#each s.links as l, j}{j === 0 ? ' ' : ', '}<a href={l.url}>{l.name}</a>{/each}
+          {s.text}{#each s.links as l, j}{j === 0 ? ' ' : ', '}<a href={l.url}>{l.name}</a>{/each}
         </li>
       {/each}
     </ul>
