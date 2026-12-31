@@ -122,10 +122,12 @@ function provRowBits(pv) {
   };
 }
 
-const ESTIMATE_SOURCE = 'Estimate — being replaced with measured data';
+const ESTIMATE_SOURCE = 'Estimate, to be replaced with measured data';
 
 // ---- Month group: score, weather, hazard, air, season, events ----
-export function monthRows(city, mIdx, { sources, settings, weights, presetLabel, peakPenalty, detailReady, fmtTemp }) {
+// weights: SCORE_WEIGHTS (one Score, the same for everyone). Older callers may
+// still pass presetLabel / peakPenalty; they are ignored.
+export function monthRows(city, mIdx, { sources, settings, weights, detailReady, fmtTemp }) {
   const m = city.months[mIdx];
   const s = settings ?? {};
   const pct = (x) => Math.round(x * 100);
@@ -133,10 +135,10 @@ export function monthRows(city, mIdx, { sources, settings, weights, presetLabel,
 
   rows.push({
     label: 'Score',
-    input: `The five sub-scores below, weighted by the ${presetLabel} lens.`,
+    input: 'The five parts below, weighted the same way for everyone.',
     sources: [],
-    sourceText: 'Computed on this page from the inputs below',
-    method: `Weather ${pct(weights.weather)}% · safety ${pct(weights.safety)}% · air ${pct(weights.air)}% · season ${pct(weights.season)}% · events ${pct(weights.events)}%${peakPenalty ? `, minus ${peakPenalty} in peak season` : ''}. Safety below ${s.safety_floor_threshold ?? 55} scales the whole score down.`
+    sourceText: 'Worked out on this page from the parts below',
+    method: `Weather ${pct(weights.weather)}% · safety ${pct(weights.safety)}% · air ${pct(weights.air)}% · season ${pct(weights.season)}% · festivals ${pct(weights.events)}%. Safety below ${s.safety_floor_threshold ?? 55} pulls the whole Score down.`
   });
 
   const clim = provFor(city, 'climate', sources);
@@ -180,19 +182,18 @@ export function monthRows(city, mIdx, { sources, settings, weights, presetLabel,
 
   const tier = m.evtTier ?? 0;
   rows.push({
-    label: 'Events',
+    label: 'Festivals',
     value: Math.round(m.eventScore),
     input: tier > 0
-      ? `${m.evt ? `${m.evt} — ` : ''}tier ${tier} of 3`
-      : 'No notable event this month (tier 0)',
+      ? `${m.evt ? `${m.evt}, ` : ''}tier ${tier} of 3`
+      : 'No notable festival this month (tier 0)',
     sources: [],
     chip: 'editorial',
-    method: `${s.event_base ?? 50} + ${s.event_per_tier ?? 16.67} per tier. The month scores the biggest event on this city’s calendar; event dates and tiers are hand-set.`
+    method: `${s.event_base ?? 50} + ${s.event_per_tier ?? 16.67} per tier. The month counts the biggest festival on this city’s calendar. Dates and tiers are set by hand.`
   });
 
-  const water = waterRow(city, mIdx, { sources, fmtTemp });
-  if (water) rows.push(water);
-
+  // Sea temperature has its own row in the Swimming block (waterRow below),
+  // shown only when swimming shows.
   return rows;
 }
 
@@ -209,9 +210,9 @@ export function waterRow(city, mIdx, { sources, fmtTemp } = {}) {
   return {
     label: 'Sea temperature',
     value: formatWater(c, units),
-    input: `${band ? `${band.label} water` : 'Sea temperature'}${spot}, monthly mean. Shown only, not scored.`,
+    input: `${band ? `${band.label} water` : 'Sea temperature'}${spot}, monthly average. Shown only. It never changes the Score.`,
     ...(pv ? { ...provRowBits(pv), type: 'Satellite-based climatology' } : { sources: [] }),
-    method: 'Average sea surface temperature for this month over 1991–2020, at the nearest sea cell to the beach. Swim months are set by hand and can differ (surf, lifeguard seasons).'
+    method: 'The average sea temperature at the surface for this month over 1991 to 2020, at the nearest point of open sea to the beach. The swim season is set by hand and can differ (surf, lifeguard seasons).'
   };
 }
 

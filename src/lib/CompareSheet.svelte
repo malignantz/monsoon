@@ -5,26 +5,30 @@
   import { safetyLabel } from './safetyBands.js';
   import { compareShareUrl } from './urlState.js';
   import { focusTrap, isTopLayer } from './focusTrap.js';
-  import { cityByKey, stripCells, qolFor, valueFor, band, cityCost, partyWord, fmtMoney, fmtTemp, swimNow, fmtMonthRange, eventsInMonth, MONTHS, MONTH_LETTERS, PRESETS, normalizePresetKey, prefs, detailStatus, retryDetail, shareOrCopy, DEFAULT_COST_WEIGHT, costWeightStop } from './data.svelte.js';
+  import { cityByKey, stripCells, qolFor, band, cityCost, partyWord, fmtMoney, fmtTemp, eventsInMonth, MONTHS, MONTH_LETTERS, prefs, stayLimits, detailStatus, retryDetail, shareOrCopy } from './data.svelte.js';
+  import { showSwim } from './filters.svelte.js';
+  import { BAND_WORD, monthRanges } from './monthText.js';
+  import { WOMENS_SAFETY_TAG } from './scoreWords.js';
+  import { waterC, formatWater } from './water.js';
   import { bestOf, compareFindings } from './compare.js';
 
   // The comparison: 2–3 cities side by side for one month, over This month.
   // Same dialog pattern as the city sheet (scrim, focus in on open, back out on
   // close, Escape closes, bottom sheet on phones). Every number comes from the
-  // shared scoring helpers under the active lens, party and value model.
+  // shared helpers: one Score, the visitor's party and currency.
   //
   // covered: a city sheet is open on top, so it owns Escape and the arrows.
-  let { keys, month, preset, costWeight, covered = false, onmonth, onremove, onclose, onopencity, onaddtoyear } = $props();
+  let { keys, month, covered = false, onmonth, onremove, onclose, onopencity, onaddtoyear } = $props();
 
   let sheetEl = $state(null);
 
   const list = $derived(keys.map((k) => cityByKey.get(k)).filter(Boolean));
   const n = $derived(list.length);
   const monthLong = $derived(new Date(2026, month, 1).toLocaleString('en-US', { month: 'long' }));
-  const lensKey = $derived(normalizePresetKey(preset));
   const party = $derived(partyWord());
-
-  const BAND_WORD = { great: 'great', good: 'good', ok: 'ok', bad: 'avoid' };
+  const partyText = $derived(party === 'solo' ? 'for one person' : 'for two');
+  const swimOn = $derived(showSwim());
+  const schengenOn = $derived(stayLimits().schengen);
 
   const step = (d) => onmonth((month + d + 12) % 12);
 
@@ -74,8 +78,8 @@
   const cols = $derived(
     list.map((c) => {
       const m = c.months[month];
-      const cells = stripCells(c, preset);
-      const q = qolFor(c, month, preset);
+      const cells = stripCells(c);
+      const q = qolFor(c, month);
       return {
         c,
         m,
@@ -83,7 +87,6 @@
         summary: stripSummary(cells),
         q: Math.round(q),
         band: band(q),
-        v: valueFor(c, month, preset, costWeight),
         cost: Math.round(cityCost(m)),
         saf: c.safety ?? {},
         event: eventsInMonth(c, month)[0] ?? null
@@ -91,7 +94,7 @@
     })
   );
 
-  const findings = $derived(compareFindings(list, month, preset, costWeight));
+  const findings = $derived(compareFindings(list, month));
 
   // Detail-layer cells: an ellipsis while loading, a dash once it has failed
   // (the banner at the top carries the Retry), exactly as the city sheet does.
@@ -110,26 +113,18 @@
       {
         id: 'headline',
         rows: [
-          { label: 'Score', kind: 'score', vals: cols.map((x) => x.q), best: 'high' },
-          {
-            label: 'Best Value',
-            sub: 'Score for the money',
-            kind: 'num',
-            vals: cols.map((x) => Number(x.v.toFixed(1))),
-            texts: cols.map((x) => x.v.toFixed(1)),
-            best: 'high'
-          }
+          { label: 'Score', kind: 'score', vals: cols.map((x) => x.q), best: 'high' }
         ]
       },
       {
         id: 'sub',
-        title: 'Sub-scores',
+        title: 'What goes into the Score',
         rows: [
           { label: 'Weather', kind: 'bar', vals: cols.map((x) => round(x.m.weather)), best: 'high' },
           { label: 'Air', kind: 'bar', vals: cols.map((x) => round(x.m.air)), best: 'high' },
           { label: 'Safety', kind: 'bar', vals: cols.map((x) => round(x.saf.score)), best: 'high' },
           { label: 'Season', kind: 'bar', vals: cols.map((x) => round(x.m.seasonScore)), best: 'high' },
-          { label: 'Events', kind: 'bar', vals: cols.map((x) => round(x.m.eventScore)), best: 'high' }
+          { label: 'Festivals', kind: 'bar', vals: cols.map((x) => round(x.m.eventScore)), best: 'high' }
         ]
       },
       {
@@ -160,8 +155,8 @@
           { label: 'Everyday crime', kind: 'num', vals: cols.map((x) => (ready ? round(x.saf.crime?.sub) : null)), texts: cols.map((x) => (ready ? (round(x.saf.crime?.sub) ?? '—') + '' : pending)), best: 'high' },
           { label: 'Road deaths', kind: 'num', vals: cols.map((x) => (ready ? round(x.saf.road?.sub) : null)), texts: cols.map((x) => (ready ? (round(x.saf.road?.sub) ?? '—') + '' : pending)), best: 'high' },
           {
-            label: 'Women’s street-safety',
-            sub: prefs.womensSafety ? 'blended into Safety' : '',
+            label: 'Women’s street safety',
+            sub: prefs.womensSafety ? 'counts in the Score now' : 'shown only',
             kind: 'num',
             vals: cols.map((x) => round(x.saf.womensSafety?.sub)),
             texts: cols.map((x) => (round(x.saf.womensSafety?.sub) ?? '—') + ''),
@@ -175,41 +170,60 @@
         title: 'Cost',
         rows: [
           {
-            label: `Per month, ${party}`,
-            sub: `rent at ${MONTHS[month]} rates`,
+            label: `A month, ${partyText}`,
+            sub: `rent at ${MONTHS[month]} prices`,
             kind: 'num',
             vals: cols.map((x) => x.cost),
-            texts: cols.map((x) => `${fmtMoney(x.cost)}/mo`),
+            texts: cols.map((x) => fmtMoney(x.cost)),
             best: 'low'
           }
         ]
       },
       {
-        id: 'flags',
-        title: 'Visa & water',
-        rows: [
-          { label: 'Schengen', kind: 'text', texts: cols.map((x) => (x.c.schengen ? '◆ Counts toward 90/180' : 'Outside Schengen')), schengen: cols.map((x) => !!x.c.schengen) },
-          {
-            label: 'Swim',
-            kind: 'text',
-            texts: cols.map((x) =>
-              !x.c.swim ? 'No swimming listed' : swimNow(x.c, month) ? `≋ Swim now · ${x.c.swim.body}` : `Too cold now · ${fmtMonthRange(x.c.swim.months)}`
-            )
-          }
-        ]
-      },
-      {
         id: 'event',
-        title: `${monthLong}’s event`,
-        rows: [{ label: 'Worth planning around', kind: 'event' }]
+        title: `Festivals in ${monthLong}`,
+        rows: [{ label: 'Biggest festival', kind: 'event' }]
       }
     ];
-    // Hazard seasons only earn a row when one of the cities has one this month.
+    // Rough-weather seasons only earn a row when one of the cities has one this month.
     if (cols.some((x) => x.m.risk >= 1)) {
-      g[5].rows.push({
-        label: 'Hazard',
+      g.find((x) => x.id === 'conditions').rows.push({
+        label: 'Rough weather',
         kind: 'text',
-        texts: cols.map((x) => (x.m.risk >= 1 ? `⚠ ${x.m.riskNote || (x.m.risk === 2 ? 'Severe hazard season' : 'Elevated hazard season')}` : 'None flagged'))
+        texts: cols.map((x) => (x.m.risk >= 1 ? `⚠ ${x.m.riskNote || (x.m.risk === 2 ? 'Severe weather season' : 'Rough weather season')}` : 'None this month'))
+      });
+    }
+    // Stay limits and swimming: each row only while its setting shows it.
+    const extra = [];
+    if (schengenOn) {
+      extra.push({ label: 'Schengen', kind: 'text', texts: cols.map((x) => (x.c.schengen ? 'Counts toward 90 days in any 180' : 'Outside the Schengen area')), schengen: cols.map((x) => !!x.c.schengen) });
+    }
+    if (swimOn) {
+      const sea = cols.map((x) => waterC(x.c, month));
+      if (sea.some((c) => c != null)) {
+        extra.push({
+          label: 'Sea temperature',
+          sub: `average in ${MONTHS[month]}`,
+          kind: 'text',
+          texts: cols.map((x, i) => (sea[i] != null ? formatWater(sea[i], prefs.units) : x.c.swim ? 'No number' : '—'))
+        });
+      }
+      extra.push({
+        label: 'Swim season',
+        kind: 'text',
+        texts: cols.map((x) => {
+          const sw = x.c.swim;
+          if (!sw?.months?.length) return 'No swimming spot listed';
+          const inNow = sw.months.includes(month + 1);
+          return `${inNow ? '≋ ' : ''}${monthRanges(sw.months.map((n) => n - 1))}`;
+        })
+      });
+    }
+    if (extra.length) {
+      g.splice(g.length - 1, 0, {
+        id: 'flags',
+        title: schengenOn && swimOn ? 'Stay limits and swimming' : schengenOn ? 'Stay limits' : 'Swimming',
+        rows: extra
       });
     }
     for (const grp of g) for (const r of grp.rows) r.bests = r.best ? bestOf(r.vals, r.best) : new Set();
@@ -249,7 +263,7 @@
           </span>
         </div>
         <p class="sub" id="cmp-sub">
-          {PRESETS[lensKey].label} lens{prefs.womensSafety ? ' · women’s safety blended' : ''} · costs {party === 'solo' ? 'solo' : 'for a couple'}{costWeight !== DEFAULT_COST_WEIGHT ? ` · cost counts: ${costWeightStop(costWeight).word.toLowerCase()}` : ''}
+          Prices {partyText}.{prefs.womensSafety ? ` ${WOMENS_SAFETY_TAG}.` : ''}
         </p>
       </div>
       <div class="hctl">
@@ -323,7 +337,7 @@
               {#each cols as x (x.c.key)}
                 <th scope="col" class="ch">
                   <div class="ch-in">
-                    <button type="button" class="cname" onclick={() => onopencity(x.c.key)} title="Open the {x.c.name} sheet">{x.c.name}</button>
+                    <button type="button" class="cname" onclick={() => onopencity(x.c.key)} title="Open {x.c.name}">{x.c.name}</button>
                     <span class="ccountry">{x.c.country}</span>
                     {#if n > 2}
                       <button type="button" class="crm" onclick={() => remove(x.c.key)} aria-label="Remove {x.c.name} from comparison" title="Remove">×</button>
@@ -369,7 +383,7 @@
                           <span class="ev" class:major={x.event.tier >= 3}>{x.event.name}</span>
                           {#if x.event.tier >= 3}<span class="etier">major</span>{/if}
                         {:else}
-                          <span class="none">No major event</span>
+                          <span class="none">None this month</span>
                         {/if}
                       {:else}
                         <span class="t" class:sch={r.schengen?.[i]}>{r.texts[i]}</span>
@@ -384,12 +398,12 @@
 
           <tfoot>
             <tr>
-              <th scope="row" class="rl">Next</th>
+              <th scope="row" class="rl"><span class="sr-only">Actions</span></th>
               {#each cols as x (x.c.key)}
                 <td>
                   <div class="acts">
-                    <button type="button" class="act" onclick={() => onopencity(x.c.key)}>City sheet <span aria-hidden="true">→</span><span class="sr-only"> for {x.c.name}</span></button>
-                    <button type="button" class="act add" onclick={() => onaddtoyear(x.c.key, month)} title="Add {x.c.name} to your year, starting {MONTHS[month]}">+ Add to year<span class="sr-only"> ({x.c.name})</span></button>
+                    <button type="button" class="act" onclick={() => onopencity(x.c.key)}>Open {x.c.name} <span aria-hidden="true">→</span></button>
+                    <button type="button" class="act add" onclick={() => onaddtoyear(x.c.key, month)}>Add to my year<span class="sr-only">: {x.c.name}</span></button>
                   </div>
                 </td>
               {/each}
