@@ -25,6 +25,7 @@ import { cityByKey, monthOccupancy, sanitizeStays } from './data.svelte.js';
 import {
   MAX_PLANS,
   readPlans,
+  planLabel,
   addPlan,
   renameIn,
   duplicateIn,
@@ -183,9 +184,10 @@ if (typeof window !== 'undefined') {
 // [{ id, name, stays, months, current }] in the order they were made. `name`
 // may be '' (show "My year"); `months` is how many months the plan fills.
 export function planList() {
-  return fullState().plans.map((p) => ({
+  return fullState().plans.map((p, i) => ({
     id: p.id,
     name: p.name,
+    label: planLabel(p.name, i),
     stays: p.stays,
     months: monthsFilled(p.stays),
     current: p.id === store.currentId

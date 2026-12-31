@@ -76,7 +76,7 @@ await test('add, rename, duplicate and switch return new states and never mutate
   assert.equal(ren.plans[1].updated, NOW + 1);
   const d = P.duplicateIn(ren, s0.currentId, { now: NOW });
   assert.ok(d.ok);
-  assert.equal(d.state.plans[1].name, 'Copy of My year');
+  assert.equal(d.state.plans[1].name, 'Copy of Plan 1');
   assert.deepEqual(d.state.plans[1].stays, [st('a', 0, 3)]);
   assert.notEqual(d.state.plans[1].stays, s0.plans[0].stays);
   assert.equal(d.state.currentId, d.id);
@@ -154,7 +154,7 @@ try {
     assert.equal(keys(), 'lisbon@3+2');
     const list = R.planList();
     assert.equal(list.length, 1);
-    assert.deepEqual({ ...list[0], id: undefined, stays: undefined }, { id: undefined, name: 'Old year', stays: undefined, months: 2, current: true });
+    assert.deepEqual({ ...list[0], id: undefined, stays: undefined }, { id: undefined, name: 'Old year', label: 'Old year', stays: undefined, months: 2, current: true });
     assert.equal(R.currentPlanId(), list[0].id);
   });
 

@@ -108,14 +108,20 @@ export function renameIn(state, id, name, now = Date.now()) {
   return { ...state, plans: state.plans.map((p) => (p.id === id ? { ...p, name: cleanName(name), updated: now } : p)) };
 }
 
-// "Copy of Summer in Asia" ("Copy of My year" for an unnamed plan), right
+// What a plan is called on screen: its name, or "Plan 1", "Plan 2"… by its
+// place in the list when it has none. Display only: nothing is stored.
+export function planLabel(name, index) {
+  return String(name ?? '').trim() || `Plan ${index + 1}`;
+}
+
+// "Copy of Summer in Asia" ("Copy of Plan 1" for an unnamed plan), right
 // after the original, and current.
 export function duplicateIn(state, id, { now = Date.now() } = {}) {
   const src = state.plans.find((p) => p.id === id);
   if (!src) return { ok: false, reason: 'unknown' };
   if (state.plans.length >= MAX_PLANS) return { ok: false, reason: 'limit' };
   const pid = makeId(state.plans.map((p) => p.id), now);
-  const copy = plan(pid, `Copy of ${src.name || 'My year'}`, src.stays, now);
+  const copy = plan(pid, `Copy of ${planLabel(src.name, state.plans.indexOf(src))}`, src.stays, now);
   const at = state.plans.indexOf(src) + 1;
   const plans = [...state.plans.slice(0, at), copy, ...state.plans.slice(at)];
   return { ok: true, id: pid, state: { ...state, currentId: pid, plans } };

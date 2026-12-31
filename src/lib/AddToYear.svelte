@@ -43,7 +43,7 @@
 
   const plans = $derived(planList());
   const currentPlan = $derived(plans.find((p) => p.current));
-  const planName = (p) => (p?.name?.trim() ? p.name : 'My year');
+  const planName = (p) => p?.label ?? 'Plan 1';
 
   function firstStart() {
     if (moving) return moving.start;

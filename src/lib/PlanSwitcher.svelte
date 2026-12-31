@@ -1,5 +1,5 @@
 <script>
-  // The plan switcher at the top of My year: the current plan's name ("My year"
+  // The plan switcher at the top of My year: the current plan's name ("Plan 1", "Plan 2"…
   // when unnamed) opens a menu with every saved plan and how full it is, and
   // New plan, Rename, Duplicate and Delete. Delete records an undo point; the
   // caller shows the Undo toast (onundoable).
@@ -30,7 +30,7 @@
   const plans = $derived(planList());
   const current = $derived(plans.find((p) => p.current));
   const atLimit = $derived(plans.length >= MAX_PLANS);
-  const label = (p) => (p?.name?.trim() ? p.name : 'My year');
+  const label = (p) => p?.label ?? 'Plan 1';
   const monthsText = (n) => `${n} of 12 months`;
 
   // Lets My year open the list (e.g. from a shared plan at the plan limit).
@@ -135,9 +135,10 @@
     bind:this={btn}
     aria-expanded={open}
     aria-controls="{uid}-menu"
+    aria-label="Choose a plan. Plan: {label(current)}, {monthsText(current?.months ?? 0)}"
     onclick={toggle}
   >
-    <span class="ps-name">{label(current)}</span>
+    <span class="ps-name"><span class="ps-k">Plan:</span> {label(current)}</span>
     <span class="ps-meta num">{monthsText(current?.months ?? 0)}{plans.length > 1 ? ` · ${plans.length} plans` : ''}</span>
     <svg class="ps-chev" class:open viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
       <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -162,7 +163,7 @@
       {#if renaming}
         <form class="ps-form" onsubmit={saveRename}>
           <label for="{uid}-name" class="ps-formlbl">Name this plan</label>
-          <input id="{uid}-name" type="text" bind:this={input} bind:value={draft} maxlength="60" placeholder="My year" autocomplete="off" />
+          <input id="{uid}-name" type="text" bind:this={input} bind:value={draft} maxlength="60" placeholder={label(current)} autocomplete="off" />
           <div class="ps-formact">
             <button type="submit" class="chip primary">Save</button>
             <button type="button" class="chip" onclick={() => (renaming = false)}>Cancel</button>
@@ -198,24 +199,24 @@
     gap: 2px 10px;
     max-width: 100%;
     min-height: 40px;
-    padding: 4px 12px 4px 0;
-    border: none;
-    border-radius: 6px;
-    background: none;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
     text-align: left;
     color: var(--ink);
   }
 
-  .ps-btn:hover .ps-name { text-decoration-color: var(--ink); }
+  .ps-btn:hover { border-color: var(--ink-3); }
   .ps-btn:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
 
   .ps-name {
     font-size: 16px;
     font-weight: 600;
     overflow-wrap: anywhere;
-    text-decoration: underline dotted var(--ink-3);
-    text-underline-offset: 4px;
   }
+
+  .ps-k { font-weight: 500; color: var(--ink-2); }
 
   .ps-meta { font-size: 12px; color: var(--ink-3); }
 
