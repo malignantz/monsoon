@@ -51,7 +51,9 @@
     findSamePlan,
     switchPlan,
     planList,
-    MAX_PLANS
+    MAX_PLANS,
+    undoInfo,
+    undo
   } from './route.svelte.js';
   import { ANCHOR_PLACES, resolveAnchors, STYLES, styleBlurb, legWhy, pickWhy, shortName } from './yearPlan.js';
   import {
@@ -74,7 +76,16 @@
   // share keys from the URL). onmovestay(stay, index) opens App's Add to my
   // year panel on a stay (Edit). onundoable({ text? }) asks App to show the
   // Undo toast for the change just made. onsettings opens Settings.
-  let { sharedRoute = null, sharedName = '', onsharedresolved, onopen, onmovestay, onundoable, onsettings = null } = $props();
+  let { sharedRoute = null, sharedName = '', onsharedresolved, onopen, onmovestay, onundoable, onsettings = null, toastShown = false } = $props();
+
+  // Undo lasts until the next change, not as long as the toast: once the
+  // toast has gone, a quiet link under the heading keeps it reachable.
+  const undoNow = $derived(undoInfo());
+  let undoSaid = $state('');
+  function undoFromLink() {
+    if (undo()) undoSaid = 'Undone';
+    focusAfter(() => headingEl);
+  }
 
   const DEFAULT_NAME = 'My year';
 
@@ -110,6 +121,10 @@
 
   // ── The plan on the board ──
   const boardOcc = $derived(monthOccupancy(boardStays));
+  // The phone list explains ★ once, under the first stay whose strip shows one.
+  const festKeyAt = $derived(
+    boardOcc.findIndex((o, m) => o && o.start === m && stripCells(cityByKey.get(o.key)).some((x) => x.fest))
+  );
   const stats = $derived(routeStats(boardStays));
   const sch = $derived(stats.schengen);
   const cty = $derived(countryCheck(boardStays));
@@ -199,7 +214,7 @@
     if (!r.ok) return;
     track('shared_route_save', { stays: sharedRoute?.length ?? 0, plans: plans.length });
     onsharedresolved?.();
-    onundoable?.({ text: 'Saved to your plans. Your other plans are unchanged.' });
+    onundoable?.({ text: onlyEmpty ? 'Saved to your plans.' : 'Saved to your plans. Your other plans are unchanged.' });
     focusAfter(() => headingEl);
   }
 
@@ -214,9 +229,9 @@
     focusAfter(() => headingEl);
   }
 
-  async function openPlanList() {
-    onsharedresolved?.();
-    await tick();
+  // At the plan limit the preview stays open: the plan menu opens inside it,
+  // and once a plan is deleted "Save to my plans" comes back.
+  function openPlanList() {
     switcher?.openMenu();
   }
 
@@ -558,6 +573,10 @@
         <h1 tabindex="-1" bind:this={headingEl}>My year<span class="dot">.</span></h1>
         <PlanSwitcher bind:this={switcher} onundoable={() => onundoable?.()} onswitch={() => (selStart = -1)} />
       {/if}
+      {#if undoNow && !toastShown}
+        <button type="button" class="linkbtn undolink" onclick={undoFromLink}>Undo: {undoNow.label}</button>
+      {/if}
+      <span class="sr-only" role="status">{undoNow ? '' : undoSaid}</span>
     </div>
     {#if !previewing && route.stays.length > 0}
       <div class="head-right">
@@ -587,6 +606,7 @@
         </span>
         {#if !sameId && plansFull}
           <span class="preview-sub warn">You have {MAX_PLANS} plans, the most this device keeps. Delete one to save this plan.</span>
+          <PlanSwitcher bind:this={switcher} onundoable={() => onundoable?.()} onswitch={() => (selStart = -1)} />
         {/if}
       </div>
       <div class="preview-act">
@@ -875,7 +895,7 @@
             class:sel={!previewing && cell.m === selStart}
             aria-label="{MONTH_NAMES[cell.m]}{cell.filled ? '' : ', open'}"
             onclick={() => scrollToMonth(cell.m)}
-          ><span class="ovl">{MONTH_LETTERS[cell.m]}</span></button>
+          ><span class="ovl">{MONTHS[cell.m]}</span></button>
         {/each}
       </div>
 
@@ -924,7 +944,8 @@
                 </div>
                 <p class="mmeta num">{rangeLabel(o.start, o.len)} · {monthsWord(o.len)} · about {fmtMoney(stayCostAvg(o))} a month</p>
                 {#if swimOn}<p class="msea">{@render staySea(o)}</p>{/if}
-                <div class="mstrip"><MonthStrip cells={stripCells(c)} frameFrom={o.start} frameLen={o.len} /></div>
+                <div class="mstrip" class:keyed={festKeyAt === m}><MonthStrip cells={stripCells(c)} frameFrom={o.start} frameLen={o.len} /></div>
+                {#if festKeyAt === m}<p class="mkey"><span aria-hidden="true">★</span> marks a month with a major festival.</p>{/if}
                 {#if !previewing}
                   <div class="mrow-act">
                     <button type="button" class="medit" aria-label="Edit the {c.name} stay" onclick={() => editOne(o)}>Edit</button>
@@ -1991,16 +2012,17 @@
      when screen.mobile is true, so the rules never touch the desktop board. */
   .myr-m { margin-top: 16px; }
 
-  /* Year overview: 12 read-only cells for orientation; tap scrolls to a month. */
+  /* Year overview: 12 read-only cells for orientation; tap scrolls to a month.
+     Two rows of six, so each cell is a 44px target even at 320 wide. */
   .ov {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 3px;
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    gap: 4px;
     margin-bottom: 14px;
   }
 
   .ovcell {
-    height: 40px;
+    height: 44px;
     border: 1px dashed var(--line);
     border-radius: 6px;
     background: transparent;
@@ -2111,6 +2133,8 @@
   .mmeta { margin: 5px 0 10px; font-size: 12px; color: var(--ink-2); }
 
   .mstrip { margin-bottom: 12px; }
+  .mstrip.keyed { margin-bottom: 4px; }
+  .mkey { margin: 0 0 10px; font-size: 11.5px; color: var(--ink-3); }
 
   .mrow-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
@@ -2332,6 +2356,16 @@
   }
 
   .linkbtn:hover { color: var(--terra); }
+
+  /* Undo after the toast has gone: quiet, under the plan menu. */
+  .undolink {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-size: 13.5px;
+    color: var(--ink-2);
+    text-decoration-color: var(--line);
+  }
 
   /* Stay limits: one pill per switched-on rule; each opens its panel. */
   .limits {

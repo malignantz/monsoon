@@ -112,10 +112,10 @@
 
   .x {
     position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 32px;
-    height: 32px;
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--card);

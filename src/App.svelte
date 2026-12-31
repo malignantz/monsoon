@@ -712,6 +712,7 @@
         onmovestay={(stay, i) => openAddPanel(stay.key, stay.start, i)}
         onundoable={showUndoToast}
         onsettings={openSettings}
+        toastShown={!!(toast && toastText)}
       />
     {:else}
       {@render lazyWait(MyYearL, null, 'Loading My year…')}
