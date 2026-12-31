@@ -32,7 +32,6 @@
   import { filterState, showSwim, regionName } from './filters.svelte.js';
   import { route } from './route.svelte.js';
   import { MONTH_NAMES, BAND_WORD, bandOf, verdictText, reasons, outlook, bestText, monthRanges } from './monthText.js';
-  import { SCORE_HELP, SCORE_HELP_TITLE } from './scoreWords.js';
   import { waterYear, formatWater } from './water.js';
   import { safetyLabel } from './safetyBands.js';
   import { monthRows, safetyRows, scopeText, fmtAdj, costRows, cityDataDates, reportUrl, fmtDate, CHIP_LABEL, normConfidence, rentLine, fmtStayMonths } from './provenance.js';
@@ -268,7 +267,7 @@
           <span class="badge band-{qBand}" aria-hidden="true"><b class="num">{q}</b><small>{BAND_WORD[qBand]}</small></span>
           <p class="vtext">
             <span class="sr-only">Score {q}, {BAND_WORD[qBand]}. </span>{verdictText(month, qol)}
-            <span class="help"><ScoreInfo title={SCORE_HELP_TITLE}>{#each SCORE_HELP as line}<p>{line}</p>{/each}</ScoreInfo></span>
+            <span class="help"><ScoreInfo /></span>
           </p>
         </div>
       </header>
