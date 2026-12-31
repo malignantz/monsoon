@@ -750,7 +750,7 @@
     {@const why = planWhy.get(stay.key)}
     <li class="mrow filled ghost" class:schengen={isSch(c)} id="myr-m-{stay.start}" aria-hidden="true">
       <div class="mrow-head">
-        <span class="mname">{c.name}{#if isSch(c)}<span class="dia"> ◆</span>{/if}</span>
+        <span class="mname">{c.name}{#if isSch(c)}<span class="dia">&nbsp;◆</span>{/if}</span>
         <span class="mscore num">{Math.round(stayAvg(stay))}</span>
       </div>
       <p class="mmeta num">{rangeLabel(stay.start, stay.len)} · {monthsWord(stay.len)} · about {fmtMoney(stayCostAvg(stay))} a month</p>
@@ -793,7 +793,7 @@
                 <div class="stay ghost" class:schengen={isSch(c)} style="grid-column: {seg.from + 1} / span {seg.len}" aria-hidden="true">
                   {#if seg.head}
                     <span class="stayname">{c.name}</span>
-                    <span class="stayq num">{Math.round(stayAvg(stay))}</span>
+                    <span class="stayfoot"><span class="stayq num">{Math.round(stayAvg(stay))}</span></span>
                   {:else}
                     <span class="cont">↪ {c.name}</span>
                   {/if}
@@ -808,13 +808,17 @@
                     {#if seg.head}
                       <button type="button" class="stayname" onclick={() => onopen(c.key, { month: stay.start })}>{c.name}</button>
                       {#if swimOn}<span class="staysea">{@render staySea(stay)}</span>{/if}
-                      <span class="stayq num">{Math.round(stayAvg(stay))}</span>
-                      {#if previewing}
-                        <span class="dur-val preview-len num">{stay.len} mo</span>
-                      {:else}
+                      {#if !previewing}
                         <button type="button" class="x" aria-label="Remove {c.name}" onclick={() => removeOne(stay)}>×</button>
-                        <button type="button" class="edit" aria-label="Edit the {c.name} stay" onclick={() => editOne(stay)}>Edit</button>
                       {/if}
+                      <span class="stayfoot">
+                        <span class="stayq num">{Math.round(stayAvg(stay))}</span>
+                        {#if previewing}
+                          <span class="dur-val num">{stay.len} mo</span>
+                        {:else}
+                          <button type="button" class="edit" aria-label="Edit the {c.name} stay" onclick={() => editOne(stay)}>Edit</button>
+                        {/if}
+                      </span>
                     {:else}
                       <span class="cont">↪ {c.name}</span>
                     {/if}
@@ -903,7 +907,7 @@
               {@const c = cityByKey.get(o.key)}
               <li class="mrow filled" class:schengen={isSch(c)} class:hazard={stayHazard(o)} id="myr-m-{m}">
                 <div class="mrow-head">
-                  <button type="button" class="mname" onclick={() => onopen(c.key, { month: o.start })}>{c.name}{#if isSch(c)}<span class="dia"> ◆</span>{/if}</button>
+                  <button type="button" class="mname" onclick={() => onopen(c.key, { month: o.start })}>{c.name}{#if isSch(c)}<span class="dia">&nbsp;◆</span>{/if}</button>
                   <span class="mscore num">{Math.round(stayAvg(o))}</span>
                 </div>
                 <p class="mmeta num">{rangeLabel(o.start, o.len)} · {monthsWord(o.len)} · about {fmtMoney(stayCostAvg(o))} a month</p>
@@ -1474,7 +1478,7 @@
     color: var(--teal);
   }
 
-  .mprogress { margin: 0 0 16px; }
+  .mprogress { margin: 12px 0 16px; }
 
   /* Standard share glyph (tray + up arrow) sits inline with the label, swapping
      to a check on copy. */
@@ -1521,14 +1525,6 @@
   }
 
   .chip.adopt:hover { background: var(--terra); border-color: var(--terra); }
-
-  /* Read-only stay length in preview, sitting where the +/− control would be. */
-  .preview-len {
-    position: absolute;
-    bottom: 5px;
-    right: 7px;
-    color: var(--ink-2);
-  }
 
   /* Empty months render as quiet placeholders (no + affordance) in preview. */
   .gap.empty {
@@ -1615,9 +1611,20 @@
     min-height: 54px;
     padding: 7px 9px;
     display: flex;
-    align-items: flex-start;
-    gap: 6px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
     overflow: hidden;
+  }
+
+  /* Score, then Edit (or the length in a shared plan); wraps in a one-month stay. */
+  .stayfoot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 4px;
+    margin-top: auto;
   }
 
   .stay.schengen { background: var(--schengen-soft); border-color: var(--schengen); }
@@ -1628,6 +1635,7 @@
     background: none;
     border: none;
     padding: 0 14px 0 0;
+    overflow-wrap: anywhere;
     font-family: var(--sans);
     font-weight: 650;
     font-size: 12px;
@@ -1644,9 +1652,6 @@
   .stayname:hover { text-decoration-color: var(--ink-2); }
 
   .stayq {
-    position: absolute;
-    bottom: 5px;
-    left: 9px;
     font-size: 11px;
     color: var(--ink-2);
   }
@@ -2265,6 +2270,9 @@
   .picker-body :global(.pickctl input) { width: 100%; flex: 1 1 100%; min-height: 40px; }
 
   .picker-body :global(.add) { min-height: 40px; }
+  .picker-body .stayctl { width: 100%; }
+  .picker-body .stayctl .seg { flex: 1 1 auto; }
+  .picker-body .stayctl .segbtn { flex: 1 1 0; min-width: 0; }
 
   .picker-body :global(.rows li) { padding: 13px 0; }
   /* ── 2026-12-31: plans, shared preview, stay limits, filters ── */
@@ -2386,23 +2394,13 @@
     white-space: nowrap;
   }
 
-  .staysea {
-    position: absolute;
-    left: 9px;
-    bottom: 20px;
-    max-width: calc(100% - 18px);
-    overflow: hidden;
-  }
-
-  .stay:has(.staysea) { min-height: 70px; }
+  .staysea { max-width: 100%; overflow: hidden; }
 
   .msea { margin: -4px 0 10px; }
 
   /* Edit on a board stay sits where the length control used to. */
   .edit {
-    position: absolute;
-    bottom: 3px;
-    right: 4px;
+    margin-right: -5px;
     padding: 2px 5px;
     border: none;
     border-radius: 5px;

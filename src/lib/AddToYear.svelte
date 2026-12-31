@@ -189,7 +189,7 @@
     </fieldset>
 
     <fieldset class="aty-set" disabled={!picked.length}>
-      <legend>How long</legend>
+      <legend>How long, in months</legend>
       <div class="aty-len" role="group">
         {#each lengths as n (n)}
           <button
@@ -202,7 +202,6 @@
             onclick={() => (len = n)}
           >{n}</button>
         {/each}
-        <span class="len-unit">{len === 1 ? 'month' : 'months'}</span>
       </div>
       {#if picked.length && run < maxLen}
         <p class="aty-hint">{run === 1 ? 'Only this month is open here.' : `Up to ${run} months are open from ${MONTH_NAMES[start]}.`}</p>
@@ -424,7 +423,6 @@
   .lenbtn.on { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 600; }
   .lenbtn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-  .len-unit { margin-left: 4px; font-size: 13px; color: var(--ink-3); }
 
   .aty-sum {
     margin: 16px 0 0;
@@ -476,7 +474,8 @@
 
     .aty-x { width: var(--tap); height: var(--tap); }
     .mcell { min-height: 54px; }
-    .lenbtn { min-width: var(--tap); min-height: var(--tap); }
+    .aty-len { flex-wrap: nowrap; }
+    .lenbtn { flex: 1 1 0; min-width: 0; max-width: 56px; min-height: var(--tap); }
     .aty-act .chip { flex: 1 1 0; min-height: var(--tap); }
   }
 </style>

@@ -23,6 +23,8 @@ export function itineraryText({ title, subtitle, rows, open = [], lines = [], ur
 // has no Schengen stay or the Schengen warning is off (`on` = stayLimits().schengen).
 export function schengenLine(sch, on = true) {
   if (!on || !sch?.anySchengen) return '';
+  const window = String(sch.window ?? '').replace(/\s*–\s*/g, ' to ');
+  sch = { ...sch, window };
   const lead = 'Schengen 90/180 (◆ stays):';
   if (sch.breach) return `${lead} over the limit by ${sch.over} days in ${sch.window}`;
   if (sch.caution) {

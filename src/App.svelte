@@ -547,7 +547,8 @@
     if (kind === 'add') track('add_to_year', { city: key, from: fromCities ? 'this_month' : 'my_year' });
     showUndoToast({
       text: kind === 'add' && sharedRoute ? `${name} added to your plan, not the shared one.` : null,
-      openYear: fromCities || !!sharedRoute
+      openYear: fromCities || !!sharedRoute,
+      openLabel: sharedRoute ? 'Open my plan' : 'Open My year'
     });
   }
 
@@ -564,7 +565,7 @@
   // It never times out while the pointer is over it or focus is inside it,
   // and focusTrap pulls it into the Tab cycle of an open sheet. Screen readers
   // hear it through a live region that is always mounted.
-  let toast = $state(null); // { text, openYear }
+  let toast = $state(null); // { text, openYear, openLabel }
   let announce = $state('');
   let toastTimer;
   let announceTimer;
@@ -586,10 +587,10 @@
   }
 
   // Called right after a change that recorded an undo point.
-  function showUndoToast({ text = null, openYear = false } = {}) {
+  function showUndoToast({ text = null, openYear = false, openLabel = 'Open My year' } = {}) {
     const info = undoInfo();
     if (!info) return;
-    toast = { text, openYear };
+    toast = { text, openYear, openLabel };
     say(text ?? info.label);
     armToast(8000);
   }
@@ -784,7 +785,7 @@
   <div class="toast" class:lifted={trayVisible} role="group" aria-label="Notification" data-trap-include onpointerenter={toastEvents.onpointerenter} onpointerleave={toastEvents.onpointerleave} onfocusin={toastEvents.onfocusin} onfocusout={toastEvents.onfocusout}>
     <span class="toast-msg">{toastText}</span>
     <button type="button" class="toast-act" onclick={undoFromToast}>Undo</button>
-    {#if toast.openYear}<button type="button" class="toast-act primary" onclick={openMyPlan}>Open My year</button>{/if}
+    {#if toast.openYear}<button type="button" class="toast-act primary" onclick={openMyPlan}>{toast.openLabel}</button>{/if}
     <button type="button" class="toast-x" aria-label="Dismiss" onclick={closeToast}>×</button>
   </div>
 {/if}
