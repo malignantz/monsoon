@@ -4,6 +4,7 @@
   import MonthStrip from './MonthStrip.svelte';
   import FilterBar from './FilterBar.svelte';
   import WaterChip from './WaterChip.svelte';
+  import GoodValueTag from './GoodValueTag.svelte';
   import PlanSwitcher from './PlanSwitcher.svelte';
   import StayLimits from './StayLimits.svelte';
   import {
@@ -31,7 +32,8 @@
     moneyNote,
     prefs,
     saveSettings,
-    stayLimits
+    stayLimits,
+    goodValueAt
   } from './data.svelte.js';
   import { MONTH_NAMES } from './months.js';
   import { itineraryText, schengenLine, countryLine } from './exportText.js';
@@ -153,6 +155,12 @@
     const c = cityByKey.get(stay.key);
     const ms = stayMonths(stay);
     return ms.reduce((a, m) => a + cityCost(c.months[m]), 0) / ms.length;
+  }
+
+  // Good value (goodValue.js) in every month of the stay: one quiet tag.
+  function stayValue(stay) {
+    const c = cityByKey.get(stay.key);
+    return !!c && stayMonths(stay).every((m) => goodValueAt(c, m));
   }
 
   function stayHazard(stay) {
@@ -840,6 +848,7 @@
                     {#if seg.head}
                       <button type="button" class="stayname" onclick={() => onopen(c.key, { month: stay.start })}>{c.name}</button>
                       {#if swimOn}<span class="staysea">{@render staySea(stay)}</span>{/if}
+                      {#if stayValue(stay)}<span class="stayval"><GoodValueTag /></span>{/if}
                       {#if !previewing}
                         <button type="button" class="x" aria-label="Remove {c.name}" onclick={() => removeOne(stay)}>×</button>
                       {/if}
@@ -942,7 +951,7 @@
                   <button type="button" class="mname" onclick={() => onopen(c.key, { month: o.start })}>{c.name}{#if isSch(c)}<span class="dia">&nbsp;◆</span>{/if}</button>
                   <span class="mscore num">{Math.round(stayAvg(o))}</span>
                 </div>
-                <p class="mmeta num">{rangeLabel(o.start, o.len)} · {monthsWord(o.len)} · about {fmtMoney(stayCostAvg(o))} a month</p>
+                <p class="mmeta num">{rangeLabel(o.start, o.len)} · {monthsWord(o.len)} · about {fmtMoney(stayCostAvg(o))} a month{#if stayValue(o)}{' '}<span class="mval"><GoodValueTag /></span>{/if}</p>
                 {#if swimOn}<p class="msea">{@render staySea(o)}</p>{/if}
                 <div class="mstrip" class:keyed={festKeyAt === m}><MonthStrip cells={stripCells(c)} frameFrom={o.start} frameLen={o.len} /></div>
                 {#if festKeyAt === m}<p class="mkey"><span aria-hidden="true">★</span> marks a month with a major festival.</p>{/if}
@@ -2458,6 +2467,11 @@
   }
 
   .staysea { max-width: 100%; overflow: hidden; }
+
+  /* Good value on a stay: the shared quiet tag, smaller on the board. */
+  .stayval { display: flex; max-width: 100%; overflow: hidden; }
+  .stayval :global(.gv) { font-size: 10.5px; padding: 0 5px; overflow: hidden; text-overflow: ellipsis; }
+  .mval { margin-left: 4px; font-family: var(--sans); }
 
   .msea { margin: -4px 0 10px; }
 
