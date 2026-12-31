@@ -4,7 +4,7 @@
   import Shell from './Shell.svelte';
   import MonthStrip from '../lib/MonthStrip.svelte';
   import { fmtMoney, SCORE_WEIGHTS } from '../lib/data.svelte.js';
-  import { MONTHS_LONG, monthPath, cityPath, appMonthUrl, appYearUrl, BEST_INDEX } from './derive.js';
+  import { MONTHS_LONG, monthPath, cityPath, appMonthUrl, appYearUrl, BEST_INDEX, drawText } from './derive.js';
 
   let { mIdx, facts, top, rest, site, crumbs } = $props();
 
@@ -58,7 +58,7 @@
             <a class="name" href={cityPath(row.city.key)}>{row.city.name}</a>
             <div class="where">{row.city.country} · {row.city.region}{#if row.city.schengen}{' · '}<span class="schengen">◆ Schengen</span>{/if}</div>
             <div class="strip-cell"><MonthStrip cells={row.cells} selected={mIdx} /></div>
-            <p class="why">{row.why || row.city.draw}</p>
+            <p class="why">{row.why || drawText(row.city.draw, true)}</p>
           </div>
           <div class="right">
             <span class="pill lg band-{row.band}">{r(row.q)}</span>

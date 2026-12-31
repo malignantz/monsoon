@@ -7,6 +7,21 @@ import { MONTHS, slug, fmtMoney, qolFor, band, stripCells, whyNow, eventsInMonth
 import { stripSummary } from '../lib/stripSummary.js';
 import { monthParam } from '../lib/urlState.js';
 
+// A city's draw is an editorial tag line ("Culture / qol"). On the pages it
+// reads as plain words with commas: "culture, quality of life". `cap` starts
+// it with a capital, for a line that stands on its own.
+const DRAW_WORDS = { qol: 'quality of life', retire: 'retirement', value: 'good value', snowbird: 'winter escape', 'nomad hub': 'remote work' };
+const PLACE_WORD = /^(andalusia|andes|alps|etna|yucat|adriatic|riviera|atlantic|baltic|aegean)/;
+export function drawText(d, cap = false) {
+  const t = String(d ?? '')
+    .split('/')
+    .map((x) => x.trim().toLowerCase())
+    .filter(Boolean)
+    .map((x) => DRAW_WORDS[x] ?? (PLACE_WORD.test(x) ? x[0].toUpperCase() + x.slice(1) : x))
+    .join(', ');
+  return cap && t ? t[0].toUpperCase() + t.slice(1) + '.' : t;
+}
+
 export const MONTHS_LONG = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'

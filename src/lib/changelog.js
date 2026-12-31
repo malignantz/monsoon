@@ -8,8 +8,8 @@ export const CHANGELOG = [
     date: '2026-12-31',
     title: 'One Score for everyone, and a simpler site',
     body:
-      'Every city now has one Score a month, the same for everyone. The Balanced, Livability and ' +
-      'High season choices are gone, and Best Value is no longer shown as a number. Filters only hide ' +
+      'Every city now has one Score a month, the same for everyone. The old choices that weighed the ' +
+      'Score in different ways are gone, and no badge shows a second number. Filters only hide ' +
       'cities and never change a Score; Include women’s safety is the one setting that does. The ' +
       'Cities screen is simpler, with cities grouped great, good and okay, cheapest first, and one ' +
       'filter list shared with My year. You can keep several saved plans, and a shared link now opens ' +

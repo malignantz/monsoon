@@ -4,7 +4,7 @@
   import Shell from './Shell.svelte';
   import MonthStrip from '../lib/MonthStrip.svelte';
   import { MONTHS, fmtMoney, fmtTemp } from '../lib/data.svelte.js';
-  import { MONTHS_LONG, monthPath, cityPath, appCityUrl, appYearUrl, monthsText } from './derive.js';
+  import { MONTHS_LONG, monthPath, cityPath, appCityUrl, appYearUrl, monthsText, drawText } from './derive.js';
 
   let { c, year, rows, related, sources, sea = null, safety, cost, hubs = [], regionLabel, comparisons = [], site, crumbs } = $props();
 
@@ -79,8 +79,8 @@
             <th scope="col">Rain days</th>
             <th scope="col">PM2.5</th>
             <th scope="col">Season</th>
-            <th scope="col">Solo</th>
-            <th scope="col">Couple</th>
+            <th scope="col">For one</th>
+            <th scope="col">For two</th>
             <th scope="col">Notes</th>
           </tr>
         </thead>
@@ -133,7 +133,7 @@
 
   {#if c.narrative || events.length}
     <section aria-labelledby="draw">
-      <h2 id="draw">The draw{c.draw ? `: ${c.draw.toLowerCase()}` : ''}</h2>
+      <h2 id="draw">The draw{c.draw ? `: ${drawText(c.draw)}` : ''}</h2>
       {#if c.narrative}<p>{c.narrative}</p>{/if}
       {#if events.length}
         <h3 class="kicker">Event calendar</h3>
@@ -198,7 +198,7 @@
       <h2 id="cost">What a month costs</h2>
       <p>
         One person, base month{cost.asOf ? `, as of ${cost.asOf}` : ''}.
-        {#if cost.sumsToBase}These items add up to the <span class="num">{fmtMoney(c.solo)}</span> solo base; the couple base is <span class="num">{fmtMoney(c.couple)}</span>. Rent is the part adjusted by season, which gives the month-by-month figures above.{/if}
+        {#if cost.sumsToBase}These items add up to the <span class="num">{fmtMoney(c.solo)}</span> base for one person; for two people it is <span class="num">{fmtMoney(c.couple)}</span>. Rent is the part adjusted by season, which gives the month-by-month figures above.{/if}
       </p>
       <div class="tablewrap">
         <table>

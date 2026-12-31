@@ -130,15 +130,15 @@
         </div>
       {/if}
       <div>
-        <dt>Solo base month</dt>
+        <dt>Base month, for one</dt>
         <dd><b>{S.name}</b>: <span class="num">{fmtMoney(S.solo)}</span><br /><b>{A.name}</b>: <span class="num">{fmtMoney(A.solo)}</span><br /><span class="muted small">{glance.savingsPct}% less in {S.name}</span></dd>
       </div>
       <div>
-        <dt>Average month, solo</dt>
+        <dt>Average month, for one</dt>
         <dd><b>{S.name}</b>: <span class="num">{fmtMoney(glance.solo[0])}</span><br /><b>{A.name}</b>: <span class="num">{fmtMoney(glance.solo[1])}</span></dd>
       </div>
       <div>
-        <dt>Average month, couple</dt>
+        <dt>Average month, for two</dt>
         <dd><b>{S.name}</b>: <span class="num">{fmtMoney(glance.couple[0])}</span><br /><b>{A.name}</b>: <span class="num">{fmtMoney(glance.couple[1])}</span></dd>
       </div>
       <div>
