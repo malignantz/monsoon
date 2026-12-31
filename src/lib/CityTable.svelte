@@ -9,7 +9,8 @@
   import Legend from './Legend.svelte';
   import MonthStrip from './MonthStrip.svelte';
   import WaterChip from './WaterChip.svelte';
-  import { stripCells, fmtMoney, cityCost, prefs, stayLimits } from './data.svelte.js';
+  import GoodValueTag from './GoodValueTag.svelte';
+  import { stripCells, fmtMoney, cityCost, prefs, stayLimits, goodValueAt } from './data.svelte.js';
   import { showSwim, seaTempC } from './filters.svelte.js';
   import { bandOf, yearSummary } from './monthText.js';
 
@@ -60,7 +61,8 @@
         safety: c.safety?.score ?? 0,
         sea: seaTempC(c, month) ?? -99,
         cells,
-        cost: cityCost(m)
+        cost: cityCost(m),
+        value: goodValueAt(c, month)
       };
     });
     const k = activeSort;
@@ -177,7 +179,7 @@
           <td class="num sub {shade(r.air)}">{Math.round(r.air)}</td>
           <td class="num sub {shade(r.safety)}">{Math.round(r.safety)}</td>
           {#if swim}<td class="c-sea"><WaterChip city={r.c} {month} /></td>{/if}
-          <td class="num">{fmtMoney(r.cost)}</td>
+          <td class="num c-cost">{fmtMoney(r.cost)}{#if r.value}<span class="tgv"><GoodValueTag /></span>{/if}</td>
         </tr>
       {/each}
     </tbody>
@@ -353,6 +355,9 @@
   }
 
   th.sorted .sort-arrow { opacity: 1; }
+
+  /* Good value sits under the price, quietly. */
+  .tgv { display: block; margin-top: 3px; line-height: 1; }
 
   td {
     padding-top: 8px;

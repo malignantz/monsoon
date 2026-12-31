@@ -12,7 +12,8 @@
   // buttons, so nothing interactive is nested.
   import MonthStrip from './MonthStrip.svelte';
   import WaterChip from './WaterChip.svelte';
-  import { stripCells, fmtMoney, cityCost, prefs, isFavorite, toggleFavorite, stayLimits } from './data.svelte.js';
+  import GoodValueTag from './GoodValueTag.svelte';
+  import { stripCells, fmtMoney, cityCost, prefs, isFavorite, toggleFavorite, stayLimits, goodValueAt } from './data.svelte.js';
   import { showSwim } from './filters.svelte.js';
   import { BAND_WORD, bandOf, finding as findingText, yearSummary, MONTH_NAMES } from './monthText.js';
 
@@ -42,6 +43,7 @@
   const forWho = $derived(prefs.party === 'couple' ? 'for two' : 'for one');
   const swim = $derived(showSwim());
   const schengen = $derived(stayLimits().schengen && city.schengen);
+  const value = $derived(goodValueAt(city, month));
 </script>
 
 <article class="cardwrap" class:comparing={!!compare} class:picked={compare?.on}>
@@ -71,7 +73,7 @@
   <p class="find">{line}</p>
 
   <div class="foot">
-  <p class="cost"><b class="num">{fmtMoney(cityCost(city.months[month]))}</b><span class="per">{' '}a month {forWho}</span></p>
+  <p class="cost"><b class="num">{fmtMoney(cityCost(city.months[month]))}</b><span class="per">{' '}a month {forWho}</span>{#if value}{' '}<span class="gvw"><GoodValueTag /></span>{/if}</p>
 
   <div class="acts">
     <button
@@ -240,6 +242,8 @@
     font: 500 16px var(--mono);
     color: var(--ink);
   }
+
+  .gvw { margin-left: 4px; }
 
   /* The bottom row: price on the left, the buttons on the right, one rule above. */
   .foot {
@@ -419,6 +423,7 @@
 
     .cost { text-align: right; }
     .per { display: none; }
+    .gvw { display: block; margin: 2px 0 0; line-height: 1; }
 
     .acts { margin: 0; justify-content: flex-start; }
     .add-l,

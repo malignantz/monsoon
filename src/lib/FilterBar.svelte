@@ -16,6 +16,7 @@
   import Dropdown from './Dropdown.svelte';
   import { prefs, saveSettings } from './data.svelte.js';
   import { track } from './analytics.js';
+  import { GOOD_VALUE_RULE } from './goodValue.js';
   import {
     GROUPS,
     PLACES,
@@ -70,8 +71,11 @@
     swimOnly: 'Cities in their swim season this month.',
     nonSchengen: 'Schengen is a group of European countries that share one 90-day limit.',
     favOnly: 'Only the cities you marked with a heart.',
-    englishOk: 'Easy to get by in English.'
+    englishOk: 'Easy to get by in English.',
+    goodValue: 'A great or good month at a price in the cheapest third of all cities.'
   };
+  // The rule behind a main-row toggle, as its tooltip.
+  const TITLES = { goodValue: GOOD_VALUE_RULE, swimOnly: 'Cities in their swim season this month.' };
   const cityWord = (n) => `${n} ${n === 1 ? 'city' : 'cities'}`;
 
   function setParty(p) {
@@ -146,16 +150,26 @@
 <div class="fb" role="group" aria-label="Filters">
   {#each primary as f (f.id)}
     {#if f.kind === 'toggle'}
+      <!-- A set toggle is filled and has the same small × as a set menu. -->
+      <span class="fb-pill">
       <button
         type="button"
         class="fb-toggle"
         class:on={values[f.id] === true}
         aria-pressed={values[f.id] === true}
+        title={TITLES[f.id]}
         onclick={() => setFilter(f.id, values[f.id] !== true, values)}
       >
         <span class="fb-box" aria-hidden="true"></span>
         {f.label}
       </button>
+      {#if values[f.id] === true}
+        {@const t = chipText(f, c, values)}
+        <button type="button" class="fb-x" aria-label="Remove filter: {t}" title="Remove filter" onclick={() => clearFilter(f.id, values)}>
+          <span aria-hidden="true">×</span>
+        </button>
+      {/if}
+      </span>
     {:else}
       <!-- A set main filter shows its value on the filled pill, with a small ×
            beside it to remove it (no separate tag: one row less on phones). -->

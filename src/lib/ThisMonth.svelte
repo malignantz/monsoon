@@ -182,7 +182,7 @@
     const values = { ...filterState, ...patch };
     return applyFilters(cities, filterCtx(m), values).filter((c) => isGood(scoreOf(c, m))).length;
   }
-  const MAIN = new Set(['maxBudget', 'regions', 'swimOnly', 'minWater']);
+  const MAIN = new Set(['maxBudget', 'regions', 'goodValue', 'swimOnly', 'minWater']);
   const fixes = $derived.by(() => {
     if (searching || density === 'table') return [];
     const n = goodN;
@@ -199,6 +199,7 @@
       else add('Any budget', { maxBudget: null });
     }
     if (filterState.regions.length) add('Anywhere', { regions: [] });
+    if (filterState.goodValue) add('Without Good value', { goodValue: false });
     if (filterState.swimOnly) add('Without swimming', { swimOnly: false });
     if (filterState.minWater != null) add('Any sea temperature', { minWater: null });
     const extra = active.filter((f) => !MAIN.has(f.id));
