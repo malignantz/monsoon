@@ -200,7 +200,6 @@ try {
     assert.equal(R.route.name, 'Edited');
     R.fillRoute([{ key: 'bangkok', start: 6, len: 2 }]);
     assert.deepEqual(R.undoInfo(), { kind: 'fill', label: 'Open months filled' });
-    assert.equal(R.adoption()?.kind, 'fill'); // the old banner still works
     R.dismissUndo();
     assert.equal(R.undoInfo(), null);
   });

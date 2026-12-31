@@ -29,7 +29,6 @@
 //   toUrl      (v, ctx) → string | null    fromUrl (str, ctx) → value
 //   normalize  (v, ctx) → value, re-snapped after a context change (party,
 //              currency, units), always rounding toward the looser filter
-//   legacyGroup  the group id the pre-2026-12-31 screens list it under
 //
 // ctx = filterCtx(month): { month, party, currency, units, swim, schengenWarn }.
 //
@@ -56,17 +55,6 @@ export const GROUPS = [
   { id: 'score', label: 'Score' },
   { id: 'mine', label: 'Mine' },
   { id: 'language', label: 'Language' }
-];
-
-// @deprecated The sections the pre-2026-12-31 Cities screens (ThisMonth,
-// RefineSheet) list filters under. New screens use GROUPS.
-export const LEGACY_GROUPS = [
-  { id: 'show', label: 'Show' },
-  { id: 'regions', label: 'Regions' },
-  { id: 'budget', label: 'Budget and score' },
-  { id: 'weather', label: 'Weather' },
-  { id: 'airsafety', label: 'Air and safety' },
-  { id: 'stay', label: 'Stay' }
 ];
 
 // ── Budget: clean round steps in the display currency ──
@@ -205,7 +193,6 @@ export const FILTERS = [
     label: 'Favorites only',
     chipLabel: 'Favorites',
     group: 'mine',
-    legacyGroup: 'show',
     placement: 'more',
     monthly: false,
     test: (c) => favorites.has(c.key)
@@ -216,7 +203,6 @@ export const FILTERS = [
     label: 'Where',
     short: 'Where',
     group: 'where',
-    legacyGroup: 'regions',
     placement: 'primary',
     views: BOTH,
     monthly: false,
@@ -240,7 +226,6 @@ export const FILTERS = [
     short: 'Budget',
     legend: (ctx) => `Budget a month, ${ctx.party === 'couple' ? 'for two people' : 'for one person'}`,
     group: 'budget',
-    legacyGroup: 'budget',
     placement: 'primary',
     monthly: true,
     options: budgetOptions,
@@ -267,7 +252,6 @@ export const FILTERS = [
     label: 'Score at least',
     short: 'Score',
     group: 'score',
-    legacyGroup: 'budget',
     placement: 'more',
     monthly: true,
     options: () => SCORE_OPTIONS,
@@ -289,7 +273,6 @@ export const FILTERS = [
     glyph: '≋',
     chipLabel: (_v, ctx) => `Can swim${inMonth(ctx)}`,
     group: 'swim',
-    legacyGroup: 'weather',
     // On the main row for people who turned Swimming on in Settings.
     placement: (ctx) => (ctx?.swim ? 'primary' : 'more'),
     monthly: true,
@@ -326,7 +309,6 @@ export const FILTERS = [
     label: 'Daytime high at most',
     short: 'Not too hot',
     group: 'weather',
-    legacyGroup: 'weather',
     placement: 'more',
     monthly: true,
     options: highMaxOptions,
@@ -368,7 +350,6 @@ export const FILTERS = [
     label: 'Rain days at most',
     short: 'Rain',
     group: 'weather',
-    legacyGroup: 'weather',
     placement: 'more',
     monthly: true,
     options: () => RAIN_STEPS,
@@ -385,7 +366,6 @@ export const FILTERS = [
     label: 'Air quality',
     short: 'Air',
     group: 'airsafety',
-    legacyGroup: 'airsafety',
     placement: 'more',
     monthly: true,
     options: () => AIR_OPTIONS,
@@ -399,7 +379,6 @@ export const FILTERS = [
     label: 'Safety at least',
     short: 'Safety',
     group: 'airsafety',
-    legacyGroup: 'airsafety',
     placement: 'more',
     monthly: false,
     options: () => SAFETY_OPTIONS,
@@ -414,7 +393,6 @@ export const FILTERS = [
     label: 'Outside Schengen',
     glyph: '◆',
     group: 'limits',
-    legacyGroup: 'stay',
     placement: 'more',
     // Offered while the Schengen warning is on in Settings, or when set.
     visible: (ctx, values) => !!ctx?.schengenWarn || values?.nonSchengen === true,
@@ -438,8 +416,6 @@ export const FILTER_BY_ID = Object.fromEntries(FILTERS.map((f) => [f.id, f]));
 
 // Filters in one of GROUPS (every view).
 export const filtersIn = (group) => FILTERS.filter((f) => f.group === group);
-// @deprecated The pre-2026-12-31 Cities screens' sections (LEGACY_GROUPS).
-export const legacyFiltersIn = (group) => FILTERS.filter((f) => f.legacyGroup === group);
 
 const fresh = (f) => (Array.isArray(f.default) ? [...f.default] : f.default);
 export const defaultFilterValues = () => Object.fromEntries(FILTERS.map((f) => [f.id, fresh(f)]));

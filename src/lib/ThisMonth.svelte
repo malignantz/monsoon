@@ -38,8 +38,6 @@
   import { track } from './analytics.js';
   import { screen } from './mobile.svelte.js';
 
-  // Old props (mode, preset, keyHidden, costWeight, oncostweight) may still be
-  // passed by an older App; they land in `_old` and are ignored.
   let {
     month = $bindable(0),
     density = $bindable('cards'),
@@ -57,8 +55,7 @@
     onaddtoyear = null,
     onsettings = null,
     onresume = null,
-    onhowto = null,
-    ..._old
+    onhowto = null
   } = $props();
 
   const ctx = $derived(filterCtx(month));

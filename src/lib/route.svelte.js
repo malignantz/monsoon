@@ -310,67 +310,16 @@ export function addCity(key, { start = -1, len = 2 } = {}) {
   return undoable('add', `${cityName(key)} added`, () => {
     route.stays = [...route.stays, { key, start: s, len: length }];
     // Return the *stored* element, not the literal above: $state deep-proxies array
-    // members, so the proxy is what removeStayRef must match by reference (Undo).
+    // members, so the proxy is what removeStay matches by reference.
     const stay = route.stays[route.stays.length - 1];
     return { ok: true, stay, start: s, len: length, bumped: requested >= 0 && requested <= 11 && requested !== s };
   });
 }
 
-// Remove a specific stay (by reference), with no undo point. Used by the old
-// Undo toasts and by My year's controls; new code calls removeStay.
-export function removeStayRef(stay) {
-  route.stays = route.stays.filter((s) => s !== stay);
-}
-
-// ---- Adopting a shared year (and filling the open months) ----
-// @deprecated adoptRoute, undoAdoption, keepAdoption and adoption(): a shared
-// link now opens as a preview and is saved beside the visitor's plans with
-// savePlan; undo goes through undoInfo/undo. Kept for the old My year screen.
-//
-// A shared link (?i=…) becomes the visitor's own year in one of two ways:
-//   'auto'  a visitor with no saved year lands on it: App adopts it on load as
-//           their starting point (there is nothing of theirs to protect);
-//   'copy'  a returning visitor previewing it read-only presses Save a copy,
-//           replacing the year they had.
-// A third kind is not a shared year at all:
-//   'fill'  My year's "Fill the open months" appends generated stays to the
-//           year in place (see fillRoute).
-// In every case My year shows a one-line banner with Undo until the first edit
-// (after which an Undo would silently throw that edit away), Undo, or Keep.
-// Held here rather than in My year so it survives switching views.
-let adoptionRaw = $state.raw(null);
-
-// { kind: 'auto' | 'copy' | 'fill', prev: { name, stays }, count? } while the
-// banner applies, else null. `count` is only set for 'fill': stays added.
-export const adoption = () => (adoptionRaw && route.stays === adoptionRaw.adopted ? adoptionRaw : null);
-
-export function adoptRoute(stays, name, kind) {
-  const prev = { name: route.name, stays: route.stays.map((s) => ({ ...s })) };
-  route.stays = stays.map((s) => ({ ...s }));
-  if (name || kind === 'auto') route.name = name ?? '';
-  // Hold the stored proxy (not the literal) so the identity check above works.
-  adoptionRaw = { kind, prev, adopted: route.stays };
-}
-
 // Append generated stays to the current plan (My year's "Fill the open
-// months"). Records an undo point ('fill') and, for the old screen, the same
-// Undo banner as an adoption until the first edit.
+// months"). Records an undo point ('fill').
 export function fillRoute(added) {
   undoable('fill', 'Open months filled', () => {
-    const prev = { name: route.name, stays: route.stays.map((s) => ({ ...s })) };
     route.stays = [...route.stays, ...added.map((s) => ({ ...s }))];
-    // Hold the stored proxy (not the literal) so the identity check above works.
-    adoptionRaw = { kind: 'fill', prev, adopted: route.stays, count: added.length };
   });
-}
-
-export function undoAdoption() {
-  if (!adoptionRaw) return;
-  route.stays = adoptionRaw.prev.stays;
-  route.name = adoptionRaw.prev.name;
-  adoptionRaw = null;
-}
-
-export function keepAdoption() {
-  adoptionRaw = null;
 }

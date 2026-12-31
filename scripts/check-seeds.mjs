@@ -12,11 +12,7 @@ try {
   const data = await server.ssrLoadModule('/src/lib/data.svelte.js');
   const { countryDays, RESIDENCY_DAYS } = await server.ssrLoadModule('/src/lib/dayCount.js');
   const { resolveAnchors } = await server.ssrLoadModule('/src/lib/yearPlan.js');
-  const { DEFAULT_COST_WEIGHT, COST_WEIGHT_STOPS, generateRoute, planYear, stayMonths, routeStats, monthOccupancy, cityByKey, PRESETS, favorites, cities } = data;
-  const stopEs = COST_WEIGHT_STOPS.map((s) => s.e);
-  const dialOk = stopEs.includes(DEFAULT_COST_WEIGHT) && stopEs[0] > 0 && stopEs[stopEs.length - 1] === 1;
-  if (!dialOk) failed++;
-  console.log(`${dialOk ? '  ok ' : 'FAIL '} cost-weight stops ${stopEs.join(', ')} · default ${DEFAULT_COST_WEIGHT} in stops, first > 0, last = 1`);
+  const { DEFAULT_COST_WEIGHT, generateRoute, planYear, stayMonths, routeStats, monthOccupancy, cityByKey, favorites, cities } = data;
 
   const countryOf = (k) => cityByKey.get(k)?.country;
 
@@ -33,16 +29,13 @@ try {
   };
 
   const styles = ['quality', 'value', 'festival', 'nonschengen'];
-  for (const preset of Object.keys(PRESETS))
-    for (const style of styles)
-      for (const model of style === 'value' ? stopEs : [DEFAULT_COST_WEIGHT])
-        check(`${style}${style === 'value' ? `/${model}` : ''} · ${preset}`, generateRoute(style, preset, model));
+  for (const style of styles) check(style, generateRoute(style));
 
   // Favorites drawn from only two countries is the worst case for one country
   // hogging the year; a pool that small may honestly run short, so only the
   // Schengen and 183-day promises are checked there.
   for (const c of cities) if (c.country === 'Spain' || c.country === 'Mexico') favorites.add(c.key);
-  check('favorites (Spain + Mexico) · balanced', generateRoute('favorites', 'balanced'), { full: false });
+  check('favorites (Spain + Mexico)', generateRoute('favorites'), { full: false });
 
   // ---- Locked stays and anchors ----
   // planYear must hand every locked stay back untouched, fill only the months
@@ -88,27 +81,24 @@ try {
         (problems.length ? ` — ${problems.join('; ')}` : '')
     );
   };
-  const run = (label, locked, anchors, style, preset, model, opts) =>
-    checkPlan(label, locked, anchors, planYear(style, preset, model, { locked, anchors: resolveAnchors(anchors) }), opts);
+  const run = (label, locked, anchors, style, opts) =>
+    checkPlan(label, locked, anchors, planYear(style, null, DEFAULT_COST_WEIGHT, { locked, anchors: resolveAnchors(anchors) }), opts);
   const stay = (key, start, len) => ({ key: slug(key), start, len });
 
   const hasSchengenAdded = (plan) =>
     plan.added.some((s) => cityByKey.get(s.key).schengen) ? ['added a Schengen stay to an over-limit year'] : [];
 
-  // a. Lisbon Jun–Jul locked, every style × preset
+  // a. Lisbon Jun–Jul locked, every style
   const lisbon = [stay('lisbon', 5, 2)];
-  for (const preset of Object.keys(PRESETS))
-    for (const style of styles)
-      for (const model of style === 'value' ? stopEs : [DEFAULT_COST_WEIGHT])
-        run(`lock Lisbon Jun–Jul · ${style}${style === 'value' ? `/${model}` : ''} · ${preset}`, lisbon, [], style, preset, model);
+  for (const style of styles) run(`lock Lisbon Jun–Jul · ${style}`, lisbon, [], style);
 
   // b. Chiang Mai Jan–Feb + Mexico City Sep–Oct
   const two = [stay('chiang-mai', 0, 2), stay('mexico-city', 8, 2)];
-  for (const style of styles) run(`lock Chiang Mai + Mexico City · ${style}`, two, [], style, 'balanced', DEFAULT_COST_WEIGHT);
+  for (const style of styles) run(`lock Chiang Mai + Mexico City · ${style}`, two, [], style);
 
   // c. A locked stay that wraps Dec→Jan
   const wrap = [stay('buenos-aires', 11, 2)];
-  for (const style of styles) run(`lock Buenos Aires Dec–Jan · ${style}`, wrap, [], style, 'balanced', DEFAULT_COST_WEIGHT);
+  for (const style of styles) run(`lock Buenos Aires Dec–Jan · ${style}`, wrap, [], style);
 
   // d. Eleven months locked, one gap month left (distinct non-Schengen countries)
   const seenCountry = new Set();
@@ -119,13 +109,13 @@ try {
     seenCountry.add(c.country);
     eleven.push({ key: c.key, start: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11][eleven.length], len: 1 });
   }
-  run('lock 11 months, one gap (Jul) · quality', eleven, [], 'quality', 'balanced', DEFAULT_COST_WEIGHT);
+  run('lock 11 months, one gap (Jul) · quality', eleven, [], 'quality');
 
   // e. A locked year already over the Schengen limit: add no more Schengen, and
   // keep every country under 183 days; the over-limit locks themselves stay put.
   const illegal = [stay('rome', 3, 2), stay('paris', 6, 2)];
   for (const style of styles)
-    run(`lock Rome + Paris (already over) · ${style}`, illegal, [], style, 'balanced', DEFAULT_COST_WEIGHT, {
+    run(`lock Rome + Paris (already over) · ${style}`, illegal, [], style, {
       schengen: false,
       extra: hasSchengenAdded
     });
@@ -137,12 +127,12 @@ try {
     ['Latin America in Dec + Asia in Mar', [{ place: 'latam', month: 11 }, { place: 'asia', month: 2 }]]
   ];
   for (const [name, anchors] of anchorSets)
-    for (const style of styles) run(`anchor ${name} · ${style}`, [], anchors, style, 'balanced', DEFAULT_COST_WEIGHT);
+    for (const style of styles) run(`anchor ${name} · ${style}`, [], anchors, style);
 
   // g. Lisbon Jun–Jul + Europe in Aug: the Schengen budget is nearly spent, so
   // August has to go to a non-Schengen European city.
   const europeAug = [{ place: 'europe', month: 7 }];
-  for (const style of styles) run(`lock Lisbon Jun–Jul + Europe in Aug · ${style}`, lisbon, europeAug, style, 'balanced', DEFAULT_COST_WEIGHT);
+  for (const style of styles) run(`lock Lisbon Jun–Jul + Europe in Aug · ${style}`, lisbon, europeAug, style);
 
   // h. The Spain + Mexico favorites pool (added above) with a lock and an anchor;
   // the pool may honestly run short, so only the legality promises are checked.
@@ -151,8 +141,6 @@ try {
     [stay('mexico-city', 0, 3)],
     [{ place: 'europe', month: 6 }],
     'favorites',
-    'balanced',
-    DEFAULT_COST_WEIGHT,
     { full: false, anchorsMet: false }
   );
 
@@ -160,7 +148,7 @@ try {
   // year to them. Schengen off: a year may pass 90/180. Residency off: a
   // Portugal-only favorites pool may fill the year past 183 days there.
   {
-    const off = planYear('quality', 'balanced', DEFAULT_COST_WEIGHT, { rules: { schengen: false, residency: true } });
+    const off = planYear('quality', null, DEFAULT_COST_WEIGHT, { rules: { schengen: false, residency: true } });
     const worst = routeStats(off.stays).schengen.worst;
     const okOff = monthOccupancy(off.stays).filter(Boolean).length === 12 && worst > 90;
     if (!okOff) failed++;
@@ -168,8 +156,8 @@ try {
     favorites.clear();
     for (const c of cities) if (c.country === 'Portugal') favorites.add(c.key);
     const lock = [stay('lisbon', 0, 3), stay('porto', 3, 3)];
-    const held = planYear('favorites', 'balanced', DEFAULT_COST_WEIGHT, { locked: lock, rules: { schengen: false, residency: true } });
-    const free = planYear('favorites', 'balanced', DEFAULT_COST_WEIGHT, { locked: lock, rules: { schengen: false, residency: false } });
+    const held = planYear('favorites', null, DEFAULT_COST_WEIGHT, { locked: lock, rules: { schengen: false, residency: true } });
+    const free = planYear('favorites', null, DEFAULT_COST_WEIGHT, { locked: lock, rules: { schengen: false, residency: false } });
     const days = (p) => countryDays(p.stays, countryOf).top?.days ?? 0;
     const okRes = days(held) < RESIDENCY_DAYS && days(free) >= RESIDENCY_DAYS;
     if (!okRes) failed++;

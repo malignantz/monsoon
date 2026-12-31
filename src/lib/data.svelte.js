@@ -28,7 +28,7 @@ export const dataAsOf = core.asOf ?? {};
 export const rentPass = core.rentPass ?? null;
 
 // ---- User settings (onboarding identity, not the exploratory lens) ----
-// Persisted separately from the view/mode/preset "lens" that App.svelte owns:
+// Persisted separately from the view and layout that App.svelte owns:
 // these are set-once-ish facts about the traveller that condense the UI (one
 // price set) and tune scoring (women's-safety blend). Visa/passport is stubbed
 // for now — see TODO below.
@@ -68,7 +68,7 @@ function initialCurrency() {
 
 export const prefs = $state({
   party: storedSettings?.party ?? 'solo', // 'solo' | 'couple' — picks which cost field is shown everywhere
-  womensSafety: storedSettings?.womensSafety ?? false, // blend the women's-safety signal into safety, orthogonal to any preset
+  womensSafety: storedSettings?.womensSafety ?? false, // blend the women's-safety signal into safety (the one setting that changes scores)
   units: storedSettings?.units === 'C' || storedSettings?.units === 'F' ? storedSettings.units : defaultUnits(), // temperatures, display only
   currency: isCurrency(storedSettings?.currency) ? storedSettings.currency : initialCurrency(), // money, display only (costs stay USD)
   theme: isTheme(storedSettings?.theme) ? storedSettings.theme : 'system', // 'system' | 'light' | 'dark', display only
@@ -210,74 +210,19 @@ export function prefetchDetail() {
 
 // ---- One score: the Balanced weights over stored component scores ----
 // The in-app methodology dialog (Methodology.svelte) is the public write-up.
-//
-// @deprecated PRESETS and the lens keys: since 2026-12-31 there is one Score
-// for everyone. qolFor ignores the preset, so every lens gives the Balanced
-// result; PRESETS stays exported only so the old lens picker still renders
-// until the screens drop it. Do not read weights from it.
 export const SCORE_WEIGHTS = { weather: 0.35, safety: 0.24, air: 0.18, season: 0.13, events: 0.1 };
-export const PRESETS = {
-  balanced: {
-    label: 'Balanced',
-    blurb: 'Weather, safety, and air lead; season and events add a smaller nudge.',
-    w: SCORE_WEIGHTS
-  },
-  livability: {
-    label: 'Livability',
-    blurb: 'Daily-life comfort: weather, safety, and air, with a small peak-season crowd penalty.',
-    w: { weather: 0.38, safety: 0.32, air: 0.3, season: 0, events: 0 },
-    peakPenalty: 4
-  },
-  highSeason: {
-    label: 'High season',
-    blurb: 'Prioritizes in-season months and major events.',
-    w: { weather: 0.3, safety: 0.14, air: 0.1, season: 0.16, events: 0.3 }
-  }
-};
-
-export const PRESET_ALIASES = {
-  comfort: 'livability',
-  settle: 'livability',
-  festival: 'highSeason'
-};
-
-export function normalizePresetKey(key) {
-  return PRESETS[key] ? key : (PRESET_ALIASES[key] ?? 'balanced');
-}
 
 const FLOOR_T = settings.safety_floor_threshold ?? 55;
 const FLOOR_MIN = settings.safety_floor_min ?? 0.6;
 
-// Best Value = Score / (cost/1000)^e. The exponent is the user's "cost weight":
-// a 5-stop dial (CostWeight.svelte) from Barely (0.05) to Fully (1, the classic
-// Score-per-$1,000 index). The data setting is only the default stop.
+// Best Value = Score / (cost/1000)^e, used only by the planner's "best value"
+// style in My year and never shown as a number. The exponent comes from the data
+// settings.
 export const DEFAULT_COST_WEIGHT = settings.value_cost_exponent ?? 0.1;
-export const COST_WEIGHT_STOPS = [
-  { e: 0.05, word: 'Barely', hint: 'Near-ties on Score go to the cheaper city; otherwise the best months lead.' },
-  { e: 0.1, word: 'A little', hint: 'Cost counts, but a great month still beats a merely cheap one.' },
-  { e: 0.2, word: 'Some', hint: 'A cheaper city can outrank a noticeably better one.' },
-  { e: 0.45, word: 'A lot', hint: 'Price leads unless the Score gap is wide.' },
-  { e: 1, word: 'Fully', hint: 'Classic Best Value: Score per $1,000 a month. Cheapness dominates.' }
-];
-
-// Nearest stop's exponent; anything non-numeric falls back to the default.
-export function snapCostWeight(x) {
-  const n = typeof x === 'number' ? x : Number.NaN;
-  if (!Number.isFinite(n)) return DEFAULT_COST_WEIGHT;
-  let best = COST_WEIGHT_STOPS[0];
-  for (const s of COST_WEIGHT_STOPS) if (Math.abs(s.e - n) < Math.abs(best.e - n)) best = s;
-  return best.e;
-}
-
-export function costWeightStop(x) {
-  const e = snapCostWeight(x);
-  return COST_WEIGHT_STOPS.find((s) => s.e === e);
-}
 
 export function safetyInput(city) {
   const s = city.safety?.score ?? 50;
-  // Women's-safety blend is now a global setting, orthogonal to the preset, so
-  // any priority lens (comfort, festival, …) can run with it on or off.
+  // Women's safety: the one setting that changes scores.
   if (prefs.womensSafety && city.safety?.womensSafety?.sub != null) {
     return 0.5 * s + 0.5 * city.safety.womensSafety.sub;
   }
@@ -290,10 +235,8 @@ export function safetyFloor(safety) {
 }
 
 // Recompute the headline Score client-side from stored component scores. One
-// score for everyone: always the Balanced weights with the safety floor. The
-// third argument is accepted and ignored so older callers keep compiling.
-// eslint-disable-next-line no-unused-vars
-export function qolFor(city, mIdx, _presetIgnored) {
+// score for everyone: always the Balanced weights with the safety floor.
+export function qolFor(city, mIdx) {
   const m = city.months[mIdx];
   const w = SCORE_WEIGHTS;
   const saf = safetyInput(city);
@@ -302,13 +245,12 @@ export function qolFor(city, mIdx, _presetIgnored) {
   return Math.max(0, safetyFloor(saf) * base);
 }
 
-// costWeight is the exponent on cost. Legacy 'classic' (the old binary model)
-// still means 1; any other non-number means the default.
-export function valueFor(city, mIdx, presetKey = 'balanced', costWeight = DEFAULT_COST_WEIGHT) {
+// costWeight is the exponent on cost; a non-number means the default.
+export function valueFor(city, mIdx, costWeight = DEFAULT_COST_WEIGHT) {
   const m = city.months[mIdx];
-  const qol = qolFor(city, mIdx, presetKey);
+  const qol = qolFor(city, mIdx);
   const k = cityCost(m) / 1000;
-  const e = costWeight === 'classic' ? 1 : typeof costWeight === 'number' ? costWeight : DEFAULT_COST_WEIGHT;
+  const e = typeof costWeight === 'number' ? costWeight : DEFAULT_COST_WEIGHT;
   return qol / Math.pow(k, e);
 }
 
@@ -316,13 +258,13 @@ export function valueFor(city, mIdx, presetKey = 'balanced', costWeight = DEFAUL
 export const band = bandOf;
 export { bandOf, roundScore, isGood, scoreAtLeast };
 
-// Strip cells for a city (the preset argument is ignored: one score):
+// Strip cells for a city:
 // [{q, band, risk, fest, weather, air, season, events, airCat, seasonPhase}]
 // Carries every month-varying component of the headline Score (safety is the
 // one static input) so tooltips can break down what drives each month.
-export function stripCells(city, presetKey = 'balanced') {
+export function stripCells(city) {
   return city.months.map((m, i) => {
-    const q = qolFor(city, i, presetKey);
+    const q = qolFor(city, i);
     return {
       q,
       band: band(q),
@@ -440,7 +382,7 @@ export function countryCheckAdd(stays, stay) {
   return countryImpact(stays, stay, countryOfKey);
 }
 
-export function routeStats(stays, presetKey = 'balanced') {
+export function routeStats(stays) {
   let qSum = 0;
   let cSum = 0;
   let n = 0;
@@ -450,7 +392,7 @@ export function routeStats(stays, presetKey = 'balanced') {
     const c = cityByKey.get(s.key);
     if (!c) continue;
     for (const m of stayMonths(s)) {
-      qSum += qolFor(c, m, presetKey);
+      qSum += qolFor(c, m);
       cSum += cityCost(c.months[m]);
       if (c.months[m].evtTier >= 3) fest++;
       if (c.months[m].risk >= 1) hazard++;
@@ -570,7 +512,7 @@ function openBlocks(open) {
   return blocks.sort((a, b) => a.start - b.start);
 }
 
-// planYear(style, presetIgnored, costWeight, { locked, anchors, rules }) →
+// planYear(style, _unused, costWeight, { locked, anchors, rules }) →
 //   { stays, added, legs, unmet, open }
 //   stays   locked ∪ generated, chronological
 //   added   only the generated stays, same order
@@ -584,10 +526,11 @@ function openBlocks(open) {
 // plan is held to, { schengen, residency }, defaulting to the Settings switches
 // (stayLimits()). With `schengen` false nothing is held to 90/180 (and no
 // Schengen stay is trimmed for it); with `residency` false a country may take
-// 183+ days. The preset argument is ignored (one score).
+// 183+ days. The second argument is unused (it was the retired lens; one
+// Score for everyone) and kept so the position of the others holds.
 export function planYear(
   style = 'quality',
-  presetKey = 'balanced',
+  _unused = null,
   costWeight = DEFAULT_COST_WEIGHT,
   { locked = [], anchors = [], rules } = {}
 ) {
@@ -621,7 +564,7 @@ export function planYear(
     return true;
   };
 
-  const monthScore = (c, m) => (style === 'value' ? valueFor(c, m, presetKey, costWeight) : qolFor(c, m, presetKey));
+  const monthScore = (c, m) => (style === 'value' ? valueFor(c, m, costWeight) : qolFor(c, m));
 
   // Best non-Schengen month on offer, discounted like any extra stop — the
   // stand-in value of the month a trimmed Schengen stay leaves open. In an
@@ -775,8 +718,8 @@ export function planYear(
   return { stays: all, added, legs, unmet, open: openLeft };
 }
 
-export function generateRoute(style = 'quality', presetKey = 'balanced', costWeight = DEFAULT_COST_WEIGHT) {
-  return planYear(style, presetKey, costWeight).stays;
+export function generateRoute(style = 'quality') {
+  return planYear(style).stays;
 }
 
 // ---- Shareable routes: the whole itinerary lives in the URL, no backend ----

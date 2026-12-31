@@ -10,10 +10,10 @@ Words on screen follow plan §3. Colour keys in code stay `great | good | ok | b
 |---|---|
 | `prefs.schengenWarn` (default `true`), `prefs.residencyWarn` (default `true`), `prefs.swim` (default `false`) | New Settings fields, saved by `saveSettings()` in `atlas.settings.v1`. Change, then call `saveSettings()`. |
 | `stayLimits()` → `{ schengen, residency }` | The two stay-limit switches. Gate every Schengen counter, pill, note and 183-day row on these. |
-| `qolFor(city, m)` → number | The one Score (Balanced weights, safety floor, women's safety when on). A third argument is ignored. |
+| `qolFor(city, m)` → number | The one Score (Balanced weights, safety floor, women's safety when on). |
 | `SCORE_WEIGHTS` | `{ weather .35, safety .24, air .18, season .13, events .10 }`. |
-| `band(score)` → `'great' \| 'good' \| 'ok' \| 'bad'` | Unchanged. |
-| `stripCells(city)`, `routeStats(stays)` | Unchanged shapes; the preset argument is ignored. |
+| `band(score)` → `'great' \| 'good' \| 'ok' \| 'bad'` | Decided from the rounded Score (`scoreBand.js`, also `bandOf`, `isGood`, `roundScore`, `scoreAtLeast`), so a city shown as 85 is great. The Score filter compares the rounded Score too. |
+| `stripCells(city)`, `routeStats(stays)` | Unchanged shapes. |
 | `planYear(style, _, costWeight, { locked, anchors, rules })` | `rules = { schengen, residency }` defaults to `stayLimits()`. `schengen: false`: no 90/180 hold and no trimming for it. `residency: false`: a country may reach 183+ days. Return shape unchanged: `{ stays, added, legs, unmet, open }`. |
 | `valueFor(...)` | Internal: only the planner's `'value'` style. Never show it as a number. |
 
@@ -28,7 +28,7 @@ One registry for both views. Every function takes the values object last; it def
 | `filterState` | Cities values (`$state`), URL-backed (App loads it with `loadFilters`). |
 | `yearFilters` | My year values (`$state`), saved in `atlas.year.filters.v1`. First load moves the old `atlas.route.filters.v1` over, toward the looser choice; the old key is never deleted. Nothing is written until a value changes. |
 | `defaultFilterValues()` | Fresh `{ id: default }` for every filter. |
-| `filterCtx(month)` → `{ month, party, currency, units, swim, schengenWarn }` | Context for options, tests, labels and visibility. A second argument is ignored. |
+| `filterCtx(month)` → `{ month, party, currency, units, swim, schengenWarn }` | Context for options, tests, labels and visibility. |
 
 **Registry**
 
@@ -87,7 +87,7 @@ URL helpers (Cities only, used by `urlState.js` and App): `FILTER_KEYS`, `filter
 
 ## URL (`src/lib/urlState.js`)
 
-Owned keys: `view m sort cw layout city compare` plus `FILTER_KEYS` (`region b score swim water hi warm rain air safety ns`). Passed through: `i route n from` and anything else. `sort` and `cw` are still owned (dropped on the next write) but never read or written: `readUrlState()` returns `mode: null, costWeight: null`. `OWNED_KEYS` and `PASSTHROUGH_KEYS` are exported; the filter test checks no key is used twice.
+Owned keys: `view m sort cw layout city compare` plus `FILTER_KEYS` (`region b score swim water hi warm rain air safety ns`). Passed through: `i route n from` and anything else. `sort` and `cw` are still owned (dropped on the next write) but never read or written. `OWNED_KEYS` and `PASSTHROUGH_KEYS` are exported; the filter test checks no key is used twice.
 
 ## Plans and undo (`src/lib/route.svelte.js`, pure helpers in `src/lib/plans.js`)
 
@@ -145,17 +145,9 @@ One undo level, shared. It disappears (`undoInfo()` → `null`) as soon as anyth
 
 Props: `{ view = 'cities' | 'year', values, ctx, cities, month }`. `values` is `filterState` or `yearFilters`; `ctx` defaults to `filterCtx(month)`; `cities` is the list counts run over. Renders the primary filters as menus (Budget with the one person / two people switch, Where with named places, Can swim as a toggle when primary) and "More filters" grouped by `GROUPS`, each choice with its count. It emits nothing; it changes `values` through `setFilter` / `clearFilter` / `setPlace` and runs `normalizeFilters` after a party switch. Not wired into any screen yet. Tags and the status line come from `activeFilters`, `chipText` and `statusText`.
 
-## Shims kept for the old screens (remove in wave 3)
+## Shims (removed in wave 3)
 
-| Shim | Who still uses it | Stop by |
-|---|---|---|
-| `PRESETS`, `normalizePresetKey`, the preset argument everywhere | ThisMonth, MyYear, Settings, App (lens picker), SEO pages read `PRESETS.balanced.w` | A: drop the lens; B: drop the export-text lens line; C: Settings; SEO can use `SCORE_WEIGHTS` |
-| `LEGACY_GROUPS`, `legacyFiltersIn` | ThisMonth, RefineSheet | A |
-| `planner.js` (`defaultFilters`, `normalizeFilters`, `cityPasses`, `stayPasses`, `filtersActive`, `AIR_OPTIONS`, …) | MyYear | B: use `yearFilters` + `FilterBar view="year"` + `stayPassesFilters`. Keep `COST_OPTIONS` / `RAIN_OPTIONS` (the registry builds on them). |
-| `adoptRoute`, `undoAdoption`, `keepAdoption`, `adoption()` | App (auto-adopt of a shared link), MyYear (banner, Save a copy) | B: preview + `savePlan` / `findSamePlan`, undo via `undoInfo` |
-| `removeStayRef(stay)` | App, the old add toasts | Use `removeStay` (records undo) or `undo()` after `addCity` |
-| `mode` / `costWeight` from `readUrlState`, `COST_WEIGHT_STOPS`, `snapCostWeight`, `CostWeight.svelte`, `valueWin.js` | App, ThisMonth, MyYear | A and B |
-| `filterCtx(month, preset)` second argument | ThisMonth | A |
+The wave 1 shims for the old screens are gone: `PRESETS`, `PRESET_ALIASES`, `normalizePresetKey` and every preset argument; `LEGACY_GROUPS`, `legacyFiltersIn` and the `legacyGroup` field; the old `planner.js` filter functions (only `COST_OPTIONS` and `RAIN_OPTIONS` remain; the old rule lives on in `scripts/test-filters.mjs` as the migration yardstick); `adoptRoute`, `undoAdoption`, `keepAdoption`, `adoption()` and `removeStayRef`; `mode` / `costWeight` in `readUrlState`, `COST_WEIGHT_STOPS`, `snapCostWeight`, `costWeightStop` and `CostWeight.svelte`. `planYear` keeps an unused second argument so its other positions hold; `generateRoute(style)` takes the style only.
 
 ## Sea temperature (`src/lib/water.js`, pure) and the swim mark
 

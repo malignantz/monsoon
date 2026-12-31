@@ -52,9 +52,8 @@ export function readUrlState(search = location.search) {
   return {
     view: view === 'year' || view === 'month' ? view : null,
     month: parseMonth(q.get('m')),
-    // `sort` and `cw` are retired: an old link's values are ignored.
-    mode: null,
-    costWeight: null,
+    // `sort` and `cw` are retired: an old link's values are ignored (and the
+    // keys dropped on the next write, since they are still owned).
     density: layout === 'table' || layout === 'cards' ? layout : null,
     // Only the filters the link sets ({id: value}), or null when it sets none.
     // Party, currency and units come from this visitor's Settings, so a budget

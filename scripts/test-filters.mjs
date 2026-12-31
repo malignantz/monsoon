@@ -123,6 +123,39 @@ try {
   await server.close();
 }
 
+// The old My year rule (planner.js before 2026-12-31), kept here only as the
+// yardstick the registry and the migration are checked against.
+function oldPlanner(data) {
+  const num = (v) => {
+    const n = parseFloat(v);
+    return isNaN(n) ? null : n;
+  };
+  const defaultFilters = () => ({ regions: [...data.regions], maxCost: '', minSafety: '', minAir: '', maxRain: '', englishOk: false, nonSchengen: false, swimOnly: false });
+  const cityPasses = (c, f) => {
+    if (!f.regions.includes(c.region)) return false;
+    if (f.nonSchengen && c.schengen) return false;
+    if (f.englishOk && (c.english?.tier ?? 0) < 2) return false;
+    const ms = num(f.minSafety);
+    return !(ms != null && (c.safety?.score ?? 0) < ms);
+  };
+  const monthPasses = (c, mIdx, f) => {
+    const m = c.months[mIdx];
+    const mc = num(f.maxCost);
+    if (mc != null && data.cityCost(m) > mc) return false;
+    const ma = num(f.minAir);
+    if (ma != null && m.air < ma) return false;
+    const mr = num(f.maxRain);
+    if (mr != null && m.rain != null && m.rain > mr) return false;
+    return !(f.swimOnly && !(c.swim?.months?.includes(mIdx + 1) ?? false));
+  };
+  const stayPasses = (c, start, len, f) => {
+    if (!cityPasses(c, f)) return false;
+    for (let j = 0; j < len; j++) if (!monthPasses(c, (start + j) % 12, f)) return false;
+    return true;
+  };
+  return { defaultFilters, stayPasses };
+}
+
 // Part 2: the registry's new surface.
 async function newChecks({ F, data, cities, prefs }) {
   const M = await import('../src/lib/filterMigration.js');
@@ -309,7 +342,7 @@ async function newChecks({ F, data, cities, prefs }) {
         checked++;
       }
     // Matches the old planner rule on the shared criteria.
-    const P = await server.ssrLoadModule('/src/lib/planner.js');
+    const P = oldPlanner(data);
     const old = { ...P.defaultFilters(), regions: ['S Europe', 'SE Asia'], maxRain: 8, minSafety: 68, maxCost: 3000, swimOnly: true };
     const now = vals({ regions: ['S Europe', 'SE Asia'], maxRain: 8, minSafety: 68, maxBudget: 3000, swimOnly: true });
     for (const c of cities) assert.equal(F.stayPassesFilters(c, 4, 3, ctx(), now), P.stayPasses(c, 4, 3, old), c.key);
@@ -350,7 +383,7 @@ async function newChecks({ F, data, cities, prefs }) {
     assert.deepEqual(mig({ english: 2 }), { englishOk: true });
     for (const junk of [null, 'x', [], 5]) assert.deepEqual(mig(junk), {});
     // The full old default, saved by any My year, means no filters at all.
-    const P = await server.ssrLoadModule('/src/lib/planner.js');
+    const P = oldPlanner(data);
     assert.deepEqual(F.yearFiltersFrom(mig({ ...P.defaultFilters(), regions: [] }), ctx()), vals());
     // Couples in euros get their own steps.
     const eur = M.migrateYearFilters({ maxCost: 2600 }, F.migrationSteps({ ...ctx(), party: 'couple', currency: 'EUR' }));
@@ -408,8 +441,8 @@ async function newChecks({ F, data, cities, prefs }) {
     globalThis.location = { search: '', pathname: '/', hash: '' };
     const search = '?b=2500&region=se-asia&swim=1&sort=value&cw=0.2';
     const s = U.readUrlState(search);
-    assert.equal(s.mode, null);
-    assert.equal(s.costWeight, null);
+    assert.equal('mode' in s, false);
+    assert.equal('costWeight' in s, false);
     assert.deepEqual(Object.keys(s.filters).sort(), ['maxBudget', 'regions', 'swimOnly']);
     const url = U.buildUrl({ view: 'month', month: 0, mode: 'value', costWeight: 0.2, density: 'cards', filters: { ...vals(), ...s.filters } }, { currentMonth: 0, search });
     assert.equal(url, '/?region=se-asia&b=2500&swim=1');
