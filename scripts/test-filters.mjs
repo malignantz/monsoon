@@ -170,7 +170,7 @@ async function newChecks({ F, data, cities, prefs }) {
 
   await test('every entry has a group, placement, views; keys are unique and do not clash with the URL', async () => {
     const groups = new Set(F.GROUPS.map((g) => g.id));
-    assert.deepEqual(F.GROUPS.map((g) => g.label), ['Budget', 'Where', 'Weather', 'Swimming', 'Air and safety', 'Stay limits', 'Score', 'Mine', 'Language']);
+    assert.deepEqual(F.GROUPS.map((g) => g.label), ['Budget', 'Where', 'Good value', 'Weather', 'Swimming', 'Air and safety', 'Stay limits', 'Score', 'Mine', 'Language']);
     for (const f of F.FILTERS) {
       assert.ok(groups.has(f.group), `${f.id} group ${f.group}`);
       assert.ok(['primary', 'more'].includes(F.placementOf(f, ctx(), vals())), `${f.id} placement`);

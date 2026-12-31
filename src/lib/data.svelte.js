@@ -13,6 +13,7 @@ import { countryDays, countryImpact, RESIDENCY_DAYS } from './dayCount.js';
 import { formatMoney, moneySymbol as moneySymbolFor, currencyNote, isCurrency, defaultCurrency } from './currency.js';
 import { isTheme } from './theme.js';
 import { bandOf, roundScore, isGood, scoreAtLeast } from './scoreBand.js';
+import { isGoodValue } from './goodValue.js';
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
@@ -244,6 +245,10 @@ export function qolFor(city, mIdx) {
     w.weather * m.weather + w.safety * saf + w.air * m.air + w.season * m.seasonScore + w.events * m.eventScore;
   return Math.max(0, safetyFloor(saf) * base);
 }
+
+// Good value (goodValue.js): great or good this month at a price in the
+// cheapest third of all cities. A mark, never a number; it never changes a Score.
+export const goodValueAt = (city, mIdx) => isGoodValue(city, mIdx, qolFor(city, mIdx), cities);
 
 // costWeight is the exponent on cost; a non-number means the default.
 export function valueFor(city, mIdx, costWeight = DEFAULT_COST_WEIGHT) {

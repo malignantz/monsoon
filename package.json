@@ -22,8 +22,9 @@
     "test:plans": "node scripts/test-plans.mjs",
     "test:monthtext": "node scripts/test-monthtext.mjs",
     "test:water": "node scripts/test-water.mjs",
+    "test:goodvalue": "node scripts/test-goodvalue.mjs",
     "report:events": "node scripts/analytics-report.mjs",
-    "check": "npm run test:schengen && npm run test:daycount && npm run test:currency && npm run test:events && npm run test:filters && npm run test:plans && npm run test:monthtext && npm run test:water && npm run check:seeds && npm run check:ids && npm run check:sea && npm run check:evidence",
+    "check": "npm run test:schengen && npm run test:daycount && npm run test:currency && npm run test:events && npm run test:filters && npm run test:plans && npm run test:monthtext && npm run test:water && npm run test:goodvalue && npm run check:seeds && npm run check:ids && npm run check:sea && npm run check:evidence",
     "check:build": "bash scripts/build.sh && npm run check:seo",
     "deploy": "bash scripts/deploy.sh",
     "check:evidence": "python3 scripts/build_costs.py check && python3 scripts/collect_evidence.py check && python3 scripts/summarize_rent_samples.py --check && python3 scripts/check_rent_coverage.py"

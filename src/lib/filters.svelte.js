@@ -35,7 +35,7 @@
 // Values are plain data (arrays, numbers, booleans) so a values object can be
 // compared, copied, saved and written to the URL without special cases. Search
 // text is deliberately not a filter: it stays local and out of the URL.
-import { regions, cities, cityCost, qolFor, scoreAtLeast, swimNow, favorites, prefs, fmtMoney, fmtTemp, slug } from './data.svelte.js';
+import { regions, cities, cityCost, qolFor, scoreAtLeast, swimNow, favorites, prefs, fmtMoney, fmtTemp, slug, goodValueAt } from './data.svelte.js';
 import { RATES, isCurrency } from './currency.js';
 import { COST_OPTIONS, RAIN_OPTIONS } from './planner.js';
 import { SAFETY_FILTER_OPTIONS, snapSafetyFloor, safetyLabel } from './safetyBands.js';
@@ -48,6 +48,7 @@ export { PLACES, regionName, migrateYearFilters };
 export const GROUPS = [
   { id: 'budget', label: 'Budget' },
   { id: 'where', label: 'Where' },
+  { id: 'value', label: 'Good value' },
   { id: 'weather', label: 'Weather' },
   { id: 'swim', label: 'Swimming' },
   { id: 'airsafety', label: 'Air and safety' },
@@ -398,6 +399,21 @@ export const FILTERS = [
     visible: (ctx, values) => !!ctx?.schengenWarn || values?.nonSchengen === true,
     monthly: false,
     test: (c) => !c.schengen
+  }),
+  // Good value (goodValue.js): great or good this month at a price in the
+  // cheapest third of ALL cities (for one, in US dollars), so neither another
+  // filter nor party size nor currency changes who passes. Last in the URL
+  // order, so old links rebuild to the same address. The retired `sort=value`
+  // and `cw=` keys are not read as this filter.
+  toggle({
+    id: 'goodValue',
+    key: 'gv',
+    label: 'Good value',
+    chipLabel: (_v, ctx) => `Good value${inMonth(ctx)}`,
+    group: 'value',
+    placement: 'primary',
+    monthly: true,
+    test: (c, ctx) => goodValueAt(c, ctx.month)
   }),
   // My year only, and kept out of links: the English notes are editorial.
   toggle({
