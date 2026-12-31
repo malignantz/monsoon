@@ -4,8 +4,10 @@
   import CompareTray from './lib/CompareTray.svelte';
   import { lazy } from './lib/lazy.svelte.js';
   import { focusTrap, focusTopLayer } from './lib/focusTrap.js';
-  import { cities, cityByKey, qolFor, valueFor, cityCost, snapCostWeight, DEFAULT_COST_WEIGHT, decodeRouteCompact, decodeRoute, normalizePresetKey, MONTHS, prefetchDetail } from './lib/data.svelte.js';
-  import { route, addCity, removeStayRef, adoptRoute } from './lib/route.svelte.js';
+  import AddToYear from './lib/AddToYear.svelte';
+  import { cities, cityByKey, qolFor, decodeRouteCompact, decodeRoute, prefetchDetail } from './lib/data.svelte.js';
+  import { route, undoInfo, undo } from './lib/route.svelte.js';
+  import { shortName } from './lib/yearPlan.js';
   import { track, ENTRY_FROM } from './lib/analytics.js';
   import { readUrlState, buildUrl } from './lib/urlState.js';
   import { filterState, loadFilters } from './lib/filters.svelte.js';
@@ -37,25 +39,18 @@
 
   const currentMonth = new Date().getMonth();
 
-  // A `?i=` (compact) or `?route=` (readable fallback) link opens straight into
-  // My year. A visitor with no saved year gets it as their own starting point
-  // (with a one-line note and Undo in My year); a visitor who already has a
-  // year sees it read-only (`sharedRoute`) until they Save a copy or go back.
+  // A `?i=` (compact) or `?route=` (readable fallback) link opens My year on a
+  // read-only preview of the shared plan (`sharedRoute`). It is never adopted
+  // on its own: the visitor's saved plans stay untouched until they press
+  // "Save to my plans", which adds it beside them.
   const shareParams = new URLSearchParams(location.search);
   const compact = decodeRouteCompact(shareParams.get('i'));
   const initialRoute = compact.length ? compact : decodeRoute(shareParams.get('route'));
-  // Decorative trip name carried alongside the route; decoded independently so a
-  // missing or malformed name never affects the itinerary itself.
+  // The plan's name rides alongside as `n`; decoded on its own so a missing or
+  // malformed name never affects the stays.
   const sharedName = initialRoute.length ? (shareParams.get('n') ?? '').slice(0, 60) : '';
-  const autoAdopt = initialRoute.length > 0 && route.stays.length === 0;
-  if (autoAdopt) {
-    adoptRoute(initialRoute, sharedName, 'auto');
-    track('shared_route_adopt', { auto: true, stays: initialRoute.length });
-    // It is theirs now: drop the share params so a reload shows their year
-    // rather than a preview of the same one.
-    stripShareParams();
-  }
-  let sharedRoute = $state(initialRoute.length && !autoAdopt ? initialRoute : null);
+  let sharedRoute = $state(initialRoute.length ? initialRoute : null);
+  if (initialRoute.length) track('shared_route_open', { stays: initialRoute.length, own: route.stays.length });
 
   function stripShareParams() {
     const u = new URL(location.href);
@@ -73,7 +68,7 @@
   // Any This-month param (month, sort, layout, region) is a link to the
   // ranking too, so it wins over the visitor's last-used view.
   const linksToRanking =
-    fromUrl.city || fromUrl.compare || fromUrl.month != null || fromUrl.mode || fromUrl.density || fromUrl.filters;
+    fromUrl.city || fromUrl.compare || fromUrl.month != null || fromUrl.density || fromUrl.filters;
   let view = $state(
     fromUrl.view ??
       (initialRoute.length ? 'year' : linksToRanking ? 'month' : p.view === 'explore' ? 'month' : (p.view ?? 'month'))
@@ -87,21 +82,8 @@
     if (ENTRY_FROM.includes(entryFrom)) track('entry', { from: entryFrom, surface: view === 'year' ? 'my_year' : 'this_month' });
     stripShareParams();
   }
-  // A ranking link with no sort param means the default sort (that is how the
-  // sender's clean URL was built), not the recipient's last-used one.
-  const rankingLink = fromUrl.month != null || fromUrl.density || fromUrl.filters || fromUrl.compare;
-  let mode = $state(fromUrl.mode ?? (rankingLink ? 'quality' : (p.mode ?? 'quality')));
-  let preset = $state(normalizePresetKey(p.preset));
-  // Best Value's cost weight (the exponent on cost). Same rule as sort: a
-  // Best Value link with no `cw` means the default, not the recipient's saved one.
-  // Older saved prefs held a binary valueModel; 'classic' was exponent 1.
-  const savedCostWeight =
-    typeof p.costWeight === 'number' && Number.isFinite(p.costWeight)
-      ? snapCostWeight(p.costWeight)
-      : p.valueModel === 'classic'
-        ? 1
-        : DEFAULT_COST_WEIGHT;
-  let costWeight = $state(fromUrl.costWeight ?? (fromUrl.mode === 'value' ? DEFAULT_COST_WEIGHT : savedCostWeight));
+  // One Score for everyone: the old lens, sort and cost weight in saved prefs
+  // are ignored (and dropped on the next save).
   let density = $state(fromUrl.density ?? (p.density === 'table' ? 'table' : 'cards'));
   // This month's filters live in the registry's one state object; a link sets
   // the ones it names and the rest start at their defaults.
@@ -123,9 +105,7 @@
 
   $effect(() => saveCompare([...compareKeys]));
 
-  // First-visit colour key on This month; dismissed once, it stays dismissed.
-  let keyHidden = $state(p.keyHidden === true);
-  // This month's list in on-screen order (filtered + sorted) for ←/→ stepping.
+  // Cities' list in on-screen order (filtered + sorted) for ←/→ stepping.
   let visibleKeys = $state([]);
   // The city whose card should wear the shared `city-hero` name during a
   // card↔sheet view transition. Held only across the transition, then cleared.
@@ -155,7 +135,7 @@
   }
 
   $effect(() => {
-    const next = JSON.stringify({ view, mode, preset, costWeight, density, keyHidden });
+    const next = JSON.stringify({ view, density });
     try {
       localStorage.setItem(PREFS, next);
     } catch {}
@@ -252,7 +232,7 @@
   };
   const urlFor = () =>
     buildUrl(
-      { view, month, mode, costWeight, density, filters: filterState, city: cityKey, compare: compareOpen ? compareKeys : null },
+      { view, month, density, filters: filterState, city: cityKey, compare: compareOpen ? compareKeys : null },
       { defaultView: defaultView(), currentMonth, search: searchNow() }
     );
   const here = () => location.pathname + location.search + location.hash;
@@ -278,18 +258,8 @@
   // month list (e.g. from My year): the unfiltered ranking for the month.
   function rankedKeys() {
     return [...cities]
-      .map((c) => ({
-        key: c.key,
-        s: mode === 'value' ? valueFor(c, month, preset, costWeight) : qolFor(c, month, preset),
-        cost: cityCost(c.months[month])
-      }))
-      .sort((a, b) => {
-        const diff = b.s - a.s;
-        // Same Best Value tiebreaker as the list (within 1pt: cheaper first), so
-        // ←/→ stepping agrees with what's on screen.
-        if (mode === 'value' && Math.abs(diff) < 1.0) return a.cost - b.cost;
-        return diff;
-      })
+      .map((c) => ({ key: c.key, s: qolFor(c, month) }))
+      .sort((a, b) => b.s - a.s)
       .map((x) => x.key);
   }
 
@@ -416,6 +386,11 @@
     const onPop = () => {
       const s = readUrlState(location.search);
       const nextCity = s.city && cityByKey.has(s.city) ? s.city : null;
+      if (addPanel && !history.state?.addpanel) {
+        // Browser Back closes the Add to my year panel, and nothing else.
+        addPanel = null;
+        return;
+      }
       if (pendingBack) {
         // Our own close landed. Keep in-memory state (e.g. a month picked inside
         // the sheet) and rewrite this entry to match it — pushing instead if the
@@ -448,7 +423,6 @@
       cityKey = nextCity;
       view = lastView = s.view ?? defaultView();
       month = s.month ?? currentMonth;
-      mode = s.mode ?? 'quality';
       density = s.density ?? 'cards';
       loadFilters(s.filters);
     };
@@ -518,17 +492,17 @@
   }
 
   const NAV = [
-    { id: 'month', label: 'This month' },
+    { id: 'month', label: 'Cities' },
     { id: 'year', label: 'My year' }
   ];
 
-  // The logo strip is real data: Bali's twelve months under the balanced lens —
-  // the dry season cresting to two great months, monsoon softening the edges.
+  // The logo strip is real data: Bali's twelve months of Scores, the dry
+  // season cresting to two great months, the monsoon softening the edges.
   // The brand primitive, doing the brand's one job.
   const BRAND_BANDS = ['ok', 'ok', 'good', 'good', 'good', 'great', 'great', 'good', 'good', 'good', 'ok', 'ok'];
 
-  // Visitor adopted or dismissed the shared route: drop it from state and strip
-  // the param so a reload (or a later share) starts from their own year.
+  // The visitor saved or closed the shared plan: drop it from state and strip
+  // the params so a reload (or a later share) starts from their own plan.
   function resolveShared() {
     sharedRoute = null;
     stripShareParams();
@@ -540,35 +514,84 @@
   }
 
   // ── Add to my year ──
-  // The bridge that closes the browse↔plan seam: any surface can drop the viewed
-  // city into the itinerary at the viewed month, and a toast confirms it with an
-  // Undo and a jump into My year. The route store does the placement (bumping to
-  // the first open month if the viewed one is taken) and reports what it did.
-  //
-  // The toast never times out while the pointer is over it or focus is inside
-  // it (its Undo must not vanish mid-reach), and focusTrap pulls it into the
-  // Tab cycle of an open sheet. Screen readers hear it through a live region
-  // that is always mounted, so the message lands in an existing region (a
-  // region inserted together with its text is often not announced).
-  let toast = $state(null);
+  // Cards, rows, the city page and the comparison only call onaddtoyear(key,
+  // month): it opens the one Add to my year panel, where the visitor picks the
+  // start month and the length. My year's Edit opens the same panel in move
+  // mode. The panel pushes a history entry so Back closes it, like a sheet.
+  let addPanel = $state(null); // { key, month, stayIndex }
+
+  function openAddPanel(key, m, stayIndex = -1) {
+    if (!cityByKey.has(key)) return;
+    toast = null;
+    addPanel = { key, month: Number.isInteger(m) && m >= 0 && m < 12 ? m : month, stayIndex };
+    history.pushState({ addpanel: true }, '', here());
+  }
+
+  function addToYear(key, m) {
+    openAddPanel(key, m);
+  }
+
+  function closeAddPanel() {
+    if (!addPanel) return;
+    addPanel = null;
+    if (history.state?.addpanel) {
+      pendingBack = true;
+      history.back();
+    }
+  }
+
+  function addDone({ kind, key }) {
+    const fromCities = view === 'month';
+    const name = shortName(cityByKey.get(key)?.name ?? 'City');
+    closeAddPanel();
+    if (kind === 'add') track('add_to_year', { city: key, from: fromCities ? 'this_month' : 'my_year' });
+    showUndoToast({
+      text: kind === 'add' && sharedRoute ? `${name} added to your plan, not the shared one.` : null,
+      openYear: fromCities || !!sharedRoute
+    });
+  }
+
+  async function openYearFromAdd() {
+    closeAddPanel();
+    await openMyPlan();
+  }
+
+  // ── The plan toast ──
+  // One toast for every plan change that can be undone, driven by undoInfo():
+  // its label (or a fuller sentence for the same change) plus Undo, and "Open
+  // My year" when the change was made away from the plan on show. It goes as
+  // soon as undoInfo() does (any later change to the plans), or after a while.
+  // It never times out while the pointer is over it or focus is inside it,
+  // and focusTrap pulls it into the Tab cycle of an open sheet. Screen readers
+  // hear it through a live region that is always mounted.
+  let toast = $state(null); // { text, openYear }
   let announce = $state('');
   let toastTimer;
   let announceTimer;
   let toastHover = false;
   let toastFocus = false;
+  const undoNow = $derived(undoInfo());
+  const toastText = $derived(toast && undoNow ? (toast.text ?? undoNow.label) : '');
+
+  function say(text) {
+    // Clear, then set after a beat, so a repeated message is announced again.
+    announce = '';
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(() => (announce = text), 80);
+  }
 
   function armToast(ms) {
     clearTimeout(toastTimer);
     if (toast && !toastHover && !toastFocus) toastTimer = setTimeout(() => (toast = null), ms);
   }
 
-  function showToast(t) {
-    toast = t;
-    // Clear, then set after a beat, so a repeated message is announced again.
-    announce = '';
-    clearTimeout(announceTimer);
-    announceTimer = setTimeout(() => (announce = t.text), 80);
-    armToast(6000);
+  // Called right after a change that recorded an undo point.
+  function showUndoToast({ text = null, openYear = false } = {}) {
+    const info = undoInfo();
+    if (!info) return;
+    toast = { text, openYear };
+    say(text ?? info.label);
+    armToast(8000);
   }
 
   // Closing the toast from inside it would drop focus on <body>; hand it back
@@ -578,6 +601,17 @@
     toast = null;
     if (hadFocus) focusTopLayer();
   }
+
+  function undoFromToast() {
+    if (undo()) say('Undone');
+    closeToast();
+  }
+
+  // A hidden toast must never leave a stale Undo behind, and a toast whose
+  // undo point has gone (a later change) goes with it.
+  $effect(() => {
+    if (toast && !undoNow) toast = null;
+  });
 
   $effect(() => {
     if (toast) return;
@@ -605,46 +639,30 @@
     }
   };
 
-  function addToYear(key, m) {
-    const res = addCity(key, { start: m, len: 2 });
-    const name = cityByKey.get(key)?.name ?? 'City';
-    if (!res.ok) {
-      showToast({
-        kind: 'warn',
-        text: res.reason === 'full' ? 'Your year is full — remove a stay to make room.' : `Couldn't add ${name}.`
-      });
-      return;
-    }
-    track('add_to_year', { city: key, month: res.start, from: view === 'year' ? 'my_year' : 'this_month' });
-    const range =
-      res.len > 1 ? `${MONTHS[res.start]}–${MONTHS[(res.start + res.len - 1) % 12]}` : MONTHS[res.start];
-    const bumped = res.bumped ? ` · ${MONTHS[m]} was taken` : '';
-    const added = res.stay;
-    // While a shared year is on show, the add still goes to the visitor's own
-    // year, which the board isn't showing: say so, and offer to switch to it.
-    const previewing = !!sharedRoute;
-    showToast({
-      kind: 'ok',
-      text: previewing ? `Added ${name} to your own year, ${range}${bumped}` : `Added ${name} to ${range}${bumped}`,
-      viewLabel: previewing ? 'Show my year' : 'View year',
-      undo: () => {
-        removeStayRef(added);
-        closeToast();
-      },
-      view: async () => {
-        toast = null;
-        if (compareOpen) dropOverlays();
-        else if (cityKey) await closeSheet();
-        if (sharedRoute) resolveShared();
-        view = 'year';
-      }
-    });
+  // "Open My year" from the toast: drop any sheet or comparison, leave a
+  // shared preview for the visitor's own plan, and show it.
+  async function openMyPlan() {
+    toast = null;
+    if (compareOpen) dropOverlays();
+    else if (cityKey) await closeSheet();
+    if (sharedRoute) resolveShared();
+    view = 'year';
+  }
+
+  function openMethod() {
+    howToOpen = false;
+    methodOpen = true;
+  }
+
+  function settingsFromHowTo() {
+    howToOpen = false;
+    settingsOpen = true;
   }
 </script>
 
 <div class="shell">
   <header class="bar">
-    <button type="button" class="brand" onclick={goHome} aria-label="Monsoon — go to This month">
+    <button type="button" class="brand" onclick={goHome} aria-label="Monsoon, go to Cities">
       <span class="lockup">
         <span class="name">Monsoon<span class="tld">.fyi</span></span>
         <span class="brandstrip" aria-hidden="true">
@@ -660,11 +678,11 @@
           {n.label}
         </button>
       {/each}
-      <button type="button" class="howto" data-prefetch="howto" onclick={openHowTo} aria-label="How to use Monsoon">How it works</button>
+      <button type="button" class="howto" data-prefetch="howto" onclick={openHowTo}>How it works</button>
     </nav>
 
     <!-- The gear sits outside <nav> so on phones it can ride up beside the logo,
-         leaving the nav row to the three labelled buttons (no label wrapping). -->
+         leaving a second row to the three labelled buttons (no label wrapping). -->
     <button type="button" class="gear util" data-prefetch="settings" onclick={openSettings} aria-label="Settings" title="Settings">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="3" />
@@ -677,13 +695,9 @@
     {#if view === 'month'}
       <ThisMonth
         bind:month
-        bind:mode
         bind:density
-        bind:preset
-        bind:keyHidden
         bind:visibleKeys
         {currentMonth}
-        {costWeight}
         heroKey={transitioningKey}
         openKey={cityKey}
         onopen={openSheet}
@@ -692,22 +706,28 @@
         oncompare={toggleCompare}
         oncomparemode={toggleCompareMode}
         onaddtoyear={addToYear}
-        oncostweight={(n) => (costWeight = n)}
         onsettings={openSettings}
         onresume={() => (view = 'year')}
+        onhowto={openHowTo}
       />
     {:else if MyYearL.C}
-      <MyYearL.C bind:preset {costWeight} oncostweight={(n) => (costWeight = n)} {sharedRoute} {sharedName} onsharedresolved={resolveShared} onopen={openSheet} />
+      <MyYearL.C
+        {sharedRoute}
+        {sharedName}
+        onsharedresolved={resolveShared}
+        onopen={openSheet}
+        onmovestay={(stay, i) => openAddPanel(stay.key, stay.start, i)}
+        onundoable={showUndoToast}
+        onsettings={openSettings}
+      />
     {:else}
-      {@render lazyWait(MyYearL, null, 'Loading your year…')}
+      {@render lazyWait(MyYearL, null, 'Loading My year…')}
     {/if}
   </main>
 
   <footer class="basefoot">
-    <span>Your ancestors moved with the seasons. {cities.length} cities, scored month by month — clean air, mild weather, no typhoons, festivals on, 90 Schengen days at a time.</span>
+    <span>Your ancestors moved with the seasons. {cities.length} cities, each with a Score for every month: weather, safety, clean air, the season and festivals.</span>
     <span class="footlinks">
-      <button type="button" class="num footlink footguide" data-prefetch="howto" onclick={openHowTo}>how it works</button>
-      <span class="footguide" aria-hidden="true">·</span>
       <a class="num footlink" href="/cities/">all cities</a>
       <span aria-hidden="true">·</span>
       <a class="num footlink" href="/best/">where to be</a>
@@ -733,9 +753,6 @@
   <CompareSheetL.C
     keys={compareKeys}
     {month}
-    {preset}
-    {costWeight}
-    oncostweight={(n) => (costWeight = n)}
     covered={!!openCity}
     onmonth={(i) => (month = i)}
     onremove={toggleCompare}
@@ -751,7 +768,6 @@
   <CitySheetL.C
     city={openCity}
     {month}
-    {preset}
     onclose={closeSheet}
     onmonth={(i) => (month = i)}
     onstep={stepCity}
@@ -764,17 +780,29 @@
 {/if}
 
 <div class="sr-only" role="status" aria-live="polite" aria-atomic="true">{announce}</div>
-{#if toast}
-  <div class="toast" class:warn={toast.kind === 'warn'} class:lifted={trayVisible} role="group" aria-label="Notification" data-trap-include onpointerenter={toastEvents.onpointerenter} onpointerleave={toastEvents.onpointerleave} onfocusin={toastEvents.onfocusin} onfocusout={toastEvents.onfocusout}>
-    <span class="toast-msg">{toast.text}</span>
-    {#if toast.undo}<button type="button" class="toast-act" onclick={toast.undo}>Undo</button>{/if}
-    {#if toast.view}<button type="button" class="toast-act primary" onclick={toast.view}>{toast.viewLabel ?? 'View year'}</button>{/if}
+{#if toast && toastText}
+  <div class="toast" class:lifted={trayVisible} role="group" aria-label="Notification" data-trap-include onpointerenter={toastEvents.onpointerenter} onpointerleave={toastEvents.onpointerleave} onfocusin={toastEvents.onfocusin} onfocusout={toastEvents.onfocusout}>
+    <span class="toast-msg">{toastText}</span>
+    <button type="button" class="toast-act" onclick={undoFromToast}>Undo</button>
+    {#if toast.openYear}<button type="button" class="toast-act primary" onclick={openMyPlan}>Open My year</button>{/if}
     <button type="button" class="toast-x" aria-label="Dismiss" onclick={closeToast}>×</button>
   </div>
 {/if}
 
+{#if addPanel}
+  <AddToYear
+    key={addPanel.key}
+    month={addPanel.month}
+    stayIndex={addPanel.stayIndex}
+    previewing={!!sharedRoute}
+    onclose={closeAddPanel}
+    ondone={addDone}
+    onopenyear={openYearFromAdd}
+  />
+{/if}
+
 {#if settingsOpen}
-  {#if SettingsL.C}<SettingsL.C bind:preset onclose={closeSettings} />{:else}{@render lazyWait(SettingsL, closeSettings)}{/if}
+  {#if SettingsL.C}<SettingsL.C onclose={closeSettings} />{:else}{@render lazyWait(SettingsL, closeSettings)}{/if}
 {/if}
 
 {#if aboutOpen}
@@ -789,7 +817,7 @@
 {/if}
 
 {#if howToOpen}
-  {#if HowToL.C}<HowToL.C onclose={() => (howToOpen = false)} />{:else}{@render lazyWait(HowToL, () => (howToOpen = false))}{/if}
+  {#if HowToL.C}<HowToL.C onclose={() => (howToOpen = false)} onmethod={openMethod} onsettings={settingsFromHowTo} />{:else}{@render lazyWait(HowToL, () => (howToOpen = false))}{/if}
 {/if}
 
 <!-- Fallback while a code-split surface loads: invisible for the first 300ms
@@ -1077,30 +1105,30 @@
     }
   }
 
-  /* Phones: one row, wordmark left, views and settings right. The guide moves
-     to the footer (.footguide) so the bar keeps room for both view labels. */
+  /* Phones: two rows. The wordmark and the gear on top; Cities, My year and
+     How it works below, every one a 44px target. */
   @media (max-width: 560px) {
-    .bar { min-height: 56px; }
-    .howto { display: none; }
-    nav { margin-left: 8px; }
+    .bar { flex-wrap: wrap; min-height: 0; row-gap: 0; }
+    .brand { min-height: 52px; }
+    .gear { order: 2; }
+    nav {
+      order: 3;
+      flex: 1 0 100%;
+      margin-left: -9px;
+    }
     .navbtn { font-size: 14px; padding: 0 9px; }
     .navbtn.on::after { left: 9px; right: 9px; }
+    .howto { margin-left: auto; padding: 0 9px; }
     .brandstrip { width: 100px; }
     .name { font-size: 21px; }
   }
 
   @media (max-width: 380px) {
-    .navbtn { font-size: 13.5px; padding: 0 7px; }
-    .navbtn.on::after { left: 7px; right: 7px; }
+    .navbtn { font-size: 13.5px; padding: 0 8px; }
+    .navbtn.on::after { left: 8px; right: 8px; }
+    .howto { font-size: 13.5px; padding: 0 8px; }
     .brandstrip { width: 92px; }
     .name { font-size: 20px; }
-  }
-
-  .footguide { display: none; }
-
-  @media (max-width: 560px) {
-    .footguide { display: inline-flex; }
-    .footlink.footguide { min-height: var(--tap); }
   }
 
   .layer-host { display: contents; }
@@ -1180,8 +1208,6 @@
     box-shadow: 0 14px 34px -12px rgb(var(--shade-rgb) / 0.55);
     animation: toast-in 0.22s ease;
   }
-
-  .toast.warn { background: var(--terra-deep); }
 
   /* Clear the compare tray when both are up. */
   .toast.lifted { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
