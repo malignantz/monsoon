@@ -389,6 +389,7 @@
           {/if}
           {#if filtersOn}<button type="button" class="link" onclick={clearFilters}>Clear filters</button>{/if}
           {#if density === 'table'}<button type="button" class="link" onclick={() => (density = 'cards')}>Show as cards</button>{/if}
+          {#if !comparing}<button type="button" class="link quiet" onclick={oncomparemode}>Compare cities</button>{/if}
         </div>
       {/if}
     </div>
@@ -662,6 +663,16 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+
+  /* Compare cities: findable from the top on every width, but quieter than
+     the filters and Clear filters. */
+  .link.quiet {
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration-color: var(--line);
+  }
+
+  .link.quiet:hover { color: var(--terra-deep); text-decoration-color: currentColor; }
 
   .key {
     display: flex;
