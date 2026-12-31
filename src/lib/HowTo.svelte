@@ -139,7 +139,7 @@
     <footer class="foot">
       <p class="disclaim">A planning guide, not a booking site. Check visas, advisories and local
         conditions before you travel.</p>
-      <button type="button" class="cta" onclick={onclose}>Start exploring</button>
+      <button type="button" class="cta" onclick={onclose}>Got it</button>
     </footer>
   </div>
 </div>
