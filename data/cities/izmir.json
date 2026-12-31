@@ -88,6 +88,33 @@
       10
     ],
     "note": "The inner bay at the city is not used for swimming; beaches are 45–80 min west. Çeşme on the open coast runs cooler (about 20–22 °C).",
+    "spot": {
+      "lat": 38.372,
+      "lng": 26.765,
+      "note": "Urla"
+    },
+    "water": {
+      "c": [
+        16.3,
+        15.9,
+        15.8,
+        16.5,
+        18.8,
+        21.9,
+        23.2,
+        23.7,
+        22.7,
+        21.0,
+        18.8,
+        17.3
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        38.375,
+        26.875
+      ],
+      "km": 9.6
+    },
     "source": {
       "title": "seatemperature.net — İzmir Province water temperature",
       "url": "https://seatemperature.net/country/turkey/izmir-turkey",

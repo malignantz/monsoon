@@ -80,6 +80,33 @@
       12
     ],
     "note": "Warm all year (27–30 °C). Jellyfish risk is highest in the May–Oct rainy season, so swim at lifeguarded stretches",
+    "spot": {
+      "lat": 12.568,
+      "lng": 99.965,
+      "note": "Hua Hin beach"
+    },
+    "water": {
+      "c": [
+        27.2,
+        27.8,
+        28.7,
+        29.9,
+        30.4,
+        30.0,
+        29.6,
+        29.3,
+        29.3,
+        29.2,
+        28.7,
+        27.7
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        12.625,
+        100.125
+      ],
+      "km": 18.5
+    },
     "source": {
       "title": "seatemperatu.re — Hua Hin, best time to swim",
       "url": "https://www.seatemperatu.re/southeast-asia/thailand/hua-hin/when.html",

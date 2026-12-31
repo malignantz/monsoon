@@ -98,6 +98,33 @@
       11
     ],
     "note": "Average sea temperature is about 21 °C in May and November and 27–29 °C in Jul–Sep. December (about 19 °C) is for hardy swimmers.",
+    "spot": {
+      "lat": 36.864,
+      "lng": 30.643,
+      "note": "Konyaaltı"
+    },
+    "water": {
+      "c": [
+        17.8,
+        16.9,
+        16.9,
+        18.1,
+        21.1,
+        24.8,
+        27.8,
+        29.0,
+        27.8,
+        25.1,
+        22.2,
+        19.6
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        36.875,
+        30.625
+      ],
+      "km": 2.0
+    },
     "source": {
       "title": "seatemperature.org: Antalya monthly sea temperature",
       "url": "https://www.seatemperature.org/europe/turkey/antalya.htm",

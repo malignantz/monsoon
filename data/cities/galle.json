@@ -142,6 +142,33 @@
       4
     ],
     "note": "Water is 27–30 °C all year, but the May–Sep south-west monsoon brings heavy surf and rips to this coast",
+    "spot": {
+      "lat": 6.007,
+      "lng": 80.249,
+      "note": "Unawatuna Bay"
+    },
+    "water": {
+      "c": [
+        27.8,
+        28.2,
+        29.0,
+        29.5,
+        29.0,
+        28.2,
+        27.5,
+        27.6,
+        27.8,
+        28.1,
+        28.5,
+        28.2
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        6.125,
+        80.125
+      ],
+      "km": 19.0
+    },
     "source": {
       "title": "seatemperature.org — Galle",
       "url": "https://www.seatemperature.org/asia/sri-lanka/galle.htm",

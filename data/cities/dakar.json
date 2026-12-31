@@ -172,6 +172,33 @@
       12
     ],
     "note": "Feb–Apr ~20–21 °C with cool trade winds; strong rip currents on open beaches — Smartraveller reports rising drownings.",
+    "spot": {
+      "lat": 14.753,
+      "lng": -17.516,
+      "note": "Ngor"
+    },
+    "water": {
+      "c": [
+        21.3,
+        20.0,
+        19.9,
+        20.6,
+        22.3,
+        25.2,
+        27.1,
+        27.9,
+        28.2,
+        28.2,
+        26.7,
+        24.0
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        14.875,
+        -17.625
+      ],
+      "km": 17.9
+    },
     "source": {
       "title": "World Sea Temperatures — Dakar",
       "url": "https://www.seatemperature.org/africa/senegal/dakar.htm",

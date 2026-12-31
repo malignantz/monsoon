@@ -84,6 +84,33 @@
       10
     ],
     "note": "Peaks only ~21 °C; winter sea 17.5–18 °C (surfers wear wetsuits)",
+    "spot": {
+      "lat": 30.414,
+      "lng": -9.615,
+      "note": "Agadir Bay"
+    },
+    "water": {
+      "c": [
+        17.3,
+        16.7,
+        16.9,
+        17.0,
+        17.5,
+        18.5,
+        19.4,
+        20.1,
+        19.9,
+        19.7,
+        18.7,
+        18.1
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        30.375,
+        -9.625
+      ],
+      "km": 4.4
+    },
     "source": {
       "title": "seatemperature.org — Agadir monthly averages",
       "url": "https://www.seatemperature.org/africa/morocco/agadir.htm",

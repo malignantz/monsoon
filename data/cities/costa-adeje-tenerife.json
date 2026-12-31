@@ -87,6 +87,33 @@
       12
     ],
     "note": "Feb–Apr water ~19 °C — fine for most; warmest Sep–Oct ~23–24 °C",
+    "spot": {
+      "lat": 28.092,
+      "lng": -16.743,
+      "note": "Playa del Duque"
+    },
+    "water": {
+      "c": [
+        19.8,
+        19.2,
+        19.1,
+        19.4,
+        20.2,
+        21.4,
+        22.2,
+        23.1,
+        23.7,
+        23.6,
+        22.3,
+        21.0
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        28.125,
+        -16.625
+      ],
+      "km": 12.1
+    },
     "source": {
       "title": "seatemperature.org — Playa de las Américas monthly averages",
       "url": "https://www.seatemperature.org/europe/spain/playa-de-las-americas.htm",

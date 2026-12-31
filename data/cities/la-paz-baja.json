@@ -101,6 +101,33 @@
       12
     ],
     "note": "Jan–Mar averages ~19–20 °C: bracing, wetsuit weather for most; Aug–Oct water is ~29–30 °C.",
+    "spot": {
+      "lat": 24.33,
+      "lng": -110.33,
+      "note": "Balandra / El Tecolote"
+    },
+    "water": {
+      "c": [
+        21.0,
+        20.6,
+        21.0,
+        21.9,
+        23.4,
+        24.6,
+        27.0,
+        28.8,
+        29.1,
+        28.7,
+        26.4,
+        23.3
+      ],
+      "src": "oisst-ltm",
+      "cell": [
+        24.375,
+        -110.375
+      ],
+      "km": 6.8
+    },
     "source": {
       "title": "World Sea Temperatures — La Paz",
       "url": "https://www.seatemperature.org/north-america/mexico/la-paz.htm",
