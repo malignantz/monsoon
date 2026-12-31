@@ -266,6 +266,18 @@
   // ── Returning visitors: the way back to My year ──
   const yourYear = $derived(route.stays.length ? route.stays.length : 0);
 
+  // ── The board (cards from 1200px): the month bar becomes its header and
+  // sits under the status line, in the page order as well as on screen.
+  let wide = $state(false);
+  $effect(() => {
+    const mq = window.matchMedia('(min-width: 1200px)');
+    wide = mq.matches;
+    const on = (e) => (wide = e.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  });
+  const boardOn = $derived(wide && density === 'cards');
+
   // ── Phones: a compact month bar once the picker scrolls away ──
   let pickerEl = $state();
   let stuck = $state(false);
@@ -287,6 +299,19 @@
   <button type="button" class="tag" aria-label="Remove filter: {label}" onclick={onremove}>{text}<span aria-hidden="true">×</span></button>
 {/snippet}
 
+{#snippet monthbar()}
+  <div class="monthbar" data-stickbar>
+    <span class="bh">City</span>
+    <div class="picker" bind:this={pickerEl}>
+      <MonthPicker {month} {currentMonth} onpick={(i) => setMonth(i, 'picker')} />
+    </div>
+    <span class="bh">What to expect</span>
+    <span class="bh r">A month, {forWho}</span>
+    <span class="bh r">Score</span>
+    <span class="bh"></span>
+  </div>
+{/snippet}
+
 {#snippet card(city)}
   <CityCard {city} {month} {heroKey} {openKey} {onopen} compare={compareFor(city.key)} {oncompare} {onaddtoyear} />
 {/snippet}
@@ -305,16 +330,7 @@
 
   <div class="introwrap"><Intro {onhowto} /></div>
 
-  <div class="monthbar" data-stickbar>
-    <span class="bh">City</span>
-    <div class="picker" bind:this={pickerEl}>
-      <MonthPicker {month} {currentMonth} onpick={(i) => setMonth(i, 'picker')} />
-    </div>
-    <span class="bh">What to expect</span>
-    <span class="bh r">A month, {forWho}</span>
-    <span class="bh r">Score</span>
-    <span class="bh"></span>
-  </div>
+  {#if !boardOn}{@render monthbar()}{/if}
 
   <div class="filterrow" class:searchopen={searchOpen || searching}>
     <FilterBar view="cities" values={filterState} {ctx} {cities} {month} />
@@ -377,6 +393,8 @@
       </span>
     </div>
   </div>
+
+  {#if boardOn}{@render monthbar()}{/if}
 
   {#if comparing}
     <p class="cmpnote">
@@ -485,15 +503,6 @@
     padding-bottom: 24px;
   }
 
-  .resume { order: 0; }
-  .head { order: 1; }
-  .introwrap { order: 2; }
-  .monthbar { order: 3; }
-  .filterrow { order: 4; }
-  .under { order: 5; }
-  .cmpnote { order: 6; }
-  .list { order: 7; }
-  .ways { order: 8; }
 
   /* ── Return to My year ── */
   .resume {
@@ -861,11 +870,6 @@
       --board-cols: var(--board-who) var(--board-strip) minmax(0, 1fr) 110px 62px 92px;
     }
 
-    .board .under { order: 5; }
-    .board .cmpnote { order: 6; }
-    .board .monthbar { order: 7; }
-    .board .list { order: 8; }
-    .board .ways { order: 9; }
 
     .board .monthbar {
       display: grid;
