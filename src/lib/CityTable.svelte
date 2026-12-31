@@ -12,7 +12,6 @@
   import { stripCells, fmtMoney, cityCost, prefs, stayLimits } from './data.svelte.js';
   import { showSwim, seaTempC } from './filters.svelte.js';
   import { bandOf, yearSummary } from './monthText.js';
-  import { SCORE_HELP, SCORE_HELP_TITLE } from './scoreWords.js';
 
   let { cities, month, onopen, order = $bindable([]), compare = null, oncompare, onaddtoyear = null } = $props();
 
@@ -110,9 +109,7 @@
                 {col.label}<span class="sort-arrow" aria-hidden="true">{activeSort === col.k ? (sortDir < 0 ? '↓' : '↑') : '↕'}</span>
               </button>
               {#if col.info}
-                <ScoreInfo title={SCORE_HELP_TITLE} align="right">
-                  {#each SCORE_HELP as p, i (i)}<p>{p}</p>{/each}
-                </ScoreInfo>
+                <ScoreInfo align="right" />
               {/if}
             {:else}
               <span class="thplain">{col.label}</span>

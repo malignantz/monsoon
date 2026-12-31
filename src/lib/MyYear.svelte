@@ -1,4 +1,5 @@
 <script>
+  import ScoreInfo from './ScoreInfo.svelte';
   import { tick } from 'svelte';
   import MonthStrip from './MonthStrip.svelte';
   import FilterBar from './FilterBar.svelte';
@@ -58,6 +59,7 @@
     filterCtx,
     stayPassesFilters,
     activeFilters,
+    placementOf,
     chipText,
     clearFilter,
     clearAllFilters,
@@ -429,6 +431,8 @@
     cities.filter((c) => stayPassesFilters(c, prospect?.start ?? 0, prospect?.len ?? 0, ctx, yearFilters))
   );
   const setFilters = $derived(activeFilters(ctx, yearFilters));
+  // Tags only for filters inside More filters (a set main filter shows on its pill).
+  const taggedFilters = $derived(setFilters.filter((f) => placementOf(f, ctx, yearFilters) !== 'primary'));
 
   const targetMonths = $derived(prospect ? stayMonths(prospect) : emptyMonths.length ? emptyMonths : [...Array(12).keys()]);
 
@@ -727,7 +731,7 @@
         <span class="mstat"><strong class="num">{Math.round(s.avgQol) || '0'}</strong> average Score</span>
         <span class="mstat"><strong class="num">{s.months ? fmtMoney(s.avgCost) : '0'}</strong> a month, {partyWord()}</span>
       {:else}
-        <div class="tot"><span class="num tv">{s.months ? Math.round(s.avgQol) : '0'}</span><span class="tk">average Score</span></div>
+        <div class="tot"><span class="num tv">{s.months ? Math.round(s.avgQol) : '0'}</span><span class="tk">average Score <ScoreInfo /></span></div>
         <div class="tot"><span class="num tv">{s.months ? fmtMoney(s.avgCost) : '0'}</span><span class="tk">a month, {partyWord()}</span></div>
         <div class="tot"><span class="num tv">{s.months ? fmtMoney(s.totalCost) : '0'}</span><span class="tk">{s.months ? `${s.months}-month total` : 'total'}</span></div>
         <div class="tot"><span class="num tv">{s.festivals}</span><span class="tk">major festivals</span></div>
@@ -957,7 +961,7 @@
         <p class="fnote">Filters only limit which cities this list offers. They never change a Score.</p>
         <div class="fstatus">
           <span class="fcount num">{filteredCities.length === cities.length ? `All ${cities.length} cities` : `${filteredCities.length} of ${cities.length} cities match`}</span>
-          {#each setFilters as f (f.id)}
+          {#each taggedFilters as f (f.id)}
             <span class="ftag">{chipText(f, ctx, yearFilters)}<button type="button" class="ftag-x" aria-label="Remove filter: {chipText(f, ctx, yearFilters)}" onclick={() => clearFilter(f.id, yearFilters)}>×</button></span>
           {/each}
           {#if setFilters.length}

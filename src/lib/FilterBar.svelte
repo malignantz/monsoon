@@ -157,6 +157,9 @@
         {f.label}
       </button>
     {:else}
+      <!-- A set main filter shows its value on the filled pill, with a small ×
+           beside it to remove it (no separate tag: one row less on phones). -->
+      <span class="fb-pill">
       <Dropdown
         bind:this={menus[f.id]}
         id="{uid}-{f.id}"
@@ -183,6 +186,13 @@
           {@render selectOptions(f, pickedBy(f.id))}
         {/if}
       </Dropdown>
+      {#if f.isActive(values[f.id])}
+        {@const t = chipText(f, c, values)}
+        <button type="button" class="fb-x" aria-label="Remove filter: {t}" title="Remove filter" onclick={() => clearFilter(f.id, values)}>
+          <span aria-hidden="true">×</span>
+        </button>
+      {/if}
+      </span>
     {/if}
   {/each}
 
@@ -235,6 +245,41 @@
     align-items: center;
     min-width: 0;
   }
+
+  .fb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  /* Remove a set main filter: a small round ×, a 40px target on touch. */
+  .fb-x {
+    position: relative;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin-left: -4px;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: var(--terra-deep);
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .fb-x::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+
+  .fb-x:hover { background: var(--terra-soft); }
+  .fb-x:focus-visible { outline: 2px solid var(--terra); outline-offset: 1px; }
 
   /* Can swim: a pill with a tick box. */
   .fb-toggle {

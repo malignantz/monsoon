@@ -24,15 +24,18 @@
     applyFilters,
     monthPassesFilters,
     activeFilters,
+    placementOf,
     chipText,
     clearFilter,
     clearAllFilters,
     setFilter,
     budgetOptions,
-    defaultFilterValues
+    defaultFilterValues,
+    placeLabel,
+    currentPlace
   } from './filters.svelte.js';
   import { groupCities, shownInGroup, statusText, isGood, MONTH_NAMES, citiesText, BAND_WORD } from './monthText.js';
-  import { SCORE_HELP, SCORE_HELP_TITLE, WOMENS_SAFETY_TAG } from './scoreWords.js';
+  import { WOMENS_SAFETY_TAG } from './scoreWords.js';
   import { route } from './route.svelte.js';
   import { MAX_COMPARE } from './compare.js';
   import { track } from './analytics.js';
@@ -123,6 +126,9 @@
   // ── Filters ──
   const active = $derived(activeFilters(ctx));
   const filtersOn = $derived(active.length > 0);
+  // Tags only for filters inside More filters: a set main filter (Budget,
+  // Where, Can swim) already shows on its filled pill, with its own ×.
+  const tagged = $derived(active.filter((f) => placementOf(f, ctx) !== 'primary'));
   const matched = $derived(applyFilters(cities, ctx));
   const goodN = $derived(matched.filter((c) => isGood(scoreOf(c, month))).length);
   const status = $derived(
@@ -226,8 +232,14 @@
   const pair = $derived.by(() => {
     if (searching || density === 'table' || !goodN) return null;
     const top = groups.find((g) => !g.rest)?.cities.slice(0, 6) ?? [];
-    const loose = { ...defaultFilterValues(), maxBudget: filterState.maxBudget };
-    return pickPair(cities, {
+    // When no pair passes every filter, the example keeps the budget and the
+    // Where choice, so it never suggests a city outside the places picked.
+    const loose = { ...defaultFilterValues(), maxBudget: filterState.maxBudget, regions: [...filterState.regions] };
+    const kept = [
+      FILTERS.find((f) => f.id === 'maxBudget').isActive(loose.maxBudget) ? 'your budget' : null,
+      loose.regions.length ? (currentPlace() || loose.regions.length === 1 ? placeLabel(filterState) : 'your places') : null
+    ].filter(Boolean);
+    const p = pickPair(cities, {
       month,
       score: scoreOf,
       cost: costOf,
@@ -236,6 +248,7 @@
       schengen: stayLimits().schengen,
       top
     });
+    return p && { ...p, kept: kept.join(' and ') };
   });
 
   // The results in the order drawn: the first good group, the ways out, the
@@ -368,7 +381,7 @@
         <button type="button" class="link" onclick={() => endSearch()}>Show all cities</button>
       {:else}
         <div class="tags">
-          {#each active as f (f.id)}
+          {#each tagged as f (f.id)}
             {@const t = chipText(f, ctx)}
             {@render tag(t, t, () => clearFilter(f.id))}
           {/each}
@@ -384,9 +397,7 @@
       <Legend bands intro={screen.mobile ? 'One city’s year:' : 'Each strip is one city’s year:'} icons={false} />
       <span class="what">
         <span aria-hidden="true">What is the Score?</span>
-        <ScoreInfo title={SCORE_HELP_TITLE} align="right">
-          {#each SCORE_HELP as p, i (i)}<span class="help">{p}</span>{/each}
-        </ScoreInfo>
+        <ScoreInfo align="right" />
       </span>
     </div>
   </div>
@@ -669,7 +680,6 @@
     white-space: nowrap;
   }
 
-  .help { display: block; margin-top: 6px; }
 
   .cmpnote {
     margin: 8px 0 0;

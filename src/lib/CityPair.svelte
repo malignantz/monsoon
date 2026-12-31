@@ -109,7 +109,7 @@
   <div class="pt">
     <p>
       Stay in {short(pair.a)} all year and only {pair.good.length} months are good. Spend {monthRanges(pair.bad)} in {short(pair.b)} and all twelve are.
-      {#if pair.loose}<span class="loose">No pair matches all your filters, so this example keeps only your budget.</span>{/if}
+      {#if pair.loose}<span class="loose">{pair.kept ? `No pair matches all your filters, so this example keeps only ${pair.kept}.` : 'No pair matches your filters, so this example leaves them out.'}</span>{/if}
     </p>
     {#if onplan}<button type="button" class="more" onclick={onplan}>Plan my year</button>{/if}
   </div>
