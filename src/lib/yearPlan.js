@@ -18,6 +18,7 @@ import {
   monthOccupancy,
   schengenCheck
 } from './data.svelte.js';
+import { REGION_NAMES } from './places.js';
 
 // ---- Anchors: "I must be in <place> in <month>" ----
 // Broad groups first (the way people actually say it), then every region as-is.
@@ -32,7 +33,7 @@ export const ANCHOR_PLACES = [
   ...GROUPS.map((g) => ({ ...g, regions: g.regions.filter((r) => regions.includes(r)) })).filter(
     (g) => g.regions.length
   ),
-  ...regions.map((r) => ({ id: 'r:' + r, label: r, regions: [r] }))
+  ...regions.map((r) => ({ id: 'r:' + r, label: REGION_NAMES[r] ?? r, regions: [r] }))
 ];
 
 // [{place: id, month: 0-11}] → engine anchors [{month, regions, label}]; unknown ids are skipped.
@@ -45,15 +46,40 @@ export function resolveAnchors(list) {
   return out;
 }
 
-// One plain sentence per style: how it picks.
-export const STYLE_BLURBS = {
-  quality:
-    'Each stretch takes the highest-scoring city that keeps the year Schengen-legal and under 183 days in any one country, nudged toward new regions.',
-  value: 'Each stretch takes the best Score for the money, with cost weighted by the dial above.',
-  festival: 'Like Best quality, but leans toward stretches that land a major festival when the Score is close.',
-  nonschengen: 'Only cities outside the Schengen Area, so the 90/180 rule never applies.',
-  favorites: 'Only cities you have saved, under the same Schengen and 183-day limits.'
-};
+// The planning styles, in plain words, and one true sentence per style about
+// how it picks. The sentence names a stay limit only while that warning is on
+// (`rules` = stayLimits()), because only then does the planner hold to it.
+export const STYLES = [
+  { id: 'quality', label: 'Best Score' },
+  { id: 'value', label: 'Best for the money' },
+  { id: 'festival', label: 'Festivals' },
+  { id: 'nonschengen', label: 'Outside Schengen' },
+  { id: 'favorites', label: 'From favorites' }
+];
+
+function limitsPhrase({ schengen = true, residency = true } = {}) {
+  const bits = [];
+  if (schengen) bits.push('within Schengen 90/180');
+  if (residency) bits.push('under 183 days in one country');
+  return bits.join(' and ');
+}
+
+export function styleBlurb(style, rules) {
+  const lim = limitsPhrase(rules);
+  const keep = lim ? ` It keeps the year ${lim}.` : '';
+  switch (style) {
+    case 'value':
+      return `Each stretch takes a city with a good Score for a low price.${keep}`;
+    case 'festival':
+      return `Like Best Score, but it picks a stretch with a major festival when the Scores are close.${keep}`;
+    case 'nonschengen':
+      return `Only cities outside the Schengen area, so the 90/180 count never starts.${rules?.residency === false ? '' : ' It keeps the year under 183 days in one country.'}`;
+    case 'favorites':
+      return `Only cities you marked as favorites.${keep}`;
+    default:
+      return `Each stretch takes the city with the highest Score, with a nudge toward new regions.${keep}`;
+  }
+}
 
 // 'Bali (Canggu/Ubud)' → 'Bali'. Names with no trailing parenthetical pass through.
 export const shortName = (name) => String(name ?? '').replace(/\s*\([^)]*\)\s*$/, '');
@@ -76,8 +102,8 @@ const listMonths = (ms) => ms.map((m) => MONTHS[m]).join(' and ');
 
 // Why the generator put this stay here: bits joined ' · ', at most four, in the
 // order anchor → merit/festival → how it fit → runner-up → new region.
-// leg: an entry of planYear().legs. opts: { style, preset }.
-export function legWhy(leg, { style = 'quality', preset = 'balanced' } = {}) {
+// leg: an entry of planYear().legs. opts: { style }.
+export function legWhy(leg, { style = 'quality' } = {}) {
   const c = cityByKey.get(leg.key);
   if (!c) return '';
   const months = stayMonths(leg);
@@ -88,7 +114,7 @@ export function legWhy(leg, { style = 'quality', preset = 'balanced' } = {}) {
     bits.push(`${leg.anchor} in ${MONTHS[m]}, as you asked`);
   }
 
-  const q = Math.round(avg(months.map((m) => qolFor(c, m, preset))));
+  const q = Math.round(avg(months.map((m) => qolFor(c, m))));
   const merit =
     style === 'value'
       ? `Score ${q} at ${fmtMoney(avg(months.map((m) => cityCost(c.months[m]))))}/mo`
@@ -103,7 +129,7 @@ export function legWhy(leg, { style = 'quality', preset = 'balanced' } = {}) {
     if (fest) bits.push(fest);
   }
 
-  if (leg.trimmed) bits.push(`${leg.len} months keeps you under 90/180`);
+  if (leg.trimmed) bits.push(`${leg.len} months keeps the Schengen days under 90`);
   else if (leg.kind === 'gap') bits.push(`fills ${MONTHS[leg.start]}`);
   if (leg.stretched?.length) bits.push(`stretched into ${listMonths(leg.stretched)}`);
 
@@ -117,8 +143,9 @@ const PHASE = { Peak: 'peak season', In: 'in season', Shoulder: 'shoulder season
 // Why THIS candidate is worth adding for the window it would fill, for the My Year
 // city-picker rows. prospect: { start, len } | null; stays: the user's current
 // stays (may include this very city). At most three bits; '' when nothing is
-// worth saying (or there is no window).
-export function pickWhy(city, prospect, stays, preset = 'balanced') {
+// worth saying (or there is no window). `rules` = stayLimits(): "outside
+// Schengen" is a reason only while the Schengen warning is on.
+export function pickWhy(city, prospect, stays, rules = { schengen: true }) {
   if (!city || !prospect) return '';
   const months = stayMonths(prospect);
   const bits = [];
@@ -136,15 +163,15 @@ export function pickWhy(city, prospect, stays, preset = 'balanced') {
     if (diff >= 100) bits.push(`${fmtMoney(diff)}/mo cheaper than your ${shortName(nbCity.name)} stay`);
   }
 
-  if (!city.schengen) {
+  if (rules?.schengen !== false && !city.schengen) {
     const sch = schengenCheck(stays ?? []);
     if (sch.anySchengen && sch.remaining < 30) bits.push('outside Schengen');
   }
 
-  if (months.every((m) => band(qolFor(city, m, preset)) === 'great')) {
+  if (months.every((m) => band(qolFor(city, m)) === 'great')) {
     const first = MONTHS[months[0]];
     const last = MONTHS[months[months.length - 1]];
-    bits.push(months.length === 1 ? `great in ${first}` : `great all ${first}–${last}`);
+    bits.push(months.length === 1 ? `great in ${first}` : `great from ${first} to ${last}`);
   }
 
   if (stays?.length && !stays.some((s) => cityByKey.get(s.key)?.region === city.region)) {
