@@ -3,7 +3,12 @@
 
   // muted: every month at the out-of-window weight — for lists with no booking
   // window to frame (My year picker once the year is full).
-  let { cells, selected = -1, size = 'sm', onselect = null, labels = false, frameFrom = -1, frameLen = 0, muted = false } = $props();
+  // size: 'sm' (14px bars), 'md' (the Cities cards: 16px bars, 26px in the wide
+  // board) or 'lg' (the city page, flat, with numbers).
+  // letters: month initials under the bars, the chosen one marked (Cities
+  // cards, where no month header sits above the strip).
+  // offMonths: a month → true function; those months fade (the two-city example).
+  let { cells, selected = -1, size = 'sm', onselect = null, labels = false, letters = false, frameFrom = -1, frameLen = 0, muted = false, offMonths = null } = $props();
 
   // The stay-length window as underline segments (split so it wraps Dec→Jan).
   const frame = $derived.by(() => {
@@ -19,7 +24,7 @@
      My year rows) render plain spans so they never nest a control inside the
      card's own button. Display-only strips are aria-hidden — the host supplies a
      text summary of the year instead (see stripSummary.js). -->
-<div class="strip {size}" class:clickable={!!onselect} aria-hidden={onselect ? undefined : 'true'}>
+<div class="strip {size}" class:clickable={!!onselect} class:letters aria-hidden={onselect ? undefined : 'true'}>
   {#each cells as c, i}
     {@const tip = `${MONTHS[i]}: ${Math.round(c.q)} Score\nWeather: ${Math.round(c.weather)}${c.airCat ? ` · Air: ${c.airCat}` : ''}${c.seasonPhase ? ` · Season: ${c.seasonPhase}` : ''} · Events: ${Math.round(c.events)}${c.fest ? ' ★' : ''}`}
     {#if onselect}
@@ -39,6 +44,11 @@
         {#if size === 'lg'}<span class="q num" aria-hidden="true">{Math.round(c.q)}</span>{/if}
         {#if c.fest}<span class="fest" aria-hidden="true" title="Major festival">★</span>{/if}
       </button>
+    {:else if letters}
+      <span class="col" class:csel={i === selected} class:off={offMonths?.(i)}>
+        <span class="cell band-{c.band}" class:risk1={c.risk === 1} class:risk2={c.risk === 2} title={tip}></span>
+        <span class="lt">{MONTH_LETTERS[i]}</span>
+      </span>
     {:else}
       <span
         class="cell band-{c.band}"
@@ -46,6 +56,7 @@
         class:risk2={c.risk === 2}
         class:sel={i === selected}
         class:dim={muted || (frameFrom >= 0 && (i - frameFrom + 12) % 12 >= frameLen)}
+        class:off={offMonths?.(i)}
         title={tip}
       >
         {#if labels}<span class="ml">{MONTH_LETTERS[i]}</span>{/if}
@@ -121,6 +132,59 @@
 
   .sm .cell.band-ok { height: 11px; }
   .sm .cell.band-bad { height: 8px; }
+
+  /* Cities cards: taller bars, the same skyline steps. */
+  .md {
+    align-items: end;
+  }
+
+  .md .cell { height: 16px; }
+  .md .cell.band-ok { height: 12px; }
+  .md .cell.band-bad { height: 8px; }
+
+  /* Letters under the bars: each month is a column, bar on top, initial below. */
+  .col {
+    display: grid;
+    grid-template-rows: 16px auto;
+    align-items: end;
+    row-gap: 5px;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .lt {
+    font-size: 11px;
+    line-height: 1;
+    color: var(--ink-3);
+  }
+
+  .col.csel .lt {
+    color: var(--terra-deep);
+    font-weight: 800;
+  }
+
+  .col.csel .cell {
+    outline: 2px solid var(--terra);
+    outline-offset: 1px;
+  }
+
+  .off,
+  .col.off .cell { opacity: 0.28; }
+
+  /* The wide Cities board (one row per city under the month header): taller
+     bars, no letters (the header names the months), no outline (the chosen
+     month's column is shaded instead). Only Cities uses size 'md'. */
+  @media (min-width: 1200px) {
+    .md .cell,
+    .md .col { height: 26px; }
+    .md .col { grid-template-rows: 26px; row-gap: 0; }
+    .md .cell.band-ok { height: 19px; }
+    .md .cell.band-bad { height: 12px; }
+    .md .lt { display: none; }
+    .md .sel,
+    .md .col.csel .cell { outline: none; }
+    .md { gap: 4px; }
+  }
 
   .lg .cell {
     height: 52px;
