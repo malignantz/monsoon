@@ -1,112 +1,152 @@
 <script>
-  // The re-openable settings panel. Writes the shared `prefs` store and persists
-  // on close, so nothing here is a one-way door.
-  import { PRESETS, prefs, saveSettings } from './data.svelte.js';
+  // The Settings panel. Every change applies at once and is saved at once
+  // (saveSettings on each change), so there is no Save button. Five groups, in
+  // the order of plan §7: who is traveling, display, scores, stay limits,
+  // swimming. Only "Include women's safety" changes a Score.
+  //
+  // prefs.passport is stored but not shown: it drives nothing a visitor can see.
+  import { prefs, saveSettings } from './data.svelte.js';
   import { CURRENCIES, ratesAsOfLabel } from './currency.js';
   import { THEMES, applyTheme } from './theme.js';
   import { focusTrap } from './focusTrap.js';
 
-  let { preset = $bindable('balanced'), onclose } = $props();
+  let { onclose } = $props();
 
-  // The signature month strip, reused as the brand mark (Bali's twelve months).
   const BRAND_BANDS = ['ok', 'ok', 'good', 'good', 'good', 'great', 'great', 'good', 'good', 'good', 'ok', 'ok'];
 
-  function done() {
+  const PARTY = [
+    { key: 'solo', label: 'One person' },
+    { key: 'couple', label: 'Two people' }
+  ];
+  const UNITS = [
+    { key: 'C', label: '°C', name: 'Celsius' },
+    { key: 'F', label: '°F', name: 'Fahrenheit' }
+  ];
+
+  // The four switches: [prefs field, title, note].
+  const SWITCHES = {
+    womensSafety: {
+      title: "Include women's safety",
+      note: "Blends a women's street-safety estimate into every safety score."
+    },
+    schengenWarn: {
+      title: 'Schengen 90/180 warning',
+      note: 'Warn me when a plan has more than 90 days in the Schengen area in any 180 days. Turn off if you have an EU passport or residence permit.'
+    },
+    residencyWarn: {
+      title: '183 days in one country',
+      note: 'Warn me when a plan puts 183 days or more in one country, the usual mark for tax residency.'
+    },
+    swim: {
+      title: 'Show swimming and sea temperature',
+      note: 'Adds swim marks and sea temperature to cities and plans.'
+    }
+  };
+
+  function set(field, value) {
+    prefs[field] = value;
+    if (field === 'theme') applyTheme(value);
     saveSettings();
-    onclose();
   }
 
-  // Defaults are sensible, so Escape just saves and closes (focusTrap below
-  // also moves focus in, keeps Tab inside, restores focus and locks scroll).
+  const toggle = (field) => set(field, !prefs[field]);
 </script>
 
+{#snippet seg(field, options, label, extraClass = '')}
+  <div class="seg {extraClass}" role="group" aria-label={label}>
+    {#each options as o (o.key)}
+      <button
+        type="button"
+        class:on={prefs[field] === o.key}
+        aria-pressed={prefs[field] === o.key}
+        aria-label={o.name}
+        title={o.name}
+        onclick={() => set(field, o.key)}>{o.label}</button>
+    {/each}
+  </div>
+{/snippet}
+
+{#snippet sw(field)}
+  {@const s = SWITCHES[field]}
+  <button
+    type="button"
+    class="switchrow"
+    role="switch"
+    aria-checked={!!prefs[field]}
+    aria-labelledby="set-{field}-t"
+    aria-describedby="set-{field}-n"
+    onclick={() => toggle(field)}
+  >
+    <span class="switchtext">
+      <span class="swtitle" id="set-{field}-t">{s.title}</span>
+      <span class="swnote" id="set-{field}-n">{s.note}</span>
+    </span>
+    <span class="switch" class:on={prefs[field]} aria-hidden="true"><span class="knob"></span></span>
+  </button>
+{/snippet}
+
 <div class="scrim">
-  <button type="button" class="scrim-back" aria-label="Close settings" onclick={done}></button>
-  <div class="card" role="dialog" aria-modal="true" aria-label="Settings" tabindex="-1" use:focusTrap={{ onescape: done }}>
+  <button type="button" class="scrim-back" aria-label="Close settings" tabindex="-1" onclick={onclose}></button>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="settings-h" tabindex="-1" use:focusTrap={{ onescape: onclose }}>
+    <button type="button" class="x" onclick={onclose} aria-label="Close settings">×</button>
+
     <header class="head">
       <span class="mark" aria-hidden="true">
         {#each BRAND_BANDS as b}<span class="bcell band-{b}"></span>{/each}
       </span>
-      <p class="kicker">Settings</p>
-      <h1>Your atlas</h1>
-      <p class="lede">These shape ranking, pricing, and safety across every view.</p>
+      <h1 id="settings-h">Settings</h1>
+      <p class="lede">Changes apply at once and are saved on this device.</p>
     </header>
 
-    <section class="q">
-      <span class="qlabel">Who's traveling?</span>
-      <div class="seg" role="group" aria-label="Party size">
-        <button type="button" class:on={prefs.party === 'solo'} aria-pressed={prefs.party === 'solo'} onclick={() => (prefs.party = 'solo')}>Solo</button>
-        <button type="button" class:on={prefs.party === 'couple'} aria-pressed={prefs.party === 'couple'} onclick={() => (prefs.party = 'couple')}>Couple</button>
-      </div>
-      <p class="qhint">We'll show a single {prefs.party} cost-of-living figure everywhere instead of two.</p>
+    <section class="group" aria-labelledby="g-party">
+      <h2 id="g-party">Who is traveling</h2>
+      <p class="gnote">Sets which prices you see.</p>
+      {@render seg('party', PARTY.map((p) => ({ ...p, name: p.label })), 'Who is traveling', 'seg-wide')}
     </section>
 
-    <section class="q">
-      <span class="qlabel">Temperatures</span>
-      <div class="seg" role="group" aria-label="Temperature unit">
-        <button type="button" class:on={prefs.units === 'C'} aria-pressed={prefs.units === 'C'} onclick={() => (prefs.units = 'C')}>°C</button>
-        <button type="button" class:on={prefs.units === 'F'} aria-pressed={prefs.units === 'F'} onclick={() => (prefs.units = 'F')}>°F</button>
-      </div>
-    </section>
+    <section class="group" aria-labelledby="g-display">
+      <h2 id="g-display">Display</h2>
+      <p class="gnote">These change how things look. They never change scores.</p>
 
-    <section class="q">
-      <span class="qlabel">Currency</span>
-      <div class="seg seg-cur" role="group" aria-label="Currency">
-        {#each CURRENCIES as c (c.code)}
-          <button type="button" class:on={prefs.currency === c.code} aria-pressed={prefs.currency === c.code} title={c.label} aria-label={c.label} onclick={() => (prefs.currency = c.code)}>{c.code}</button>
-        {/each}
+      <div class="field">
+        <span class="flabel" id="f-units">Temperature</span>
+        {@render seg('units', UNITS, 'Temperature')}
       </div>
-      <p class="qhint">Costs are researched in US dollars. Other currencies are converted estimates at ECB reference rates of {ratesAsOfLabel()}.</p>
-    </section>
 
-    <section class="q">
-      <span class="qlabel">Appearance</span>
-      <div class="seg" role="group" aria-label="Appearance">
-        {#each THEMES as t (t.key)}
-          <button type="button" class:on={prefs.theme === t.key} aria-pressed={prefs.theme === t.key} onclick={() => { prefs.theme = t.key; applyTheme(t.key); }}>{t.label}</button>
-        {/each}
+      <div class="field">
+        <span class="flabel">Currency</span>
+        {@render seg('currency', CURRENCIES.map((c) => ({ key: c.code, label: c.code, name: c.label })), 'Currency', 'seg-cur')}
+        <p class="fnote">Prices are researched in US dollars. Other currencies are estimates at ECB rates of {ratesAsOfLabel()}.</p>
       </div>
-      <p class="qhint">System follows your device's light or dark setting. Printing always uses the light page.</p>
-    </section>
 
-    <section class="q">
-      <span class="qlabel">Optimize for</span>
-      <div class="preset-grid" role="radiogroup" aria-label="Optimize for">
-        {#each Object.entries(PRESETS) as [k, v]}
-          <button
-            type="button"
-            class:on={preset === k}
-            role="radio"
-            aria-checked={preset === k}
-            title={v.blurb}
-            onclick={() => (preset = k)}
-          >
-            <span>{v.label}</span>
-            <em>{v.blurb}</em>
-          </button>
-        {/each}
+      <div class="field">
+        <span class="flabel">Appearance</span>
+        {@render seg('theme', THEMES.map((t) => ({ ...t, name: t.label })), 'Appearance', 'seg-wide')}
+        <p class="fnote">System follows your device. Printing always uses the light page.</p>
       </div>
     </section>
 
-    <section class="q">
-      <button
-        type="button"
-        class="switchrow"
-        role="switch"
-        aria-checked={prefs.womensSafety}
-        onclick={() => (prefs.womensSafety = !prefs.womensSafety)}
-      >
-        <span class="switchtext">
-          <span class="qlabel">Weight women's street-safety</span>
-          <span class="qhint">Blends the women's street-safety estimate 50/50 into every safety score —
-            on top of whichever priority you pick.</span>
-        </span>
-        <span class="switch" class:on={prefs.womensSafety} aria-hidden="true"><span class="knob"></span></span>
-      </button>
+    <section class="group" aria-labelledby="g-scores">
+      <h2 id="g-scores">Scores</h2>
+      <p class="gnote">The only setting that changes scores.</p>
+      {@render sw('womensSafety')}
+    </section>
+
+    <section class="group" aria-labelledby="g-limits">
+      <h2 id="g-limits">Stay limits</h2>
+      <p class="gnote">Warnings in My year. They never hide a city or change a Score.</p>
+      {@render sw('schengenWarn')}
+      {@render sw('residencyWarn')}
+    </section>
+
+    <section class="group" aria-labelledby="g-swim">
+      <h2 id="g-swim">Swimming</h2>
+      <p class="gnote">For people who plan around the beach.</p>
+      {@render sw('swim')}
     </section>
 
     <footer class="foot">
-      <button type="button" class="cta" onclick={done}>Done</button>
+      <button type="button" class="cta" onclick={onclose}>Done</button>
     </footer>
   </div>
 </div>
@@ -118,6 +158,7 @@
     background: var(--scrim);
     z-index: 60;
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 4vh 16px;
   }
 
@@ -143,7 +184,24 @@
     outline: none;
   }
 
-  .head { margin-bottom: 18px; }
+  .x {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: var(--ink-2);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .x:hover { color: var(--ink); background: var(--paper-2); }
+
+  .head { margin-bottom: 14px; padding-right: 40px; }
 
   .mark {
     display: grid;
@@ -153,11 +211,7 @@
     margin-bottom: 12px;
   }
 
-  .bcell {
-    height: 6px;
-    border-radius: 2px;
-  }
-
+  .bcell { height: 6px; border-radius: 2px; }
   .bcell.band-great { background: var(--band-great); }
   .bcell.band-good { background: var(--band-good); }
   .bcell.band-ok { background: var(--band-ok); }
@@ -175,81 +229,52 @@
     font-style: italic;
     font-size: 15px;
     color: var(--ink-2);
-    margin: 10px 0 0;
+    margin: 8px 0 0;
     line-height: 1.5;
   }
 
-  .q {
-    padding: 15px 0;
+  .group {
+    padding: 16px 0;
     border-top: 1px solid var(--line-soft);
   }
 
-  .qlabel {
-    display: block;
+  h2 {
+    font-family: var(--sans);
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 650;
     color: var(--ink);
+    margin: 0;
   }
 
-  .qhint {
+  .gnote {
     font-size: 12.5px;
     color: var(--ink-3);
-    margin: 8px 0 0;
+    margin: 3px 0 0;
     line-height: 1.45;
   }
 
-  .preset-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 10px;
-  }
+  .field { margin-top: 14px; }
 
-  .preset-grid button {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-height: 96px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--card);
-    color: var(--ink-2);
-    padding: 10px;
-    text-align: left;
-    font: inherit;
-    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-  }
-
-  .preset-grid button:hover {
-    border-color: var(--ink-3);
-    color: var(--ink);
-  }
-
-  .preset-grid button.on {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
-  }
-
-  .preset-grid span {
+  .flabel {
+    display: block;
     font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1.15;
+    font-weight: 600;
+    color: var(--ink-2);
   }
 
-  .preset-grid em {
-    font-style: normal;
+  .fnote {
     font-size: 12px;
-    line-height: 1.35;
-    color: currentColor;
-    opacity: 0.72;
+    color: var(--ink-3);
+    margin: 7px 0 0;
+    line-height: 1.45;
   }
 
   .seg {
     display: inline-flex;
-    align-items: center;
-    height: 38px;
-    margin-top: 10px;
+    align-items: stretch;
+    max-width: 100%;
+    height: 44px;
+    margin-top: 8px;
     border: 1px solid var(--line);
     border-radius: 999px;
     overflow: hidden;
@@ -261,34 +286,65 @@
     background: none;
     font-size: 13.5px;
     font-weight: 600;
-    color: var(--ink-3);
-    padding: 0 24px;
-    height: 100%;
+    color: var(--ink-2);
+    padding: 0 20px;
+    min-width: 44px;
+    cursor: pointer;
   }
 
-  .seg-cur button { padding: 0 14px; }
+  .seg-cur button { padding: 0 13px; }
 
-  .seg button:hover { color: var(--ink); }
+  .seg button:hover { color: var(--ink); background: var(--paper-2); }
 
   .seg button.on {
     background: var(--ink);
     color: var(--paper);
   }
 
+  .seg button:focus-visible {
+    outline: 2px solid var(--terra);
+    outline-offset: -3px;
+  }
+
   .switchrow {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
     width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
     background: none;
     border: none;
-    padding: 0;
+    border-radius: 10px;
+    padding: 6px 0;
     text-align: left;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
   }
 
-  .switchtext { flex: 1; }
-  .switchrow .qhint { margin-top: 6px; }
+  .switchrow:focus-visible {
+    outline: 2px solid var(--terra);
+    outline-offset: 3px;
+  }
+
+  .switchtext { flex: 1; min-width: 0; }
+
+  .swtitle {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .swnote {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-top: 3px;
+    line-height: 1.45;
+  }
 
   .switch {
     flex: none;
@@ -299,7 +355,7 @@
     background: var(--paper-3);
     border: 1px solid var(--line);
     transition: background 0.18s ease, border-color 0.18s ease;
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   .switch.on {
@@ -322,7 +378,6 @@
   .switch.on .knob { transform: translateX(20px); background: var(--knob-on); }
 
   .foot {
-    margin-top: 6px;
     padding-top: 15px;
     border-top: 1px solid var(--line-soft);
   }
@@ -338,19 +393,27 @@
     font-size: 14.5px;
     font-weight: 600;
     transition: background 0.15s ease;
+    cursor: pointer;
   }
 
   .cta:hover { background: var(--terra-deep); }
 
-  /* Five codes on a narrow phone: the bar spans the card and the buttons share
-     it evenly (a 320px screen leaves about 230px inside the card). */
-  @media (max-width: 400px) {
-    .seg-cur { display: flex; width: 100%; }
-    .seg-cur button { flex: 1 1 0; min-width: 0; padding: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .switch, .knob { transition: none; }
   }
 
+  /* Phones: the panel fills the screen and the long button rows share the
+     width evenly, so nothing scrolls sideways at 320px. */
   @media (max-width: 560px) {
-    .preset-grid { grid-template-columns: 1fr; }
-    .preset-grid button { min-height: 0; }
+    .scrim { padding: 0; }
+    .card {
+      min-height: 100%;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      padding: 22px 16px 18px;
+    }
+    .seg-wide, .seg-cur { display: flex; width: 100%; }
+    .seg-wide button, .seg-cur button { flex: 1 1 0; min-width: 0; padding: 0 4px; }
   }
 </style>
