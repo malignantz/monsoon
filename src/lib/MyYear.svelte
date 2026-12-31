@@ -182,7 +182,10 @@
   const hasAnyStays = $derived(plans.some((p) => p.months > 0));
 
   function saveShared() {
-    const r = savePlan(sharedRoute ?? [], sharedName);
+    // A visitor whose only plan is still empty gets the shared plan in it,
+    // rather than a second plan beside an empty one. Either way Undo takes it back.
+    const onlyEmpty = plans.length === 1 && plans[0].months === 0;
+    const r = onlyEmpty ? replaceStays(sharedRoute ?? [], { name: sharedName }) : savePlan(sharedRoute ?? [], sharedName);
     if (!r.ok) return;
     track('shared_route_save', { stays: sharedRoute?.length ?? 0, plans: plans.length });
     onsharedresolved?.();
@@ -1767,12 +1770,6 @@
   .add.warn:hover:not(:disabled) {
     background: var(--terra);
     color: var(--paper);
-  }
-
-  .fcount { font-size: 11.5px; color: var(--ink-3); margin-left: auto; }
-
-  @media (max-width: 700px) {
-    .fcount { margin-left: 0; }
   }
 
   .picker { margin-top: 26px; }

@@ -192,20 +192,21 @@
     min-height: 40px;
     padding: 4px 12px 4px 0;
     border: none;
-    border-bottom: 1px dotted var(--ink-3);
-    border-radius: 0;
+    border-radius: 6px;
     background: none;
     text-align: left;
     color: var(--ink);
   }
 
-  .ps-btn:hover { border-bottom-color: var(--ink); }
+  .ps-btn:hover .ps-name { text-decoration-color: var(--ink); }
   .ps-btn:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
 
   .ps-name {
     font-size: 16px;
     font-weight: 600;
     overflow-wrap: anywhere;
+    text-decoration: underline dotted var(--ink-3);
+    text-underline-offset: 4px;
   }
 
   .ps-meta { font-size: 12px; color: var(--ink-3); }
