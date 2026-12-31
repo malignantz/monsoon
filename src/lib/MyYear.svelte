@@ -964,6 +964,12 @@
 
   {#if !previewing}
     {#snippet pickerBody()}
+      {#if !prospect}
+        <!-- A full year: one line instead of a list of Add buttons that cannot add. -->
+        <div class="picker">
+          <p class="picker-full">Your year is full. Remove or edit a stay to add another.</p>
+        </div>
+      {:else}
       <div class="controls">
         <FilterBar view="year" values={yearFilters} {ctx} {cities} month={prospect?.start ?? 0} />
         <p class="fnote">Filters only limit which cities this list offers. They never change a Score.</p>
@@ -996,9 +1002,6 @@
             <input type="search" placeholder={`Search ${cities.length} cities`} aria-label="Search cities" bind:value={query} />
           </div>
         </div>
-        {#if !prospect}
-          <p class="picker-empty">Remove or shorten a stay to make room for another city.</p>
-        {/if}
         <p class="legend">
           <span class="lg-it"><span class="sw sw-great" aria-hidden="true"></span>great</span>
           <span class="lg-it"><span class="sw sw-good" aria-hidden="true"></span>good</span>
@@ -1045,6 +1048,7 @@
           {/each}
         </ul>
       </div>
+      {/if}
     {/snippet}
 
     {#if screen.mobile}
@@ -1856,6 +1860,15 @@
   /* Sort + stay-length segments meet the tap floor on phone-width viewports. */
   @media (max-width: 700px) {
     .segbtn { min-width: 40px; min-height: var(--tap); }
+  }
+
+  .picker-full {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--ink-2);
   }
 
   .picker-empty {
