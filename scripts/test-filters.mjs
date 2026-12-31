@@ -5,7 +5,9 @@
 // and the same canonical URL. The expectation in scripts/fixtures/
 // filters-old-links.json was computed from the registry as it stood before the
 // 2026-12-31 rework (commit "Filters: freeze old-link parity"); regenerate it
-// only on purpose with `node scripts/test-filters.mjs --write`.
+// only on purpose with `node scripts/test-filters.mjs --write`. Regenerated
+// once on purpose (2026-12-31): `score=` now compares the rounded Score, so a
+// city shown as 85 passes 85+; only the `score=` links changed.
 //
 // Loads the rune modules through Vite's SSR loader, like check-seeds.mjs.
 // Run: node scripts/test-filters.mjs
@@ -373,6 +375,33 @@ async function newChecks({ F, data, cities, prefs }) {
     assert.equal(v.swimOnly, false);
     assert.equal(v.minWater, 24);
     assert.equal('nonsense' in v, false);
+  });
+
+  await test('colour and the Score filter follow the rounded Score people see', async () => {
+    const S = await import('../src/lib/scoreBand.js');
+    const T = await server.ssrLoadModule('/src/lib/monthText.js');
+    assert.equal(S.bandOf(84.5), 'great');
+    assert.equal(S.bandOf(84.49), 'good');
+    assert.equal(S.bandOf(74.6), 'good');
+    assert.equal(S.bandOf(64.5), 'ok');
+    assert.equal(S.bandOf(64.4), 'bad');
+    assert.equal(S.isGood(74.5), true);
+    let edge = 0;
+    for (const c of cities)
+      for (let m = 0; m < 12; m++) {
+        const q = data.qolFor(c, m);
+        const shown = Math.round(q);
+        const want = shown >= 85 ? 'great' : shown >= 75 ? 'good' : shown >= 65 ? 'ok' : 'bad';
+        assert.equal(data.band(q), want, `${c.key} ${m}: band(${q})`);
+        assert.equal(T.bandOf(q), want, `${c.key} ${m}: monthText bandOf(${q})`);
+        assert.equal(data.stripCells(c)[m].band, want, `${c.key} ${m}: strip cell`);
+        for (const v of [65, 75, 85]) {
+          const passes = F.FILTER_BY_ID.minScore.test(c, ctx(m), v);
+          assert.equal(passes, shown >= v, `${c.key} ${m}: shown ${shown}, filter ${v}+`);
+        }
+        if (shown !== Math.floor(q) && [65, 75, 85].includes(shown)) edge++;
+      }
+    assert.ok(edge > 0, 'the data has cities that round up onto a threshold (the case this guards)');
   });
 
   await test('old links with sort and cw open normally and drop them on the next write', async () => {

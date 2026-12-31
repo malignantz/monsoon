@@ -40,13 +40,9 @@ const MX = 84; // side margin, matches the original card
 const CONTENT_W = W - MX * 2; // 1032
 const MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
-// Same thresholds as band() in src/lib/data.svelte.js.
-export function bandOf(q) {
-  if (q >= 85) return 'great';
-  if (q >= 75) return 'good';
-  if (q >= 65) return 'ok';
-  return 'bad';
-}
+// The same colours as everywhere else, from the rounded Score.
+import { bandOf } from '../lib/scoreBand.js';
+export { bandOf };
 
 export function esc(s) {
   return String(s ?? '')

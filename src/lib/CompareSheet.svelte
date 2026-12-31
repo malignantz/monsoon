@@ -5,7 +5,7 @@
   import { safetyLabel } from './safetyBands.js';
   import { compareShareUrl } from './urlState.js';
   import { focusTrap, isTopLayer } from './focusTrap.js';
-  import { cityByKey, stripCells, qolFor, band, cityCost, partyWord, fmtMoney, fmtTemp, eventsInMonth, MONTHS, MONTH_LETTERS, prefs, stayLimits, detailStatus, retryDetail, shareOrCopy } from './data.svelte.js';
+  import { cityByKey, stripCells, qolFor, band, bandOf, cityCost, partyWord, fmtMoney, fmtTemp, eventsInMonth, MONTHS, MONTH_LETTERS, prefs, stayLimits, detailStatus, retryDetail, shareOrCopy } from './data.svelte.js';
   import { showSwim } from './filters.svelte.js';
   import { BAND_WORD, monthRanges } from './monthText.js';
   import { WOMENS_SAFETY_TAG } from './scoreWords.js';
@@ -232,12 +232,7 @@
 
   const anyBest = $derived(groups.some((grp) => grp.rows.some((r) => r.bests.size)));
 
-  function barColor(v) {
-    if (v >= 85) return 'var(--band-great)';
-    if (v >= 75) return 'var(--band-good)';
-    if (v >= 65) return 'var(--band-ok)';
-    return 'var(--band-bad)';
-  }
+  const barColor = (v) => `var(--band-${bandOf(v)})`;
 </script>
 
 <div class="scrim">

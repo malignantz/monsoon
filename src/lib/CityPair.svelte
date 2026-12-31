@@ -1,4 +1,5 @@
 <script module>
+  import { isGood } from './scoreBand.js';
   // Two cities that cover for each other: city A is good in one run of months
   // (it must be good in the chosen month), city B is good in every other month.
   // Chosen from the cities that pass the current filters; when none do, the
@@ -6,7 +7,7 @@
   //
   //   pickPair(list, { month, score(c, m), cost(c, m), passes(c, m), passesLoose(c, m),
   //                    schengen, top }) → { a, b, good, bad, loose } | null
-  const GOOD = (q) => q >= 75;
+  const GOOD = isGood; // from the rounded Score
   const months12 = (f) => [...Array(12).keys()].filter(f);
 
   function km(a, b) {

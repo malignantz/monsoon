@@ -412,7 +412,7 @@ export function computeHub(attr, region, items) {
   } else {
     const W = attr === 'winter' ? 'winter' : 'summer';
     const south = rows.filter((r) => r.p.lat < 0);
-    const nGood = vals.filter((v) => v >= 75).length;
+    const nGood = vals.filter((v) => rnd(v) >= 75).length;
     title = `Where to spend ${W} in ${R}: ${n} cities ranked for ${span}`;
     kicker = `${n} cities ranked · ${span}`;
     parts = [

@@ -213,12 +213,7 @@
     { label: 'Festivals', v: m.eventScore, w: SCORE_WEIGHTS.events }
   ]);
 
-  function barColor(v) {
-    if (v >= 85) return 'var(--band-great)';
-    if (v >= 75) return 'var(--band-good)';
-    if (v >= 65) return 'var(--band-ok)';
-    return 'var(--band-bad)';
-  }
+  const barColor = (v) => `var(--band-${bandOf(v)})`;
 </script>
 
 <div class="scrim city-layer">

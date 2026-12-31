@@ -2,7 +2,7 @@
 // the comparison leads with. All maths goes through data.svelte.js (qolFor,
 // cityCost, stripCells) so a comparison always agrees with the cards, the
 // table and the city page: one Score, the visitor's party and currency.
-import { cityByKey, canonicalKey, qolFor, cityCost, stripCells, fmtMoney, stayLimits, prefs, MONTHS } from './data.svelte.js';
+import { cityByKey, canonicalKey, qolFor, isGood, cityCost, stripCells, fmtMoney, stayLimits, prefs, MONTHS } from './data.svelte.js';
 
 export const MAX_COMPARE = 3;
 
@@ -66,7 +66,7 @@ export function compareFindings(cities, month) {
     name: c.name,
     q: Math.round(qolFor(c, month)),
     cost: Math.round(cityCost(c.months[month])),
-    good: stripCells(c).filter((x) => x.q >= 75).length,
+    good: stripCells(c).filter((x) => isGood(x.q)).length,
     schengen: !!c.schengen
   }));
   const out = [];

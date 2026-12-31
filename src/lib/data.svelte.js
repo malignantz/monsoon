@@ -12,6 +12,7 @@ import { schengenWindow, schengenImpact } from './schengen.js';
 import { countryDays, countryImpact, RESIDENCY_DAYS } from './dayCount.js';
 import { formatMoney, moneySymbol as moneySymbolFor, currencyNote, isCurrency, defaultCurrency } from './currency.js';
 import { isTheme } from './theme.js';
+import { bandOf, roundScore, isGood, scoreAtLeast } from './scoreBand.js';
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
@@ -311,12 +312,9 @@ export function valueFor(city, mIdx, presetKey = 'balanced', costWeight = DEFAUL
   return qol / Math.pow(k, e);
 }
 
-export function band(qol) {
-  if (qol >= 85) return 'great';
-  if (qol >= 75) return 'good';
-  if (qol >= 65) return 'ok';
-  return 'bad';
-}
+// Colour of a Score, decided from the rounded number people see (scoreBand.js).
+export const band = bandOf;
+export { bandOf, roundScore, isGood, scoreAtLeast };
 
 // Strip cells for a city (the preset argument is ignored: one score):
 // [{q, band, risk, fest, weather, air, season, events, airCat, seasonPhase}]

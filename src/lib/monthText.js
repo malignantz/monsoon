@@ -14,6 +14,7 @@
 // sentence case, no em dashes.
 import { MONTHS, MONTH_NAMES } from './months.js';
 import { stripSummary } from './stripSummary.js';
+import { bandOf, isGood } from './scoreBand.js';
 
 export { MONTHS, MONTH_NAMES };
 
@@ -22,13 +23,8 @@ export { MONTHS, MONTH_NAMES };
 // people read.
 export const BANDS = ['great', 'good', 'ok', 'bad'];
 export const BAND_WORD = { great: 'great', good: 'good', ok: 'okay', bad: 'poor' };
-export function bandOf(score) {
-  if (score >= 85) return 'great';
-  if (score >= 75) return 'good';
-  if (score >= 65) return 'ok';
-  return 'bad';
-}
-export const isGood = (score) => score >= 75; // great or good
+// Both decided from the rounded Score (see scoreBand.js).
+export { bandOf, isGood };
 
 const up = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 export const plural = (n, word, words = `${word}s`) => `${n} ${n === 1 ? word : words}`;

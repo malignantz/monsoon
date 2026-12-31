@@ -211,7 +211,7 @@ async function preview() {
     return {
       month: MONTHS[i],
       leaders: rows.slice(0, 5).map((r) => ({ name: r.c.name, country: r.c.country, q: r.q, cost: r.cost })),
-      great: rows.filter((r) => r.q >= 85).length,
+      great: rows.filter((r) => Math.round(r.q) >= 85).length,
       total: rows.length
     };
   };

@@ -36,7 +36,7 @@
 // Values are plain data (arrays, numbers, booleans) so a values object can be
 // compared, copied, saved and written to the URL without special cases. Search
 // text is deliberately not a filter: it stays local and out of the URL.
-import { regions, cities, cityCost, qolFor, swimNow, favorites, prefs, fmtMoney, fmtTemp, slug } from './data.svelte.js';
+import { regions, cities, cityCost, qolFor, scoreAtLeast, swimNow, favorites, prefs, fmtMoney, fmtTemp, slug } from './data.svelte.js';
 import { RATES, isCurrency } from './currency.js';
 import { COST_OPTIONS, RAIN_OPTIONS } from './planner.js';
 import { SAFETY_FILTER_OPTIONS, snapSafetyFloor, safetyLabel } from './safetyBands.js';
@@ -271,7 +271,8 @@ export const FILTERS = [
     placement: 'more',
     monthly: true,
     options: () => SCORE_OPTIONS,
-    test: (c, ctx, v) => qolFor(c, ctx.month) >= v,
+    // The shown (rounded) Score, so a card reading 85 passes 85+.
+    test: (c, ctx, v) => scoreAtLeast(qolFor(c, ctx.month), v),
     chipLabel: (v) => {
       const o = SCORE_OPTIONS.find((x) => x.v === v);
       return o ? `Score ${o.v}+ (${o.word})` : `Score ${v}+`;

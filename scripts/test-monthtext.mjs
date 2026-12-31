@@ -133,7 +133,8 @@ test('good runs, next good month and the outlook', () => {
 });
 
 test('colour words and headings', () => {
-  assert.deepEqual([90, 85, 84.9, 75, 74, 65, 64].map(T.bandOf), ['great', 'great', 'good', 'good', 'ok', 'ok', 'bad']);
+  // Decided from the rounded Score: 84.9 shows as 85, so it is great.
+  assert.deepEqual([90, 85, 84.9, 84.4, 75, 74, 65, 64].map(T.bandOf), ['great', 'great', 'great', 'good', 'good', 'ok', 'ok', 'bad']);
   assert.equal(T.groupHeading('ok', 11), 'Okay in December');
   assert.equal(T.groupHeading('great', 0), 'Great in January');
   assert.equal(T.groupNote(1), '1 city');
