@@ -9,11 +9,11 @@
    "oisst-ltm": {
     "name": "NOAA OISST v2.1 long-term monthly means (1991–2020), NOAA PSL",
     "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
-    "licence": "NOAA data, free to use; PSL asks for the acknowledgement in the citation",
+    "licence": "No restrictions on use (NOAA CDR Program open data policy); PSL asks for the acknowledgement in the citation",
     "window": "1991-01-01..2020-12-31",
     "retrieved": "2026-12-31",
     "method": "Satellite and in-situ blended sea surface temperature analysis on a 0.25° grid (about 25 km). Monthly long-term mean at the nearest sea cell within 25 km of the beach.",
-    "citation": "NOAA OISST V2 High Resolution Dataset data provided by the NOAA PSL, Boulder, Colorado, USA, from their website at https://psl.noaa.gov. Huang, B. et al. (2021), Improvements of the Daily Optimum Interpolation Sea Surface Temperature (DOISST) Version 2.1, J. Climate, doi:10.1175/JCLI-D-20-0166.1. Monthly means at the nearest sea cell to each beach, derived by Monsoon.",
+    "citation": "NOAA OISST V2 High Resolution Dataset data provided by the NOAA PSL, Boulder, Colorado, USA, from their website at https://psl.noaa.gov. Dataset: Huang, B. et al. (2020), NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1, doi:10.25921/RE9P-PT57 (1991-2020 monthly long-term means). Monthly means at the nearest sea cell to each beach, derived by Monsoon.",
     "metric": "water",
     "role": "fallback"
    }

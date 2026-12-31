@@ -13,6 +13,7 @@
 //   editorial           — a hand-set judgment.
 
 import { formatMoney } from './currency.js';
+import { waterC, waterBand, formatWater } from './water.js';
 
 // Feedback goes to public GitHub issues, prefilled with city, month and metric.
 export const FEEDBACK_REPO = 'https://github.com/malignantz/monsoon';
@@ -189,7 +190,29 @@ export function monthRows(city, mIdx, { sources, settings, weights, presetLabel,
     method: `${s.event_base ?? 50} + ${s.event_per_tier ?? 16.67} per tier. The month scores the biggest event on this city’s calendar; event dates and tiers are hand-set.`
   });
 
+  const water = waterRow(city, mIdx, { sources, fmtTemp });
+  if (water) rows.push(water);
+
   return rows;
+}
+
+// ---- Sea temperature at the swim spot (display only; scripts/sea_temp.py) ----
+// fmtTemp takes °F (the app's climate unit); it is probed once to follow the
+// visitor's °C/°F setting.
+export function waterRow(city, mIdx, { sources, fmtTemp } = {}) {
+  const c = waterC(city, mIdx);
+  if (c == null) return null;
+  const units = fmtTemp && /F$/.test(fmtTemp(32)) ? 'F' : 'C';
+  const pv = provFor(city, 'water', sources);
+  const band = waterBand(c);
+  const spot = pv?.srcs?.length && city.prov?.water?.spot ? ` at ${city.prov.water.spot}` : '';
+  return {
+    label: 'Sea temperature',
+    value: formatWater(c, units),
+    input: `${band ? `${band.label} water` : 'Sea temperature'}${spot}, monthly mean. Shown only, not scored.`,
+    ...(pv ? { ...provRowBits(pv), type: 'Satellite-based climatology' } : { sources: [] }),
+    method: 'Average sea surface temperature for this month over 1991–2020, at the nearest sea cell to the beach. Swim months are set by hand and can differ (surf, lifeguard seasons).'
+  };
 }
 
 // ---- Safety group: violent, everyday crime, road, visitor adjustment, women's, advisory ----
