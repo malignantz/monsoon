@@ -214,7 +214,7 @@ export function prefetchDetail() {
 // for everyone. qolFor ignores the preset, so every lens gives the Balanced
 // result; PRESETS stays exported only so the old lens picker still renders
 // until the screens drop it. Do not read weights from it.
-const SCORE_WEIGHTS = { weather: 0.35, safety: 0.24, air: 0.18, season: 0.13, events: 0.1 };
+export const SCORE_WEIGHTS = { weather: 0.35, safety: 0.24, air: 0.18, season: 0.13, events: 0.1 };
 export const PRESETS = {
   balanced: {
     label: 'Balanced',

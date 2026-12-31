@@ -1,3 +1,10 @@
+// @deprecated (2026-12-31): My year's filters now come from the shared registry
+// in filters.svelte.js (FILTERS, yearFilters, stayPassesFilters,
+// monthPassesFilters); the old saved shape moves over through
+// filterMigration.js. These exports stay only for the old MyYear.svelte.
+// COST_OPTIONS / snapCostCap and RAIN_OPTIONS remain the one source of the
+// budget and rain steps the registry builds on.
+//
 // Candidate filters for the My Year surface (plus the shared budget-cap options
 // This month uses too). Depends only on core-tier fields (see scripts/split-data.mjs):
 // months[].{cost1,cost2,air,rain}, safety.score, english.tier, swim, schengen —
