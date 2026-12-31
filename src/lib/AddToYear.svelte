@@ -16,6 +16,7 @@
   //   onclose()   close without changes
   //   ondone({ kind: 'add' | 'move', key })   after a change (App shows the toast)
   //   onopenyear()  the year is full: go to My year
+  import { untrack } from 'svelte';
   import { cityByKey, qolFor, band, monthOccupancy, stayMonths } from './data.svelte.js';
   import { MONTHS, MONTH_NAMES } from './months.js';
   import { BAND_WORD } from './monthText.js';
@@ -31,7 +32,7 @@
 
   // Move mode holds the stay by index; if it is no longer there (another plan
   // was picked here), the panel falls back to adding.
-  let moveIdx = $state(stayIndex);
+  let moveIdx = $state(untrack(() => stayIndex));
   const moving = $derived(moveIdx >= 0 && route.stays[moveIdx]?.key === key ? route.stays[moveIdx] : null);
   const others = $derived(moving ? route.stays.filter((_, i) => i !== moveIdx) : route.stays);
   const occ = $derived(monthOccupancy(others));

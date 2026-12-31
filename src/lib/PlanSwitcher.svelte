@@ -32,6 +32,11 @@
   const label = (p) => (p?.name?.trim() ? p.name : 'My year');
   const monthsText = (n) => `${n} of 12 months`;
 
+  // Lets My year open the list (e.g. from a shared plan at the plan limit).
+  export function openMenu() {
+    if (!open) toggle();
+  }
+
   function close(refocus = false) {
     open = false;
     renaming = false;

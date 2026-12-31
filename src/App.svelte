@@ -79,7 +79,7 @@
   // entry once, then drop the param so it never rides into a share link.
   const entryFrom = shareParams.get('from');
   if (entryFrom !== null) {
-    if (ENTRY_FROM.includes(entryFrom)) track('entry', { from: entryFrom, surface: view === 'year' ? 'my_year' : 'this_month' });
+    if (ENTRY_FROM.includes(entryFrom)) track('entry', { from: entryFrom, surface: untrack(() => view) === 'year' ? 'my_year' : 'this_month' });
     stripShareParams();
   }
   // One Score for everyone: the old lens, sort and cost weight in saved prefs
