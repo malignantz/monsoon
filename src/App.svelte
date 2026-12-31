@@ -788,7 +788,7 @@
   <div class="toast" class:lifted={trayVisible} role="group" aria-label="Notification" data-trap-include onpointerenter={toastEvents.onpointerenter} onpointerleave={toastEvents.onpointerleave} onfocusin={toastEvents.onfocusin} onfocusout={toastEvents.onfocusout}>
     <span class="toast-msg">{toastText}</span>
     <button type="button" class="toast-act" onclick={undoFromToast}>Undo</button>
-    {#if toast.openYear}<button type="button" class="toast-act primary" onclick={openMyPlan}>{toast.openLabel}</button>{/if}
+    {#if toast.openYear && (view !== 'year' || sharedRoute)}<button type="button" class="toast-act primary" onclick={openMyPlan}>{toast.openLabel}</button>{/if}
     <button type="button" class="toast-x" aria-label="Dismiss" onclick={closeToast}>×</button>
   </div>
 {/if}
