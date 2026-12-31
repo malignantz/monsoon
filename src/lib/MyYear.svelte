@@ -1085,7 +1085,11 @@
       kind={limitsPanel}
       {sch}
       {cty}
-      onclose={() => (limitsPanel = null)}
+      onclose={() => {
+        limitsPanel = null;
+        // "This doesn't apply to me" removes the pill focus would go back to.
+        focusAfter(() => (document.activeElement && document.activeElement !== document.body ? null : headingEl));
+      }}
       onsettings={onsettings
         ? () => {
             limitsPanel = null;
