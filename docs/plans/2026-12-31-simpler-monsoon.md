@@ -127,7 +127,7 @@ When the Schengen warning is off: no Schengen counter, pill, notes or marks anyw
 
 ## 8. Swimming and sea temperature
 
-**Data** (branch `feat/sea-temp`): monthly sea temperature for every city with a sea swim spot, from the ESA SST CCI Climatology v3.0 (1991–2020, CC BY 4.0), read at the nearest sea cell to the named beach. NOAA OISST long-term means as fallback and cross-check. Stored as `swim.water.c` (12 values in °C). Lakes, rivers and cenotes get no number. Helper module `src/lib/water.js`. Method and checks: `docs/data-changes/2026-12-31-sea-temperature.md`.
+**Data** (branch `feat/sea-temp`): monthly sea temperature for every city with a sea swim spot, from NOAA OISST v2.1 monthly averages (1991–2020, about 25 km grid), read at the nearest sea cell to the named beach. The finer ESA SST CCI climatology was planned but not used: its host's robots.txt disallows robots. Stored as `swim.water.c` (12 values in °C). Lakes, rivers and cenotes get no number. Helper module `src/lib/water.js`. Method and checks: `docs/data-changes/2026-12-31-sea-temperature.md`.
 
 **Display, only when Swimming is on** (or a swim filter is set):
 
