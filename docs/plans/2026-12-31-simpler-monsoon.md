@@ -65,7 +65,7 @@ One registry (`src/lib/filters.svelte.js`) serves both views with the same names
 
 | Group | Filter | Key | Where shown |
 |---|---|---|---|
-| Budget | Budget (per month, for one or two people) | `b` (+ `for=2`) | main row |
+| Budget | Budget (per month; the menu also switches one person / two people, the same switch as in Settings) | `b` | main row |
 | Where | Regions, with named places | `region` | main row |
 | Weather | Daytime high at least (new, "warm") | `warm` | More filters |
 | Weather | Daytime high at most | `hi` | More filters |
