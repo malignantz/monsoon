@@ -273,7 +273,6 @@
     display: inline-flex;
     align-items: stretch;
     max-width: 100%;
-    height: 44px;
     margin-top: 8px;
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -288,6 +287,7 @@
     font-weight: 600;
     color: var(--ink-2);
     padding: 0 20px;
+    height: 44px;
     min-width: 44px;
     cursor: pointer;
   }
