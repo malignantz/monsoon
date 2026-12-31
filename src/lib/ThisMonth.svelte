@@ -500,7 +500,7 @@
 <!-- Phones: the month stays one tap away once the picker has scrolled off. -->
 <div class="minibar" class:show={stuck} inert={!stuck} data-stickbar>
   <button type="button" class="step" aria-label="Previous month, {MONTH_NAMES[(month + 11) % 12]}" onclick={() => setMonth((month + 11) % 12, 'compact_bar')}>‹</button>
-  <button type="button" class="now" onclick={backToPicker}><span class="sr-only">Choose a month. Now showing </span>{monthName}</button>
+  <button type="button" class="now" onclick={backToPicker}><span class="sr-only">Choose a month. Now showing{' '}</span>{monthName}</button>
   <button type="button" class="step" aria-label="Next month, {MONTH_NAMES[(month + 1) % 12]}" onclick={() => setMonth((month + 1) % 12, 'compact_bar')}>›</button>
 </div>
 

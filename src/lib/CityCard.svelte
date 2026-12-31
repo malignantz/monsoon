@@ -71,7 +71,7 @@
   <p class="find">{line}</p>
 
   <div class="foot">
-  <p class="cost"><b class="num">{fmtMoney(cityCost(city.months[month]))}</b><span class="per"> a month {forWho}</span></p>
+  <p class="cost"><b class="num">{fmtMoney(cityCost(city.months[month]))}</b><span class="per">{' '}a month {forWho}</span></p>
 
   <div class="acts">
     <button

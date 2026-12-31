@@ -94,7 +94,7 @@
 </script>
 
 {#snippet n(k)}
-  <span class="fb-n num">{k}<span class="sr-only"> {k === 1 ? 'city' : 'cities'}</span></span>
+  <span class="fb-n num">{k}<span class="sr-only">{' '}{k === 1 ? 'city' : 'cities'}</span></span>
 {/snippet}
 
 {#snippet selectOptions(f, close = null)}

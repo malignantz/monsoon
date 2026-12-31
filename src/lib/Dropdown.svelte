@@ -123,7 +123,7 @@
     onclick={toggle}
   >
     {#if button}{@render button()}{:else}<span class="dd-label">{label}</span>{/if}
-    {#if badge}<span class="dd-badge num">{badge}<span class="sr-only"> set</span></span>{/if}
+    {#if badge}<span class="dd-badge num">{badge}<span class="sr-only">{' '}set</span></span>{/if}
     <svg class="dd-chev" viewBox="0 0 10 10" width={size === 'lg' ? 10 : 9} height={size === 'lg' ? 10 : 9} aria-hidden="true">
       <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>

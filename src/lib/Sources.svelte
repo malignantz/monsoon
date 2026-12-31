@@ -51,7 +51,7 @@
                   {r.sourceText}
                 {/if}
                 {#if r.when}<span class="rwhen">{(r.sources?.length || r.sourceText) ? ' · ' : ''}{r.when}</span>{/if}
-                {#if r.chip && r.type}<span class="rwhen"> · {r.type}</span>{/if}
+                {#if r.chip && r.type}<span class="rwhen">{' '}· {r.type}</span>{/if}
               </p>
             {/if}
             {#if r.method}<p class="rmethod">{r.method}</p>{/if}

@@ -211,7 +211,7 @@
       <span class="mark" aria-hidden="true">
         {#each BRAND_BANDS as b}<span class="bcell band-{b}"></span>{/each}
       </span>
-      <p class="kicker">Methodology<span class="tld"> · {METHOD_VERSION}</span></p>
+      <p class="kicker">Methodology<span class="tld">{' '}· {METHOD_VERSION}</span></p>
       <h1>How a month is scored</h1>
       <p class="lede">Every city is scored for all twelve months. One <strong>Score</strong>
         blends five sub-scores. Some inputs are measured, some are modelled, and several are

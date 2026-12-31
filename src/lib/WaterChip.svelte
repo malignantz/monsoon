@@ -22,7 +22,7 @@
 </script>
 
 {#if text}
-  <span class="water" class:off={!inSeason} {title}><span aria-hidden="true">≋</span> {text}<span class="sr"> {c != null ? 'sea' : 'swimming'}{inSeason ? '' : ', outside the swim season'}</span></span>
+  <span class="water" class:off={!inSeason} {title}><span aria-hidden="true">≋</span> {text}<span class="sr">{' '}{c != null ? 'sea' : 'swimming'}{inSeason ? '' : ', outside the swim season'}</span></span>
 {/if}
 
 <style>

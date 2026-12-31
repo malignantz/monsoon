@@ -261,7 +261,7 @@
         <div class="verdict">
           <span class="badge band-{qBand}" aria-hidden="true"><b class="num">{q}</b><small>{BAND_WORD[qBand]}</small></span>
           <p class="vtext">
-            <span class="sr-only">Score {q}, {BAND_WORD[qBand]}. </span>{verdictText(month, qol)}
+            <span class="sr-only">Score {q}, {BAND_WORD[qBand]}.{' '}</span>{verdictText(month, qol)}
             <span class="help"><ScoreInfo /></span>
           </p>
         </div>
@@ -347,7 +347,7 @@
                 {@const b = bandOf(scores[i])}
                 <tr class:now={i === month} aria-current={i === month ? 'true' : undefined}>
                   <th scope="row">{MONTHS[i]}</th>
-                  <td><span class="sdot band-{b}" aria-hidden="true"></span><span class="num">{Math.round(scores[i])}</span><span class="sr-only"> {BAND_WORD[b]}</span></td>
+                  <td><span class="sdot band-{b}" aria-hidden="true"></span><span class="num">{Math.round(scores[i])}</span><span class="sr-only">{' '}{BAND_WORD[b]}</span></td>
                   <td class="num">{fmtTemp(x.high)}</td>
                   <td class="num">{x.rain ?? '—'}</td>
                   <td class="air">{AIR_WORD[x.airCat] ?? x.airCat ?? '—'}</td>

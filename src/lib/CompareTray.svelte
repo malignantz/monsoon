@@ -61,7 +61,7 @@
     aria-label={ready ? `Compare ${picks.length} cities` : 'Compare: pick at least two cities first'}
     title={ready ? 'Open the comparison' : 'Pick at least two cities'}
     onclick={() => ready && onopen()}
-  >Compare<span class="go-n num"> {picks.length || ''}</span> <span aria-hidden="true">→</span></button>
+  >Compare<span class="go-n num">{' '}{picks.length || ''}</span> <span aria-hidden="true">→</span></button>
   <button type="button" class="clear" onclick={onclear} aria-label="Clear comparison and stop picking" title="Clear">×</button>
   <span class="sr-only" aria-live="polite">{said}</span>
 </div>
